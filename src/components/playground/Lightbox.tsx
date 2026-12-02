@@ -56,7 +56,7 @@ export function Lightbox({ shots, index, onChange }: Props) {
               sizes="(min-width: 75rem) 1100px, 94vw"
               width={shot.width}
               height={shot.height}
-              alt={playground.alt[language](shot.title)}
+              alt={shot.alt[language]}
               className="block max-h-[72dvh] w-full rounded-[1px] object-contain"
             />
           </figure>

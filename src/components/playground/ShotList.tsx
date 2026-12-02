@@ -1,4 +1,4 @@
-import { categories, playground, type Shot } from '@/content/playground';
+import { categories, type Shot } from '@/content/playground';
 import { useI18n } from '@/lib/i18n';
 
 /**
@@ -24,7 +24,7 @@ export function ShotList({ shots, onOpen }: { shots: readonly Shot[]; onOpen: (i
               sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 92vw"
               width={shot.width}
               height={shot.height}
-              alt={playground.alt[language](shot.title)}
+              alt={shot.alt[language]}
               loading={i < 3 ? 'eager' : 'lazy'}
               decoding="async"
               className="block h-auto w-full rounded-[1px]"
