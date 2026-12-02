@@ -31,6 +31,7 @@ paper itself**. Decided so far:
 | JetBrains Mono for eyebrows and print captions | **Dropped** | Monospace is banned and not core. Captions are Archivo, sentence case. |
 | Tiny tracked mono eyebrows ("01 · CASE BRIEF") | **Adapted** | `SectionHead`'s `kicker`: lime Archivo, 16px, sentence case, no index number, inside the heading. |
 | Uppercase nav labels on some frames | **Adapted** | Sentence case everywhere, as on the home frame. |
+| Every print and shot tilted at its own angle (works list, gallery) | **Adapted** (Brama, 2026-12-02) | Too many angles at once made the home page feel overwhelming. Prints and shots in a list or band rest straight and swing a little only on hover or keyboard focus (`hoverTilt`). Single hero objects (the hero note, the letter) keep their tilt. |
 | Handwritten "No. 01" corner notes on prints | **Dropped** | Index numbering is banned and the order means nothing. `PhotoPrint`'s `note` prop remains for real notes. |
 | Frosted (backdrop-blur) photo-index pill in the hero | **Adapted** | Flat `bg-ground/60` pill, no blur (no glass). Its segments are real buttons. |
 | Edge fades on the gallery marquee, hand-drawn wave rule in the footer | **Dropped** | Nothing fades into anything; no thin rules. Space does the work. |
@@ -86,8 +87,8 @@ files live in `src/assets/shots/`. Accepted inspector findings on this page:
 (the opening "Playground" note sits on its own paper and lifts away on the
 first move).
 
-Content that is still missing is listed at the top of `src/content/site.ts` (links, gallery
-shots, team photos). Never fill a gap with a placeholder colour block or invented work.
+Content that is still missing is listed at the top of `src/content/site.ts` (team photos).
+The home Design Gallery shows the Playground's shots, so there is one list of shots. Never fill a gap with a placeholder colour block or invented work.
 
 ## Rules
 

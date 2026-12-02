@@ -23,7 +23,6 @@ import goldenbirdSrc from '@/assets/images/work-goldenbird.png?w=768&format=webp
  *   · work.items[].to (until the case studies are published)
  *
  * ── NEEDS REAL PICTURES ─────────────────────────────────────────────────────
- *   · gallery.shots — only the two project covers exist so far; add real shots.
  *   · journey.stops[].photo — no team / office photos yet; a stop without one
  *     shows its place name handwritten on the print instead of a grey box.
  * ────────────────────────────────────────────────────────────────────────────
@@ -187,17 +186,16 @@ export const work: {
   ],
 };
 
+/** The home gallery shows the Playground's shots (src/content/playground.ts). */
 export const gallery: {
   title: readonly [Bilingual, Bilingual];
   cta: { label: Bilingual; to: string };
-  shots: readonly Picture[];
 } = {
   title: [
     { en: 'Design', id: 'Galeri' },
     { en: 'Gallery', id: 'Desain' },
   ],
   cta: { label: { en: 'Go to Playground', id: 'Ke Playground' }, to: '/playground' },
-  shots: [bigbird, goldenbird],
 };
 
 export const journey: {

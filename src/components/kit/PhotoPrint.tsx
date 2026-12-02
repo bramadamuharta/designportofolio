@@ -19,8 +19,10 @@ type PhotoPrintProps = {
   /** Handwritten note in the corner, e.g. "No. 01". */
   note?: string;
   fastener?: FastenerKind;
-  /** Degrees. Keep within ±3: a print, not a falling leaf. */
+  /** Resting angle, degrees. Lists of prints rest straight (0). */
   tilt?: number;
+  /** Angle the print swings to on hover or keyboard focus, degrees. */
+  hoverTilt?: number;
   /** When set, the whole print is one link (the title carries the name). */
   to?: string;
   /** Above-the-fold prints load eagerly. */
@@ -37,6 +39,10 @@ type PhotoPrintProps = {
  * (Figma sets the caption in mono capitals; the house rules keep it in
  * Archivo, sentence case) and a handwritten corner note.
  *
+ * It rests at `tilt` and swings to `hoverTilt` (lifting a little) on hover or
+ * keyboard focus — the fastener swings with it, as on a real board. Under
+ * reduced motion it stays put.
+ *
  * A linked print is a single link (stretched over the print through the
  * title's ::after), so it is announced once with its title, not as an image
  * link plus a text link.
@@ -48,19 +54,25 @@ export function PhotoPrint({
   note,
   fastener,
   tilt = 0,
+  hoverTilt = 0,
   to,
   priority = false,
   className = '',
   coverTone = '#9db8e3',
   children,
 }: PhotoPrintProps) {
-  const style = { '--tilt': `${tilt}deg`, paddingTop: fastener ? FASTENER_ROOM : 0 } as CSSProperties;
+  const style = {
+    '--tilt': `${tilt}deg`,
+    '--hover-tilt': `${hoverTilt}deg`,
+    paddingTop: fastener ? FASTENER_ROOM : 0,
+  } as CSSProperties;
 
   return (
-    <article className={`group tilt relative ${className}`} style={style}>
-      <div
-        className="print p-[3%] pb-5 transition-transform duration-200 ease-[cubic-bezier(.22,1,.36,1)] motion-safe:group-has-[a:hover]:-translate-y-1.5"
-      >
+    <article
+      className={`group tilt relative transition-[rotate,translate] duration-300 ease-[cubic-bezier(.22,1,.36,1)] motion-safe:hover:-translate-y-1.5 motion-safe:hover:rotate-(--hover-tilt) motion-safe:has-[a:focus-visible]:-translate-y-1.5 motion-safe:has-[a:focus-visible]:rotate-(--hover-tilt) ${className}`}
+      style={style}
+    >
+      <div className="print p-[3%] pb-5">
         <div
           className="frame aspect-[3/2] rounded-[2px] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]" /* taste-skill-ignore: print edge */
           style={{ backgroundColor: coverTone }}
