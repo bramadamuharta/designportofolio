@@ -6,13 +6,13 @@ Portfolio site. Static, animated, built from content files in this repository.
 
 | Concern | Choice | Why |
 |---|---|---|
-| Build | Vite 8 | Instant dev server, static output that drops straight onto GitHub Pages |
+| Build | Vite 8 | Instant dev server, static output that any static host can serve |
 | UI | React 19 + TypeScript | Shared layout transitions between a card and its case study page |
 | Styling | Tailwind 4 | Tokens declared once in `src/styles/index.css` under `@theme` |
 | Animation | Motion 14 | Scroll reveals and layout animation, with `prefers-reduced-motion` honoured |
 | Content | MDX | Case studies are files, with React components usable inside the prose |
 | Images | vite-imagetools | WebP/AVIF, responsive `srcset`, generated at build time |
-| Hosting | GitHub Pages | Deployed by Actions on every push to `main` |
+| Hosting | Vercel | Production on every push to `main`, preview URL for every other branch |
 
 ## Commands
 
@@ -120,14 +120,14 @@ number of case studies.
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every
-push to `main`. Enable it once under **Settings → Pages → Build and deployment
-→ Source: GitHub Actions**.
+Vercel builds and deploys the site: every push to `main` goes to production,
+every other branch gets its own preview URL. Settings live in `vercel.json`,
+including a rewrite to `index.html` so deep links such as `/case/<slug>`
+resolve. The site is served from the domain root, so `BASE_PATH` stays unset.
 
-`BASE_PATH` is derived from the repository name, because Pages serves the site
-from `/<repo>/`. `plugins/spa-fallback.ts` writes `dist/404.html` as a copy of
-`index.html`, which is what makes deep links such as `/case/<slug>` resolve on a
-host with no rewrite rules.
+`.github/workflows/ci.yml` runs typecheck and build on pushes and pull
+requests; it does not deploy. `plugins/spa-fallback.ts` still writes
+`dist/404.html`, so the same build also works on a host without rewrite rules.
 
 ## Design direction
 

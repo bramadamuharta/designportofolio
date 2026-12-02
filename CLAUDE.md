@@ -73,6 +73,12 @@ raising.
 
 ## Deployment
 
-Pushes to `main` deploy via `.github/workflows/deploy.yml`. `BASE_PATH` is
-derived from the repository name — do not hardcode it, and do not remove
-`plugins/spa-fallback.ts`, which is what makes deep links work on GitHub Pages.
+The site is hosted on **Vercel**: pushes to `main` deploy to production, every
+other branch gets a preview URL. `vercel.json` rewrites unknown paths to
+`index.html`, which is what makes deep links such as `/case/<slug>` work.
+The site is served from the domain root, so leave `BASE_PATH` unset (it
+defaults to `/`); do not hardcode it.
+
+`.github/workflows/ci.yml` only runs typecheck and build — it does not deploy.
+`plugins/spa-fallback.ts` is kept so the build still works on GitHub Pages or
+any host without rewrites; it is harmless on Vercel.
