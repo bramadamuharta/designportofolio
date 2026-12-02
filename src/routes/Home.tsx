@@ -2,8 +2,8 @@ import { About } from '@/components/home/About';
 import { Contact } from '@/components/home/Contact';
 import { Experience } from '@/components/home/Experience';
 import { Hero } from '@/components/home/Hero';
-import { SiteHeader } from '@/components/home/SiteHeader';
 import { Work } from '@/components/home/Work';
+import { SiteNav } from '@/components/SiteNav';
 import { ui } from '@/content/site';
 import { useI18n } from '@/lib/i18n';
 import { useRevealOnScroll } from '@/lib/useRevealOnScroll';
@@ -26,7 +26,7 @@ export function Home() {
       </a>
 
       <div id="top">
-        <SiteHeader />
+        <SiteNav />
       </div>
 
       <main id="main" className="flex flex-col gap-(--section-gap)">

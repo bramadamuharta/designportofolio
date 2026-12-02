@@ -26,10 +26,10 @@ export function Figure({ src, alt, caption, width, height, priority = false }: F
         loading={priority ? 'eager' : 'lazy'}
         decoding={priority ? 'sync' : 'async'}
         fetchPriority={priority ? 'high' : 'auto'}
-        className="w-full rounded-lg bg-(--color-rule)"
+        className="w-full rounded-lg bg-surface"
       />
       {caption ? (
-        <figcaption className="mt-3 text-sm text-(--color-ink-muted)">{caption}</figcaption>
+        <figcaption className="mt-3 text-sm text-muted">{caption}</figcaption>
       ) : null}
     </figure>
   );

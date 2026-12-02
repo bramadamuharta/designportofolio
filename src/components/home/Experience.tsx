@@ -5,7 +5,7 @@ export function Experience() {
   const { t } = useI18n();
 
   return (
-    <section aria-labelledby="experience-heading" className="wrap">
+    <section id="experience" aria-labelledby="experience-heading" className="wrap scroll-mt-8">
       <div className="grid gap-x-(--gutter) gap-y-10 md:grid-cols-12">
         <h2 id="experience-heading" className="heading md:col-span-3" data-reveal="rise">
           {t(experience.heading)}

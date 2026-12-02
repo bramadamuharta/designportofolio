@@ -11,10 +11,38 @@ Invoke it before building, restyling or reviewing any public-facing page, hero
 or section. Do not invent an art direction — the skill deals researched
 directions and you choose among them.
 
-The home page is a port of an existing Framer portfolio, so its art direction
-was given rather than dealt. Where that reference used a device the house rules
-ban (a live clock, tiny tracked capitals, hairline-outlined pills, blank bands
-of 250px and more), the house rule won. Keep it that way.
+### The art direction is now given by Figma
+
+The site follows the Figma file **"Portofolio Web"** (key `9HX1C0I6DSHkG1Ww1M5FPB`): a
+dark ground with a **paper world** laid on it — lined letters, photo prints, washi tape,
+pins and clips, a lime brush stroke. That direction was decided by the designer, not
+dealt by the skill, so do not redraw it. The skill still governs everything the paper
+does not need, and its gate still runs.
+
+Where Figma uses a device the house rules ban, the rule wins **unless the device is the
+paper itself**. Decided so far:
+
+| Figma device | Decision | Why |
+| --- | --- | --- |
+| Shadows on letters and photo prints | **Kept**, paper only (`--shadow-letter`, `--shadow-print`) | A sheet lifting off the ground is the concept. Nothing else on the page gets a shadow. |
+| Ruled lines and the red margin line | **Kept**, drawn as the paper's own background | Texture of the artefact, not page rules. Every flagged line carries `taste-skill-ignore` with the reason. |
+| Cream paper `#f6f0e1` (inspector: palette-cream) | **Kept** | It is the letter paper, never a page ground. The page ground is `#0a0d14`. |
+| Four faces: Archivo, Patrick Hand, Caveat, Permanent Marker (inspector: font-count) | **Kept** | Archivo is the text face and Patrick Hand the title face; Caveat and Permanent Marker only ever appear *on paper* as the writer's hand and marker. Never use them for page text. |
+| JetBrains Mono for eyebrows and print captions | **Dropped** | Monospace is banned and not core. Captions are Archivo, sentence case. |
+| Tiny tracked mono eyebrows ("01 · CASE BRIEF") | **Adapted** | `SectionHead`'s `kicker`: lime Archivo, 16px, sentence case, no index number, inside the heading. |
+| Uppercase nav labels on some frames | **Adapted** | Sentence case everywhere, as on the home frame. |
+| Light theme | **Removed** | Figma is dark only. `theme.tsx` is gone; do not reintroduce a toggle. |
+| Hand-drawn fasteners (clip, pin, nail and band, tape, binder clip) and brush stroke | **Redrawn** in `src/assets/fasteners/` at the Figma sizes | The Figma exports could not be downloaded from the build sandbox. Replace each file with the Figma export of the same name when available; the components need no change. |
+
+Tokens live in `src/styles/index.css` and are exposed as Tailwind utilities (`bg-ground`,
+`text-slate`, `bg-paper`, `font-title`, `font-hand`, `font-marker`…). Two contrast limits
+to respect: **`--slate` (#5e6880) is 3.5:1 — large type (24px+) only**; text at reading
+size that should look muted uses `--muted` (6.4:1).
+
+The primitives are in `src/components/kit/` (`Paper`/`Hand`, `PhotoPrint`, `Fastener`/`Tape`,
+`Pill`, `BrushLink`, `SectionHead`) and the bar is `src/components/SiteNav.tsx`. Build every
+page from them; `/kit` renders all of them on one sheet for review (lazy, noindex, not
+linked). Navigation copy is in `src/content/site.ts` (`nav`), like all other copy.
 
 The skill's scripts need a Chrome binary. In this cloud environment Chromium
 refuses to start as root without a flag, so point `CHROME_PATH` at a wrapper

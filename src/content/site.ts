@@ -24,6 +24,7 @@ import goldenbirdSrc from '@/assets/images/work-goldenbird.png?w=768&format=webp
  * guessed, because a plausible-looking profile URL that belongs to someone else
  * is worse than a link that visibly goes nowhere.
  *   · playground.href        · work[].href (2)        · contact[].href (4)
+ *   · nav.actions.linkedin.href                      · nav.actions.cv.href
  * ────────────────────────────────────────────────────────────────────────────
  */
 
@@ -200,10 +201,42 @@ export const contact: { heading: Bilingual; links: ReadonlyArray<{ label: string
   ],
 };
 
+/**
+ * The site navigation. Routes for Works, Playground and About are built in
+ * later phases; until then they land on a holding page, not a 404.
+ * `external` links open the real profile; both are still placeholders (see
+ * the NEEDS REAL VALUES note at the top of this file).
+ */
+export const nav: {
+  links: ReadonlyArray<{ label: Bilingual; to: string }>;
+  actions: { linkedin: { label: string; href: string }; cv: { label: Bilingual; href: string } };
+} = {
+  links: [
+    { label: { en: 'Works', id: 'Karya' }, to: '/works' },
+    { label: { en: 'Playground', id: 'Playground' }, to: '/playground' },
+    { label: { en: 'Experience', id: 'Pengalaman' }, to: '/#experience' },
+    { label: { en: 'About me', id: 'Tentang saya' }, to: '/about' },
+  ],
+  actions: {
+    linkedin: { label: 'LinkedIn', href: '#' },
+    cv: { label: { en: 'Download CV', id: 'Unduh CV' }, href: '#' },
+  },
+};
+
+export const placeholderPage: { heading: Bilingual; body: Bilingual; back: Bilingual } = {
+  heading: { en: 'This page is on the drawing board', id: 'Halaman ini masih di meja gambar' },
+  body: {
+    en: 'It is being built right now. The home page has the selected works in the meantime.',
+    id: 'Sedang dibangun. Sementara itu, karya pilihan ada di halaman beranda.',
+  },
+  back: { en: 'Back to home', id: 'Kembali ke beranda' },
+};
+
 export const ui = {
   skipToContent: { en: 'Skip to content', id: 'Lompat ke konten' },
-  switchToDark: { en: 'Switch to dark theme', id: 'Ganti ke tema gelap' },
-  switchToLight: { en: 'Switch to light theme', id: 'Ganti ke tema terang' },
   languageLabel: { en: 'Language', id: 'Bahasa' },
-  themeLabel: { en: 'Theme', id: 'Tema' },
+  mainNav: { en: 'Main', id: 'Utama' },
+  openMenu: { en: 'Menu', id: 'Menu' },
+  closeMenu: { en: 'Close', id: 'Tutup' },
+  home: { en: 'Brama Damuharta, home', id: 'Brama Damuharta, beranda' },
 } satisfies Record<string, Bilingual>;

@@ -4,12 +4,12 @@ export function NotFound() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center px-6 sm:px-8">
       <h1 className="text-3xl font-semibold tracking-tight">Halaman tidak ditemukan</h1>
-      <p className="mt-4 text-(--color-ink-muted)">
+      <p className="mt-4 text-muted">
         Tautannya mungkin salah, atau studi kasusnya belum terbit.
       </p>
       <Link
         to="/"
-        className="mt-8 self-start underline decoration-(--color-rule) underline-offset-4 hover:decoration-(--color-accent)"
+        className="mt-8 self-start underline decoration-slate underline-offset-4 hover:decoration-accent"
       >
         Kembali ke beranda
       </Link>
