@@ -8,20 +8,14 @@
       name="description"
       content="Portfolio of Brama Damuharta, senior product designer in Jakarta, Indonesia. Six years of digital products for millions of users."
     />
-    <meta name="theme-color" content="#f6f5f2" />
+    <meta name="theme-color" content="#0a0d14" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <script>
-      // Applies the stored theme and language before first paint. Without this
-      // a visitor who chose dark gets a white flash on every page load.
+      // Applies the stored language before first paint, so the page never
+      // flashes in the wrong language.
       (function () {
         try {
-          var theme = localStorage.getItem('brama.theme');
-          if (theme !== 'light' && theme !== 'dark') {
-            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-          }
-          document.documentElement.dataset.theme = theme;
-
           var lang = localStorage.getItem('brama.lang');
           if (lang !== 'id' && lang !== 'en') {
             lang = (navigator.languages || [navigator.language || 'en']).some(function (tag) {
@@ -36,7 +30,7 @@
           // finished rather than invisible.
           document.documentElement.dataset.js = '';
         } catch (e) {
-          document.documentElement.dataset.theme = 'light';
+          /* Storage blocked: the default language stands. */
         }
       })();
     </script>

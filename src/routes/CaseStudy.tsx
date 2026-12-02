@@ -28,31 +28,31 @@ export function CaseStudy() {
     <main className="mx-auto max-w-2xl px-6 py-24 sm:px-8">
       <Link
         to="/"
-        className="text-sm text-(--color-ink-muted) underline decoration-(--color-rule) underline-offset-4 hover:decoration-(--color-accent)"
+        className="text-sm text-muted underline decoration-slate underline-offset-4 hover:decoration-accent"
       >
         ← Semua studi kasus
       </Link>
 
       <header className="mt-10 mb-16">
         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{entry.title}</h1>
-        <p className="mt-5 text-xl/relaxed text-(--color-ink-muted)">{entry.summary}</p>
+        <p className="mt-5 text-xl/relaxed text-muted">{entry.summary}</p>
 
-        <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 bg-(--color-surface) p-6 text-sm sm:grid-cols-3">
+        <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 bg-surface p-6 text-sm sm:grid-cols-3">
           <div>
-            <dt className="text-(--color-ink-muted)">Klien</dt>
+            <dt className="text-muted">Klien</dt>
             <dd className="mt-1">{entry.client}</dd>
           </div>
           <div>
-            <dt className="text-(--color-ink-muted)">Peran</dt>
+            <dt className="text-muted">Peran</dt>
             <dd className="mt-1">{entry.role}</dd>
           </div>
           <div>
-            <dt className="text-(--color-ink-muted)">Tahun</dt>
+            <dt className="text-muted">Tahun</dt>
             <dd className="mt-1 tabular-nums">{entry.year}</dd>
           </div>
           {entry.tags.length > 0 ? (
             <div className="col-span-2 sm:col-span-3">
-              <dt className="text-(--color-ink-muted)">Lingkup</dt>
+              <dt className="text-muted">Lingkup</dt>
               <dd className="mt-1">{entry.tags.join(' · ')}</dd>
             </div>
           ) : null}
@@ -60,7 +60,7 @@ export function CaseStudy() {
       </header>
 
       <article>
-        <Suspense fallback={<p className="text-(--color-ink-muted)">Memuat…</p>}>
+        <Suspense fallback={<p className="text-muted">Memuat…</p>}>
           <Body />
         </Suspense>
       </article>

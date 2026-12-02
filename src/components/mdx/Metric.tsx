@@ -48,7 +48,7 @@ export function Metric({ value, label }: MetricProps) {
       <div className="text-5xl font-semibold tabular-nums tracking-tight sm:text-6xl">
         {target === null || shown === null ? value : shown.toFixed(decimals) + suffix}
       </div>
-      <div className="mt-2 text-sm text-(--color-ink-muted)">{label}</div>
+      <div className="mt-2 text-sm text-muted">{label}</div>
     </div>
   );
 }

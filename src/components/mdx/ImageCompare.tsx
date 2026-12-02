@@ -21,7 +21,7 @@ export function ImageCompare({ before, after, beforeAlt, afterAlt, caption }: Im
 
   return (
     <figure className="my-12">
-      <div ref={frame} className="relative overflow-hidden rounded-lg bg-(--color-rule)">
+      <div ref={frame} className="relative overflow-hidden rounded-lg bg-surface">
         <img src={after} alt={afterAlt} className="block w-full" loading="lazy" decoding="async" />
 
         <div
@@ -54,7 +54,7 @@ export function ImageCompare({ before, after, beforeAlt, afterAlt, caption }: Im
         />
       </div>
 
-      <figcaption className="mt-3 flex items-baseline justify-between text-sm text-(--color-ink-muted)">
+      <figcaption className="mt-3 flex items-baseline justify-between text-sm text-muted">
         <span>{caption ?? 'Sebelum / sesudah'}</span>
         <span className="tabular-nums">{Math.round(position)}%</span>
       </figcaption>
