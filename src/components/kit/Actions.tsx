@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import brushStroke from '@/assets/fasteners/brush-stroke.svg';
+import { ui } from '@/content/site';
+import { useI18n } from '@/lib/i18n';
 
 type Target = { to: string; href?: never } | { href: string; to?: never };
 
@@ -19,6 +21,26 @@ function Anchor({
       </Link>
     );
   }
+  return (
+    <ExternalAnchor href={href} className={className} download={download}>
+      {children}
+    </ExternalAnchor>
+  );
+}
+
+/** A plain anchor; an outside link opens a new tab and says so to screen readers. */
+function ExternalAnchor({
+  href,
+  className,
+  children,
+  download,
+}: {
+  href: string;
+  className: string;
+  children: ReactNode;
+  download?: boolean;
+}) {
+  const { t } = useI18n();
   const external = /^https?:\/\//.test(href);
   return (
     <a
@@ -28,6 +50,7 @@ function Anchor({
       {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
     >
       {children}
+      {external ? <span className="sr-only"> ({t(ui.opensInNewTab)})</span> : null}
     </a>
   );
 }

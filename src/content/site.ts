@@ -20,10 +20,6 @@ import goldenbirdSrc from '@/assets/images/work-goldenbird.png?w=768&format=webp
  * touches layout and the two languages can be diffed against each other.
  *
  * ── NEEDS REAL VALUES BEFORE LAUNCH ─────────────────────────────────────────
- * Every `href: '#'` below is a placeholder. They are left as '#' rather than
- * guessed, because a plausible-looking profile URL that belongs to someone else
- * is worse than a link that visibly goes nowhere.
- *   · profiles.cv · profiles.linkedin · profiles.dribbble · profiles.instagram
  *   · work.items[].to (until the case studies are published)
  *
  * ── NEEDS REAL PICTURES ─────────────────────────────────────────────────────
@@ -59,10 +55,13 @@ export const identity = {
 
 /** One place for every outside link, so the bar and the footer never disagree. */
 export const profiles = {
-  cv: { label: { en: 'Download CV', id: 'Unduh CV' } as Bilingual, href: '#' },
-  linkedin: { label: { en: 'LinkedIn', id: 'LinkedIn' } as Bilingual, href: '#' },
-  dribbble: { label: { en: 'Dribbble', id: 'Dribbble' } as Bilingual, href: '#' },
-  instagram: { label: { en: 'Instagram', id: 'Instagram' } as Bilingual, href: '#' },
+  cv: {
+    label: { en: 'Download CV', id: 'Unduh CV' } as Bilingual,
+    href: 'https://drive.google.com/file/d/1-l13N91T2-4c6RsnCQ9r_WjIki1L-rqs/view?usp=drive_link',
+  },
+  linkedin: { label: { en: 'LinkedIn', id: 'LinkedIn' } as Bilingual, href: 'https://www.linkedin.com/in/bramadamuharta/' },
+  dribbble: { label: { en: 'Dribbble', id: 'Dribbble' } as Bilingual, href: 'https://dribbble.com/bramadamss' },
+  instagram: { label: { en: 'Instagram', id: 'Instagram' } as Bilingual, href: 'https://www.instagram.com/bramadamss/' },
 };
 
 /* ── Pictures ─────────────────────────────────────────────────────────────── */
