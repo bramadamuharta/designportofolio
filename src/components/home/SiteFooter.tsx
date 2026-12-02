@@ -13,7 +13,7 @@ export function SiteFooter() {
   const { t } = useI18n();
 
   return (
-    <footer aria-labelledby="footer-title" className="wrap pt-(--section-pad) pb-10">
+    <footer id="contact" aria-labelledby="footer-title" className="wrap scroll-mt-6 pt-(--section-pad) pb-10">
       <div className="flex flex-col gap-12 lg:flex-row lg:items-end lg:justify-between">
         <SectionHead id="footer-title" size="giant" title={t(footer.title[0])} soft={t(footer.title[1])} />
 

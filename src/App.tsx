@@ -7,6 +7,8 @@ import { Placeholder } from './routes/Placeholder';
 
 // The primitives sheet is a working page for building, not for visitors, so it
 // stays out of the entry chunk.
+// The Playground carries the canvas and every shot; it loads on its own.
+const Playground = lazy(() => import('./routes/Playground').then((m) => ({ default: m.Playground })));
 const Kit = lazy(() => import('./routes/Kit').then((m) => ({ default: m.Kit })));
 
 /**
@@ -35,7 +37,14 @@ export function App() {
         <Route path="/" element={<Home />} />
         <Route path="/case/:slug" element={<CaseStudy />} />
         <Route path="/works" element={<Placeholder />} />
-        <Route path="/playground" element={<Placeholder />} />
+        <Route
+          path="/playground"
+          element={
+            <Suspense fallback={null}>
+              <Playground />
+            </Suspense>
+          }
+        />
         <Route path="/about" element={<Placeholder />} />
         <Route
           path="/kit"

@@ -67,6 +67,25 @@ npm run build && npx vite preview --port 4173 & node .claude/skills/design-taste
 Known inspector false positive: `eyebrow` on the Career Journey's last caption above the
 "?" slot (the slot is not a heading).
 
+### Playground (`/playground`)
+
+An endless canvas of shots (`src/components/playground/`). One block of equal
+4:3 cells, each column staggered, is tiled in every direction (`layout.ts`);
+only blocks near the viewport are mounted and panning moves one transformed
+layer, so React renders only when the set of blocks changes. The block at the
+world origin is the real one (buttons, tab order, focus pans it into view);
+every other block is a visual repeat, `aria-hidden` and out of the tab order
+but still clickable. The List view is the accessible alternative and the
+default under reduced motion, where drag also has no inertia. Category filter
+sits in the floating bottom bar (All by default); the Canvas/List switch is in
+the top bar.
+
+Shots are listed in `src/content/playground.ts` (validated at load) and their
+files live in `src/assets/shots/`. Accepted inspector findings on this page:
+`still-page` (the canvas moves on input, not on load) and `pinned-over-picture`
+(the opening "Playground" note sits on its own paper and lifts away on the
+first move).
+
 Content that is still missing is listed at the top of `src/content/site.ts` (links, gallery
 shots, team photos). Never fill a gap with a placeholder colour block or invented work.
 
