@@ -103,8 +103,17 @@ export function Fastener({ kind }: { kind: FastenerKind }) {
   }
 }
 
-/** A strip of washi tape. Place it with `className` (absolute position, rotation). */
-export function Tape({ className = '', width = 154 }: { className?: string; width?: number }) {
+/** A strip of washi tape. Place it with `className` (absolute position). */
+export function Tape({
+  className = '',
+  width = 154,
+  rotate = 5,
+}: {
+  className?: string;
+  width?: number;
+  /** Degrees. */
+  rotate?: number;
+}) {
   return (
     <img
       src={washiTape}
@@ -112,7 +121,8 @@ export function Tape({ className = '', width = 154 }: { className?: string; widt
       height={Math.round((width / 154) * 44)}
       alt=""
       aria-hidden="true"
-      className={`pointer-events-none absolute rotate-[5deg] ${className}`}
+      className={`pointer-events-none absolute ${className}`}
+      style={{ rotate: `${rotate}deg` }}
     />
   );
 }

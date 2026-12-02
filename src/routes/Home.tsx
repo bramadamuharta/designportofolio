@@ -1,23 +1,22 @@
-import { About } from '@/components/home/About';
-import { Contact } from '@/components/home/Contact';
-import { Experience } from '@/components/home/Experience';
-import { Hero } from '@/components/home/Hero';
-import { Work } from '@/components/home/Work';
-import { SiteNav } from '@/components/SiteNav';
+import { AboutLetter } from '@/components/home/AboutLetter';
+import { CareerJourney } from '@/components/home/CareerJourney';
+import { DesignGallery } from '@/components/home/DesignGallery';
+import { HomeHero } from '@/components/home/HomeHero';
+import { SelectedWorks } from '@/components/home/SelectedWorks';
+import { SiteFooter } from '@/components/home/SiteFooter';
 import { ui } from '@/content/site';
 import { useI18n } from '@/lib/i18n';
-import { useRevealOnScroll } from '@/lib/useRevealOnScroll';
 
 /**
- * Section rhythm is set here, once, so no section carries its own outer
- * spacing and the gap between sections always exceeds the gaps inside them.
+ * The home page, in the order of the Figma frame "Portfolio — Home (Final
+ * Direction)". Each section owns its vertical padding (--section-pad), so the
+ * rhythm between sections is set in one token.
  */
 export function Home() {
-  const { t, language } = useI18n();
-  useRevealOnScroll(language);
+  const { t } = useI18n();
 
   return (
-    <>
+    <div id="top">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-2.5 focus:text-ground"
@@ -25,17 +24,14 @@ export function Home() {
         {t(ui.skipToContent)}
       </a>
 
-      <div id="top">
-        <SiteNav />
-      </div>
-
-      <main id="main" className="flex flex-col gap-(--section-gap)">
-        <Hero />
-        <About />
-        <Work />
-        <Experience />
-        <Contact />
+      <HomeHero />
+      <main id="main">
+        <SelectedWorks />
+        <DesignGallery />
+        <CareerJourney />
+        <AboutLetter />
       </main>
-    </>
+      <SiteFooter />
+    </div>
   );
 }

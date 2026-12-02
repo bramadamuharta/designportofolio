@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { languageNames, nav, ui } from '@/content/site';
+import { languageNames, nav, profiles, ui } from '@/content/site';
 import { useI18n } from '@/lib/i18n';
 import { Pill } from './kit/Actions';
 
@@ -90,10 +90,10 @@ export function SiteNav({ overlay = false }: { overlay?: boolean }) {
       <div className="flex items-center gap-3">
         <div className="hidden md:block">{languageButton}</div>
         <div className="hidden md:block">
-          <Pill href={nav.actions.linkedin.href}>{nav.actions.linkedin.label}</Pill>
+          <Pill href={profiles.linkedin.href}>{t(profiles.linkedin.label)}</Pill>
         </div>
-        <Pill href={nav.actions.cv.href} tone="lime">
-          {t(nav.actions.cv.label)}
+        <Pill href={profiles.cv.href} tone="lime">
+          {t(profiles.cv.label)}
         </Pill>
         <button
           type="button"
@@ -138,7 +138,7 @@ export function SiteNav({ overlay = false }: { overlay?: boolean }) {
           </nav>
 
           <div className="mt-auto flex flex-wrap items-center gap-3">
-            <Pill href={nav.actions.linkedin.href}>{nav.actions.linkedin.label}</Pill>
+            <Pill href={profiles.linkedin.href}>{t(profiles.linkedin.label)}</Pill>
             {languageButton}
           </div>
         </div>

@@ -39,19 +39,36 @@ function Anchor({
  */
 export function Pill({
   tone = 'white',
+  size = 'md',
+  arrow = false,
   className = '',
   children,
   download,
   ...target
-}: Target & { tone?: 'white' | 'lime'; className?: string; children: ReactNode; download?: boolean }) {
+}: Target & {
+  tone?: 'white' | 'lime';
+  /** `lg` is the section call to action (Figma: 24×16 padding, 15px). */
+  size?: 'md' | 'lg';
+  /** A trailing ↗, for links that leave the section. */
+  arrow?: boolean;
+  className?: string;
+  children: ReactNode;
+  download?: boolean;
+}) {
   const toneClass = tone === 'lime' ? 'bg-accent text-accent-ink' : 'bg-ink text-ground';
+  const sizeClass = size === 'lg' ? 'min-h-[3.25rem] gap-2.5 px-6 text-[0.9375rem]' : 'min-h-11 gap-2 px-5 text-[0.875rem]';
   return (
     <Anchor
       {...target}
       download={download}
-      className={`inline-flex min-h-11 items-center rounded-full whitespace-nowrap px-5 text-[0.875rem] leading-none font-bold no-underline transition-transform duration-200 ease-[cubic-bezier(.22,1,.36,1)] motion-safe:hover:-translate-y-0.5 ${toneClass} ${className}`}
+      className={`inline-flex items-center rounded-full leading-none font-bold whitespace-nowrap no-underline transition-transform duration-200 ease-[cubic-bezier(.22,1,.36,1)] motion-safe:hover:-translate-y-0.5 ${sizeClass} ${toneClass} ${className}`}
     >
       {children}
+      {arrow ? (
+        <span aria-hidden="true" className="font-medium">
+          ↗
+        </span>
+      ) : null}
     </Anchor>
   );
 }

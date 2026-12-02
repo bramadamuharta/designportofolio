@@ -6,19 +6,24 @@ type PaperProps = {
   /** Ruled lines; `no-margin` drops the red margin line. */
   ruled?: boolean | 'no-margin';
   /** Pitch of the ruled lines in px; handwriting set on it uses the same leading. */
-  rule?: number;
-  /** Where the first rule falls, in px from the top. */
-  ruleStart?: number;
-  /** Position of the red margin line, in px from the left. */
-  marginX?: number;
+  rule?: number | string;
+  /** Where the first rule falls, from the top (px number or CSS length). */
+  ruleStart?: number | string;
+  /** Position of the red margin line from the left (px number or CSS length). */
+  marginX?: number | string;
   /** Degrees. */
   tilt?: number;
-  /** A strip of washi tape across the top edge. */
-  taped?: boolean;
+  /** A strip of washi tape across the top edge; a string places it (classes). */
+  taped?: boolean | string;
+  tapeWidth?: number;
+  /** Degrees. */
+  tapeRotate?: number;
   className?: string;
   style?: CSSProperties;
   children: ReactNode;
 };
+
+const len = (v: number | string) => (typeof v === 'number' ? `${v}px` : v);
 
 /**
  * A sheet of paper: the letter on the About call to action, the intro note in
@@ -33,14 +38,16 @@ export function Paper({
   marginX = 78,
   tilt = 0,
   taped = false,
+  tapeWidth,
+  tapeRotate = 4,
   className = '',
   style,
   children,
 }: PaperProps) {
   const vars = {
-    '--rule': `${rule}px`,
-    '--rule-start': `${ruleStart}px`,
-    '--margin-x': `${marginX}px`,
+    '--rule': len(rule),
+    '--rule-start': len(ruleStart),
+    '--margin-x': len(marginX),
     '--tilt': `${tilt}deg`,
     ...style,
   } as CSSProperties;
@@ -51,7 +58,13 @@ export function Paper({
       data-ruled={ruled === 'no-margin' ? 'no-margin' : ruled ? '' : undefined}
       style={vars}
     >
-      {taped ? <Tape className="-top-5 left-[calc(50%-77px)] rotate-4" /> : null}
+      {taped ? (
+        <Tape
+          width={tapeWidth}
+          rotate={tapeRotate}
+          className={typeof taped === 'string' ? taped : '-top-5 left-[calc(50%-77px)]'}
+        />
+      ) : null}
       {children}
     </Tag>
   );

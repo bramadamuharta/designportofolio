@@ -82,7 +82,7 @@ export function PhotoPrint({
 
         <div className="mt-[3.5%] flex items-end justify-between gap-4 px-[0.6%]">
           <div className="min-w-0">
-            <h3 className="truncate text-[clamp(1.375rem,1rem+1.2vw,1.875rem)] leading-[1.05] font-bold tracking-[-0.02em]">
+            <h3 className="line-clamp-2 text-[clamp(1.375rem,1rem+1.2vw,1.875rem)] leading-[1.05] font-bold tracking-[-0.02em] text-balance">
               {to ? (
                 <Link
                   to={to}
