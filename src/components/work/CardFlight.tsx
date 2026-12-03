@@ -1,5 +1,5 @@
-import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
-import { animate } from "motion/react";
+import { useLayoutEffect, useRef, useSyncExternalStore } from 'react';
+import { animate } from 'motion/react';
 
 /**
  * The flight between a work print and its case study.
@@ -45,14 +45,14 @@ const subscribe = (l: () => void) => {
 };
 
 /** The overlay's two layers, registered by <CardFlightLayer>. */
-const layer: { veil: HTMLDivElement | null; photo: HTMLImageElement | null } =
-  { veil: null, photo: null };
+const layer: { veil: HTMLDivElement | null; photo: HTMLImageElement | null } = {
+  veil: null,
+  photo: null,
+};
 
 const EASE = [0.65, 0, 0.35, 1] as const;
 const nextFrame = () =>
-  new Promise<void>((r) =>
-    requestAnimationFrame(() => requestAnimationFrame(() => r())),
-  );
+  new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
 
 function place(el: HTMLElement, r: { left: number; top: number; width: number; height: number }) {
   el.style.left = `${r.left}px`;
@@ -96,8 +96,8 @@ export async function flyToCase(opts: {
   }
 
   place(photo, rectOf(opts.image));
-  photo.style.opacity = "1";
-  opts.image.style.visibility = "hidden";
+  photo.style.opacity = '1';
+  opts.image.style.visibility = 'hidden';
   const to = fullScreen();
   await animate(
     photo,
@@ -106,17 +106,17 @@ export async function flyToCase(opts: {
       top: `${to.top}px`,
       width: `${to.width}px`,
       height: `${to.height}px`,
-      borderRadius: ["2px", "0px"],
+      borderRadius: ['2px', '0px'],
     },
     { duration: 0.7, ease: EASE },
   );
   await animate(veil, { opacity: [0, 1] }, { duration: 0.22 });
-  photo.style.opacity = "0";
+  photo.style.opacity = '0';
   // Put the print back as it was, for the browser's back button.
-  opts.image.style.visibility = "";
+  opts.image.style.visibility = '';
   if (opts.pin) {
-    opts.pin.style.opacity = "";
-    opts.pin.style.transform = "";
+    opts.pin.style.opacity = '';
+    opts.pin.style.transform = '';
   }
 }
 
@@ -152,17 +152,14 @@ export async function flyBackFromCase() {
  * Home, back from a case study: the photo starts full screen under the dip,
  * the dip clears, the photo shrinks into its print, the pin goes back in.
  */
-export async function landOnPrint(opts: {
-  image: HTMLImageElement;
-  pin: HTMLElement | null;
-}) {
+export async function landOnPrint(opts: { image: HTMLImageElement; pin: HTMLElement | null }) {
   const { veil, photo } = layer;
   if (!flight || !veil || !photo) return;
-  if (opts.pin) opts.pin.style.opacity = "0";
-  opts.image.style.visibility = "hidden";
+  if (opts.pin) opts.pin.style.opacity = '0';
+  opts.image.style.visibility = 'hidden';
   place(photo, fullScreen());
-  photo.style.opacity = "1";
-  photo.style.borderRadius = "0px";
+  photo.style.opacity = '1';
+  photo.style.borderRadius = '0px';
   await animate(veil, { opacity: 0 }, { duration: 0.3 });
   const to = rectOf(opts.image);
   await animate(
@@ -172,20 +169,20 @@ export async function landOnPrint(opts: {
       top: `${to.top}px`,
       width: `${to.width}px`,
       height: `${to.height}px`,
-      borderRadius: ["0px", "2px"],
+      borderRadius: ['0px', '2px'],
     },
     { duration: 0.7, ease: EASE },
   );
-  opts.image.style.visibility = "";
-  photo.style.opacity = "0";
+  opts.image.style.visibility = '';
+  photo.style.opacity = '0';
   if (opts.pin) {
-    opts.pin.style.opacity = "";
+    opts.pin.style.opacity = '';
     await animate(
       opts.pin,
       { y: [-34, 0], x: [16, 0], rotate: [38, 0], opacity: [0, 1] },
       { duration: 0.45, ease: [0.34, 1.56, 0.64, 1] },
     );
-    opts.pin.style.transform = "";
+    opts.pin.style.transform = '';
   }
   flight = null;
   shown = false;

@@ -192,11 +192,14 @@ const srcs = import.meta.glob<string>('/src/assets/shots/*.{png,jpg,jpeg,webp}',
   import: 'default',
   query: '?w=800&format=webp&quality=80&url',
 });
-const metas = import.meta.glob<{ width: number; height: number }>('/src/assets/shots/*.{png,jpg,jpeg,webp}', {
-  eager: true,
-  import: 'default',
-  query: '?as=meta:width;height',
-});
+const metas = import.meta.glob<{ width: number; height: number }>(
+  '/src/assets/shots/*.{png,jpg,jpeg,webp}',
+  {
+    eager: true,
+    import: 'default',
+    query: '?as=meta:width;height',
+  },
+);
 
 export type Shot = {
   id: string;
@@ -218,12 +221,14 @@ function parse(list: ShotEntry[]): Shot[] {
   const seen = new Set<string>();
   const shots: Shot[] = [];
   for (const entry of list) {
-    if (!/^[a-z0-9-]+\.(png|jpe?g|webp)$/.test(entry.file)) fail(entry.file, 'file must be a lowercase kebab-case image name');
+    if (!/^[a-z0-9-]+\.(png|jpe?g|webp)$/.test(entry.file))
+      fail(entry.file, 'file must be a lowercase kebab-case image name');
     if (seen.has(entry.file)) fail(entry.file, 'listed twice');
     seen.add(entry.file);
     if (entry.title.trim() === '') fail(entry.file, 'title is empty');
     if (!(entry.category in categories)) fail(entry.file, `unknown category "${entry.category}"`);
-    if (!entry.alt.en.trim() || !entry.alt.id.trim()) fail(entry.file, 'alt text is required in both languages');
+    if (!entry.alt.en.trim() || !entry.alt.id.trim())
+      fail(entry.file, 'alt text is required in both languages');
 
     const key = `/src/assets/shots/${entry.file}`;
     const src = srcs[key];
@@ -232,7 +237,8 @@ function parse(list: ShotEntry[]): Shot[] {
     // A listed shot whose picture has not been added yet is left out rather
     // than shown as an empty frame.
     if (!src || !srcSet || !meta) {
-      if (import.meta.env.DEV) console.warn(`[playground] ${entry.file} is listed but not in src/assets/shots/`);
+      if (import.meta.env.DEV)
+        console.warn(`[playground] ${entry.file} is listed but not in src/assets/shots/`);
       continue;
     }
     shots.push({

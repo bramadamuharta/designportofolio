@@ -78,9 +78,14 @@ export function ClueBoard({ clues, label }: { clues: Clue[]; label: string }) {
       <ul className="grid gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-[clamp(2.5rem,4vw,3.5rem)] md:grid-cols-2 lg:grid-cols-3">
         {clues.map((clue, i) => (
           <li key={clue.id} className="relative pt-5">
-            <div className="paper h-full rounded-[2px] px-5 pt-6 pb-5" style={{ rotate: `${TILTS[i % TILTS.length]}deg` }}>
+            <div
+              className="paper h-full rounded-[2px] px-5 pt-6 pb-5"
+              style={{ rotate: `${TILTS[i % TILTS.length]}deg` }}
+            >
               <p className="text-[0.8125rem] font-semibold text-evidence">{clue.id}</p>
-              <h3 className="mt-1 font-hand text-[1.75rem] leading-[1.05] text-paper-ink">{clue.title}</h3>
+              <h3 className="mt-1 font-hand text-[1.75rem] leading-[1.05] text-paper-ink">
+                {clue.title}
+              </h3>
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-paper-ink">{clue.text}</p>
             </div>
             {/* The pin sits outside the tilted card so it can lie over the string. */}
@@ -105,7 +110,13 @@ export function ClueBoard({ clues, label }: { clues: Clue[]; label: string }) {
           height={size.h}
           viewBox={`0 0 ${size.w} ${size.h}`}
         >
-          <path d={path} fill="none" stroke="rgb(0 0 0 / 0.3)" strokeWidth="2.5" transform="translate(1.5 3)" />
+          <path
+            d={path}
+            fill="none"
+            stroke="rgb(0 0 0 / 0.3)"
+            strokeWidth="2.5"
+            transform="translate(1.5 3)"
+          />
           <path d={path} fill="none" stroke="#cc3333" strokeWidth="2" strokeLinecap="round" />
         </svg>
       ) : null}

@@ -1,33 +1,26 @@
-import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
-import { ui } from "@/content/site";
-import { useI18n } from "@/lib/i18n";
-import { useSlide } from "@/lib/slide";
+import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { ui } from '@/content/site';
+import { useI18n } from '@/lib/i18n';
+import { useSlide } from '@/lib/slide';
 
 type Target = { to: string; href?: never } | { href: string; to?: never };
 
-export type BrushTone = "primary" | "white" | "paper";
+export type BrushTone = 'primary' | 'white' | 'paper';
 
 /** Fill and lettering for each tone. */
-const TONES: Record<BrushTone, { fill: string; streak: string; ink: string }> =
-  {
-    primary: { fill: "text-cta", streak: "#e09f00", ink: "text-cta-ink" },
-    white: { fill: "text-ink", streak: "#d9dde6", ink: "text-ground" },
-    paper: { fill: "text-paper", streak: "#e6dcc4", ink: "text-[#12141c]" },
-  };
+const TONES: Record<BrushTone, { fill: string; streak: string; ink: string }> = {
+  primary: { fill: 'text-cta', streak: '#e09f00', ink: 'text-cta-ink' },
+  white: { fill: 'text-ink', streak: '#d9dde6', ink: 'text-ground' },
+  paper: { fill: 'text-paper', streak: '#e6dcc4', ink: 'text-[#12141c]' },
+};
 
 /**
  * The brush stroke every button on the site is painted with — the shape of
  * the "Read about me" call to action. It stretches to the button, so one
  * shape serves a short "CV" and a long "Go to Playground" alike.
  */
-export function BrushShape({
-  tone,
-  className = "",
-}: {
-  tone: BrushTone;
-  className?: string;
-}) {
+export function BrushShape({ tone, className = '' }: { tone: BrushTone; className?: string }) {
   const t = TONES[tone];
   return (
     <svg
@@ -54,11 +47,11 @@ export function BrushShape({
 }
 
 /** Classes for anything shaped as a brush button (links, buttons, toggles). */
-export function brushClasses(tone: BrushTone, size: "sm" | "md" | "lg" = "md") {
+export function brushClasses(tone: BrushTone, size: 'sm' | 'md' | 'lg' = 'md') {
   const sizeClass = {
-    sm: "min-h-10 px-5 text-[0.875rem]",
-    md: "min-h-11 px-6 text-[0.9375rem]",
-    lg: "min-h-[3.75rem] px-8 text-[1.0625rem]",
+    sm: 'min-h-10 px-5 text-[0.875rem]',
+    md: 'min-h-11 px-6 text-[0.9375rem]',
+    lg: 'min-h-[3.75rem] px-8 text-[1.0625rem]',
   }[size];
   return `group relative isolate inline-flex items-center justify-center gap-2 font-marker leading-none whitespace-nowrap no-underline ${sizeClass} ${TONES[tone].ink}`;
 }
@@ -92,12 +85,10 @@ function ExternalAnchor({
       href={href}
       className={className}
       download={download || undefined}
-      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+      {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
     >
       {children}
-      {external ? (
-        <span className="sr-only"> ({t(ui.opensInNewTab)})</span>
-      ) : null}
+      {external ? <span className="sr-only"> ({t(ui.opensInNewTab)})</span> : null}
     </a>
   );
 }
@@ -132,25 +123,21 @@ function Anchor({
  * (Named Pill for history; it is a brush now.)
  */
 export function Pill({
-  tone = "white",
-  size = "md",
-  className = "",
+  tone = 'white',
+  size = 'md',
+  className = '',
   children,
   download,
   ...target
 }: Target & {
   tone?: BrushTone;
-  size?: "sm" | "md" | "lg";
+  size?: 'sm' | 'md' | 'lg';
   className?: string;
   children: ReactNode;
   download?: boolean;
 }) {
   return (
-    <Anchor
-      {...target}
-      download={download}
-      className={`${brushClasses(tone, size)} ${className}`}
-    >
+    <Anchor {...target} download={download} className={`${brushClasses(tone, size)} ${className}`}>
       <BrushFill tone={tone} />
       {children}
     </Anchor>
@@ -162,14 +149,14 @@ export function Pill({
  * its drawn size of 238×69.
  */
 export function BrushLink({
-  className = "",
+  className = '',
   children,
   ...target
 }: Target & { className?: string; children: ReactNode }) {
   return (
     <Anchor
       {...target}
-      className={`${brushClasses("primary", "lg")} h-[69px] min-w-[238px] rotate-2 ${className}`}
+      className={`${brushClasses('primary', 'lg')} h-[69px] min-w-[238px] rotate-2 ${className}`}
     >
       <BrushFill tone="primary" />
       {children}

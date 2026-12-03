@@ -1,24 +1,29 @@
-import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import type React from "react";
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import {
-  canFlyBack,
-  flyBackFromCase,
-  landOnCase,
-} from "@/components/work/CardFlight";
-import { canCloseBack, closeFromCase, landFromFolder } from "@/components/work/FolderOpen";
-import { kraftBoard } from "@/components/work/CaseFolder";
-import { useReducedMotion } from "motion/react";
-import { caseStudyUi } from "@/content/site";
-import { useI18n } from "@/lib/i18n";
-import { caseStudies, getCaseStudy, loadCaseStudyBody } from "@/content";
-import { SiteNav } from "@/components/SiteNav";
-import { CaseArrivalContext, CaseContext } from "@/components/case/CaseContext";
-import { CaseIndex } from "@/components/case/CaseIndex";
-import { NotFound } from "./NotFound";
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import type React from 'react';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { canFlyBack, flyBackFromCase, landOnCase } from '@/components/work/CardFlight';
+import { canCloseBack, closeFromCase, landFromFolder } from '@/components/work/FolderOpen';
+import { kraftBoard } from '@/components/work/CaseFolder';
+import { useReducedMotion } from 'motion/react';
+import { caseStudyUi } from '@/content/site';
+import { useI18n } from '@/lib/i18n';
+import { caseStudies, getCaseStudy, loadCaseStudyBody } from '@/content';
+import { SiteNav } from '@/components/SiteNav';
+import { CaseArrivalContext, CaseContext } from '@/components/case/CaseContext';
+import { CaseIndex } from '@/components/case/CaseIndex';
+import { NotFound } from './NotFound';
 
 const kraftBar =
-  "group block rounded-[10px] px-[clamp(1.25rem,3vw,2.5rem)] py-[clamp(1.5rem,2.5vw,2rem)] shadow-letter focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
+  'group block rounded-[10px] px-[clamp(1.25rem,3vw,2.5rem)] py-[clamp(1.5rem,2.5vw,2rem)] shadow-letter focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent';
 
 /**
  * One page per case: keyed by the slug, so following "Next case" mounts a
@@ -26,7 +31,7 @@ const kraftBar =
  * which kept showing the old case.
  */
 export function CaseStudy() {
-  const { slug = "" } = useParams();
+  const { slug = '' } = useParams();
   return <CaseStudyPage key={slug} slug={slug} />;
 }
 
@@ -36,22 +41,22 @@ function CaseStudyPage({ slug }: { slug: string }) {
   const navigate = useNavigate();
   const { pathname, state } = useLocation();
   // Opened from a case file on the Works page: Back goes back there.
-  const fromWorks = (state as { from?: string } | null)?.from === "works";
+  const fromWorks = (state as { from?: string } | null)?.from === 'works';
   const reduced = useReducedMotion() ?? false;
   const article = useRef<HTMLElement>(null);
   // Until the cover has finished arriving, everything else on the page stays
   // hidden; then it fades in (Brama, 2026-12-03). The cover reports it.
   const [arrived, setArrived] = useState(reduced);
   const onArrived = useCallback(() => setArrived(true), []);
-  const hidden = arrived ? "opacity-100" : "opacity-0";
-  const fade = "transition-opacity duration-500 ease-out";
+  const hidden = arrived ? 'opacity-100' : 'opacity-0';
+  const fade = 'transition-opacity duration-500 ease-out';
 
   // Back to the Works page: the open folder zooms out and closes into the grid.
   const backToWorks = async (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (!canCloseBack(pathname) || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     await closeFromCase(reduced);
-    navigate("/works", { state: { returnTo: pathname } });
+    navigate('/works', { state: { returnTo: pathname } });
   };
 
   // A case always opens at its cover (Next case leaves the reader at the
@@ -72,7 +77,7 @@ function CaseStudyPage({ slug }: { slug: string }) {
     if (!canFlyBack(pathname) || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     await flyBackFromCase();
-    navigate("/", { state: { returnTo: pathname } });
+    navigate('/', { state: { returnTo: pathname } });
   };
 
   // Lazy so a visitor downloads this case study's body and nothing else.
@@ -94,7 +99,7 @@ function CaseStudyPage({ slug }: { slug: string }) {
 
   const backLink = (
     <Link
-      to={fromWorks ? "/works" : "/#work"}
+      to={fromWorks ? '/works' : '/#work'}
       onClick={fromWorks ? backToWorks : back}
       className="text-small font-semibold text-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
@@ -114,19 +119,22 @@ function CaseStudyPage({ slug }: { slug: string }) {
     return (
       <>
         <SiteNav />
-        <main id="main" className="wrap overflow-x-clip pt-[clamp(2.5rem,5vw,5rem)] pb-(--section-pad)">
+        <main
+          id="main"
+          className="wrap overflow-x-clip pt-[clamp(2.5rem,5vw,5rem)] pb-(--section-pad)"
+        >
           <div className={`${fade} ${hidden}`}>{backLink}</div>
           <CaseContext value={entry}>
             <CaseArrivalContext value={onArrived}>
-            <article
-              ref={article}
-              className={`relative mt-8 [&>*]:transition-opacity [&>*]:duration-500 [&>*]:ease-out ${arrived ? "" : "[&>*:not(header)]:opacity-0"}`}
-            >
-              <Suspense fallback={<p className="text-muted">Memuat…</p>}>
-                <Body />
-              </Suspense>
-              <CaseIndex root={article} />
-            </article>
+              <article
+                ref={article}
+                className={`relative mt-8 [&>*]:transition-opacity [&>*]:duration-500 [&>*]:ease-out ${arrived ? '' : '[&>*:not(header)]:opacity-0'}`}
+              >
+                <Suspense fallback={<p className="text-muted">Memuat…</p>}>
+                  <Body />
+                </Suspense>
+                <CaseIndex root={article} />
+              </article>
             </CaseArrivalContext>
           </CaseContext>
 
@@ -136,20 +144,23 @@ function CaseStudyPage({ slug }: { slug: string }) {
               next case file (a plain page change). */}
           <nav
             aria-label={t(caseStudyUi.moreCases)}
-            className={`mt-[clamp(5rem,9vw,9rem)] grid gap-[clamp(1rem,2vw,1.5rem)] ${fade} ${hidden} ${next ? "md:grid-cols-2" : ""}`}
+            className={`mt-[clamp(5rem,9vw,9rem)] grid gap-[clamp(1rem,2vw,1.5rem)] ${fade} ${hidden} ${next ? 'md:grid-cols-2' : ''}`}
           >
             {/* Secondary: the same kraft, outlined instead of filled, so the
                 next case stays the primary way on. */}
             <Link
-              to={fromWorks ? "/works" : "/#work"}
+              to={fromWorks ? '/works' : '/#work'}
               onClick={fromWorks ? backToWorks : back}
               className="group block rounded-[10px] border-2 border-[#d8ba7f] px-[clamp(1.25rem,3vw,2.5rem)] py-[clamp(1.5rem,2.5vw,2rem)] text-[#d8ba7f] transition-colors duration-200 hover:bg-[#d8ba7f]/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               <span className="block text-small font-semibold">{t(caseStudyUi.allCases)}</span>
               <span className="mt-1 block font-hand text-[clamp(2rem,1.4rem+2vw,3.25rem)] leading-tight">
-                <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:-translate-x-2">
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-300 group-hover:-translate-x-2"
+                >
                   ←
-                </span>{" "}
+                </span>{' '}
                 {t(caseStudyUi.allCasesTitle)}
               </span>
             </Link>
@@ -157,14 +168,19 @@ function CaseStudyPage({ slug }: { slug: string }) {
               <Link
                 to={`/case/${next.slug}`}
                 // Keep where the reader came from, so Back still returns there.
-                state={fromWorks ? { from: "works" } : undefined}
+                state={fromWorks ? { from: 'works' } : undefined}
                 className={`${kraftBar} md:text-right`}
                 style={{ backgroundImage: kraftBoard }}
               >
-                <span className="block text-small font-semibold text-[#4a3a1c]">{t(caseStudyUi.nextCase)}</span>
+                <span className="block text-small font-semibold text-[#4a3a1c]">
+                  {t(caseStudyUi.nextCase)}
+                </span>
                 <span className="mt-1 block font-hand text-[clamp(2rem,1.4rem+2vw,3.25rem)] leading-tight text-balance text-paper-ink">
-                  {next.title}{" "}
-                  <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-2">
+                  {next.title}{' '}
+                  <span
+                    aria-hidden="true"
+                    className="inline-block transition-transform duration-300 group-hover:translate-x-2"
+                  >
                     →
                   </span>
                 </span>
@@ -183,9 +199,7 @@ function CaseStudyPage({ slug }: { slug: string }) {
         {backLink}
 
         <header className="mt-10 mb-16">
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-            {entry.title}
-          </h1>
+          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{entry.title}</h1>
           <p className="mt-5 text-xl/relaxed text-muted">{entry.summary}</p>
 
           <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 bg-surface p-6 text-sm sm:grid-cols-3">

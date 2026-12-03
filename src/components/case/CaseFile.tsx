@@ -72,9 +72,17 @@ export function CaseFile({ image, caption }: { image: CaseImage; caption?: strin
       running.push(appear);
       await appear;
       if (stopped) return;
-      const shrink = animate(el, { transform: [full, 'translate(0px, 0px) scale(1)'] }, { duration: 1.1, ease: EASE });
+      const shrink = animate(
+        el,
+        { transform: [full, 'translate(0px, 0px) scale(1)'] },
+        { duration: 1.1, ease: EASE },
+      );
       const lift = veil.current
-        ? animate(veil.current, { opacity: [1, 0] }, { duration: 0.7, delay: 0.45, ease: [0.4, 0, 0.2, 1] })
+        ? animate(
+            veil.current,
+            { opacity: [1, 0] },
+            { duration: 0.7, delay: 0.45, ease: [0.4, 0, 0.2, 1] },
+          )
         : null;
       running.push(shrink, ...(lift ? [lift] : []));
       await Promise.all([shrink, lift]);
@@ -95,7 +103,10 @@ export function CaseFile({ image, caption }: { image: CaseImage; caption?: strin
     [caseStudyUi.subject, entry.subject],
     [caseStudyUi.role, entry.role],
     [caseStudyUi.client, entry.client],
-    [caseStudyUi.duration, entry.duration ? `${entry.duration}, ${entry.year}` : String(entry.year)],
+    [
+      caseStudyUi.duration,
+      entry.duration ? `${entry.duration}, ${entry.year}` : String(entry.year),
+    ],
     [caseStudyUi.platform, entry.platform],
     [caseStudyUi.tools, entry.tools?.join(', ')],
   ] as const;
@@ -103,7 +114,11 @@ export function CaseFile({ image, caption }: { image: CaseImage; caption?: strin
   return (
     <>
       {arriving ? (
-        <div ref={veil} aria-hidden="true" className="fixed inset-0 z-[55] bg-ground/70 backdrop-blur-md" />
+        <div
+          ref={veil}
+          aria-hidden="true"
+          className="fixed inset-0 z-[55] bg-ground/70 backdrop-blur-md"
+        />
       ) : null}
       {/* isolate: its own stacking context, so the back of the paper clip
           (negative z-index) goes behind the folder board but not behind the
@@ -113,20 +128,22 @@ export function CaseFile({ image, caption }: { image: CaseImage; caption?: strin
             right of the fold); the board covers its foot. */}
         {entry.tags[0] ? (
           <div
-            className="absolute top-0 left-[clamp(0.875rem,2.2vw,1.875rem)] flex h-12 lg:left-[calc(50%+1.75rem)] min-w-[11rem] items-start rounded-t-[8px] px-5 pt-2.5"
+            className="absolute top-0 left-[clamp(0.875rem,2.2vw,1.875rem)] flex h-12 min-w-[11rem] items-start rounded-t-[8px] px-5 pt-2.5 lg:left-[calc(50%+1.75rem)]"
             style={{ backgroundColor: KRAFT_TAB }}
           >
-            <span className="text-[0.875rem] leading-none font-semibold text-[#4a3a1c]">{entry.tags[0]}</span>
+            <span className="text-[0.875rem] leading-none font-semibold text-[#4a3a1c]">
+              {entry.tags[0]}
+            </span>
           </div>
         ) : null}
 
         {/* Stacked (phones) the folder is one flat board; open side by side
             (lg) it dips into the fold. */}
         <div
-          className="relative grid rounded-[10px] shadow-letter [background-image:var(--flat)] lg:grid-cols-2 lg:[background-image:var(--open)]"
+          className="relative grid rounded-[10px] [background-image:var(--flat)] shadow-letter lg:grid-cols-2 lg:[background-image:var(--open)]" /* taste-skill-ignore: the kraft folder is paper, it lifts off the ground */
           style={{ '--flat': kraftBoard, '--open': openBoard } as CSSProperties}
         >
-          {/* The crease: a soft shadow on one side of the fold, a catch of light on the other. */}
+          {/* The crease: darker on one side of the fold, a catch of light on the other. */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-10 -translate-x-1/2 lg:block"
@@ -150,7 +167,9 @@ export function CaseFile({ image, caption }: { image: CaseImage; caption?: strin
                       className="grid items-baseline gap-1 border-b border-paper-ink/15 py-3 first:pt-0 sm:grid-cols-[minmax(5.5rem,9.5rem)_1fr] sm:gap-4" /* taste-skill-ignore: ruled form on the case sheet */
                     >
                       <dt className="text-small font-semibold text-paper-ink-soft">{t(label)}</dt>
-                      <dd className="text-[1rem] leading-snug font-medium text-paper-ink">{value}</dd>
+                      <dd className="text-[1rem] leading-snug font-medium text-paper-ink">
+                        {value}
+                      </dd>
                     </div>
                   ) : null,
                 )}
@@ -185,7 +204,9 @@ export function CaseFile({ image, caption }: { image: CaseImage; caption?: strin
                   className="block h-auto w-full rounded-[2px] bg-paper"
                 />
                 {caption ? (
-                  <figcaption className="mt-3 px-1 text-small font-medium text-print-ink-soft">{caption}</figcaption>
+                  <figcaption className="mt-3 px-1 text-small font-medium text-print-ink-soft">
+                    {caption}
+                  </figcaption>
                 ) : null}
               </div>
               <PaperClip part="front" />
@@ -221,9 +242,24 @@ function PaperClip({ part }: { part: 'back' | 'front' }) {
       fill="none"
       className={`pointer-events-none absolute -top-[3.125rem] left-[calc(50%-22px)] hidden rotate-[3deg] lg:block ${part === 'front' ? 'z-10' : '-z-10'}`}
     >
-      <path d={d} stroke="#7f8690" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" opacity=".35" transform="translate(1.2 1.6)" />
+      <path
+        d={d}
+        stroke="#7f8690"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity=".35"
+        transform="translate(1.2 1.6)"
+      />
       <path d={d} stroke="#9aa1aa" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-      <path d={d} stroke="#e4e7eb" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" transform="translate(-.5 -.4)" />
+      <path
+        d={d}
+        stroke="#e4e7eb"
+        strokeWidth="1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        transform="translate(-.5 -.4)"
+      />
     </svg>
   );
 }

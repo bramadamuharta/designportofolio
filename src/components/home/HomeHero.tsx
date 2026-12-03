@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
-import frame from "@/assets/frames/wood-frame.webp";
-import { hero } from "@/content/site";
-import { HeroNote } from "./HeroNote";
-import { useI18n } from "@/lib/i18n";
+import { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from 'motion/react';
+import frame from '@/assets/frames/wood-frame.webp';
+import { hero } from '@/content/site';
+import { HeroNote } from './HeroNote';
+import { useI18n } from '@/lib/i18n';
 
 /**
  * The hero: a wooden picture frame in the middle of the table, the
@@ -34,10 +34,10 @@ export function HomeHero() {
   /** The torch follows the mouse across the photograph. */
   const aim = (e: React.PointerEvent) => {
     const el = torch.current;
-    if (!el || e.pointerType !== "mouse") return;
+    if (!el || e.pointerType !== 'mouse') return;
     const r = el.getBoundingClientRect();
-    el.style.setProperty("--tx", `${e.clientX - r.left}px`);
-    el.style.setProperty("--ty", `${e.clientY - r.top}px`);
+    el.style.setProperty('--tx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--ty', `${e.clientY - r.top}px`);
   };
   const reduced = useReducedMotion() ?? false;
   const [current, setCurrent] = useState(0);
@@ -66,7 +66,7 @@ export function HomeHero() {
           column on phones, always in the frame image's proportions. */}
         <div
           onPointerEnter={(e) => {
-            if (e.pointerType !== "mouse") return;
+            if (e.pointerType !== 'mouse') return;
             aim(e);
             setLit(true);
           }}
@@ -91,14 +91,14 @@ export function HomeHero() {
                   sizes="(min-width: 1024px) 1000px, 92vw"
                   width={photo.width}
                   height={photo.height}
-                  alt={i === current ? t(photo.alt) : ""}
+                  alt={i === current ? t(photo.alt) : ''}
                   aria-hidden={i === current ? undefined : true}
                   loading="eager"
-                  fetchPriority={i === 0 ? "high" : "low"}
+                  fetchPriority={i === 0 ? 'high' : 'low'}
                   decoding="async"
                   className={`absolute inset-0 size-full object-cover transition-[opacity,scale] ease-[cubic-bezier(.22,1,.36,1)] ${
-                    reduced ? "duration-0" : "duration-[1400ms]"
-                  } ${i === current ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"}`}
+                    reduced ? 'duration-0' : 'duration-[1400ms]'
+                  } ${i === current ? 'scale-100 opacity-100' : 'scale-[1.04] opacity-0'}`}
                 />
               );
             })}
@@ -107,7 +107,7 @@ export function HomeHero() {
             <div
               ref={torch}
               aria-hidden="true"
-              className={`torch pointer-events-none absolute inset-0 transition-opacity duration-300 ${lit ? "opacity-100" : "opacity-0"}`}
+              className={`torch pointer-events-none absolute inset-0 transition-opacity duration-300 ${lit ? 'opacity-100' : 'opacity-0'}`}
             />
           </div>
           <img

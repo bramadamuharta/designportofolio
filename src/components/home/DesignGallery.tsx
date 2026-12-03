@@ -85,13 +85,14 @@ function Band({
       const w = setWidth.current;
       // Held still (off screen, keyboard focus, reduced motion) the drift is 0.
       const { running: go, reduced: still } = live.current;
-      const drift = !go || still || w === 0 ? 0 : (direction * w) / (list.length * SECONDS_PER_SHOT);
+      const drift =
+        !go || still || w === 0 ? 0 : (direction * w) / (list.length * SECONDS_PER_SHOT);
       if (!drag.current) {
         // A throw eases into the drift; without one, the drift simply runs.
         velocity.current += (drift - velocity.current) * Math.min(1, dt * 3);
         x.current += velocity.current * dt;
       }
-      if (w > 0) x.current = (((x.current % w) - w) % w);
+      if (w > 0) x.current = ((x.current % w) - w) % w;
       el.style.transform = `translate3d(${x.current}px,0,0)`;
       raf = requestAnimationFrame(tick);
     };

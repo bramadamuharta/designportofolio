@@ -20,7 +20,7 @@ export function Metric({ value, label }: MetricProps) {
 
   const match = /^(\d+(?:\.\d+)?)(.*)$/.exec(value);
   const target = match ? Number(match[1]) : null;
-  const suffix = match ? match[2] ?? '' : '';
+  const suffix = match ? (match[2] ?? '') : '';
   const decimals = match?.[1]?.includes('.') ? 1 : 0;
 
   const animatable = target !== null && !reduceMotion;
@@ -45,7 +45,7 @@ export function Metric({ value, label }: MetricProps) {
 
   return (
     <div ref={ref} className="my-10">
-      <div className="text-5xl font-semibold tabular-nums tracking-tight sm:text-6xl">
+      <div className="text-5xl font-semibold tracking-tight tabular-nums sm:text-6xl">
         {target === null || shown === null ? value : shown.toFixed(decimals) + suffix}
       </div>
       <div className="mt-2 text-sm text-muted">{label}</div>

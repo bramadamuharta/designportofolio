@@ -87,6 +87,8 @@ export function Hand({
   children: ReactNode;
 }) {
   return (
-    <Tag className={`hand ${soft ? 'text-paper-ink-soft' : 'text-paper-ink'} ${className}`}>{children}</Tag>
+    <Tag className={`hand ${soft ? 'text-paper-ink-soft' : 'text-paper-ink'} ${className}`}>
+      {children}
+    </Tag>
   );
 }

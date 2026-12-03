@@ -1,21 +1,16 @@
-import { useMemo, useState } from "react";
-import { useReducedMotion } from "motion/react";
-import { InfiniteCanvas } from "@/components/playground/InfiniteCanvas";
-import { Dropdown } from "@/components/playground/Dropdown";
-import { Lightbox } from "@/components/playground/Lightbox";
-import { ShotList } from "@/components/playground/ShotList";
-import {
-  categories,
-  playground,
-  shots,
-  type CategoryKey,
-} from "@/content/playground";
-import { ui } from "@/content/site";
-import { SiteNav } from "@/components/SiteNav";
-import { useI18n } from "@/lib/i18n";
+import { useMemo, useState } from 'react';
+import { useReducedMotion } from 'motion/react';
+import { InfiniteCanvas } from '@/components/playground/InfiniteCanvas';
+import { Dropdown } from '@/components/playground/Dropdown';
+import { Lightbox } from '@/components/playground/Lightbox';
+import { ShotList } from '@/components/playground/ShotList';
+import { categories, playground, shots, type CategoryKey } from '@/content/playground';
+import { ui } from '@/content/site';
+import { SiteNav } from '@/components/SiteNav';
+import { useI18n } from '@/lib/i18n';
 
-type Filter = CategoryKey | "all";
-type View = "canvas" | "list";
+type Filter = CategoryKey | 'all';
+type View = 'canvas' | 'list';
 
 /**
  * The Playground: every design shot on an endless canvas you drag around,
@@ -25,29 +20,26 @@ type View = "canvas" | "list";
 export function Playground() {
   const { t } = useI18n();
   const reduced = useReducedMotion() ?? false;
-  const [filter, setFilter] = useState<Filter>("all");
+  const [filter, setFilter] = useState<Filter>('all');
   // Reduced motion opens on the plain list; the canvas is one tap away.
   const [chosenView, setView] = useState<View | null>(null);
-  const view: View = chosenView ?? (reduced ? "list" : "canvas");
+  const view: View = chosenView ?? (reduced ? 'list' : 'canvas');
   const [open, setOpen] = useState<number | null>(null);
   // The canvas drifts on its own; moving content needs a way to stop it.
   const [drifting, setDrifting] = useState(true);
 
   const visible = useMemo(
-    () =>
-      filter === "all" ? shots : shots.filter((s) => s.category === filter),
+    () => (filter === 'all' ? shots : shots.filter((s) => s.category === filter)),
     [filter],
   );
   const used = useMemo(
     () =>
-      (Object.keys(categories) as CategoryKey[]).filter((k) =>
-        shots.some((s) => s.category === k),
-      ),
+      (Object.keys(categories) as CategoryKey[]).filter((k) => shots.some((s) => s.category === k)),
     [],
   );
 
   return (
-    <div className={view === "canvas" ? "h-dvh overflow-hidden" : "min-h-dvh"}>
+    <div className={view === 'canvas' ? 'h-dvh overflow-hidden' : 'min-h-dvh'}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-2.5 focus:text-ground"
@@ -65,7 +57,7 @@ export function Playground() {
           <p className="grid h-dvh place-items-center font-title text-[1.75rem] text-muted">
             {t(playground.empty)}
           </p>
-        ) : view === "canvas" ? (
+        ) : view === 'canvas' ? (
           <InfiniteCanvas
             key={filter}
             shots={visible}
@@ -88,8 +80,8 @@ export function Playground() {
             value={view}
             onChange={setView}
             options={[
-              { value: "canvas", label: t(playground.grid) },
-              { value: "list", label: t(playground.list) },
+              { value: 'canvas', label: t(playground.grid) },
+              { value: 'list', label: t(playground.list) },
             ]}
           />
           <Dropdown<Filter>
@@ -97,11 +89,11 @@ export function Playground() {
             value={filter}
             onChange={setFilter}
             options={[
-              { value: "all", label: t(playground.all) },
+              { value: 'all', label: t(playground.all) },
               ...used.map((key) => ({ value: key, label: t(categories[key]) })),
             ]}
           />
-          {view === "canvas" && !reduced ? (
+          {view === 'canvas' && !reduced ? (
             <button
               type="button"
               onClick={() => setDrifting((d) => !d)}

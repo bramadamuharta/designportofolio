@@ -75,10 +75,7 @@ export function PhotoPrint({
   } as CSSProperties;
 
   return (
-    <article
-      className={`group tilt relative h-full ${className}`}
-      style={style}
-    >
+    <article className={`group tilt relative h-full ${className}`} style={style}>
       {/* Only the print swings, round the point where the fastener holds it
           (top centre, just below its edge); the fastener stays put. The
           overshooting ease lets it rock once, like paper hanging on a pin. */}
@@ -88,7 +85,7 @@ export function PhotoPrint({
         >
           {pending ? (
             <div
-              className="paper grid size-full place-items-center rounded-[2px] px-[8%] text-center shadow-none [--rule:32px] [--rule-start:40px] [--margin-x:12%]"
+              className="paper grid size-full place-items-center rounded-[2px] px-[8%] text-center shadow-none [--margin-x:12%] [--rule-start:40px] [--rule:32px]"
               data-ruled=""
             >
               <p className="hand -rotate-2 text-[clamp(1.375rem,1rem+1vw,1.875rem)] leading-tight text-paper-ink">
@@ -132,7 +129,10 @@ export function PhotoPrint({
             ) : null}
           </div>
           {note ? (
-            <p className="shrink-0 rotate-4 font-title text-[1.625rem] leading-none opacity-75" aria-hidden="true">
+            <p
+              className="shrink-0 rotate-4 font-title text-[1.625rem] leading-none opacity-75"
+              aria-hidden="true"
+            >
               {note}
             </p>
           ) : null}

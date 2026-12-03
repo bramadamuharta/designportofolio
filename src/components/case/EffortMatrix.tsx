@@ -19,7 +19,10 @@ export function EffortMatrix({
 
   return (
     <figure className="paper relative rounded-[2px] px-[clamp(1rem,3vw,3rem)] py-[clamp(1.5rem,3vw,2.5rem)]">
-      <p className="hidden text-center font-marker text-[1.5rem] text-paper-ink md:block" aria-hidden="true">
+      <p
+        className="hidden text-center font-marker text-[1.5rem] text-paper-ink md:block"
+        aria-hidden="true"
+      >
         {axes.highImpact}
       </p>
 
@@ -36,14 +39,30 @@ export function EffortMatrix({
             viewBox="0 0 100 100"
             preserveAspectRatio="none"
           >
-            <path d="M50 -2 C 50.6 30, 49.4 70, 50 102" fill="none" stroke="var(--paper-ink)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-            <path d="M-2 50 C 30 50.8, 70 49.2, 102 50" fill="none" stroke="var(--paper-ink)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+            <path
+              d="M50 -2 C 50.6 30, 49.4 70, 50 102"
+              fill="none"
+              stroke="var(--paper-ink)"
+              strokeWidth="2"
+              vectorEffect="non-scaling-stroke"
+            />
+            <path
+              d="M-2 50 C 30 50.8, 70 49.2, 102 50"
+              fill="none"
+              stroke="var(--paper-ink)"
+              strokeWidth="2"
+              vectorEffect="non-scaling-stroke"
+            />
           </svg>
 
           {sorted.map((q) => (
-            <section key={`${q.impact}-${q.effort}`} className="md:min-h-[15rem] md:p-[clamp(1rem,2.5vw,2rem)]">
+            <section
+              key={`${q.impact}-${q.effort}`}
+              className="md:min-h-[15rem] md:p-[clamp(1rem,2.5vw,2rem)]"
+            >
               <h3 className="text-small font-semibold text-paper-ink-soft md:sr-only">
-                {q.impact === 'high' ? axes.highImpact : axes.lowImpact} · {q.effort === 'low' ? axes.lowEffort : axes.highEffort}
+                {q.impact === 'high' ? axes.highImpact : axes.lowImpact} ·{' '}
+                {q.effort === 'low' ? axes.lowEffort : axes.highEffort}
               </h3>
               <ul className="mt-3 flex flex-wrap justify-center gap-4 md:mt-0">
                 {q.notes.map((note, i) => (
@@ -65,7 +84,10 @@ export function EffortMatrix({
         </p>
       </div>
 
-      <p className="hidden text-center font-marker text-[1.5rem] text-paper-ink md:block" aria-hidden="true">
+      <p
+        className="hidden text-center font-marker text-[1.5rem] text-paper-ink md:block"
+        aria-hidden="true"
+      >
         {axes.lowImpact}
       </p>
     </figure>

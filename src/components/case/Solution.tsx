@@ -28,12 +28,20 @@ export function SolutionBlock({
   const { t } = useI18n();
   // A desktop recording needs room to be read: it takes the wider column.
   const landscape = videos?.some((v) => v.width > v.height) ?? false;
-  const cols = landscape ? (flip ? 'lg:grid-cols-[3fr_2fr]' : 'lg:grid-cols-[2fr_3fr]') : 'lg:grid-cols-2';
+  const cols = landscape
+    ? flip
+      ? 'lg:grid-cols-[3fr_2fr]'
+      : 'lg:grid-cols-[2fr_3fr]'
+    : 'lg:grid-cols-2';
   return (
-    <article className={`grid items-center gap-x-[clamp(2rem,5vw,5rem)] gap-y-10 py-[clamp(2.5rem,5vw,4.5rem)] ${cols}`}>
+    <article
+      className={`grid items-center gap-x-[clamp(2rem,5vw,5rem)] gap-y-10 py-[clamp(2.5rem,5vw,4.5rem)] ${cols}`}
+    >
       <div className={flip ? 'lg:order-2' : ''}>
         {solves ? (
-          <p /* taste-skill-ignore: a cross-reference to the clue board, not an eyebrow */ className="inline-block -rotate-2 rounded-[2px] bg-paper px-3 py-1 text-[0.875rem] font-semibold text-evidence">
+          <p
+            /* taste-skill-ignore: a cross-reference to the clue board, not an eyebrow */ className="inline-block -rotate-2 rounded-[2px] bg-paper px-3 py-1 text-[0.875rem] font-semibold text-evidence"
+          >
             {t(caseStudyUi.solves)} {solves}
           </p>
         ) : null}
@@ -43,12 +51,19 @@ export function SolutionBlock({
         <div className="[&_p]:text-muted">{children}</div>
       </div>
 
-      <div className={`flex items-start justify-center gap-[clamp(0.75rem,2vw,1.5rem)] ${flip ? 'lg:order-1' : ''}`}>
+      <div
+        className={`flex items-start justify-center gap-[clamp(0.75rem,2vw,1.5rem)] ${flip ? 'lg:order-1' : ''}`}
+      >
         {videos?.map((video) => (
-          <figure key={video.src} className={`print w-full p-2 pb-3 ${video.width > video.height ? 'max-w-[46rem]' : 'max-w-[19rem]'}`}>
+          <figure
+            key={video.src}
+            className={`print w-full p-2 pb-3 ${video.width > video.height ? 'max-w-[46rem]' : 'max-w-[19rem]'}`}
+          >
             <ScreenVideo video={video} />
             {video.caption ? (
-              <figcaption className="mt-2 px-1 text-small font-medium text-print-ink-soft">{video.caption}</figcaption>
+              <figcaption className="mt-2 px-1 text-small font-medium text-print-ink-soft">
+                {video.caption}
+              </figcaption>
             ) : null}
           </figure>
         ))}
@@ -66,7 +81,9 @@ export function SolutionBlock({
               className="block h-auto w-full"
             />
             {image.caption ? (
-              <figcaption className="mt-2 px-1 text-small font-medium text-print-ink-soft">{image.caption}</figcaption>
+              <figcaption className="mt-2 px-1 text-small font-medium text-print-ink-soft">
+                {image.caption}
+              </figcaption>
             ) : null}
           </figure>
         ) : null}

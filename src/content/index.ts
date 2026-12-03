@@ -13,13 +13,19 @@ import { parseCaseStudy, type CaseStudy } from './schema';
  */
 const bodyModules = import.meta.glob<{ default: ComponentType }>('./case-studies/*.mdx');
 
-const slugOf = (path: string): string => path.split('/').pop()!.replace(/\.mdx$/, '');
+const slugOf = (path: string): string =>
+  path
+    .split('/')
+    .pop()!
+    .replace(/\.mdx$/, '');
 
 const bySlug = new Map<string, CaseStudy>();
 for (const raw of rawEntries) {
   const entry = parseCaseStudy(`${raw.slug}.mdx`, raw.slug, raw);
   if (bySlug.has(entry.slug)) {
-    throw new Error(`Duplicate case study slug "${entry.slug}" — two files resolve to the same URL.`);
+    throw new Error(
+      `Duplicate case study slug "${entry.slug}" — two files resolve to the same URL.`,
+    );
   }
   bySlug.set(entry.slug, entry);
 }
@@ -31,10 +37,12 @@ const bodyBySlug = new Map<string, () => Promise<{ default: ComponentType }>>(
 // A body with no frontmatter entry (or the reverse) means the two sources have
 // drifted apart; better to fail the build than to render a dead link.
 for (const slug of bodyBySlug.keys()) {
-  if (!bySlug.has(slug)) throw new Error(`Case study "${slug}.mdx" has a body but no parsed metadata.`);
+  if (!bySlug.has(slug))
+    throw new Error(`Case study "${slug}.mdx" has a body but no parsed metadata.`);
 }
 for (const slug of bySlug.keys()) {
-  if (!bodyBySlug.has(slug)) throw new Error(`Case study "${slug}" has metadata but no .mdx body was found.`);
+  if (!bodyBySlug.has(slug))
+    throw new Error(`Case study "${slug}" has metadata but no .mdx body was found.`);
 }
 
 /** Newest first, featured entries pulled to the top in `order` sequence. */
@@ -48,9 +56,9 @@ export const caseStudies: CaseStudy[] = [...bySlug.values()]
   });
 
 /** Every distinct tag across published case studies, alphabetical. */
-export const allTags: string[] = [
-  ...new Set(caseStudies.flatMap((entry) => entry.tags)),
-].sort((a, b) => a.localeCompare(b, 'id'));
+export const allTags: string[] = [...new Set(caseStudies.flatMap((entry) => entry.tags))].sort(
+  (a, b) => a.localeCompare(b, 'id'),
+);
 
 /** Metadata for one case study. Drafts resolve too, so a direct URL still works. */
 export function getCaseStudy(slug: string): CaseStudy | undefined {

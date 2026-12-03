@@ -28,9 +28,7 @@ export function Figure({ src, alt, caption, width, height, priority = false }: F
         fetchPriority={priority ? 'high' : 'auto'}
         className="w-full rounded-lg bg-surface"
       />
-      {caption ? (
-        <figcaption className="mt-3 text-sm text-muted">{caption}</figcaption>
-      ) : null}
+      {caption ? <figcaption className="mt-3 text-sm text-muted">{caption}</figcaption> : null}
     </figure>
   );
 }

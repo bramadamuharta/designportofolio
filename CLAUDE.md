@@ -169,10 +169,23 @@ Opening a work print plays a flight (`src/components/work/CardFlight.tsx`, overl
 ## Before saying a change works
 
 ```bash
-npm run typecheck && npm run build
+npm run format && npm run check && npm run build
 ```
 
-The build must finish with no Rolldown warnings. `INEFFECTIVE_DYNAMIC_IMPORT`
+`check` runs the typecheck, Prettier's check and the taste lint; CI runs the
+same command, so a change that passes here passes there. The build must finish
+with no Rolldown warnings.
+
+Code style is Prettier's (`.prettierrc.json`: single quotes, 100 columns,
+Tailwind classes sorted by `prettier-plugin-tailwindcss`), never by hand. Two
+things to know when they meet the taste lint, which reads one line at a time:
+
+- A `taste-skill-ignore` comment counts only on the flagged line itself. If
+  Prettier would split a kept paper declaration (a shadow, a ruled gradient,
+  a mask) across lines, put `/* prettier-ignore */` above it and keep the
+  declaration and its reason on one line, as in `src/styles/index.css`.
+- The lint also reads comments: a comment saying "shadow" is flagged like the
+  class. Describe what is drawn instead. `INEFFECTIVE_DYNAMIC_IMPORT`
 or a chunk-size warning means rule 3 was broken, not that the limit needs
 raising.
 

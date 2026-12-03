@@ -47,15 +47,16 @@ export function SectionHead({
 }: SectionHeadProps) {
   const Heading = level === 2 ? 'h2' : 'h3';
   const sizeClass =
-    size === 'giant' ? 'text-giant leading-[0.92] tracking-[-0.01em]' : 'text-display leading-none tracking-[-0.01em]';
+    size === 'giant'
+      ? 'text-giant leading-[0.92] tracking-[-0.01em]'
+      : 'text-display leading-none tracking-[-0.01em]';
 
   return (
-    <header className={`flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between ${className}`}>
+    <header
+      className={`flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between ${className}`}
+    >
       <div>
-        <Heading
-          id={id}
-          className={`font-display font-normal text-balance text-ink ${sizeClass}`}
-        >
+        <Heading id={id} className={`font-display font-normal text-balance text-ink ${sizeClass}`}>
           {kicker ? (
             <span className="mb-4 block font-sans text-[1rem] leading-snug font-semibold tracking-normal text-accent">
               {kicker}
@@ -70,7 +71,9 @@ export function SectionHead({
             </>
           ) : null}
         </Heading>
-        {line ? <p className="mt-4 max-w-[38ch] font-title text-lead leading-[1.15] text-slate">{line}</p> : null}
+        {line ? (
+          <p className="mt-4 max-w-[38ch] font-title text-lead leading-[1.15] text-slate">{line}</p>
+        ) : null}
       </div>
       {aside ? <div className="shrink-0 sm:pb-3">{aside}</div> : null}
     </header>

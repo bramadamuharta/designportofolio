@@ -13,7 +13,8 @@ import { useI18n } from '@/lib/i18n';
 type Filter = WorkType | 'all';
 type Published = Extract<WorkItem, { status: 'published' }>;
 
-const keyOf = (item: WorkItem, i: number) => (item.status === 'published' ? item.title : `pending-${i}`);
+const keyOf = (item: WorkItem, i: number) =>
+  item.status === 'published' ? item.title : `pending-${i}`;
 const matches = (item: WorkItem, filter: Filter) =>
   filter === 'all' || (item.status === 'published' && item.types.includes(filter));
 
@@ -79,16 +80,21 @@ export function Works() {
 
   const shown = useMemo(
     () =>
-      work.items.map((item, i) => ({ item, key: keyOf(item, i) })).filter(({ item }) => matches(item, filter)),
+      work.items
+        .map((item, i) => ({ item, key: keyOf(item, i) }))
+        .filter(({ item }) => matches(item, filter)),
     [filter],
   );
 
   // Tabs: arrows, Home and End move between them and select at once.
   const onKey = (e: React.KeyboardEvent, i: number) => {
     const last = options.length - 1;
-    const next = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[
-      e.key as 'ArrowRight'
-    ];
+    const next = {
+      ArrowRight: i === last ? 0 : i + 1,
+      ArrowLeft: i === 0 ? last : i - 1,
+      Home: 0,
+      End: last,
+    }[e.key as 'ArrowRight'];
     if (next === undefined) return;
     e.preventDefault();
     setFilter(options[next]!.value);
@@ -130,7 +136,11 @@ export function Works() {
             ← {t(worksPage.backHome)}
           </Pill>
 
-          <div role="tablist" aria-label={t(worksPage.filterLabel)} className="flex flex-wrap items-center gap-x-2 gap-y-3">
+          <div
+            role="tablist"
+            aria-label={t(worksPage.filterLabel)}
+            className="flex flex-wrap items-center gap-x-2 gap-y-3"
+          >
             {options.map((o, i) => {
               const on = o.value === filter;
               return (
@@ -166,7 +176,9 @@ export function Works() {
                     </motion.span>
                   ) : null}
                   {o.label}
-                  <sup className="ml-1 text-[0.6em] font-medium tabular-nums opacity-70">{o.count}</sup>
+                  <sup className="ml-1 text-[0.6em] font-medium tabular-nums opacity-70">
+                    {o.count}
+                  </sup>
                 </button>
               );
             })}
@@ -223,7 +235,6 @@ export function Works() {
             ))}
           </AnimatePresence>
         </ul>
-
       </main>
     </div>
   );

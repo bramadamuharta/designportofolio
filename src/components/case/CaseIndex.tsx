@@ -37,7 +37,9 @@ export function CaseIndex({ root }: { root: RefObject<HTMLElement | null> }) {
       const sections = [...el.querySelectorAll<HTMLElement>('[data-case-section]')];
       setItems((prev) => {
         const next = sections.map((s) => ({ id: s.id, label: s.dataset.caseSection ?? s.id }));
-        return prev.length === next.length && prev.every((p, i) => p.id === next[i]!.id) ? prev : next;
+        return prev.length === next.length && prev.every((p, i) => p.id === next[i]!.id)
+          ? prev
+          : next;
       });
       // Start level with the first section's heading ("Case brief"), not at
       // the section's top edge, so the card does not crowd the cover folder.
@@ -113,13 +115,21 @@ export function CaseIndex({ root }: { root: RefObject<HTMLElement | null> }) {
             aria-hidden="true"
             className="pointer-events-none absolute -top-5 left-[calc(50%-20px)]"
           />
-          <p className="px-2 text-[0.8125rem] font-semibold text-evidence">{t(caseStudyUi.caseIndex)}</p>
-          <div className="mt-3 h-[2px] bg-paper-margin" aria-hidden="true" /* taste-skill-ignore: red rule of an index card */ />
+          <p className="px-2 text-[0.8125rem] font-semibold text-evidence">
+            {t(caseStudyUi.caseIndex)}
+          </p>
+          <div
+            className="mt-3 h-[2px] bg-paper-margin"
+            aria-hidden="true" /* taste-skill-ignore: red rule of an index card */
+          />
           <ol className="mt-1">
             {items.map((item, i) => {
               const on = i === active;
               return (
-                <li key={item.id} className="border-b border-paper-rule last:border-b-0" /* taste-skill-ignore: index card rules */>
+                <li
+                  key={item.id}
+                  className="border-b border-paper-rule last:border-b-0" /* taste-skill-ignore: index card rules */
+                >
                   <a
                     href={`#${item.id}`}
                     onClick={(e) => jump(e, item.id)}
@@ -129,7 +139,11 @@ export function CaseIndex({ root }: { root: RefObject<HTMLElement | null> }) {
                     {on ? (
                       <motion.span
                         layoutId="case-index-circle"
-                        transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 32 }}
+                        transition={
+                          reduced
+                            ? { duration: 0 }
+                            : { type: 'spring', stiffness: 380, damping: 32 }
+                        }
                         className="pointer-events-none absolute inset-x-0 -inset-y-0.5"
                         aria-hidden="true"
                       >

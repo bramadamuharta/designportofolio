@@ -1,10 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { motion, useAnimate, useReducedMotion } from "motion/react";
-import { Hand, Paper } from "@/components/kit/Paper";
-import { BrushFill, brushClasses } from "@/components/kit/Actions";
-import washiTape from "@/assets/fasteners/washi-tape.svg";
-import { hero } from "@/content/site";
-import { useI18n } from "@/lib/i18n";
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { motion, useAnimate, useReducedMotion } from 'motion/react';
+import { Hand, Paper } from '@/components/kit/Paper';
+import { BrushFill, brushClasses } from '@/components/kit/Actions';
+import washiTape from '@/assets/fasteners/washi-tape.svg';
+import { hero } from '@/content/site';
+import { useI18n } from '@/lib/i18n';
 
 /**
  * The hero's note, taped over the frame's corner. It is the page's h1.
@@ -19,7 +19,7 @@ import { useI18n } from "@/lib/i18n";
  * motion every step is instant.
  */
 
-type Phase = "idle" | "peeling" | "open" | "closing" | "taping";
+type Phase = 'idle' | 'peeling' | 'open' | 'closing' | 'taping';
 
 const TAPE = { width: 94, height: Math.round((94 / 154) * 44), rotate: -5 };
 const TILT = 3;
@@ -30,7 +30,7 @@ const ON = { x: 0, y: 0, rotate: TAPE.rotate, scale: 1, opacity: 1 };
 export function HeroNote({ className }: { className: string }) {
   const { t, language } = useI18n();
   const reduced = useReducedMotion() ?? false;
-  const [phase, setPhase] = useState<Phase>("idle");
+  const [phase, setPhase] = useState<Phase>('idle');
   const note = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   // The dialog is also the animation scope, so selectors stay inside it.
@@ -39,13 +39,12 @@ export function HeroNote({ className }: { className: string }) {
   const from = useRef({ cx: 0, cy: 0, w: 0, h: 0 });
 
   const speed = (s: number) => (reduced ? 0 : s);
-  const away = phase === "open" || phase === "closing";
+  const away = phase === 'open' || phase === 'closing';
 
-  const text = (lang: "en" | "id") =>
-    `${hero.greeting[lang]} ${hero.belief[lang]}`;
+  const text = (lang: 'en' | 'id') => `${hero.greeting[lang]} ${hero.belief[lang]}`;
 
   const open = () => {
-    if (phase !== "idle" || !note.current) return;
+    if (phase !== 'idle' || !note.current) return;
     const r = note.current.getBoundingClientRect();
     from.current = {
       cx: r.left + r.width / 2,
@@ -53,13 +52,13 @@ export function HeroNote({ className }: { className: string }) {
       w: note.current.offsetWidth,
       h: note.current.offsetHeight,
     };
-    setPhase("peeling");
+    setPhase('peeling');
   };
 
   // The flight in: once the dialog is up, move the big note from the small
   // note's place to the middle of the screen.
   useLayoutEffect(() => {
-    if (phase !== "open") return;
+    if (phase !== 'open') return;
     const d = dialog.current;
     if (!d) return;
     if (!d.open) d.showModal();
@@ -68,9 +67,9 @@ export function HeroNote({ className }: { className: string }) {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const scale = Math.min(1.9, (vw * 0.9) / w, (vh * 0.72) / h);
-    void animate("[data-veil]", { opacity: [0, 1] }, { duration: speed(0.35) });
+    void animate('[data-veil]', { opacity: [0, 1] }, { duration: speed(0.35) });
     void animate(
-      "[data-sheet]",
+      '[data-sheet]',
       {
         x: [0, vw / 2 - cx],
         y: [0, vh / 2 - cy - 28],
@@ -80,7 +79,7 @@ export function HeroNote({ className }: { className: string }) {
       { duration: speed(0.6), ease: [0.22, 1, 0.36, 1] },
     );
     void animate(
-      "[data-close]",
+      '[data-close]',
       { opacity: [0, 1], y: [8, 0] },
       { duration: speed(0.3), delay: speed(0.45) },
     );
@@ -88,31 +87,27 @@ export function HeroNote({ className }: { className: string }) {
   }, [phase]);
 
   const close = async () => {
-    if (phase !== "open") return;
-    setPhase("closing");
+    if (phase !== 'open') return;
+    setPhase('closing');
     await Promise.all([
-      animate("[data-close]", { opacity: 0 }, { duration: speed(0.15) }),
+      animate('[data-close]', { opacity: 0 }, { duration: speed(0.15) }),
       animate(
-        "[data-sheet]",
+        '[data-sheet]',
         { x: 0, y: 0, scale: 1, rotate: TILT },
         { duration: speed(0.55), ease: [0.22, 1, 0.36, 1] },
       ),
-      animate(
-        "[data-veil]",
-        { opacity: 0 },
-        { duration: speed(0.4), delay: speed(0.1) },
-      ),
+      animate('[data-veil]', { opacity: 0 }, { duration: speed(0.4), delay: speed(0.1) }),
     ]);
     dialog.current?.close();
-    setPhase("taping");
+    setPhase('taping');
   };
 
   // Under reduced motion the tape has nothing to animate, so step on.
   useEffect(() => {
     if (!reduced) return;
-    if (phase === "peeling") setPhase("open");
-    if (phase === "taping") {
-      setPhase("idle");
+    if (phase === 'peeling') setPhase('open');
+    if (phase === 'taping') {
+      setPhase('idle');
       opener.current?.focus({ preventScroll: true });
     }
   }, [phase, reduced]);
@@ -125,21 +120,21 @@ export function HeroNote({ className }: { className: string }) {
         ruleStart={46}
         marginX={36}
         tilt={TILT}
-        className={`pt-[29px] pr-5 pb-4 pl-[49px] transition-[translate] duration-300 ease-[cubic-bezier(.22,1,.36,1)] [--shadow-letter:0_17px_17px_rgb(0_0_0/0.5),0_1.5px_1px_rgb(0_0_0/0.4)] ${away ? "invisible" : ""} ${phase === "idle" ? "motion-safe:group-hover:-translate-y-1" : ""}`}
+        className={`pt-[29px] pr-5 pb-4 pl-[49px] transition-[translate] duration-300 ease-[cubic-bezier(.22,1,.36,1)] [--shadow-letter:0_17px_17px_rgb(0_0_0/0.5),0_1.5px_1px_rgb(0_0_0/0.4)] ${away ? 'invisible' : ''} ${phase === 'idle' ? 'motion-safe:group-hover:-translate-y-1' : ''}`}
       >
         {/* Both languages sit in the same cell, the other one invisible, so
             the note keeps one height and only its words change. */}
         <div className="grid">
-          {(["en", "id"] as const).map((lang) => {
+          {(['en', 'id'] as const).map((lang) => {
             const on = lang === language;
             return (
               <div
                 key={lang}
                 lang={lang}
                 aria-hidden={on ? undefined : true}
-                className={`[grid-area:1/1] ${on ? "" : "invisible"}`}
+                className={`[grid-area:1/1] ${on ? '' : 'invisible'}`}
               >
-                <Hand as={on ? "h1" : "p"} className="text-[1.125rem]">
+                <Hand as={on ? 'h1' : 'p'} className="text-[1.125rem]">
                   {on ? <span id="hero-title">{text(lang)}</span> : text(lang)}
                 </Hand>
               </div>
@@ -158,15 +153,15 @@ export function HeroNote({ className }: { className: string }) {
         aria-hidden="true"
         className="pointer-events-none absolute -top-[18px] left-[calc(50%-47px)]"
         initial={false}
-        animate={phase === "idle" || phase === "taping" ? ON : PEELED}
+        animate={phase === 'idle' || phase === 'taping' ? ON : PEELED}
         transition={{
-          duration: speed(phase === "taping" ? 0.4 : 0.35),
-          ease: phase === "taping" ? [0.34, 1.4, 0.64, 1] : [0.4, 0, 0.6, 1],
+          duration: speed(phase === 'taping' ? 0.4 : 0.35),
+          ease: phase === 'taping' ? [0.34, 1.4, 0.64, 1] : [0.4, 0, 0.6, 1],
         }}
         onAnimationComplete={() => {
-          if (phase === "peeling") setPhase("open");
-          if (phase === "taping") {
-            setPhase("idle");
+          if (phase === 'peeling') setPhase('open');
+          if (phase === 'taping') {
+            setPhase('idle');
             opener.current?.focus({ preventScroll: true });
           }
         }}
@@ -227,7 +222,7 @@ export function HeroNote({ className }: { className: string }) {
                 data-close=""
                 autoFocus
                 onClick={() => void close()}
-                className={`${brushClasses("white", "md")} pointer-events-auto opacity-0`}
+                className={`${brushClasses('white', 'md')} pointer-events-auto opacity-0`}
               >
                 <BrushFill tone="white" />
                 {t(hero.closeNote)}

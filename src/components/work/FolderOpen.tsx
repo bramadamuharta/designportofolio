@@ -66,7 +66,8 @@ const PAPERS = [
   { inset: '4.5% 5.5% 4% 4.5%', rotate: -1.2, color: '#ede4cf' },
   { inset: '4% 5% 4.5% 5%', rotate: 0.4, color: '#f6f0e1' },
 ] as const;
-const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+const nextFrame = () =>
+  new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
 const px = (n: number) => `${n}px`;
 
 /** The folder's size and place in the middle of the screen, closed and open. */
@@ -88,7 +89,10 @@ function middle() {
 }
 
 /** Put the book (two folders wide) so that its right half sits on `r`. */
-function placeOn(book: HTMLElement, r: { left: number; top: number; width: number; height: number }) {
+function placeOn(
+  book: HTMLElement,
+  r: { left: number; top: number; width: number; height: number },
+) {
   Object.assign(book.style, {
     left: px(r.left - r.width),
     top: px(r.top),
@@ -186,7 +190,11 @@ export async function closeFromCase(reduced: boolean) {
   if (!veil || !book || !cover || !curtain) return;
   book.style.opacity = '0';
   veil.style.opacity = '0';
-  await animate(curtain, { opacity: [0, 1] }, { duration: reduced ? 0.25 : 0.45, ease: [0.4, 0, 0.2, 1] });
+  await animate(
+    curtain,
+    { opacity: [0, 1] },
+    { duration: reduced ? 0.25 : 0.45, ease: [0.4, 0, 0.2, 1] },
+  );
   if (reduced) return;
   const m = middle();
   Object.assign(book.style, {
@@ -229,7 +237,12 @@ export async function closeIntoFolder(opts: { folder: HTMLElement; reduced: bool
     await Promise.all([
       animate(
         book,
-        { left: px(r.left - r.width), top: px(r.top), width: px(r.width * 2), height: px(r.height) },
+        {
+          left: px(r.left - r.width),
+          top: px(r.top),
+          width: px(r.width * 2),
+          height: px(r.height),
+        },
         { duration: 0.5, ease: EASE },
       ),
       animate(veil, { opacity: 0 }, { duration: 0.45, delay: 0.05 }),
@@ -258,7 +271,13 @@ export function FolderOpenLayer() {
   if (!active || !flight) return null;
   const f = flight;
   const photo = (
-    <img src={f.cover.src} srcSet={f.cover.srcSet} sizes="50vw" alt="" className="size-full object-cover" />
+    <img
+      src={f.cover.src}
+      srcSet={f.cover.srcSet}
+      sizes="50vw"
+      alt=""
+      className="size-full object-cover"
+    />
   );
 
   return (
@@ -277,7 +296,10 @@ export function FolderOpenLayer() {
               {f.label}
             </span>
           </div>
-          <div className="absolute inset-x-0 top-[9.7%] bottom-0 rounded-[6px]" style={{ backgroundImage: kraftBoard }}>
+          <div
+            className="absolute inset-x-0 top-[9.7%] bottom-0 rounded-[6px]"
+            style={{ backgroundImage: kraftBoard }}
+          >
             {/* Flat sheets, each a little off square, the top one cleanest. */}
             {PAPERS.map((p, i) => (
               <div
@@ -304,7 +326,7 @@ export function FolderOpenLayer() {
             </div>
             {/* Inside: plain kraft with a slanted watermark, as on a doc. */}
             <div
-              className="@container absolute inset-0 grid place-items-center overflow-hidden rounded-[6px] [backface-visibility:hidden] [transform:rotateY(180deg)]"
+              className="@container absolute inset-0 grid [transform:rotateY(180deg)] place-items-center overflow-hidden rounded-[6px] [backface-visibility:hidden]"
               style={{ backgroundImage: kraftBoard }}
             >
               <span

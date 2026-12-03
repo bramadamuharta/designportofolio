@@ -28,7 +28,10 @@ export function FolderArt({
 }) {
   return (
     <>
-      <div data-part="sheet" className="absolute top-[7%] right-[3.8%] left-[5.7%] h-[30%] rounded-[2px] bg-paper" />
+      <div
+        data-part="sheet"
+        className="absolute top-[7%] right-[3.8%] left-[5.7%] h-[30%] rounded-[2px] bg-paper"
+      />
       <div
         data-part="back"
         className="absolute inset-x-0 top-[9.7%] bottom-0 rounded-[6px] shadow-(--shadow-print)"
@@ -101,10 +104,12 @@ export function CaseFolder({
 export function PendingCover({ note }: { note: string }) {
   return (
     <div
-      className="paper grid size-full place-items-center px-[8%] text-center shadow-none [--rule:28px] [--rule-start:36px] [--margin-x:12%]"
+      className="paper grid size-full place-items-center px-[8%] text-center shadow-none [--margin-x:12%] [--rule-start:36px] [--rule:28px]"
       data-ruled=""
     >
-      <p className="hand -rotate-2 text-[clamp(1.25rem,1rem+0.8vw,1.75rem)] leading-tight text-paper-ink">{note}</p>
+      <p className="hand -rotate-2 text-[clamp(1.25rem,1rem+0.8vw,1.75rem)] leading-tight text-paper-ink">
+        {note}
+      </p>
     </div>
   );
 }

@@ -43,7 +43,9 @@ export function FlowSheet({ title, steps }: { title: string; steps: Step[] }) {
                 {i > 0 ? <Arrow /> : null}
                 <Box>{step.text}</Box>
                 {step.note ? (
-                  <p className="mt-2 -rotate-2 font-hand text-[1.125rem] leading-tight text-evidence">↺ {step.note}</p>
+                  <p className="mt-2 -rotate-2 font-hand text-[1.125rem] leading-tight text-evidence">
+                    ↺ {step.note}
+                  </p>
                 ) : null}
               </li>
             )}
@@ -78,11 +80,29 @@ function Arrow({ label, tone = 'ink' }: { label?: string; tone?: 'ink' | 'red' }
   return (
     <span className="flex flex-col items-center py-1.5" aria-hidden={label ? undefined : true}>
       <svg width="16" height="34" viewBox="0 0 16 34" aria-hidden="true">
-        <path d="M8 1 C 9 12, 7 20, 8 31" fill="none" stroke={colour} strokeWidth="1.8" strokeDasharray="4 4" strokeLinecap="round" opacity="0.75" />
-        <path d="M3 25 L8 32 L13 25" fill="none" stroke={colour} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" opacity="0.75" />
+        <path
+          d="M8 1 C 9 12, 7 20, 8 31"
+          fill="none"
+          stroke={colour}
+          strokeWidth="1.8"
+          strokeDasharray="4 4"
+          strokeLinecap="round"
+          opacity="0.75"
+        />
+        <path
+          d="M3 25 L8 32 L13 25"
+          fill="none"
+          stroke={colour}
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          opacity="0.75"
+        />
       </svg>
       {label ? (
-        <span className={`mt-0.5 text-center text-[0.8125rem] leading-tight font-semibold ${tone === 'red' ? 'text-evidence' : 'text-paper-ink-soft'}`}>
+        <span
+          className={`mt-0.5 text-center text-[0.8125rem] leading-tight font-semibold ${tone === 'red' ? 'text-evidence' : 'text-paper-ink-soft'}`}
+        >
           {label}
         </span>
       ) : null}

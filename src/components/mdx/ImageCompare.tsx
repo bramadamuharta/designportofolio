@@ -28,7 +28,13 @@ export function ImageCompare({ before, after, beforeAlt, afterAlt, caption }: Im
           className="absolute inset-0 overflow-hidden"
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
         >
-          <img src={before} alt={beforeAlt} className="block w-full" loading="lazy" decoding="async" />
+          <img
+            src={before}
+            alt={beforeAlt}
+            className="block w-full"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
 
         <div

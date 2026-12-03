@@ -1,10 +1,10 @@
-import { useLayoutEffect, useRef, useState } from "react";
-import pushPin from "@/assets/fasteners/push-pin.svg";
-import { Pill } from "@/components/kit/Actions";
-import { JourneyPrint } from "./JourneyPrint";
-import { SectionHead } from "@/components/kit/SectionHead";
-import { journey, periodOf } from "@/content/site";
-import { useI18n } from "@/lib/i18n";
+import { useLayoutEffect, useRef, useState } from 'react';
+import pushPin from '@/assets/fasteners/push-pin.svg';
+import { Pill } from '@/components/kit/Actions';
+import { JourneyPrint } from './JourneyPrint';
+import { SectionHead } from '@/components/kit/SectionHead';
+import { journey, periodOf } from '@/content/site';
+import { useI18n } from '@/lib/i18n';
 
 /** Figma tilts for the four stop photos; the pattern repeats. */
 const TILTS = [3, -2.5, -2, 2.5, -3];
@@ -36,7 +36,7 @@ export function CareerJourney() {
     if (!el) return;
     const measure = () => {
       const box = el.getBoundingClientRect();
-      const pins = Array.from(el.querySelectorAll<HTMLElement>("[data-pin]"));
+      const pins = Array.from(el.querySelectorAll<HTMLElement>('[data-pin]'));
       setSize({ w: box.width, h: box.height });
       setPoints(
         pins.map((pin) => {
@@ -61,9 +61,7 @@ export function CareerJourney() {
   const last = points.at(-1);
   const beforeLast = points.at(-2);
   const path = (pts: Point[]) =>
-    pts
-      .map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
-      .join(" ");
+    pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
 
   return (
     <section
@@ -77,7 +75,7 @@ export function CareerJourney() {
         title={t(journey.title[0])}
         soft={
           <>
-            {t(journey.title[1])}{" "}
+            {t(journey.title[1])}{' '}
             <span className="font-title text-[0.42em] whitespace-nowrap text-muted tabular-nums">
               ({t(journey.range)})
             </span>
@@ -133,8 +131,8 @@ export function CareerJourney() {
               key={stop.place}
               className={`relative grid items-center gap-4 ${
                 infoLeft
-                  ? "grid-cols-[minmax(0,56%)_minmax(0,1fr)]"
-                  : "grid-cols-[minmax(0,1fr)_minmax(0,56%)]"
+                  ? 'grid-cols-[minmax(0,56%)_minmax(0,1fr)]'
+                  : 'grid-cols-[minmax(0,1fr)_minmax(0,56%)]'
               } lg:min-h-[300px] lg:grid-cols-[minmax(0,30%)_minmax(0,1fr)_minmax(0,30%)] lg:gap-0`}
             >
               <JourneyPrint
@@ -143,8 +141,8 @@ export function CareerJourney() {
                 swing={SWINGS[i % SWINGS.length] ?? 0}
                 className={`row-start-1 w-full max-w-[300px] lg:col-start-2 lg:w-[300px] ${
                   infoLeft
-                    ? "col-start-1 lg:ml-[1.6%] lg:justify-self-start"
-                    : "col-start-2 justify-self-end lg:mr-[2%] lg:justify-self-end"
+                    ? 'col-start-1 lg:ml-[1.6%] lg:justify-self-start'
+                    : 'col-start-2 justify-self-end lg:mr-[2%] lg:justify-self-end'
                 }`}
               />
 
@@ -152,8 +150,8 @@ export function CareerJourney() {
               <div
                 className={`relative z-20 row-start-1 ${
                   infoLeft
-                    ? "col-start-2 lg:col-start-1 lg:text-right"
-                    : "col-start-1 text-right lg:col-start-3 lg:text-left"
+                    ? 'col-start-2 lg:col-start-1 lg:text-right'
+                    : 'col-start-1 text-right lg:col-start-3 lg:text-left'
                 }`}
               >
                 <h3 className="text-[clamp(1.25rem,0.75rem+1.95vw,2.5rem)] leading-tight font-bold tracking-[-0.02em]">

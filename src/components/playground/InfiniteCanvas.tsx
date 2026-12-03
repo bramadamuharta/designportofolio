@@ -24,7 +24,8 @@ const DRIFT = 26;
 /** Quiet time after the visitor moves the canvas before the drift resumes. */
 const DRIFT_RESUME_MS = 1600;
 
-const sameRange = (a: Range, b: Range) => a.x0 === b.x0 && a.x1 === b.x1 && a.y0 === b.y0 && a.y1 === b.y1;
+const sameRange = (a: Range, b: Range) =>
+  a.x0 === b.x0 && a.x1 === b.x1 && a.y0 === b.y0 && a.y1 === b.y1;
 
 /**
  * The endless canvas. One block of tiles (see layout.ts) is repeated in every
@@ -66,8 +67,15 @@ export function InfiniteCanvas({ shots, onOpen, reducedMotion, drift }: Props) {
   /** Write the offset to the layer and mount/unmount blocks only when needed. */
   const apply = useCallback(() => {
     const layer = world.current;
-    if (layer) layer.style.transform = `translate3d(${offset.current.x}px, ${offset.current.y}px, 0)`;
-    const next = visibleBlocks(offset.current.x, offset.current.y, view.current.w, view.current.h, block);
+    if (layer)
+      layer.style.transform = `translate3d(${offset.current.x}px, ${offset.current.y}px, 0)`;
+    const next = visibleBlocks(
+      offset.current.x,
+      offset.current.y,
+      view.current.w,
+      view.current.h,
+      block,
+    );
     setRange((prev) => (sameRange(prev, next) ? prev : next));
   }, [block]);
 
@@ -149,7 +157,8 @@ export function InfiniteCanvas({ shots, onOpen, reducedMotion, drift }: Props) {
       const dt = Math.min(64, now - last);
       last = now;
       const focusInside =
-        viewport.current?.contains(document.activeElement) && document.activeElement !== viewport.current;
+        viewport.current?.contains(document.activeElement) &&
+        document.activeElement !== viewport.current;
       if (!drag.current && !frame.current && !focusInside && now > quietUntil.current) {
         const d = (DRIFT * dt) / 1000;
         panBy(-d, -d);
@@ -180,7 +189,9 @@ export function InfiniteCanvas({ shots, onOpen, reducedMotion, drift }: Props) {
 
   // Pointer drag. Capture starts only once the pointer has really moved, so a
   // plain click still reaches the tile under it.
-  const drag = useRef<{ id: number; x: number; y: number; t: number; dragging: boolean } | null>(null);
+  const drag = useRef<{ id: number; x: number; y: number; t: number; dragging: boolean } | null>(
+    null,
+  );
   const suppressClick = useRef(false);
 
   const onPointerDown = (e: React.PointerEvent) => {
@@ -205,8 +216,8 @@ export function InfiniteCanvas({ shots, onOpen, reducedMotion, drift }: Props) {
     const dt = Math.max(1, e.timeStamp - d.t);
     // Smoothed velocity in px per 16ms frame.
     velocity.current = {
-      x: velocity.current.x * 0.4 + ((dx / dt) * 16) * 0.6,
-      y: velocity.current.y * 0.4 + ((dy / dt) * 16) * 0.6,
+      x: velocity.current.x * 0.4 + (dx / dt) * 16 * 0.6,
+      y: velocity.current.y * 0.4 + (dy / dt) * 16 * 0.6,
     };
     d.x = e.clientX;
     d.y = e.clientY;
@@ -230,7 +241,8 @@ export function InfiniteCanvas({ shots, onOpen, reducedMotion, drift }: Props) {
       const decay = Math.pow(FRICTION, steps);
       velocity.current = { x: velocity.current.x * decay, y: velocity.current.y * decay };
       panBy(velocity.current.x * steps, velocity.current.y * steps);
-      if (Math.hypot(velocity.current.x, velocity.current.y) > 0.15) frame.current = requestAnimationFrame(coast);
+      if (Math.hypot(velocity.current.x, velocity.current.y) > 0.15)
+        frame.current = requestAnimationFrame(coast);
       else frame.current = 0;
     };
     frame.current = requestAnimationFrame(coast);
@@ -264,12 +276,19 @@ export function InfiniteCanvas({ shots, onOpen, reducedMotion, drift }: Props) {
     const left = x + offset.current.x;
     const top = y + offset.current.y;
     const margin = 96;
-    if (left >= margin && top >= margin && left + block.cellW <= w - margin && top + block.cellH <= h - margin - 80) return;
+    if (
+      left >= margin &&
+      top >= margin &&
+      left + block.cellW <= w - margin &&
+      top + block.cellH <= h - margin - 80
+    )
+      return;
     glideTo(w / 2 - block.cellW / 2 - x, h / 2 - block.cellH / 2 - y);
   };
 
   const blocks: Array<[number, number]> = [];
-  for (let by = range.y0; by <= range.y1; by++) for (let bx = range.x0; bx <= range.x1; bx++) blocks.push([bx, by]);
+  for (let by = range.y0; by <= range.y1; by++)
+    for (let bx = range.x0; bx <= range.x1; bx++) blocks.push([bx, by]);
   // The real block is always mounted, even when it is far off screen, so focus
   // and the screen-reader order never lose it.
   if (!blocks.some(([bx, by]) => bx === 0 && by === 0)) blocks.push([0, 0]);
@@ -315,7 +334,11 @@ export function InfiniteCanvas({ shots, onOpen, reducedMotion, drift }: Props) {
                       type="button"
                       tabIndex={focusable ? 0 : -1}
                       onClick={() => onOpen(cell.shot)}
-                      onFocus={focusable ? () => reveal(bx * block.width + cell.x, by * block.height + cell.y) : undefined}
+                      onFocus={
+                        focusable
+                          ? () => reveal(bx * block.width + cell.x, by * block.height + cell.y)
+                          : undefined
+                      }
                       className="print tilt group block w-full cursor-[inherit] p-[6px] text-left transition-transform duration-200 ease-[cubic-bezier(.22,1,.36,1)] focus-visible:outline-offset-4 motion-safe:hover:-translate-y-1"
                       style={{ ['--tilt' as string]: `${cell.tilt}deg` }}
                     >
@@ -333,9 +356,13 @@ export function InfiniteCanvas({ shots, onOpen, reducedMotion, drift }: Props) {
                         style={{ height: block.cellH - 12 }}
                       />
                       {/* The name and kind, shown on hover and on focus. */}
-                      <span className="pointer-events-none absolute -bottom-3 left-3 max-w-[calc(100%-1.5rem)] rounded-[3px] bg-paper px-3 py-1.5 text-paper-ink opacity-0 shadow-[0_6px_10px_rgb(0_0_0/0.35)] transition-[opacity,translate] duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-safe:translate-y-1 motion-safe:group-hover:translate-y-0 motion-safe:group-focus-visible:translate-y-0" /* taste-skill-ignore: paper label lifts off the print */>
-                        <span className="block truncate text-[0.9375rem] leading-tight font-bold">{shot.title}</span>
-<span className="sr-only">, </span>
+                      <span
+                        className="pointer-events-none absolute -bottom-3 left-3 max-w-[calc(100%-1.5rem)] rounded-[3px] bg-paper px-3 py-1.5 text-paper-ink opacity-0 shadow-[0_6px_10px_rgb(0_0_0/0.35)] transition-[opacity,translate] duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-safe:translate-y-1 motion-safe:group-hover:translate-y-0 motion-safe:group-focus-visible:translate-y-0" /* taste-skill-ignore: paper label lifts off the print */
+                      >
+                        <span className="block truncate text-[0.9375rem] leading-tight font-bold">
+                          {shot.title}
+                        </span>
+                        <span className="sr-only">, </span>
                         <span className="block truncate text-[0.8125rem] leading-tight text-paper-ink-soft">
                           {categories[shot.category][language]}
                         </span>

@@ -30,9 +30,13 @@ export function GoalCards({ goals }: { goals: Note[] }) {
 export function ProblemCard({ question, label }: { question: string; label?: string }) {
   return (
     <div
-      className="paper rotate-1 rounded-[2px] px-[clamp(1.25rem,3vw,2rem)] pt-4 pb-8 [background-image:linear-gradient(to_bottom,transparent_2.75rem,var(--paper-margin)_2.75rem,var(--paper-margin)_calc(2.75rem+2px),transparent_calc(2.75rem+2px))]" /* taste-skill-ignore: red rule of an index card */
+      className="paper rotate-1 rounded-[2px] [background-image:linear-gradient(to_bottom,transparent_2.75rem,var(--paper-margin)_2.75rem,var(--paper-margin)_calc(2.75rem+2px),transparent_calc(2.75rem+2px))] px-[clamp(1.25rem,3vw,2rem)] pt-4 pb-8" /* taste-skill-ignore: red rule of an index card */
     >
-      {label ? <p className="text-small font-semibold text-evidence">{label}</p> : <div className="h-6" />}
+      {label ? (
+        <p className="text-small font-semibold text-evidence">{label}</p>
+      ) : (
+        <div className="h-6" />
+      )}
       <p className="mt-6 font-hand text-[clamp(1.75rem,1.3rem+1.4vw,2.375rem)] leading-[1.15] text-balance text-paper-ink">
         {question}
       </p>
@@ -41,7 +45,15 @@ export function ProblemCard({ question, label }: { question: string; label?: str
 }
 
 /** A print taped to the page: one picture with a caption. */
-export function TapedPrint({ image, caption, tilt = -2 }: { image: CaseImage; caption?: string; tilt?: number }) {
+export function TapedPrint({
+  image,
+  caption,
+  tilt = -2,
+}: {
+  image: CaseImage;
+  caption?: string;
+  tilt?: number;
+}) {
   return (
     <figure className="relative mx-auto w-full max-w-[26rem]" style={{ rotate: `${tilt}deg` }}>
       <Tape width={120} rotate={-6} className="-top-4 left-[calc(50%-60px)] z-10" />
@@ -57,7 +69,11 @@ export function TapedPrint({ image, caption, tilt = -2 }: { image: CaseImage; ca
           decoding="async"
           className="block h-auto w-full rounded-[2px]"
         />
-        {caption ? <figcaption className="mt-3 px-1 text-small font-medium text-print-ink-soft">{caption}</figcaption> : null}
+        {caption ? (
+          <figcaption className="mt-3 px-1 text-small font-medium text-print-ink-soft">
+            {caption}
+          </figcaption>
+        ) : null}
       </div>
     </figure>
   );
@@ -69,7 +85,9 @@ export function NoteList({ notes, columns = 1 }: { notes: Note[]; columns?: 1 | 
     <ul className={`grid gap-x-10 gap-y-8 ${columns === 2 ? 'md:grid-cols-2' : ''}`}>
       {notes.map((note) => (
         <li key={note.title} className="max-w-[40ch]">
-          <h3 className="font-title text-[clamp(1.5rem,1.3rem+0.6vw,1.875rem)] leading-tight text-ink">{note.title}</h3>
+          <h3 className="font-title text-[clamp(1.5rem,1.3rem+0.6vw,1.875rem)] leading-tight text-ink">
+            {note.title}
+          </h3>
           <p className="mt-2 text-[1.0625rem] leading-relaxed text-muted">{note.text}</p>
         </li>
       ))}

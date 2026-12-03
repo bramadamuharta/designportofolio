@@ -1,20 +1,9 @@
-import {
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
-import { animate, useAnimate, useReducedMotion } from "motion/react";
-import pushPin from "@/assets/fasteners/push-pin.svg";
-import { BrushFill, brushClasses } from "@/components/kit/Actions";
-import {
-  journey,
-  periodOf,
-  type JourneyStop,
-  type Picture,
-} from "@/content/site";
-import { useI18n } from "@/lib/i18n";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { animate, useAnimate, useReducedMotion } from 'motion/react';
+import pushPin from '@/assets/fasteners/push-pin.svg';
+import { BrushFill, brushClasses } from '@/components/kit/Actions';
+import { journey, periodOf, type JourneyStop, type Picture } from '@/content/site';
+import { useI18n } from '@/lib/i18n';
 
 /**
  * One stop of the Career Journey: a photo print pinned to the board.
@@ -33,7 +22,7 @@ import { useI18n } from "@/lib/i18n";
  * photographs do not turn by themselves.
  */
 
-type Phase = "idle" | "unpinning" | "open" | "closing" | "pinning";
+type Phase = 'idle' | 'unpinning' | 'open' | 'closing' | 'pinning';
 
 const POPPED = { y: -30, x: 14, rotate: 36, opacity: 0 };
 const PINNED = { y: 0, x: 0, rotate: 0, opacity: 1 };
@@ -53,21 +42,19 @@ export function JourneyPrint({
 }) {
   const { t } = useI18n();
   const reduced = useReducedMotion() ?? false;
-  const [phase, setPhase] = useState<Phase>("idle");
+  const [phase, setPhase] = useState<Phase>('idle');
   const titleId = useId();
   const print = useRef<HTMLElement>(null);
   const pin = useRef<HTMLImageElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const [dialog, animateIn] = useAnimate<HTMLDialogElement>();
   const speed = (s: number) => (reduced ? 0 : s);
-  const away = phase === "open" || phase === "closing";
+  const away = phase === 'open' || phase === 'closing';
 
   /** The FLIP from the print to the sheet: where the sheet must start. */
   const fromPrint = () => {
     const p = print.current?.getBoundingClientRect();
-    const s = dialog.current
-      ?.querySelector<HTMLElement>("[data-sheet]")
-      ?.getBoundingClientRect();
+    const s = dialog.current?.querySelector<HTMLElement>('[data-sheet]')?.getBoundingClientRect();
     if (!p || !s) return null;
     // The print's box is enlarged by its tilt; take its size untilted.
     const w = print.current!.offsetWidth;
@@ -82,31 +69,27 @@ export function JourneyPrint({
   };
 
   const open = async () => {
-    if (phase !== "idle") return;
-    setPhase("unpinning");
+    if (phase !== 'idle') return;
+    setPhase('unpinning');
     if (pin.current) {
       await animate(pin.current, POPPED, {
         duration: speed(0.3),
         ease: [0.4, 0, 0.6, 1],
       });
     }
-    setPhase("open");
+    setPhase('open');
   };
 
   useLayoutEffect(() => {
-    if (phase !== "open") return;
+    if (phase !== 'open') return;
     const d = dialog.current;
     if (!d) return;
     if (!d.open) d.showModal();
     const from = fromPrint();
-    void animateIn(
-      "[data-veil]",
-      { opacity: [0, 1] },
-      { duration: speed(0.35) },
-    );
+    void animateIn('[data-veil]', { opacity: [0, 1] }, { duration: speed(0.35) });
     if (from) {
       void animateIn(
-        "[data-sheet]",
+        '[data-sheet]',
         {
           x: [from.x, 0],
           y: [from.y, 0],
@@ -118,12 +101,12 @@ export function JourneyPrint({
       );
     }
     void animateIn(
-      "[data-content]",
+      '[data-content]',
       { opacity: [0, 1] },
       { duration: speed(0.25), delay: speed(0.4) },
     );
     void animateIn(
-      "[data-close]",
+      '[data-close]',
       { opacity: [0, 1], y: [8, 0] },
       { duration: speed(0.3), delay: speed(0.45) },
     );
@@ -131,15 +114,15 @@ export function JourneyPrint({
   }, [phase]);
 
   const close = async () => {
-    if (phase !== "open") return;
-    setPhase("closing");
+    if (phase !== 'open') return;
+    setPhase('closing');
     const from = fromPrint();
     await Promise.all([
-      animateIn("[data-close]", { opacity: 0 }, { duration: speed(0.12) }),
-      animateIn("[data-content]", { opacity: 0 }, { duration: speed(0.15) }),
+      animateIn('[data-close]', { opacity: 0 }, { duration: speed(0.12) }),
+      animateIn('[data-content]', { opacity: 0 }, { duration: speed(0.15) }),
       from
         ? animateIn(
-            "[data-sheet]",
+            '[data-sheet]',
             {
               x: from.x,
               y: from.y,
@@ -150,28 +133,24 @@ export function JourneyPrint({
             { duration: speed(0.55), ease: [0.22, 1, 0.36, 1] },
           )
         : Promise.resolve(),
-      animateIn(
-        "[data-veil]",
-        { opacity: 0 },
-        { duration: speed(0.4), delay: speed(0.1) },
-      ),
+      animateIn('[data-veil]', { opacity: 0 }, { duration: speed(0.4), delay: speed(0.1) }),
     ]);
     dialog.current?.close();
-    setPhase("pinning");
+    setPhase('pinning');
     if (pin.current) {
       await animate(pin.current, PINNED, {
         duration: speed(0.45),
         ease: [0.34, 1.56, 0.64, 1],
       });
     }
-    setPhase("idle");
+    setPhase('idle');
     opener.current?.focus({ preventScroll: true });
   };
 
   // The company heads the card; under it three short facts, always in the
   // same order. A missing field keeps its column, marked with a dash.
   const facts: Array<[string, string]> = [
-    [t(journey.detail.field), stop.field ? t(stop.field) : "–"],
+    [t(journey.detail.field), stop.field ? t(stop.field) : '–'],
     [t(journey.detail.period), periodOf(stop, t(stop.to))],
     [t(journey.detail.role), stop.role],
   ];
@@ -180,10 +159,10 @@ export function JourneyPrint({
     <div className={`group relative ${className}`}>
       <figure
         ref={print}
-        className={`print relative z-10 origin-[50%_0px] p-[3.7%] pb-0 transition-[rotate] duration-700 ease-[cubic-bezier(.34,1.56,.64,1)] [rotate:var(--tilt)] motion-safe:group-hover:[rotate:calc(var(--tilt)+var(--swing))] motion-safe:group-has-[button:focus-visible]:[rotate:calc(var(--tilt)+var(--swing))] ${away ? "invisible" : ""}`}
+        className={`print relative z-10 origin-[50%_0px] [rotate:var(--tilt)] p-[3.7%] pb-0 transition-[rotate] duration-700 ease-[cubic-bezier(.34,1.56,.64,1)] motion-safe:group-hover:[rotate:calc(var(--tilt)+var(--swing))] motion-safe:group-has-[button:focus-visible]:[rotate:calc(var(--tilt)+var(--swing))] ${away ? 'invisible' : ''}`}
         style={{
-          ["--tilt" as string]: `${tilt}deg`,
-          ["--swing" as string]: `${swing}deg`,
+          ['--tilt' as string]: `${tilt}deg`,
+          ['--swing' as string]: `${swing}deg`,
         }}
       >
         {stop.photo ? (
@@ -258,10 +237,7 @@ export function JourneyPrint({
               >
                 <div data-content="" className="opacity-0">
                   {stop.photos && stop.photos.length > 0 ? (
-                    <Carousel
-                      photos={stop.photos}
-                      running={phase === "open" && !reduced}
-                    />
+                    <Carousel photos={stop.photos} running={phase === 'open' && !reduced} />
                   ) : null}
                   <div className="px-3 pt-5 pb-3 text-print-ink">
                     {/* 1. Whose job it was. */}
@@ -277,9 +253,7 @@ export function JourneyPrint({
                     <dl className="mt-5 grid grid-cols-1 gap-x-4 gap-y-3 rounded-[4px] bg-print-ink/[0.045] px-4 py-3.5 sm:grid-cols-3">
                       {facts.map(([label, value]) => (
                         <div key={label} className="min-w-0">
-                          <dt className="text-[0.8125rem] text-print-ink-soft">
-                            {label}
-                          </dt>
+                          <dt className="text-[0.8125rem] text-print-ink-soft">{label}</dt>
                           <dd className="mt-1 text-[0.9375rem] leading-snug font-semibold text-balance">
                             {value}
                           </dd>
@@ -290,10 +264,7 @@ export function JourneyPrint({
                     {/* 3. The work itself: can grow long, so it gets its own
                         block and flows into two columns where there is room. */}
                     {stop.projects && stop.projects.length > 0 ? (
-                      <section
-                        className="mt-5"
-                        aria-labelledby={`${titleId}-projects`}
-                      >
+                      <section className="mt-5" aria-labelledby={`${titleId}-projects`}>
                         <h3
                           id={`${titleId}-projects`}
                           className="text-[0.8125rem] text-print-ink-soft"
@@ -303,10 +274,7 @@ export function JourneyPrint({
                         <ul className="mt-2 gap-x-6 text-[0.9375rem] font-medium sm:columns-2">
                           {stop.projects.map((name) => (
                             <li key={name} className="flex break-inside-avoid gap-2 pb-1.5">
-                              <span
-                                aria-hidden="true"
-                                className="text-print-ink-soft"
-                              >
+                              <span aria-hidden="true" className="text-print-ink-soft">
                                 –
                               </span>
                               {name}
@@ -323,7 +291,7 @@ export function JourneyPrint({
                 data-close=""
                 autoFocus
                 onClick={() => void close()}
-                className={`${brushClasses("white", "md")} pointer-events-auto opacity-0`}
+                className={`${brushClasses('white', 'md')} pointer-events-auto opacity-0`}
               >
                 <BrushFill tone="white" />
                 {t(journey.detail.close)}
@@ -343,23 +311,14 @@ const PHOTO_SECONDS = 3;
  * The open card's photographs: one at a time, cross-fading every few seconds,
  * with previous and next arrows. Stepping by hand restarts the timer.
  */
-function Carousel({
-  photos,
-  running,
-}: {
-  photos: readonly Picture[];
-  running: boolean;
-}) {
+function Carousel({ photos, running }: { photos: readonly Picture[]; running: boolean }) {
   const { t } = useI18n();
   const [index, setIndex] = useState(0);
   const total = photos.length;
 
   useEffect(() => {
     if (!running || total < 2) return;
-    const id = window.setTimeout(
-      () => setIndex((i) => (i + 1) % total),
-      PHOTO_SECONDS * 1000,
-    );
+    const id = window.setTimeout(() => setIndex((i) => (i + 1) % total), PHOTO_SECONDS * 1000);
     return () => window.clearTimeout(id);
   }, [running, index, total]);
 
@@ -375,18 +334,18 @@ function Carousel({
           sizes="(min-width: 40rem) 616px, 92vw"
           width={photo.width}
           height={photo.height}
-          alt={i === index ? t(photo.alt) : ""}
+          alt={i === index ? t(photo.alt) : ''}
           aria-hidden={i === index ? undefined : true}
           decoding="async"
-          className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${i === index ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${i === index ? 'opacity-100' : 'opacity-0'}`}
         />
       ))}
       {total > 1 ? (
         <>
           {(
             [
-              [-1, t(journey.detail.previous), "left-3", "M10 3 5 8l5 5"],
-              [1, t(journey.detail.next), "right-3", "M6 3l5 5-5 5"],
+              [-1, t(journey.detail.previous), 'left-3', 'M10 3 5 8l5 5'],
+              [1, t(journey.detail.next), 'right-3', 'M6 3l5 5-5 5'],
             ] as const
           ).map(([by, label, side, d]) => (
             <button

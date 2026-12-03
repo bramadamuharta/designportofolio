@@ -36,7 +36,8 @@ export function SelectedWorks() {
 
   // Opening a case study: pin off, photo zooms to full screen, quick dip,
   // then the page changes. Modified clicks (new tab and so on) are left alone.
-  const open = (to: string, photo: { src: string; srcSet?: string }) =>
+  const open =
+    (to: string, photo: { src: string; srcSet?: string }) =>
     async (e: React.MouseEvent<HTMLAnchorElement>) => {
       if (reduced || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const { image, pin } = partsOf(e.currentTarget);
@@ -103,7 +104,12 @@ export function SelectedWorks() {
                   }}
                 />
               ) : (
-                <PhotoPrint {...shared} title={t(item.title)} meta={t(item.kind)} pending={t(item.note)} />
+                <PhotoPrint
+                  {...shared}
+                  title={t(item.title)}
+                  meta={t(item.kind)}
+                  pending={t(item.note)}
+                />
               )}
             </li>
           );

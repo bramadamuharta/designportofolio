@@ -28,7 +28,11 @@ export function AboutLetter() {
   const y = useTransform(scrollYProgress, [0, 1], reduced ? ['0%', '0%'] : ['-14%', '14%']);
 
   return (
-    <section ref={section} aria-labelledby="letter-title" className="relative isolate grid min-h-[680px] place-items-center overflow-clip px-(--margin) py-24">
+    <section
+      ref={section}
+      aria-labelledby="letter-title"
+      className="relative isolate grid min-h-[680px] place-items-center overflow-clip px-(--margin) py-24"
+    >
       {/* The window onto the photograph: it holds the fades and the scrim. */}
       <div
         aria-hidden="true"

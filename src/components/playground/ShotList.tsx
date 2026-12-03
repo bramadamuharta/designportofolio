@@ -6,7 +6,13 @@ import { useI18n } from '@/lib/i18n';
  * proportions, with its name and kind printed under it. It is the accessible
  * alternative to the canvas and the default with reduced motion.
  */
-export function ShotList({ shots, onOpen }: { shots: readonly Shot[]; onOpen: (index: number) => void }) {
+export function ShotList({
+  shots,
+  onOpen,
+}: {
+  shots: readonly Shot[];
+  onOpen: (index: number) => void;
+}) {
   const { language } = useI18n();
 
   return (
@@ -30,9 +36,13 @@ export function ShotList({ shots, onOpen }: { shots: readonly Shot[]; onOpen: (i
               className="block h-auto w-full rounded-[1px]"
             />
             <span className="block px-2 pt-3 pb-2">
-              <span className="block text-[1.0625rem] leading-tight font-bold text-print-ink">{shot.title}</span>
-<span className="sr-only">, </span>
-              <span className="block text-[0.875rem] text-print-ink-soft">{categories[shot.category][language]}</span>
+              <span className="block text-[1.0625rem] leading-tight font-bold text-print-ink">
+                {shot.title}
+              </span>
+              <span className="sr-only">, </span>
+              <span className="block text-[0.875rem] text-print-ink-soft">
+                {categories[shot.category][language]}
+              </span>
             </span>
           </button>
         </li>

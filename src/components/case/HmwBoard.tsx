@@ -50,7 +50,9 @@ export function HmwBoard({
                 <div key={row.who}>
                   <p className="text-small font-semibold text-paper-ink-soft">{row.who}</p>
                   <ul className="mt-2 grid grid-cols-2 gap-3">
-                    {row.cells[qi]?.map((s) => <Note key={s.text} sticky={s} />)}
+                    {row.cells[qi]?.map((s) => (
+                      <Note key={s.text} sticky={s} />
+                    ))}
                   </ul>
                 </div>
               ))}
@@ -60,16 +62,24 @@ export function HmwBoard({
       </div>
 
       {legend ? (
-      <figcaption className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-small font-medium text-paper-ink">
-        <span className="flex items-center gap-2">
-          <span className="size-4 rounded-[2px]" style={{ background: DIRECT }} aria-hidden="true" />
-          {legend.direct}
-        </span>
-        <span className="flex items-center gap-2">
-          <span className="size-4 rounded-[2px]" style={{ background: INDIRECT }} aria-hidden="true" />
-          {legend.indirect}
-        </span>
-      </figcaption>
+        <figcaption className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-small font-medium text-paper-ink">
+          <span className="flex items-center gap-2">
+            <span
+              className="size-4 rounded-[2px]"
+              style={{ background: DIRECT }}
+              aria-hidden="true"
+            />
+            {legend.direct}
+          </span>
+          <span className="flex items-center gap-2">
+            <span
+              className="size-4 rounded-[2px]"
+              style={{ background: INDIRECT }}
+              aria-hidden="true"
+            />
+            {legend.indirect}
+          </span>
+        </figcaption>
       ) : null}
     </figure>
   );
@@ -78,11 +88,16 @@ export function HmwBoard({
 function Row({ row }: { row: Row }) {
   return (
     <>
-      <p className="border-t border-paper-ink/15 pt-4 text-[0.9375rem] font-semibold text-paper-ink" /* taste-skill-ignore: rows of the board sheet */>
+      <p
+        className="border-t border-paper-ink/15 pt-4 text-[0.9375rem] font-semibold text-paper-ink" /* taste-skill-ignore: rows of the board sheet */
+      >
         {row.who}
       </p>
       {row.cells.map((cell, i) => (
-        <ul key={i} className="grid content-start gap-3 border-t border-paper-ink/15 pt-4" /* taste-skill-ignore: rows of the board sheet */>
+        <ul
+          key={i}
+          className="grid content-start gap-3 border-t border-paper-ink/15 pt-4" /* taste-skill-ignore: rows of the board sheet */
+        >
           {cell.map((s) => (
             <Note key={s.text} sticky={s} />
           ))}

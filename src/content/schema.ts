@@ -85,7 +85,10 @@ export function parseCaseStudy(file: string, slug: string, raw: unknown): CaseSt
   }
   const coverAlt = data.coverAlt;
   if (cover !== undefined && (typeof coverAlt !== 'string' || coverAlt.trim() === '')) {
-    fail(file, '"coverAlt" is required whenever "cover" is set — a cover with no alt text is inaccessible');
+    fail(
+      file,
+      '"coverAlt" is required whenever "cover" is set — a cover with no alt text is inaccessible',
+    );
   }
 
   const optionalString = (key: string): string | undefined => {

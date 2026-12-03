@@ -1,0 +1,9 @@
+# Vendored skills keep their upstream formatting.
+.claude/
+dist/
+node_modules/
+package-lock.json
+public/
+# MDX bodies are prose; Prettier's MDX support rewraps them badly.
+*.mdx
+*.md

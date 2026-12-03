@@ -29,33 +29,48 @@ export function Verdict({
   const reduced = useReducedMotion() ?? false;
 
   return (
-    <div ref={ref} className="paper relative rounded-[2px] px-[clamp(1.25rem,4vw,3rem)] pt-[clamp(1.75rem,4vw,3rem)] pb-[clamp(6rem,9vw,7rem)]">
+    <div
+      ref={ref}
+      className="paper relative rounded-[2px] px-[clamp(1.25rem,4vw,3rem)] pt-[clamp(1.75rem,4vw,3rem)] pb-[clamp(6rem,9vw,7rem)]"
+    >
       {statement ? (
         <p className="max-w-[32ch] font-hand text-[clamp(1.875rem,1.4rem+1.6vw,2.75rem)] leading-[1.1] text-balance text-paper-ink">
           {statement}
         </p>
       ) : null}
       {metrics.length ? (
-      <dl className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-        {metrics.map((m) => (
-          <div key={m.label} className="flex flex-col-reverse">
-            <dt className="mt-2 max-w-[22ch] text-[0.9375rem] leading-snug font-medium text-paper-ink">{m.label}</dt>
-            <dd className="font-marker text-[clamp(2.75rem,2rem+2.4vw,4rem)] leading-none text-paper-ink tabular-nums">
-              <CountUp value={m.value} run={inView} />
-            </dd>
-          </div>
-        ))}
-      </dl>
+        <dl className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {metrics.map((m) => (
+            <div key={m.label} className="flex flex-col-reverse">
+              <dt className="mt-2 max-w-[22ch] text-[0.9375rem] leading-snug font-medium text-paper-ink">
+                {m.label}
+              </dt>
+              <dd className="font-marker text-[clamp(2.75rem,2rem+2.4vw,4rem)] leading-none text-paper-ink tabular-nums">
+                <CountUp value={m.value} run={inView} />
+              </dd>
+            </div>
+          ))}
+        </dl>
       ) : null}
 
-      <div className={`mt-[clamp(2.5rem,5vw,3.5rem)] grid gap-8 border-t border-paper-ink/15 pt-8 ${next ? 'md:grid-cols-2' : ''}`} /* taste-skill-ignore: rule on the verdict sheet */>
+      <div
+        className={`mt-[clamp(2.5rem,5vw,3.5rem)] grid gap-8 border-t border-paper-ink/15 pt-8 ${next ? 'md:grid-cols-2' : ''}`} /* taste-skill-ignore: rule on the verdict sheet */
+      >
         <div>
-          <h3 className="font-hand text-[1.75rem] leading-none text-paper-ink">{t(caseStudyUi.learned)}</h3>
-          <p className={`mt-3 text-[1rem] leading-relaxed text-paper-ink ${next ? 'max-w-[48ch]' : 'max-w-[66ch]'}`}>{learned}</p>
+          <h3 className="font-hand text-[1.75rem] leading-none text-paper-ink">
+            {t(caseStudyUi.learned)}
+          </h3>
+          <p
+            className={`mt-3 text-[1rem] leading-relaxed text-paper-ink ${next ? 'max-w-[48ch]' : 'max-w-[66ch]'}`}
+          >
+            {learned}
+          </p>
         </div>
         {next ? (
           <div>
-            <h3 className="font-hand text-[1.75rem] leading-none text-paper-ink">{t(caseStudyUi.whatsNext)}</h3>
+            <h3 className="font-hand text-[1.75rem] leading-none text-paper-ink">
+              {t(caseStudyUi.whatsNext)}
+            </h3>
             <p className="mt-3 max-w-[48ch] text-[1rem] leading-relaxed text-paper-ink">{next}</p>
           </div>
         ) : null}

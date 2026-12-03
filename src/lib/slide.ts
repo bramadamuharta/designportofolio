@@ -81,9 +81,7 @@ export function useSlide() {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     const load = preloads.get(to.split(/[?#]/)[0] ?? '');
-    void (load ? load().catch(() => undefined) : Promise.resolve()).then(() =>
-      start(slide, to),
-    );
+    void (load ? load().catch(() => undefined) : Promise.resolve()).then(() => start(slide, to));
   };
 
   function start(slide: Slide, to: string) {

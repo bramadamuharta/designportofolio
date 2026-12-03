@@ -59,9 +59,18 @@ export const profiles = {
     label: { en: 'Download CV', id: 'Unduh CV' } as Bilingual,
     href: 'https://drive.google.com/file/d/1-l13N91T2-4c6RsnCQ9r_WjIki1L-rqs/view?usp=drive_link',
   },
-  linkedin: { label: { en: 'LinkedIn', id: 'LinkedIn' } as Bilingual, href: 'https://www.linkedin.com/in/bramadamuharta/' },
-  dribbble: { label: { en: 'Dribbble', id: 'Dribbble' } as Bilingual, href: 'https://dribbble.com/bramadamss' },
-  instagram: { label: { en: 'Instagram', id: 'Instagram' } as Bilingual, href: 'https://www.instagram.com/bramadamss/' },
+  linkedin: {
+    label: { en: 'LinkedIn', id: 'LinkedIn' } as Bilingual,
+    href: 'https://www.linkedin.com/in/bramadamuharta/',
+  },
+  dribbble: {
+    label: { en: 'Dribbble', id: 'Dribbble' } as Bilingual,
+    href: 'https://dribbble.com/bramadamss',
+  },
+  instagram: {
+    label: { en: 'Instagram', id: 'Instagram' } as Bilingual,
+    href: 'https://www.instagram.com/bramadamss/',
+  },
 };
 
 /* ── Pictures ─────────────────────────────────────────────────────────────── */
@@ -125,11 +134,14 @@ const heroSrcs = import.meta.glob<string>('/src/assets/images/hero/*.webp', {
   import: 'default',
   query: '?w=1600&format=webp&quality=78&url',
 });
-const heroMetas = import.meta.glob<{ width: number; height: number }>('/src/assets/images/hero/*.webp', {
-  eager: true,
-  import: 'default',
-  query: '?as=meta:width;height',
-});
+const heroMetas = import.meta.glob<{ width: number; height: number }>(
+  '/src/assets/images/hero/*.webp',
+  {
+    eager: true,
+    import: 'default',
+    query: '?as=meta:width;height',
+  },
+);
 
 const heroMoments: ReadonlyArray<{ file: string; alt: Bilingual }> = [
   {
@@ -230,7 +242,10 @@ function heroPicture({ file, alt }: { file: string; alt: Bilingual }): Picture {
   const src = heroSrcs[key];
   const srcSet = heroSrcSets[key];
   const meta = heroMetas[key];
-  if (!src || !srcSet || !meta) throw new Error(`Hero photo "${file}" is listed in site.ts but missing from src/assets/images/hero/`);
+  if (!src || !srcSet || !meta)
+    throw new Error(
+      `Hero photo "${file}" is listed in site.ts but missing from src/assets/images/hero/`,
+    );
   return { src, srcSet, width: meta.width, height: meta.height, alt };
 }
 
@@ -352,7 +367,10 @@ export const work: {
       status: 'in-progress',
       title: { en: 'Next case study', id: 'Studi kasus berikutnya' },
       kind: { en: 'In progress', id: 'Sedang dikerjakan' },
-      note: { en: 'Screens and notes, coming together.', id: 'Layar dan catatannya sedang dirapikan.' },
+      note: {
+        en: 'Screens and notes, coming together.',
+        id: 'Layar dan catatannya sedang dirapikan.',
+      },
     },
     {
       status: 'in-progress',
