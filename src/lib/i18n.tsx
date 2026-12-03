@@ -23,16 +23,13 @@ function readStored(): Language | null {
   }
 }
 
-/** Indonesian for Indonesian browsers, English for everyone else. */
-function preferredLanguage(): Language {
-  if (typeof navigator === 'undefined') return 'en';
-  return navigator.languages?.some((tag) => tag.toLowerCase().startsWith('id')) ? 'id' : 'en';
-}
+/** English unless the visitor has picked Indonesian with the switch. */
+const DEFAULT_LANGUAGE: Language = 'en';
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>(() => {
     if (typeof window === 'undefined') return 'en';
-    return readStored() ?? preferredLanguage();
+    return readStored() ?? DEFAULT_LANGUAGE;
   });
 
   // The lang attribute drives screen-reader pronunciation and hyphenation, so

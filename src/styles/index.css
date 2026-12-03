@@ -10,9 +10,9 @@
   font-weight: 400 700;
   font-display: swap;
   src: url('../assets/fonts/archivo-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: 'Archivo';
@@ -20,9 +20,10 @@
   font-weight: 400 700;
   font-display: swap;
   src: url('../assets/fonts/archivo-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
-    U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
 }
 
 /* Hands and labels. Each loads only when a glyph on the page asks for it
@@ -34,9 +35,9 @@
   font-weight: 400;
   font-display: swap;
   src: url('../assets/fonts/patrick-hand-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
-    U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: 'Patrick Hand';
@@ -44,8 +45,9 @@
   font-weight: 400;
   font-display: swap;
   src: url('../assets/fonts/patrick-hand-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F,
-    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
   font-family: 'Caveat';
@@ -53,9 +55,9 @@
   font-weight: 400;
   font-display: swap;
   src: url('../assets/fonts/caveat-regular-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
-    U+FEFF, U+FFFD;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: 'Caveat';
@@ -63,27 +65,9 @@
   font-weight: 400;
   font-display: swap;
   src: url('../assets/fonts/caveat-regular-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F,
-    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Caveat';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('../assets/fonts/caveat-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
-    U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Caveat';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url('../assets/fonts/caveat-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F,
-    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
   font-family: 'Permanent Marker';
@@ -95,12 +79,15 @@
 /* ---------------------------------------------------------------------------
    Tokens — from the Figma file "Portofolio Web".
    The page is one dark ground with white ink. Colour arrives on paper: the
-   cream letter, the white photo print, the lime brush. The lime is the only
-   accent on the dark ground and is kept for actions and the one thing a
-   section wants read first.
+   cream letter, the white photo print, the yellow brush. The yellow is the
+   only accent on the dark ground and is kept for actions, the current page,
+   focus and the one thing a section wants read first. (It was lime in the
+   Figma file; Brama made it yellow on 2026-12-03.)
 --------------------------------------------------------------------------- */
 :root {
   --ground: #0a0d14;
+  /* The home page's ground: charcoal-black wood (.wood). */
+  --wood: #0d0d0e;
   /* One tone step up, for a surface that must separate without a line. */
   --surface: #141925;
   --ink: #ffffff;
@@ -109,8 +96,12 @@
   --slate: #5e6880;
   /* Muted text at reading size: 6.4:1 on the ground. */
   --muted: #8a93ad;
-  --accent: #d7ff3d;
+  --accent: #ffb700;
   --accent-ink: #0a0d14;
+  /* The call-to-action colour: every primary button is painted with it. Same
+     yellow as the accent; kept as its own token so buttons can move alone. */
+  --cta: #ffb700;
+  --cta-ink: #0a0d14;
 
   /* The paper world. Each paper carries its own ink. */
   --paper: #f6f0e1;
@@ -122,6 +113,44 @@
   --print-ink: #1b1a17;
   --print-ink-soft: #66645e; /* 5.6:1 on the print */
   --board: #ecebe6;
+  /* Red pen of the case files: clue labels, the string, the CASE CLOSED stamp (4.9:1 on paper). */
+  --evidence: #cc3333;
+  /* Kraft case folders (the Works page and the case files) and their ink. */
+  --kraft: #d8ba7f;
+  --kraft-edge: #c5a975;
+  --kraft-tab: #c2a166;
+  --kraft-fold: #c9ab72;
+  --kraft-ink: #4a3a1c;
+  --kraft-watermark: rgb(138 104 48 / 0.32);
+  /* The sheets stacked in an open folder, back to front (the front is --paper). */
+  --paper-back: #e6dcc4;
+  --paper-mid: #ede4cf;
+  /* Sticky notes on the case sheets. */
+  --sticky: #ffd75e;
+  --sticky-pink: #f4d3f1;
+  /* The cork board of the clue wall, its frame, and the string's shade on it. */
+  --cork: #543d29;
+  --cork-frame: #332417;
+  --thread-shade: rgb(0 0 0 / 0.3);
+  /* Head of the push pins on the career route. */
+  --pin: #d64545;
+  /* The rubber band on a nail, and its shade. */
+  --band: #d8893a;
+  --band-shade: rgb(26 20 13 / 0.18);
+  /* Steel of the paper clip, dark to light. */
+  --steel-dark: #7f8690;
+  --steel: #9aa1aa;
+  --steel-light: #e4e7eb;
+  /* The darker streak inside each brush tone, and the ink on the paper brush. */
+  --cta-streak: #e09f00;
+  --ink-streak: #d9dde6;
+  --brush-ink: #12141c;
+
+  /* On the dark ground: place and period under a career stop; the header's
+     wavy band; the scrim over the About me photograph. */
+  --caption: #9aa6bd;
+  --bar: rgb(20 25 37 / 0.96);
+  --scrim: rgb(10 13 20 / 0.62);
 
   color-scheme: dark;
 
@@ -140,13 +169,41 @@
   --section-gap: clamp(6rem, 12vw, 15rem);
   /* Vertical padding of a home section: 112–128px at 1440 per Figma. */
   --section-pad: clamp(4.5rem, 7.5vw, 8rem);
+  /* Between a section's title and the first thing seen under it (a pin, a
+     shot, a print), the same in every section. Each section subtracts the
+     room its first object keeps above itself. */
+  --head-gap: 3.5rem;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Paper only: a real sheet lifted off the ground casts a shadow. Nothing
      else on the page gets one. */
+  /* prettier-ignore */
   --shadow-print: 0 14px 14px rgb(26 20 13 / 0.12), 0 2px 2px rgb(26 20 13 / 0.1); /* taste-skill-ignore: paper lifts off the board */
+  /* prettier-ignore */
   --shadow-letter: 0 30px 30px rgb(0 0 0 / 0.55), 0 2px 1.5px rgb(0 0 0 / 0.4); /* taste-skill-ignore: paper lifts off the ground */
+  /* The hero note at rest, and opened in the middle of the screen. */
+  /* prettier-ignore */
+  --shadow-note: 0 17px 17px rgb(0 0 0 / 0.5), 0 1.5px 1px rgb(0 0 0 / 0.4); /* taste-skill-ignore: paper lifts off the frame */
+  /* prettier-ignore */
+  --shadow-note-open: 0 24px 40px rgb(0 0 0 / 0.55), 0 2px 2px rgb(0 0 0 / 0.4); /* taste-skill-ignore: paper held up off the page */
+  /* A sticky note on a case sheet; the larger one on the effort matrix. */
+  /* prettier-ignore */
+  --shadow-sticky: 0 6px 8px rgb(26 20 13 / 0.14); /* taste-skill-ignore: a sticky note lifts off the sheet */
+  /* prettier-ignore */
+  --shadow-sticky-lg: 0 8px 10px rgb(26 20 13 / 0.16); /* taste-skill-ignore: a sticky note lifts off the sheet */
+  /* The paper label under a Playground shot. */
+  /* prettier-ignore */
+  --shadow-tag: 0 6px 10px rgb(0 0 0 / 0.35); /* taste-skill-ignore: a paper label lifts off the shot */
+  /* The hairline edge of a photograph inside its print. */
+  /* prettier-ignore */
+  --shadow-print-edge: inset 0 0 0 1px rgb(0 0 0 / 0.08); /* taste-skill-ignore: the edge of a photo print */
+  /* Real overlays that float over the page: the Playground's bottom bar and its menus. */
+  /* prettier-ignore */
+  --shadow-float: 0 12px 30px rgb(0 0 0 / 0.45); /* taste-skill-ignore: overlays float over the canvas */
+  /* The hero's wooden frame lifting off the wall (a filter, it follows the frame's shape). */
+  /* prettier-ignore */
+  --drop-shadow-frame: 0 18px 22px rgb(0 0 0 / 0.55); /* taste-skill-ignore: the frame lifts off the table, like the paper */
 }
 
 /* Expose the tokens as Tailwind utilities (bg-ground, text-ink, …) so every
@@ -159,6 +216,8 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-cta: var(--cta);
+  --color-cta-ink: var(--cta-ink);
   --color-paper: var(--paper);
   --color-paper-ink: var(--paper-ink);
   --color-paper-ink-soft: var(--paper-ink-soft);
@@ -166,14 +225,25 @@
   --color-print-ink: var(--print-ink);
   --color-print-ink-soft: var(--print-ink-soft);
   --color-board: var(--board);
+  --color-evidence: var(--evidence);
+  --color-paper-rule: var(--paper-rule);
+  --color-paper-margin: var(--paper-margin);
+  --color-kraft: var(--kraft);
+  --color-kraft-ink: var(--kraft-ink);
+  --color-sticky: var(--sticky);
+  --color-cork: var(--cork);
+  --color-cork-frame: var(--cork-frame);
+  --color-brush-ink: var(--brush-ink);
+  --color-caption: var(--caption);
+  --color-scrim: var(--scrim);
 
   --font-sans: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   /* Section titles: Caveat at regular weight, set very large. */
   --font-display: 'Caveat', 'Patrick Hand', cursive;
   /* Handwritten annotations on the page: sub-lines, captions, notes. */
   --font-title: 'Patrick Hand', 'Archivo', 'Comic Sans MS', cursive;
-  /* Handwriting on paper. */
-  --font-hand: 'Caveat', 'Patrick Hand', cursive;
+  /* Handwriting on paper: the same clear, upright hand. */
+  --font-hand: 'Patrick Hand', 'Comic Sans MS', cursive;
   /* Marker on the brush call to action. */
   --font-marker: 'Permanent Marker', 'Patrick Hand', cursive;
 
@@ -184,8 +254,22 @@
   --text-display: var(--step-display);
   --text-giant: var(--step-giant);
 
+  /* prettier-ignore */
   --shadow-print: var(--shadow-print); /* taste-skill-ignore: paper only */
+  /* prettier-ignore */
   --shadow-letter: var(--shadow-letter); /* taste-skill-ignore: paper only */
+  /* prettier-ignore */
+  --shadow-sticky: var(--shadow-sticky); /* taste-skill-ignore: paper only */
+  /* prettier-ignore */
+  --shadow-sticky-lg: var(--shadow-sticky-lg); /* taste-skill-ignore: paper only */
+  /* prettier-ignore */
+  --shadow-tag: var(--shadow-tag); /* taste-skill-ignore: paper only */
+  /* prettier-ignore */
+  --shadow-print-edge: var(--shadow-print-edge); /* taste-skill-ignore: paper only */
+  /* prettier-ignore */
+  --shadow-float: var(--shadow-float); /* taste-skill-ignore: real overlays */
+  /* prettier-ignore */
+  --drop-shadow-frame: var(--drop-shadow-frame); /* taste-skill-ignore: the hero frame */
 }
 
 @layer base {
@@ -193,7 +277,9 @@
     min-width: 0;
   }
 
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     hyphens: none;
     text-wrap: balance;
   }
@@ -237,6 +323,15 @@ html {
   /* Theme and language both repaint the whole page; without this the switch
      reads as a flicker rather than a change. */
   transition: background-color 420ms var(--ease-out);
+  /* The scrollbar's room is kept even when it is hidden, so locking the page
+     (below) does not shift it sideways. */
+  scrollbar-gutter: stable;
+}
+
+/* While any dialog is open (the hero note, a career card, the Playground
+   lightbox, the phone menu) the page behind it does not scroll. */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 body {
@@ -270,7 +365,7 @@ body {
   .heading {
     font-size: var(--step-head);
     font-weight: 600;
-    line-height: 1.0;
+    line-height: 1;
     letter-spacing: -0.025em;
   }
 
@@ -292,6 +387,8 @@ body {
   --ease-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
   --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  /* The same curves as src/lib/motion.ts, by the same names. */
+  --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
   --t-hover: 180ms;
   --t-reveal: 800ms;
   --t-open: 1100ms;
@@ -428,6 +525,7 @@ body {
     background-color: var(--paper);
     color: var(--paper-ink);
     border-radius: 3px;
+    /* prettier-ignore */
     box-shadow: var(--shadow-letter); /* taste-skill-ignore: a real sheet casts a shadow */
   }
 
@@ -438,15 +536,21 @@ body {
     --rule: 46px;
     --rule-start: 118px;
     --margin-x: 78px;
+    /* prettier-ignore */
     background-image:
       linear-gradient(to right, transparent calc(var(--margin-x)), var(--paper-margin) calc(var(--margin-x)), var(--paper-margin) calc(var(--margin-x) + 1.5px), transparent calc(var(--margin-x) + 1.5px)), /* taste-skill-ignore: margin line on ruled paper */
       repeating-linear-gradient(to bottom, transparent 0 calc(var(--rule) - 1px), var(--paper-rule) calc(var(--rule) - 1px) var(--rule)); /* taste-skill-ignore: ruled paper texture */
-    background-position: 0 0, 0 calc(var(--rule-start) - var(--rule) + 1px);
+    background-position:
+      0 0,
+      0 calc(var(--rule-start) - var(--rule) + 1px);
     background-repeat: no-repeat, repeat-y;
-    background-size: 100% 100%, 100% var(--rule);
+    background-size:
+      100% 100%,
+      100% var(--rule);
   }
 
   .paper[data-ruled='no-margin'] {
+    /* prettier-ignore */
     background-image: repeating-linear-gradient(to bottom, transparent 0 calc(var(--rule) - 1px), var(--paper-rule) calc(var(--rule) - 1px) var(--rule)); /* taste-skill-ignore: ruled paper texture */
     background-position: 0 calc(var(--rule-start) - var(--rule) + 1px);
     background-repeat: repeat-y;
@@ -456,7 +560,7 @@ body {
   /* Handwriting sits on the rules: line-height equals the rule pitch. */
   .hand {
     font-family: var(--font-hand);
-    font-weight: 700;
+    font-weight: 400;
     line-height: var(--rule, 1.35);
     letter-spacing: 0;
     text-wrap: pretty;
@@ -467,6 +571,7 @@ body {
     background-color: var(--print);
     color: var(--print-ink);
     border-radius: 4px;
+    /* prettier-ignore */
     box-shadow: var(--shadow-print), inset 0 0 0 1px rgb(0 0 0 / 0.06); /* taste-skill-ignore: a real print casts a shadow */
   }
 
@@ -474,4 +579,35 @@ body {
   .tilt {
     rotate: var(--tilt, 0deg);
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Motion that runs on its own. Both stop under reduced motion.
+--------------------------------------------------------------------------- */
+
+/* The hero index: the active segment fills over the photo interval. */
+/* The gallery bands are hidden over the page margin (only the table shows
+   there) and fade in over --fade inside it, on both sides. A mask, not a
+   coloured overlay, so the wood shows through. */
+.edge-fade {
+  --fade: clamp(90px, 11vw, 200px);
+  /* prettier-ignore */
+  mask-image: linear-gradient(to right, transparent 0, transparent var(--margin), #000 calc(var(--margin) + var(--fade)), #000 calc(100% - var(--margin) - var(--fade)), transparent calc(100% - var(--margin)), transparent 100%); /* taste-skill-ignore: edge fade Brama asked for (2026-12-03) */
+}
+
+/* The home page lies on matte charcoal wood: a seamless tile whose grain
+   flows sideways around a few knots, no boards or joints, under the paper. Only the home page uses it; every other page
+   keeps the plain ground. */
+.wood {
+  background-color: var(--wood);
+  background-image: url('../assets/textures/wood-dark.webp');
+  background-size: 2048px 1024px;
+}
+
+/* The hero's torch: a circle of light round the pointer (--tx, --ty), the
+   rest of the painting in the dark. */
+.torch {
+  --torch: clamp(170px, 21vw, 320px);
+  /* prettier-ignore */
+  background: radial-gradient(circle at var(--tx, 50%) var(--ty, 50%), transparent 0, transparent calc(var(--torch) * 0.55), rgb(4 4 6 / 0.82) var(--torch)); /* taste-skill-ignore: light falling on the painting, not a fill */
 }

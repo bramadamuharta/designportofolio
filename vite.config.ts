@@ -21,14 +21,17 @@ export default defineConfig({
   },
   plugins: [
     // MDX must compile before the React plugin sees the file.
-    { enforce: 'pre', ...mdx({
-      providerImportSource: '@mdx-js/react',
-      remarkPlugins: [
-        remarkGfm,
-        remarkFrontmatter,
-        [remarkMdxFrontmatter, { name: 'frontmatter' }],
-      ],
-    }) },
+    {
+      enforce: 'pre',
+      ...mdx({
+        providerImportSource: '@mdx-js/react',
+        remarkPlugins: [
+          remarkGfm,
+          remarkFrontmatter,
+          [remarkMdxFrontmatter, { name: 'frontmatter' }],
+        ],
+      }),
+    },
     react({ include: /\.(jsx|js|mdx|md|tsx|ts)$/ }),
     tailwindcss(),
     imagetools(),
@@ -48,8 +51,16 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: 'react', test: /node_modules\/(react|react-dom|scheduler)\//, priority: 30 },
-            { name: 'router', test: /node_modules\/(react-router|react-router-dom)\//, priority: 20 },
-            { name: 'motion', test: /node_modules\/(motion|framer-motion|motion-dom|motion-utils)\//, priority: 10 },
+            {
+              name: 'router',
+              test: /node_modules\/(react-router|react-router-dom)\//,
+              priority: 20,
+            },
+            {
+              name: 'motion',
+              test: /node_modules\/(motion|framer-motion|motion-dom|motion-utils)\//,
+              priority: 10,
+            },
           ],
         },
       },

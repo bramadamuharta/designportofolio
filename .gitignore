@@ -10,3 +10,4 @@ dist-ssr/
 
 # taste-skill working output (screenshots, probes, drawn directions)
 .taste-skill/
+.framer-import/

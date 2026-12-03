@@ -24,14 +24,16 @@ export function Kit() {
           />
           <div className="mt-12 grid gap-12 sm:grid-cols-[1fr_auto] sm:items-end">
             <div className="grid gap-6">
-              <p className="text-head font-title leading-none">Patrick Hand — section titles</p>
-              <p className="text-lead text-slate font-title">Slate second line, large only</p>
-              <p className="copy">Archivo for the text face: navigation, body copy and anything read at length.</p>
+              <p className="font-title text-head leading-none">Patrick Hand — section titles</p>
+              <p className="font-title text-lead text-slate">Slate second line, large only</p>
+              <p className="copy">
+                Archivo for the text face: navigation, body copy and anything read at length.
+              </p>
               <p className="copy text-muted">Muted text at reading size uses the lighter slate.</p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <Pill href="#">LinkedIn</Pill>
-              <Pill href="#" tone="lime">
+              <Pill href="#" tone="primary">
                 Download CV
               </Pill>
             </div>
@@ -56,17 +58,22 @@ export function Kit() {
         </section>
 
         <section className="wrap grid place-items-center">
-          <Paper ruled taped tilt={1.5} className="w-full max-w-[760px] px-6 pt-[86px] pb-10 sm:pr-14 sm:pl-[102px]">
+          <Paper
+            ruled
+            taped
+            tilt={1.5}
+            className="w-full max-w-[760px] px-6 pt-[86px] pb-10 sm:pr-14 sm:pl-[102px]"
+          >
             <Hand className="text-[1.625rem] text-paper-ink-soft">hey you,</Hand>
             <Hand className="text-[clamp(1.625rem,1.2rem+1vw,2.125rem)]">
-              Handwriting in Caveat sits on the ruled lines, one line per rule.
+              Handwriting in Patrick Hand sits on the ruled lines, one line per rule.
             </Hand>
             <Hand soft className="text-[clamp(1.625rem,1.2rem+1vw,2.125rem)]">
               The second voice is the same hand in a lighter ink.
             </Hand>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-6">
               <BrushLink to="/about" className="-ml-4">
-                Read about me →
+                Read about me
               </BrushLink>
               <Hand className="rotate-4 text-[2.25rem]">— Brama</Hand>
             </div>

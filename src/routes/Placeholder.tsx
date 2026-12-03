@@ -14,7 +14,15 @@ export function Placeholder() {
     <>
       <SiteNav />
       <main id="main" className="wrap grid min-h-[75dvh] place-items-center py-16">
-        <Paper ruled taped tilt={-1.5} rule={40} ruleStart={96} marginX={56} className="w-full max-w-[34rem] pt-[66px] pr-6 pb-10 pl-[76px] sm:pr-10">
+        <Paper
+          ruled
+          taped
+          tilt={-1.5}
+          rule={40}
+          ruleStart={96}
+          marginX={56}
+          className="w-full max-w-[34rem] pt-[66px] pr-6 pb-10 pl-[76px] sm:pr-10"
+        >
           <Hand as="h1" className="text-[2rem]">
             {t(placeholderPage.heading)}
           </Hand>

@@ -1,4 +1,6 @@
 import { useId, useRef, useState } from 'react';
+import { compareUi } from '@/content/site';
+import { useI18n } from '@/lib/i18n';
 
 type ImageCompareProps = {
   before: string;
@@ -6,6 +8,9 @@ type ImageCompareProps = {
   /** Alt text for each state. Both required: this is two images, not a widget. */
   beforeAlt: string;
   afterAlt: string;
+  /** Intrinsic pixel size, shared by both images (rule 4: nothing shifts as they load). */
+  width: number;
+  height: number;
   caption?: string;
 };
 
@@ -14,7 +19,16 @@ type ImageCompareProps = {
  * means it is keyboard-operable and screen-reader-announced for free, and the
  * handle is a real focusable control instead of a decorative div.
  */
-export function ImageCompare({ before, after, beforeAlt, afterAlt, caption }: ImageCompareProps) {
+export function ImageCompare({
+  before,
+  after,
+  beforeAlt,
+  afterAlt,
+  width,
+  height,
+  caption,
+}: ImageCompareProps) {
+  const { t } = useI18n();
   const [position, setPosition] = useState(50);
   const labelId = useId();
   const frame = useRef<HTMLDivElement>(null);
@@ -22,13 +36,29 @@ export function ImageCompare({ before, after, beforeAlt, afterAlt, caption }: Im
   return (
     <figure className="my-12">
       <div ref={frame} className="relative overflow-hidden rounded-lg bg-surface">
-        <img src={after} alt={afterAlt} className="block w-full" loading="lazy" decoding="async" />
+        <img
+          src={after}
+          alt={afterAlt}
+          width={width}
+          height={height}
+          className="block h-auto w-full"
+          loading="lazy"
+          decoding="async"
+        />
 
         <div
           className="absolute inset-0 overflow-hidden"
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
         >
-          <img src={before} alt={beforeAlt} className="block w-full" loading="lazy" decoding="async" />
+          <img
+            src={before}
+            alt={beforeAlt}
+            width={width}
+            height={height}
+            className="block h-auto w-full"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
 
         <div
@@ -39,7 +69,7 @@ export function ImageCompare({ before, after, beforeAlt, afterAlt, caption }: Im
         />
 
         <label htmlFor={labelId} className="sr-only">
-          Geser untuk membandingkan sebelum dan sesudah
+          {t(compareUi.label)}
         </label>
         <input
           id={labelId}
@@ -49,13 +79,13 @@ export function ImageCompare({ before, after, beforeAlt, afterAlt, caption }: Im
           step={0.5}
           value={position}
           onChange={(event) => setPosition(Number(event.target.value))}
-          aria-valuetext={`${Math.round(position)}% tampilan sebelum`}
+          aria-valuetext={`${Math.round(position)}% ${t(compareUi.value)}`}
           className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
         />
       </div>
 
       <figcaption className="mt-3 flex items-baseline justify-between text-sm text-muted">
-        <span>{caption ?? 'Sebelum / sesudah'}</span>
+        <span>{caption ?? t(compareUi.caption)}</span>
         <span className="tabular-nums">{Math.round(position)}%</span>
       </figcaption>
     </figure>

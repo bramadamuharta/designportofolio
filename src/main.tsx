@@ -1,9 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import { MDXProvider } from '@mdx-js/react';
 import { App } from './App';
-import { mdxComponents } from './components/mdx';
 import { I18nProvider } from './lib/i18n';
 import './styles/index.css';
 
@@ -20,9 +18,7 @@ createRoot(container).render(
         base is resolved to the directory the page is actually served from. */}
     <BrowserRouter basename={basename}>
       <I18nProvider>
-        <MDXProvider components={mdxComponents}>
-          <App />
-        </MDXProvider>
+        <App />
       </I18nProvider>
     </BrowserRouter>
   </StrictMode>,

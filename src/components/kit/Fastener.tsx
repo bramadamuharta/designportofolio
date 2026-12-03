@@ -35,6 +35,7 @@ export function Fastener({ kind }: { kind: FastenerKind }) {
           height={88}
           alt=""
           aria-hidden="true"
+          data-fastener=""
           className="pointer-events-none absolute top-[6px] left-[8.6%] rotate-6"
         />
       );
@@ -46,6 +47,7 @@ export function Fastener({ kind }: { kind: FastenerKind }) {
           height={46}
           alt=""
           aria-hidden="true"
+          data-fastener=""
           className="pointer-events-none absolute top-[22px] left-[calc(50%-20px)]"
         />
       );
@@ -59,6 +61,7 @@ export function Fastener({ kind }: { kind: FastenerKind }) {
           height={84}
           alt=""
           aria-hidden="true"
+          data-fastener=""
           className="pointer-events-none absolute top-[-1px] left-[calc(50%-42px)]"
         />
       );
@@ -76,7 +79,7 @@ export function Fastener({ kind }: { kind: FastenerKind }) {
             <path
               d="M0 41 L300 4 L600 41"
               fill="none"
-              stroke="rgb(26 20 13 / 0.18)"
+              stroke="var(--band-shade)"
               strokeWidth="3"
               vectorEffect="non-scaling-stroke"
               transform="translate(0 2)"
@@ -84,7 +87,7 @@ export function Fastener({ kind }: { kind: FastenerKind }) {
             <path
               d="M0 41 L300 4 L600 41"
               fill="none"
-              stroke="#d8893a"
+              stroke="var(--band)"
               strokeWidth="2.5"
               strokeLinejoin="round"
               vectorEffect="non-scaling-stroke"

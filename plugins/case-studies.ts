@@ -76,9 +76,11 @@ export function caseStudiesPlugin(contentDir = 'src/content/case-studies'): Plug
     async load(id) {
       if (id !== RESOLVED_ID) return null;
       const entries = await readEntries(dir);
-      // addWatchFile so editing frontmatter in dev re-runs this load.
+      // addWatchFile so editing frontmatter in dev re-runs this load. Only
+      // files: Vite 8 treats watch files as imports in dev, so watching the
+      // directory itself fails import analysis. New and removed .mdx files
+      // are caught by the watcher in configureServer below.
       for (const entry of entries) this.addWatchFile(join(dir, `${entry.slug}.mdx`));
-      this.addWatchFile(dir);
       return `export default ${JSON.stringify(entries)};`;
     },
 
