@@ -17,13 +17,8 @@
       (function () {
         try {
           var lang = localStorage.getItem('brama.lang');
-          if (lang !== 'id' && lang !== 'en') {
-            lang = (navigator.languages || [navigator.language || 'en']).some(function (tag) {
-              return String(tag).toLowerCase().indexOf('id') === 0;
-            })
-              ? 'id'
-              : 'en';
-          }
+          // English unless the visitor has picked Indonesian.
+          if (lang !== 'id' && lang !== 'en') lang = 'en';
           document.documentElement.lang = lang;
 
           // Gates every hidden motion state: without it the page renders

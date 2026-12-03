@@ -31,7 +31,7 @@ export function Kit() {
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <Pill href="#">LinkedIn</Pill>
-              <Pill href="#" tone="lime">
+              <Pill href="#" tone="primary">
                 Download CV
               </Pill>
             </div>
@@ -59,14 +59,14 @@ export function Kit() {
           <Paper ruled taped tilt={1.5} className="w-full max-w-[760px] px-6 pt-[86px] pb-10 sm:pr-14 sm:pl-[102px]">
             <Hand className="text-[1.625rem] text-paper-ink-soft">hey you,</Hand>
             <Hand className="text-[clamp(1.625rem,1.2rem+1vw,2.125rem)]">
-              Handwriting in Caveat sits on the ruled lines, one line per rule.
+              Handwriting in Patrick Hand sits on the ruled lines, one line per rule.
             </Hand>
             <Hand soft className="text-[clamp(1.625rem,1.2rem+1vw,2.125rem)]">
               The second voice is the same hand in a lighter ink.
             </Hand>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-6">
               <BrushLink to="/about" className="-ml-4">
-                Read about me →
+                Read about me
               </BrushLink>
               <Hand className="rotate-4 text-[2.25rem]">— Brama</Hand>
             </div>

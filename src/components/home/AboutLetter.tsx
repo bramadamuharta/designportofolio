@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { BrushLink } from '@/components/kit/Actions';
 import { Hand, Paper } from '@/components/kit/Paper';
 import { letter } from '@/content/site';
@@ -5,31 +7,47 @@ import { useI18n } from '@/lib/i18n';
 
 /**
  * Figma "About me CTA": a handwritten letter taped over a dimmed, desaturated
- * photograph, ending in the lime brush that leads to the About page. The
+ * photograph, ending in the yellow brush that leads to the About page. The
  * section's heading is the letter's own greeting, so nothing is added that the
  * design does not show.
+ *
+ * The photograph is a parallax layer: it is taller than the section and moves
+ * at a fraction of the scroll, so the letter seems to float above it. The
+ * fades at its top and bottom belong to the window it is seen through, not to
+ * the photograph, so they stay put while it moves. No movement under reduced
+ * motion.
  */
 export function AboutLetter() {
   const { t } = useI18n();
   const photo = letter.backdrop;
+  const section = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion() ?? false;
+  // 0 when the section's top enters the bottom of the screen, 1 when its
+  // bottom leaves the top.
+  const { scrollYProgress } = useScroll({ target: section, offset: ['start end', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, 1], reduced ? ['0%', '0%'] : ['-14%', '14%']);
 
   return (
-    <section aria-labelledby="letter-title" className="relative isolate grid min-h-[680px] place-items-center overflow-clip px-(--margin) py-24">
-      <img
-        src={photo.src}
-        srcSet={photo.srcSet}
-        sizes="100vw"
-        width={photo.width}
-        height={photo.height}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        className="absolute inset-0 -z-20 size-full object-cover object-[50%_35%] grayscale-[0.85]"
-      />
+    <section ref={section} aria-labelledby="letter-title" className="relative isolate grid min-h-[680px] place-items-center overflow-clip px-(--margin) py-24">
+      {/* The window onto the photograph: it holds the fades and the scrim. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(10_13_20)_0%,rgb(10_13_20/0)_22%,rgb(10_13_20/0)_78%,rgb(10_13_20)_100%),linear-gradient(rgb(10_13_20/0.62),rgb(10_13_20/0.62))]" /* taste-skill-ignore: neutral scrim over a photograph */
-      />
+        className="absolute inset-0 -z-10 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_22%,#000_78%,transparent)]" /* taste-skill-ignore: alpha mask fades the photograph into the wood */
+      >
+        <motion.img
+          src={photo.src}
+          srcSet={photo.srcSet}
+          sizes="100vw"
+          width={photo.width}
+          height={photo.height}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          style={{ y }}
+          className="absolute inset-x-0 -top-[18%] h-[136%] w-full object-cover object-[50%_35%] grayscale-[0.85] will-change-transform"
+        />
+        <div className="absolute inset-0 bg-[rgb(10_13_20/0.62)]" />
+      </div>
 
       <Paper
         ruled
@@ -41,18 +59,18 @@ export function AboutLetter() {
         tapeWidth={170}
         className="w-full max-w-[760px] pt-[clamp(62px,50px+2.4vw,84px)] pr-[clamp(20px,8px+3.5vw,56px)] pb-8 pl-[clamp(56px,34px+4.5vw,102px)]"
       >
-        <Hand as="h2" soft className="text-[clamp(1.25rem,1rem+0.6vw,1.625rem)]">
+        <Hand as="h2" soft className="text-[clamp(1.125rem,0.95rem+0.5vw,1.375rem)]">
           <span id="letter-title">{t(letter.greeting)}</span>
         </Hand>
-        <Hand className="text-[clamp(1.5rem,1.1rem+1.1vw,2.125rem)]">{t(letter.body)}</Hand>
-        <Hand soft className="text-[clamp(1.5rem,1.1rem+1.1vw,2.125rem)]">
+        <Hand className="text-[clamp(1.25rem,1rem+0.9vw,1.75rem)]">{t(letter.body)}</Hand>
+        <Hand soft className="text-[clamp(1.25rem,1rem+0.9vw,1.75rem)]">
           {t(letter.afterthought)}
         </Hand>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
           <BrushLink to={letter.cta.to} className="-ml-4 scale-90 sm:scale-100">
             {t(letter.cta.label)}
           </BrushLink>
-          <Hand as="p" className="ml-auto rotate-4 text-[clamp(1.75rem,1.3rem+1vw,2.25rem)]">
+          <Hand as="p" className="ml-auto rotate-4 text-[clamp(1.5rem,1.15rem+0.9vw,1.875rem)]">
             {letter.signature}
           </Hand>
         </div>

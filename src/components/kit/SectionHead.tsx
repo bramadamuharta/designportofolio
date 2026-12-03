@@ -17,7 +17,7 @@ type SectionHeadProps = {
    */
   line?: ReactNode;
   /**
-   * The section's name in lime, set in sentence case at reading size — the
+   * The section's name in the accent yellow, set in sentence case at reading size — the
    * Figma eyebrow ("01 · CASE BRIEF") with the tiny tracked mono capitals and
    * the index number taken out (house rules). It is part of the heading, so a
    * screen reader hears "Case brief: Background".
@@ -52,7 +52,10 @@ export function SectionHead({
   return (
     <header className={`flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between ${className}`}>
       <div>
-        <Heading id={id} className={`font-display font-normal text-ink ${sizeClass}`}>
+        <Heading
+          id={id}
+          className={`font-display font-normal text-balance text-ink ${sizeClass}`}
+        >
           {kicker ? (
             <span className="mb-4 block font-sans text-[1rem] leading-snug font-semibold tracking-normal text-accent">
               {kicker}

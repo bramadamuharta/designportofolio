@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { playground, categories, type Shot } from '@/content/playground';
 import { useI18n } from '@/lib/i18n';
-import { Paper } from '@/components/kit/Paper';
 import { layoutBlock, visibleBlocks } from './layout';
 
 type Props = {
@@ -9,6 +8,8 @@ type Props = {
   onOpen: (index: number) => void;
   /** No inertia and no eased key steps. */
   reducedMotion: boolean;
+  /** Drift toward the top-left on its own. The page turns it off under reduced motion, while paused and while a shot is open. */
+  drift: boolean;
 };
 
 type Range = ReturnType<typeof visibleBlocks>;
@@ -18,6 +19,10 @@ const DRAG_THRESHOLD = 6;
 /** Velocity kept per 16ms frame after release. */
 const FRICTION = 0.94;
 const KEY_STEP = 240;
+/** Drift speed on each axis, in px per second. */
+const DRIFT = 26;
+/** Quiet time after the visitor moves the canvas before the drift resumes. */
+const DRIFT_RESUME_MS = 1600;
 
 const sameRange = (a: Range, b: Range) => a.x0 === b.x0 && a.x1 === b.x1 && a.y0 === b.y0 && a.y1 === b.y1;
 
@@ -30,12 +35,16 @@ const sameRange = (a: Range, b: Range) => a.x0 === b.x0 && a.x1 === b.x1 && a.y0
  * Input: pointer drag with inertia, wheel and trackpad, arrow keys. A drag that
  * travels less than a few pixels is a click and opens the shot.
  *
+ * On its own the canvas drifts slowly toward the top-left. The drift waits
+ * while the visitor moves it (and a moment after) and while a shot has
+ * keyboard focus; the page can stop it outright.
+ *
  * Accessibility: the block at the world origin is the real one — its tiles are
  * buttons in reading order, and focusing one pans it into view. Every other
  * block is a visual repeat, hidden from assistive tech and from the tab order.
  * The List view is the full accessible alternative.
  */
-export function InfiniteCanvas({ shots, onOpen, reducedMotion }: Props) {
+export function InfiniteCanvas({ shots, onOpen, reducedMotion, drift }: Props) {
   const { t, language } = useI18n();
   const viewport = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
@@ -48,7 +57,11 @@ export function InfiniteCanvas({ shots, onOpen, reducedMotion }: Props) {
   const velocity = useRef({ x: 0, y: 0 });
   const frame = useRef(0);
   const [range, setRange] = useState<Range>({ x0: 0, x1: -1, y0: 0, y1: -1 });
-  const [moved, setMoved] = useState(false);
+  /** Until this time (performance.now) the drift holds still. */
+  const quietUntil = useRef(0);
+  const touched = () => {
+    quietUntil.current = performance.now() + DRIFT_RESUME_MS;
+  };
 
   /** Write the offset to the layer and mount/unmount blocks only when needed. */
   const apply = useCallback(() => {
@@ -126,6 +139,27 @@ export function InfiniteCanvas({ shots, onOpen, reducedMotion }: Props) {
 
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
+  // The drift. It runs its own loop and steps aside whenever a drag, a throw,
+  // a glide, or keyboard focus is in charge.
+  useEffect(() => {
+    if (!drift) return;
+    let raf = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(64, now - last);
+      last = now;
+      const focusInside =
+        viewport.current?.contains(document.activeElement) && document.activeElement !== viewport.current;
+      if (!drag.current && !frame.current && !focusInside && now > quietUntil.current) {
+        const d = (DRIFT * dt) / 1000;
+        panBy(-d, -d);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [drift, panBy]);
+
   // Wheel and trackpad pan the canvas. Non-passive so the page does not also
   // try to scroll (it cannot: the canvas is the whole page).
   useEffect(() => {
@@ -138,7 +172,7 @@ export function InfiniteCanvas({ shots, onOpen, reducedMotion }: Props) {
       const dx = e.shiftKey && e.deltaX === 0 ? e.deltaY : e.deltaX;
       const dy = e.shiftKey && e.deltaX === 0 ? 0 : e.deltaY;
       panBy(-dx * scale, -dy * scale);
-      setMoved(true);
+      touched();
     };
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => el.removeEventListener('wheel', onWheel);
@@ -154,6 +188,7 @@ export function InfiniteCanvas({ shots, onOpen, reducedMotion }: Props) {
     stopInertia();
     velocity.current = { x: 0, y: 0 };
     drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, dragging: false };
+    touched();
   };
 
   const onPointerMove = (e: React.PointerEvent) => {
@@ -165,7 +200,7 @@ export function InfiniteCanvas({ shots, onOpen, reducedMotion }: Props) {
       if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
       d.dragging = true;
       viewport.current?.setPointerCapture(e.pointerId);
-      setMoved(true);
+      touched();
     }
     const dt = Math.max(1, e.timeStamp - d.t);
     // Smoothed velocity in px per 16ms frame.
@@ -183,6 +218,7 @@ export function InfiniteCanvas({ shots, onOpen, reducedMotion }: Props) {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
     drag.current = null;
+    touched();
     if (!d.dragging) return;
     suppressClick.current = true;
     // A release after the pointer has rested is a stop, not a throw.
@@ -218,7 +254,7 @@ export function InfiniteCanvas({ shots, onOpen, reducedMotion }: Props) {
     const step = steps[e.key];
     if (!step) return;
     e.preventDefault();
-    setMoved(true);
+    touched();
     glideTo(offset.current.x + step[0], offset.current.y + step[1]);
   };
 
@@ -311,18 +347,6 @@ export function InfiniteCanvas({ shots, onOpen, reducedMotion }: Props) {
             </ul>
           );
         })}
-      </div>
-
-      {/* The opening note: the page's title, pinned over the middle of the
-          canvas, telling you what to do. It lifts away on the first move. */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-[opacity,scale] duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${moved ? 'scale-95 opacity-0' : 'opacity-100'}`}
-      >
-        <Paper taped tilt={-2} tapeWidth={120} className="px-[clamp(1.75rem,4vw,3.5rem)] pt-[clamp(1.75rem,3vw,2.75rem)] pb-[clamp(1.25rem,2.5vw,2.25rem)] text-center">
-          <p className="font-display text-display leading-none text-paper-ink">{t(playground.title)}</p>
-          <p className="mt-2 font-title text-[clamp(1.25rem,1rem+0.8vw,1.75rem)] text-paper-ink-soft">{t(playground.hint)}</p>
-        </Paper>
       </div>
     </div>
   );

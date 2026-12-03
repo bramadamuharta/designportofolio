@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import type React from 'react';
 import { Link } from 'react-router-dom';
 import { FASTENER_ROOM, Fastener, type FastenerKind } from './Fastener';
 
@@ -25,11 +26,16 @@ type PhotoPrintProps = {
   hoverTilt?: number;
   /** When set, the whole print is one link (the title carries the name). */
   to?: string;
+  /** Runs when the link is followed; it may take over the navigation. */
+  onOpen?: (event: React.MouseEvent<HTMLAnchorElement>) => void;
   /** Above-the-fold prints load eagerly. */
   priority?: boolean;
   className?: string;
-  /** Cover background shown while (or instead of) the picture loads. */
-  coverTone?: string;
+  /**
+   * No picture yet: the cover is a sheet of ruled paper with this note
+   * handwritten on it (a case study still being written).
+   */
+  pending?: string;
   children?: ReactNode;
 };
 
@@ -39,9 +45,9 @@ type PhotoPrintProps = {
  * (Figma sets the caption in mono capitals; the house rules keep it in
  * Archivo, sentence case) and a handwritten corner note.
  *
- * It rests at `tilt` and swings to `hoverTilt` (lifting a little) on hover or
- * keyboard focus — the fastener swings with it, as on a real board. Under
- * reduced motion it stays put.
+ * It rests at `tilt` and, on hover or keyboard focus, swings to `hoverTilt`
+ * round the point where its fastener holds it: the print moves, the fastener
+ * does not, as on a real board. Under reduced motion it stays put.
  *
  * A linked print is a single link (stretched over the print through the
  * title's ::after), so it is announced once with its title, not as an image
@@ -56,9 +62,10 @@ export function PhotoPrint({
   tilt = 0,
   hoverTilt = 0,
   to,
+  onOpen,
   priority = false,
   className = '',
-  coverTone = '#9db8e3',
+  pending,
   children,
 }: PhotoPrintProps) {
   const style = {
@@ -69,15 +76,26 @@ export function PhotoPrint({
 
   return (
     <article
-      className={`group tilt relative transition-[rotate,translate] duration-300 ease-[cubic-bezier(.22,1,.36,1)] motion-safe:hover:-translate-y-1.5 motion-safe:hover:rotate-(--hover-tilt) motion-safe:has-[a:focus-visible]:-translate-y-1.5 motion-safe:has-[a:focus-visible]:rotate-(--hover-tilt) ${className}`}
+      className={`group tilt relative h-full ${className}`}
       style={style}
     >
-      <div className="print p-[3%] pb-5">
+      {/* Only the print swings, round the point where the fastener holds it
+          (top centre, just below its edge); the fastener stays put. The
+          overshooting ease lets it rock once, like paper hanging on a pin. */}
+      <div className="print h-full origin-[50%_10px] p-[3%] pb-5 transition-[rotate] duration-700 ease-[cubic-bezier(.34,1.56,.64,1)] motion-safe:group-hover:rotate-(--hover-tilt) motion-safe:group-has-[a:focus-visible]:rotate-(--hover-tilt)">
         <div
-          className="frame aspect-[3/2] rounded-[2px] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]" /* taste-skill-ignore: print edge */
-          style={{ backgroundColor: coverTone }}
+          className="frame aspect-[3/2] rounded-[2px] bg-paper shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]" /* taste-skill-ignore: print edge */
         >
-          {image ? (
+          {pending ? (
+            <div
+              className="paper grid size-full place-items-center rounded-[2px] px-[8%] text-center shadow-none [--rule:32px] [--rule-start:40px] [--margin-x:12%]"
+              data-ruled=""
+            >
+              <p className="hand -rotate-2 text-[clamp(1.375rem,1rem+1vw,1.875rem)] leading-tight text-paper-ink">
+                {pending}
+              </p>
+            </div>
+          ) : image ? (
             <img
               src={image.src}
               srcSet={image.srcSet}
@@ -98,6 +116,7 @@ export function PhotoPrint({
               {to ? (
                 <Link
                   to={to}
+                  onClick={onOpen}
                   className="no-underline after:absolute after:inset-0 after:content-[''] focus-visible:outline-none after:focus-visible:outline-2 after:focus-visible:outline-offset-4 after:focus-visible:outline-accent"
                 >
                   {title}

@@ -1,0 +1,222 @@
+---
+title: 'Goldenbird Stock Management'
+summary: 'A fleet stock system for Goldenbird at Soekarno-Hatta Airport: driver self check-in, batch dispatch to the terminals, and live stock instead of WhatsApp requests.'
+client: 'Goldenbird Airport Transfer'
+year: 2024
+role: 'Researcher & product designer'
+subject: 'An airport fleet still run on calls and WhatsApp'
+duration: '1 month'
+platform: 'Desktop web for PDCT, mobile web for the terminals'
+tools: ['Figma', 'Illustrator', 'Miro']
+outcome: 'Vehicle requests moved out of WhatsApp into one live system.'
+tags: ['Integrated platform']
+---
+
+{/* Content from Brama's Framer case study (bramadamuharta.framer.website/stock-management),
+    tightened for the case-file template. The system flow and HMW board are redrawn as
+    components; the stock illustrations of the Framer page are left out. The Framer page
+    has no measured results, so the verdict carries none. */}
+
+import screensSet from '@/assets/case-studies/goldenbird-stock-management/screens.png?w=800;1200;1600;2400&format=webp&quality=82&as=srcset';
+import screensSrc from '@/assets/case-studies/goldenbird-stock-management/screens.png?w=1200&format=webp&quality=82&url';
+import selfCheckin from '@/assets/case-studies/goldenbird-stock-management/self-checkin.mp4';
+import selfCheckinPoster from '@/assets/case-studies/goldenbird-stock-management/self-checkin-poster.webp';
+import batchDispatch from '@/assets/case-studies/goldenbird-stock-management/batch-dispatch.mp4';
+import batchDispatchPoster from '@/assets/case-studies/goldenbird-stock-management/batch-dispatch-poster.webp';
+import fleetMonitoring from '@/assets/case-studies/goldenbird-stock-management/fleet-monitoring.mp4';
+import fleetMonitoringPoster from '@/assets/case-studies/goldenbird-stock-management/fleet-monitoring-poster.webp';
+import requestVehicles from '@/assets/case-studies/goldenbird-stock-management/request-vehicles.mp4';
+import requestVehiclesPoster from '@/assets/case-studies/goldenbird-stock-management/request-vehicles-poster.webp';
+import stockSummary from '@/assets/case-studies/goldenbird-stock-management/stock-summary.mp4';
+import stockSummaryPoster from '@/assets/case-studies/goldenbird-stock-management/stock-summary-poster.webp';
+
+<CaseFile
+  image={{
+    src: screensSrc,
+    srcSet: screensSet,
+    width: 2400,
+    height: 1200,
+    alt: 'Goldenbird stock management screens: the driver standby list with car types and times, a dispatch form sending Innova and Camry units to Terminal 1, the Request Stok mobile page for Sayap 2, a request confirmation, an empty search state and the Manajemen Stok sidebar.',
+  }}
+  caption="Exhibit A: the stock management screens"
+/>
+
+<CaseSection id="brief" kicker="Case brief" title="Background" line="In 2023 Goldenbird’s airport fleet still moved by hand.">
+
+Goldenbird Airport Transfer has served passengers at Soekarno-Hatta Airport since 2014. In 2023 its fleet was still managed the old way: moving vehicles between holding areas, assigning them to orders, and keeping track of drivers waiting in the main parking lot were all manual. That meant delays, inefficiency, and a system that could not keep up with growing demand for fast, reliable rides.
+
+<GoalCards
+  goals={[
+    { title: 'Faster transfers', text: 'Move vehicles between the holding areas without the back-and-forth.' },
+    { title: 'Requests with a workflow', text: 'Ask for vehicles through a clear, trackable process instead of a group chat.' },
+    { title: 'The right car at each lobby', text: 'Assign vehicles to the terminal lobbies quickly, so passengers wait less.' },
+  ]}
+/>
+
+</CaseSection>
+
+<CaseSection id="mystery" kicker="The mystery" title="Problem" line="Every car that left PDCT was announced by hand, in a WhatsApp group.">
+
+<ProblemCard question="Why does getting a car to the terminal still take a phone call?" />
+
+Here is how a vehicle got from the main parking lot (PDCT) to a terminal. Half of it ran on the system, the other half on people telling each other.
+
+<div className="mt-10 grid items-start gap-x-[clamp(2rem,5vw,5rem)] gap-y-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+  <FlowSheet
+    title="System flow, as it was"
+    steps={[
+      { text: 'The vehicle enters the PDCT main parking lot' },
+      { text: 'The driver shows their SIO to PDCT staff' },
+      { text: 'PDCT staff register the SIO in the main parking queue' },
+      { text: 'The system says when a terminal needs vehicles' },
+      { text: 'PDCT staff dispatch vehicles to the terminal in the system' },
+      { text: 'PDCT staff tell the terminal which vehicles are coming, in the WhatsApp group' },
+    ]}
+  />
+  <NoteList
+    notes={[
+      { title: 'No real-time information', text: 'Staff struggled to get current vehicle locations, assignment status or movement schedules, which slowed their response to customers.' },
+      { title: 'Coordination by phone', text: 'PDCT staff, drivers and field officers talked by phone calls and WhatsApp groups, so messages got crossed and mistakes slipped in.' },
+      { title: 'Fleet availability out of sight', text: 'Without one system, PDCT staff found it hard to see how many vehicles were free, above all at peak hours or in a sudden rush.' },
+      { title: 'Too much at once', text: 'PDCT staff assigned vehicles to every terminal, entered SIO data for each new driver, called drivers to leave and handled incident reports, all at the same time.' },
+    ]}
+  />
+</div>
+
+</CaseSection>
+
+<CaseSection id="evidence" kicker="Evidence & clues" title="Research & insights" line="The terminals wanted vehicles they could see, not messages they had to chase.">
+
+We went to Terminal 3 and the PDCT main parking area at Soekarno-Hatta to watch the daily process and find what would make it faster, and interviewed the staff who run it.
+
+<MethodChips
+  methods={[
+    { value: '2', label: 'staff interviewed at each arrival terminal' },
+    { value: '2', label: 'staff interviewed at PDCT main parking' },
+    { value: 'On site', label: 'at Terminal 3 and PDCT' },
+  ]}
+/>
+
+<ClueBoard
+  label="Insights from observing the staff"
+  clues={[
+    { id: 'Clue 1', title: 'Cars wait at the terminal', text: 'Vehicles sent from PDCT wait in the terminal parking, so a customer is not left waiting after they order.' },
+    { id: 'Clue 2', title: 'Terminal 3 has a “Sayap”', text: 'A dedicated area holds vehicles before they go to the terminal: one more step in the chain.' },
+    { id: 'Clue 3', title: 'Requests go through WhatsApp', text: 'Terminals ask PDCT for vehicles in a WhatsApp group, which delays and muddles requests.' },
+    { id: 'Clue 4', title: 'Requests come in batches', text: 'Staff often ask for several vehicles of the same class at once, which takes longer to prepare and coordinate.' },
+    { id: 'Clue 5', title: 'Let drivers check in', text: 'Staff believe drivers checking in to PDCT by themselves would cut their workload and speed things up.' },
+    { id: 'Clue 6', title: 'It depends on what’s at PDCT', text: 'Not every request can be met: it depends on the vehicles available at PDCT, which can delay service.' },
+  ]}
+/>
+
+</CaseSection>
+
+<CaseSection id="theory" kicker="The theory" title="Strategy" line="Better communication and less workload, for each person in the chain.">
+
+<ProblemCard question="How might we make stock management more effective and efficient?" />
+
+The question split in two, and each half was answered for the three people who move a vehicle: PDCT staff, terminal staff and the driver. The HMW ideas were still abstract, so I turned them into concrete solutions.
+
+<HmwBoard
+  questions={['How might we improve the way we communicate?', 'How might we reduce the workload?']}
+  rows={[
+    {
+      who: 'PDCT staff',
+      cells: [
+        [
+          { text: 'PDCT staff are notified directly when a terminal needs vehicles.', direct: true },
+          { text: 'PDCT staff hear when a vehicle they sent has reached the terminal.', direct: true },
+          { text: 'Every vehicle movement is announced by the system.', direct: true },
+        ],
+        [{ text: 'A better check-in, so PDCT staff no longer type each driver into the system.', direct: true }],
+      ],
+    },
+    {
+      who: 'Terminal staff',
+      cells: [
+        [
+          { text: 'Terminal staff can see the vehicle stock available at PDCT.', direct: true },
+          { text: 'Terminal staff are notified when PDCT has sent vehicles.', direct: true },
+        ],
+        [
+          { text: 'Terminal staff request vehicles through the system when they need them.', direct: true },
+          { text: 'Terminal staff can see driver details for confirmation, without asking PDCT again.', direct: true },
+        ],
+      ],
+    },
+    {
+      who: 'Driver',
+      cells: [
+        [{ text: 'The driver gets an order in the Driver App with the terminal to go to.', direct: true }],
+        [{ text: 'Drivers check themselves in through the Driver App.', direct: true }],
+      ],
+    },
+  ]}
+/>
+
+</CaseSection>
+
+<CaseSection id="resolution" kicker="Resolution" title="Solution" line="Five changes that take PDCT and the terminals off the phone.">
+
+<SolutionBlock
+  title="Self check-in with a QR code"
+  solves="Clue 5"
+  videos={[{ src: selfCheckin, poster: selfCheckinPoster, width: 960, height: 720, label: 'Screen recording: the PDCT check-in screen with a QR code and steps, and a driver scanning it in the Driver App.', caption: 'The check-in screen at PDCT' }]}
+>
+
+Drivers check in to PDCT themselves by scanning a QR code in the Driver App, so staff no longer register each one by hand. Drivers wait less, and PDCT staff are free for the work that needs them.
+
+</SolutionBlock>
+
+<SolutionBlock
+  title="Dispatch a batch in a few clicks"
+  solves="Clue 4"
+  flip
+  videos={[{ src: batchDispatch, poster: batchDispatchPoster, width: 960, height: 720, label: 'Screen recording: sending several Innova and Camry units to a terminal from the Stok Armada page.', caption: 'Sending several vehicles at once' }]}
+>
+
+PDCT staff pick the vehicle types, the number of each and the destination, and send them together. Less repetitive work and fewer mistakes, above all at peak hours.
+
+</SolutionBlock>
+
+<SolutionBlock
+  title="One view of the whole fleet"
+  solves="Clues 1 & 2"
+  videos={[{ src: fleetMonitoring, poster: fleetMonitoringPoster, width: 960, height: 720, label: 'Screen recording: the Monitoring Armada table switching between vehicles sent to the airport and those leaving it.', caption: 'Monitoring every vehicle on the move' }]}
+>
+
+A single fleet management system shows PDCT staff every assignment and movement as it happens, from PDCT to the Sayap to the terminal. Less confusion, fewer delays, a more reliable service.
+
+</SolutionBlock>
+
+<SolutionBlock
+  title="Requests from a mobile web app"
+  solves="Clue 3"
+  flip
+  videos={[{ src: requestVehicles, poster: requestVehiclesPoster, width: 480, height: 864, label: 'Screen recording: a terminal staff member choosing Sayap or PDCT, picking vehicle types and quantities, and submitting the request.', caption: 'Requesting vehicles from the terminal' }]}
+>
+
+The WhatsApp group is replaced by a mobile web app. Terminal staff send structured requests that are tracked and confirmed automatically, so every request is clear and ready to act on.
+
+</SolutionBlock>
+
+<SolutionBlock
+  title="Live vehicle stock for the terminals"
+  solves="Clue 6"
+  videos={[{ src: stockSummary, poster: stockSummaryPoster, width: 480, height: 864, label: 'Screen recording: the stock summary tab listing available vehicles by type at Sayap and PDCT.', caption: 'Stock summary, by vehicle type' }]}
+>
+
+Terminal staff see what is available at the Sayap and at PDCT before they ask, so they can decide quickly and coordinate with PDCT on facts, not guesses.
+
+</SolutionBlock>
+
+</CaseSection>
+
+<CaseSection id="verdict" kicker="Verdict" title="Outcome" line="The groundwork for an airport operation that can grow.">
+
+<Verdict
+  statement="Drivers check themselves in, PDCT sends vehicles in batches, and the terminals see the stock live."
+  learned="Modernising an operation is design work too: with self check-in, one fleet system and live stock, the airport team can keep up with demand while the passenger gets a smoother, more reliable ride."
+/>
+
+</CaseSection>

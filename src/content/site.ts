@@ -12,6 +12,7 @@ import bigbirdSet from '@/assets/images/work-bigbird.png?w=512;768;1024&format=w
 import bigbirdSrc from '@/assets/images/work-bigbird.png?w=768&format=webp&quality=82&url';
 import goldenbirdSet from '@/assets/images/work-goldenbird.png?w=512;768;1024&format=webp&quality=82&as=srcset';
 import goldenbirdSrc from '@/assets/images/work-goldenbird.png?w=768&format=webp&quality=82&url';
+import { shots } from './playground';
 
 /**
  * Every string on the site, in both languages.
@@ -109,34 +110,160 @@ const goldenbird: Picture = {
   },
 };
 
+/**
+ * The hero's rotation after the first photograph: moments with the teams and
+ * communities Brama has worked and volunteered with. Pictures come from
+ * src/assets/images/hero/ by file name; each needs an alt text here.
+ */
+const heroSrcSets = import.meta.glob<string>('/src/assets/images/hero/*.webp', {
+  eager: true,
+  import: 'default',
+  query: '?w=640;1024;1600;2000&format=webp&quality=78&as=srcset',
+});
+const heroSrcs = import.meta.glob<string>('/src/assets/images/hero/*.webp', {
+  eager: true,
+  import: 'default',
+  query: '?w=1600&format=webp&quality=78&url',
+});
+const heroMetas = import.meta.glob<{ width: number; height: number }>('/src/assets/images/hero/*.webp', {
+  eager: true,
+  import: 'default',
+  query: '?as=meta:width;height',
+});
+
+const heroMoments: ReadonlyArray<{ file: string; alt: Bilingual }> = [
+  {
+    file: 'hero-01.webp',
+    alt: {
+      en: 'A team at Bandung Startup Weekend posing in front of the event backdrop with a "Top 10" board.',
+      id: 'Sebuah tim di Bandung Startup Weekend berpose di depan backdrop acara dengan papan "Top 10".',
+    },
+  },
+  {
+    file: 'hero-02.webp',
+    alt: {
+      en: 'A community meetup gathered in a small room in front of a whiteboard reading "Welcome".',
+      id: 'Peserta meetup komunitas berkumpul di ruangan kecil di depan papan tulis bertuliskan "Welcome".',
+    },
+  },
+  {
+    file: 'hero-03.webp',
+    alt: {
+      en: 'Volunteers at a Give & Connect visit to a children’s home in Bandung, posing in its prayer hall.',
+      id: 'Relawan kegiatan Give & Connect di sebuah panti asuhan di Bandung, berpose di aula salatnya.',
+    },
+  },
+  {
+    file: 'hero-04.webp',
+    alt: {
+      en: 'Designers and developers waving at the camera around a table of laptops in a working space.',
+      id: 'Para desainer dan developer melambai ke kamera di sekitar meja penuh laptop di sebuah working space.',
+    },
+  },
+  {
+    file: 'hero-05.webp',
+    alt: {
+      en: 'A large workshop group laughing together in a wood-panelled hall.',
+      id: 'Peserta lokakarya dalam jumlah besar tertawa bersama di aula berdinding kayu.',
+    },
+  },
+  {
+    file: 'hero-06.webp',
+    alt: {
+      en: 'A team by a garden pool holding a "No phone zone" sign.',
+      id: 'Sebuah tim di tepi kolam taman memegang papan "No phone zone".',
+    },
+  },
+  {
+    file: 'hero-07.webp',
+    alt: {
+      en: 'The same team posed in two rows beside the pool, with a flowering hedge behind them.',
+      id: 'Tim yang sama berpose dua baris di samping kolam, dengan pagar tanaman berbunga di belakang.',
+    },
+  },
+  {
+    file: 'hero-08.webp',
+    alt: {
+      en: 'Workshop participants on a patterned rug, holding fans of banknotes from a team game.',
+      id: 'Peserta lokakarya di atas karpet bermotif, memegang lembaran uang dari sebuah permainan tim.',
+    },
+  },
+  {
+    file: 'hero-09.webp',
+    alt: {
+      en: 'Siap Bantu volunteers and children waving on a hillside lawn under a large tree.',
+      id: 'Relawan Siap Bantu dan anak-anak melambai di halaman rumput di lereng bukit, di bawah pohon besar.',
+    },
+  },
+  {
+    file: 'hero-10.webp',
+    alt: {
+      en: 'The Transjakarta team after a performance, with guitars and a glowing LED sign.',
+      id: 'Tim Transjakarta setelah sebuah penampilan, dengan gitar dan papan LED yang menyala.',
+    },
+  },
+  {
+    file: 'hero-11.webp',
+    alt: {
+      en: 'Brama with children in paper heart crowns on the top deck of an open-top Transjakarta bus.',
+      id: 'Brama bersama anak-anak bermahkota kertas berbentuk hati di dek atas bus Transjakarta terbuka.',
+    },
+  },
+  {
+    file: 'hero-12.webp',
+    alt: {
+      en: 'Brama with a group of children at a National Children’s Day activity.',
+      id: 'Brama bersama sekelompok anak di kegiatan Hari Anak Nasional.',
+    },
+  },
+  {
+    file: 'hero-13.webp',
+    alt: {
+      en: 'Staff and children at "Fun Activities: Merakids" for National Children’s Day at Transjakarta.',
+      id: 'Staf dan anak-anak di "Fun Activities: Merakids" untuk Hari Anak Nasional di Transjakarta.',
+    },
+  },
+];
+
+function heroPicture({ file, alt }: { file: string; alt: Bilingual }): Picture {
+  const key = `/src/assets/images/hero/${file}`;
+  const src = heroSrcs[key];
+  const srcSet = heroSrcSets[key];
+  const meta = heroMetas[key];
+  if (!src || !srcSet || !meta) throw new Error(`Hero photo "${file}" is listed in site.ts but missing from src/assets/images/hero/`);
+  return { src, srcSet, width: meta.width, height: meta.height, alt };
+}
+
 /* ── Navigation ───────────────────────────────────────────────────────────── */
 
 /**
- * Routes for Works, Playground and About are built in later phases; until
- * then they land on a holding page, not a 404.
+ * The bar's three links. Works points at the home section until the Works
+ * page is built; About is reached from the letter on the home page.
  */
-export const nav: { links: ReadonlyArray<{ label: Bilingual; to: string }> } = {
+export const nav: { home: Bilingual; links: ReadonlyArray<{ label: Bilingual; to: string }> } = {
+  home: { en: 'Home', id: 'Beranda' },
   links: [
-    { label: { en: 'Works', id: 'Karya' }, to: '/works' },
-    { label: { en: 'Playground', id: 'Playground' }, to: '/playground' },
-    { label: { en: 'Experience', id: 'Pengalaman' }, to: '/#experience' },
-    { label: { en: 'About me', id: 'Tentang saya' }, to: '/about' },
+    { label: { en: 'Works', id: 'Proyek' }, to: '/works' },
+    { label: { en: 'Gallery', id: 'Galeri' }, to: '/playground' },
+    { label: { en: 'Experience', id: 'Pengalaman' }, to: '/experience' },
   ],
 };
 
 /* ── Home ─────────────────────────────────────────────────────────────────── */
 
 export const hero: {
-  /** Shown full-bleed behind the note; the first one loads eagerly. */
+  /** Shown one at a time inside the hero's frame; the first one loads eagerly. */
   photos: readonly Picture[];
   /** The note's first line is the page's h1. */
   greeting: Bilingual;
   belief: Bilingual;
-  scroll: Bilingual;
-  /** "Photo 1 of 2", for the index under the picture. */
-  photoOf: { en: (n: number, total: number) => string; id: (n: number, total: number) => string };
+  /** The note opens in the middle of the screen. */
+  openNote: Bilingual;
+  closeNote: Bilingual;
+  /** Seconds each photograph stays before the next fades in. */
+  interval: number;
 } = {
-  photos: [siapBantu, kawahPutih],
+  photos: [siapBantu, ...heroMoments.map(heroPicture)],
   greeting: {
     en: "Hi, I'm Brama, a designer with 6+ years of experience.",
     id: 'Halo, saya Brama, desainer dengan 6+ tahun pengalaman.',
@@ -145,46 +272,134 @@ export const hero: {
     en: 'I believe in making a positive impact not only through my work, but also through kindness and meaningful contributions to others.',
     id: 'Saya percaya dampak baik tidak hanya lahir dari karya, tapi juga dari kebaikan dan kontribusi yang berarti bagi orang lain.',
   },
-  scroll: { en: 'scroll to see how I work', id: 'gulir untuk melihat cara saya bekerja' },
-  photoOf: {
-    en: (n, total) => `Photo ${n} of ${total}`,
-    id: (n, total) => `Foto ${n} dari ${total}`,
-  },
+  openNote: { en: 'Read the note', id: 'Baca catatan' },
+  closeNote: { en: 'Close', id: 'Tutup' },
+  interval: 5,
 };
 
+/**
+ * Kinds of work, the tabs on the Works page.
+ * RECONSTRUCTED 2026-12-03: the original lines were overwritten by a file sync;
+ * keys and labels rebuilt from how Works.tsx uses them. Check the wording.
+ */
+export type WorkType = 'mobile' | 'web';
+export const workTypes: Record<WorkType, Bilingual> = {
+  mobile: { en: 'Mobile app', id: 'Aplikasi mobile' },
+  web: { en: 'Integrated platform', id: 'Platform terintegrasi' },
+};
+
+export type WorkItem =
+  | {
+      status: 'published';
+      title: string;
+      kind: Bilingual;
+      year: number;
+      /** Which Works tabs it shows under. */
+      types: readonly WorkType[];
+      /** Case-study route; omitted until the case study is published. */
+      to?: string;
+      cover: Picture;
+    }
+  | {
+      /** A case study being written: shown as a print with a note, no picture. */
+      status: 'in-progress';
+      title: Bilingual;
+      kind: Bilingual;
+      note: Bilingual;
+    };
+
 export const work: {
-  /** Two lines: the second is set in slate. */
-  title: readonly [Bilingual, Bilingual];
+  title: Bilingual;
   cta: { label: Bilingual; to: string };
-  items: ReadonlyArray<{
-    title: string;
-    kind: Bilingual;
-    year: number;
-    /** Case-study route; omitted until the case study is published. */
-    to?: string;
-    cover: Picture;
-  }>;
+  items: readonly WorkItem[];
 } = {
-  title: [
-    { en: 'A few projects', id: 'Beberapa proyek' },
-    { en: "I'm proud of", id: 'yang saya banggakan' },
-  ],
+  title: { en: 'My works', id: 'Proyek saya' },
   cta: { label: { en: 'View all works', id: 'Lihat semua karya' }, to: '/works' },
   items: [
     {
+      status: 'published',
       title: 'School Bus Tracker',
       kind: { en: 'Mobile app', id: 'Aplikasi mobile' },
       year: 2024,
+      types: ['mobile'],
+      to: '/case/school-bus-tracker',
       cover: bigbird,
     },
     {
+      status: 'published',
       title: 'Goldenbird Stock Management',
       kind: { en: 'Integrated platform', id: 'Platform terintegrasi' },
       year: 2024,
+      types: ['web'],
+      to: '/case/goldenbird-stock-management',
       cover: goldenbird,
+    },
+    {
+      status: 'in-progress',
+      title: { en: 'Next case study', id: 'Studi kasus berikutnya' },
+      kind: { en: 'In progress', id: 'Sedang dikerjakan' },
+      note: { en: 'Being written up. Coming soon.', id: 'Sedang ditulis. Segera hadir.' },
+    },
+    // Placeholders until more case studies are written (Brama, 2026-12-03):
+    // honest "in progress" notes, never invented projects. Replace one by one.
+    {
+      status: 'in-progress',
+      title: { en: 'Next case study', id: 'Studi kasus berikutnya' },
+      kind: { en: 'In progress', id: 'Sedang dikerjakan' },
+      note: { en: 'Still in the sketchbook.', id: 'Masih di buku sketsa.' },
+    },
+    {
+      status: 'in-progress',
+      title: { en: 'Next case study', id: 'Studi kasus berikutnya' },
+      kind: { en: 'In progress', id: 'Sedang dikerjakan' },
+      note: { en: 'Screens and notes, coming together.', id: 'Layar dan catatannya sedang dirapikan.' },
+    },
+    {
+      status: 'in-progress',
+      title: { en: 'Next case study', id: 'Studi kasus berikutnya' },
+      kind: { en: 'In progress', id: 'Sedang dikerjakan' },
+      note: { en: 'More to come.', id: 'Masih ada lagi.' },
     },
   ],
 };
+
+/** Words on a case study page. */
+/**
+ * The Works page.
+ * RECONSTRUCTED 2026-12-03 (see workTypes): check the wording.
+ */
+export const worksPage = {
+  heading: { en: 'My works', id: 'Proyek saya' },
+  backHome: { en: 'Back to home', id: 'Kembali ke beranda' },
+  all: { en: 'All', id: 'Semua' },
+  filterLabel: { en: 'Filter works by type', id: 'Saring proyek menurut jenis' },
+} satisfies Record<string, Bilingual>;
+
+/**
+ * Words on a case study page.
+ * RECONSTRUCTED 2026-12-03 except `back` (see workTypes): check the wording.
+ */
+export const caseStudyUi = {
+  back: { en: 'Back to my works', id: 'Kembali ke proyek saya' },
+  subject: { en: 'Subject', id: 'Subjek' },
+  role: { en: 'Role', id: 'Peran' },
+  client: { en: 'Client', id: 'Klien' },
+  year: { en: 'Year', id: 'Tahun' },
+  duration: { en: 'Duration', id: 'Durasi' },
+  platform: { en: 'Platform', id: 'Platform' },
+  tools: { en: 'Tools', id: 'Alat' },
+  caseIndex: { en: 'Case index', id: 'Indeks kasus' },
+  solves: { en: 'Solves:', id: 'Menjawab:' },
+  pause: { en: 'Pause', id: 'Jeda' },
+  play: { en: 'Play', id: 'Putar' },
+  learned: { en: 'What I learned', id: 'Yang saya pelajari' },
+  whatsNext: { en: "What's next", id: 'Selanjutnya' },
+  caseClosed: { en: 'Case closed', id: 'Kasus ditutup' },
+  moreCases: { en: 'More cases', id: 'Kasus lainnya' },
+  allCases: { en: 'All cases', id: 'Semua kasus' },
+  allCasesTitle: { en: 'Back to every case file', id: 'Kembali ke semua berkas kasus' },
+  nextCase: { en: 'Next case', id: 'Kasus berikutnya' },
+} satisfies Record<string, Bilingual>;
 
 /** The home gallery shows the Playground's shots (src/content/playground.ts). */
 export const gallery: {
@@ -195,39 +410,124 @@ export const gallery: {
     { en: 'Design', id: 'Galeri' },
     { en: 'Gallery', id: 'Desain' },
   ],
-  cta: { label: { en: 'Go to Playground', id: 'Ke Playground' }, to: '/playground' },
+  cta: { label: { en: 'See all', id: 'Lihat semua' }, to: '/playground' },
 };
+
+export type JourneyStop = {
+  role: string;
+  place: string;
+  from: string;
+  to: Bilingual;
+  photo?: Picture;
+  /** What the company does, e.g. "Transportation". Shown on the open card. */
+  field?: Bilingual;
+  /** Projects or products Brama handled there. Shown on the open card. */
+  projects?: readonly string[];
+  /** Photographs from the job, shown in turn on the open card. */
+  photos?: readonly Picture[];
+};
+
+/** A stop's years: "2022 – 2024", or just "2025" when it began and ended the same year. */
+export function periodOf(stop: JourneyStop, to: string) {
+  return stop.from === to ? stop.from : `${stop.from} – ${to}`;
+}
+
+/** DUMMY: three of the hero photographs, standing in for photos of a job. */
+function dummyPhotos(from: number): Picture[] {
+  return hero.photos.slice(from, from + 3);
+}
 
 export const journey: {
   title: readonly [Bilingual, Bilingual];
+  /** Set inside the title, after it. */
   range: Bilingual;
-  startNote: Bilingual;
+  cta: { label: Bilingual; to: string };
   nextNote: Bilingual;
   nextLabel: Bilingual;
+  /** Words on the card a stop opens into. */
+  detail: {
+    open: Bilingual;
+    field: Bilingual;
+    period: Bilingual;
+    role: Bilingual;
+    projects: Bilingual;
+    close: Bilingual;
+    previous: Bilingual;
+    next: Bilingual;
+  };
   /** Oldest first. */
-  stops: ReadonlyArray<{
-    role: string;
-    place: string;
-    from: string;
-    to: Bilingual;
-    photo?: Picture;
-  }>;
+  stops: readonly JourneyStop[];
 } = {
   title: [
     { en: 'Career', id: 'Perjalanan' },
     { en: 'Journey', id: 'Karier' },
   ],
-  range: { en: '2019 → now', id: '2019 → sekarang' },
-  startNote: { en: 'it all started here ↓', id: 'semua bermula di sini ↓' },
+  range: { en: '2019 – Present', id: '2019 – Sekarang' },
+  cta: { label: { en: 'See all', id: 'Lihat semua' }, to: '/experience' },
   nextNote: { en: 'next stop: your team? →', id: 'pemberhentian berikutnya: timmu? →' },
   nextLabel: { en: 'Next stop, not yet known', id: 'Pemberhentian berikutnya, belum diketahui' },
+  detail: {
+    open: { en: 'Read about this role', id: 'Baca tentang peran ini' },
+    field: { en: 'Field', id: 'Bidang' },
+    period: { en: 'Period', id: 'Periode' },
+    role: { en: 'Role', id: 'Peran' },
+    projects: { en: 'Projects & products', id: 'Proyek & produk' },
+    close: { en: 'Close', id: 'Tutup' },
+    previous: { en: 'Previous photo', id: 'Foto sebelumnya' },
+    next: { en: 'Next photo', id: 'Foto berikutnya' },
+  },
+  // DUMMY (Brama, 2026-12-03): `field`, `projects` and `photos` below are
+  // placeholders until Brama sends the real ones. The photos are his hero
+  // photographs, not pictures of these jobs. Replace every one before launch.
   // Job titles stay in English in both languages: that is how they are written
   // in the Indonesian design industry, and translating them would read as odd.
   stops: [
-    { role: 'Freelance Designer', place: 'Humblebee', from: '2019', to: { en: 'Present', id: 'Sekarang' } },
-    { role: 'Product Designer', place: 'Bluebird Group', from: '2022', to: { en: '2024', id: '2024' } },
-    { role: 'Lead Product Design', place: 'Transjakarta', from: '2024', to: { en: '2025', id: '2025' } },
-    { role: 'UI/UX Lead', place: 'Bali Love', from: '2025', to: { en: '2026', id: '2026' } },
+    {
+      role: 'Freelance Designer',
+      place: 'Humblebee',
+      from: '2019',
+      to: { en: 'Present', id: 'Sekarang' },
+      field: { en: 'Design studio', id: 'Studio desain' },
+      projects: ['Project one', 'Project two', 'Project three'],
+      photos: dummyPhotos(0),
+    },
+    {
+      role: 'Product Designer',
+      place: 'Bluebird Group',
+      from: '2022',
+      to: { en: '2024', id: '2024' },
+      field: { en: 'Transportation', id: 'Transportasi' },
+      projects: ['Project one', 'Project two', 'Project three'],
+      photos: dummyPhotos(3),
+    },
+    {
+      role: 'Lead Product Design',
+      place: 'Transjakarta',
+      from: '2024',
+      to: { en: '2025', id: '2025' },
+      field: { en: 'Public transport', id: 'Transportasi publik' },
+      projects: ['Project one', 'Project two', 'Project three'],
+      photos: dummyPhotos(6),
+    },
+    {
+      role: 'Senior Product Designer',
+      place: 'Gotrade',
+      from: '2025',
+      to: { en: '2025', id: '2025' },
+      field: { en: 'Investing app', id: 'Aplikasi investasi' },
+      // From Brama's own Gotrade shots in the Playground (real work, not dummy).
+      projects: ['Options trading', 'Demo account', 'Referral program'],
+      photos: shots.filter((shot) => shot.id.startsWith('gotrade-')),
+    },
+    {
+      role: 'UI/UX Lead',
+      place: 'Bali Love',
+      from: '2025',
+      to: { en: '2026', id: '2026' },
+      field: { en: 'Weddings & events', id: 'Pernikahan & acara' },
+      projects: ['Project one', 'Project two', 'Project three'],
+      photos: dummyPhotos(9),
+    },
   ],
 };
 
@@ -251,7 +551,7 @@ export const letter: {
     id: 'Enam tahun dan beberapa persinggahan kemudian, saya masih terus membuat sketsa ke depan.',
   },
   signature: '— Brama',
-  cta: { label: { en: 'Read about me →', id: 'Baca tentang saya →' }, to: '/about' },
+  cta: { label: { en: 'Read about me', id: 'Baca tentang saya' }, to: '/about' },
 };
 
 export const footer: {
@@ -286,6 +586,5 @@ export const ui = {
   mainNav: { en: 'Main', id: 'Utama' },
   openMenu: { en: 'Menu', id: 'Menu' },
   closeMenu: { en: 'Close', id: 'Tutup' },
-  home: { en: 'Brama Damuharta, home', id: 'Brama Damuharta, beranda' },
   opensInNewTab: { en: 'opens in a new tab', id: 'buka di tab baru' },
 } satisfies Record<string, Bilingual>;

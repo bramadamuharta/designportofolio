@@ -10,7 +10,7 @@ export function ShotList({ shots, onOpen }: { shots: readonly Shot[]; onOpen: (i
   const { language } = useI18n();
 
   return (
-    <ul className="wrap columns-1 gap-8 pt-44 pb-40 sm:columns-2 sm:pt-32 lg:columns-3">
+    <ul className="wrap columns-1 gap-8 pt-10 pb-40 sm:columns-2 lg:columns-3">
       {shots.map((shot, i) => (
         <li key={shot.id} className="mb-8 break-inside-avoid">
           <button

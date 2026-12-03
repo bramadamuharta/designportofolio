@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { categories, playground, type Shot } from '@/content/playground';
 import { useI18n } from '@/lib/i18n';
+import { BrushFill, brushClasses } from '@/components/kit/Actions';
 
 type Props = {
   shots: readonly Shot[];
@@ -100,8 +101,9 @@ export function Lightbox({ shots, index, onChange }: Props) {
                 type="button"
                 onClick={() => dialog.current?.close()}
                 autoFocus
-                className="min-h-11 rounded-full bg-ink px-5 text-[0.875rem] font-bold text-ground"
+                className={brushClasses('white', 'md')}
               >
+                <BrushFill tone="white" />
                 {t(playground.close)}
               </button>
             </div>

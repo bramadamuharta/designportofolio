@@ -35,6 +35,7 @@ export function Fastener({ kind }: { kind: FastenerKind }) {
           height={88}
           alt=""
           aria-hidden="true"
+          data-fastener=""
           className="pointer-events-none absolute top-[6px] left-[8.6%] rotate-6"
         />
       );
@@ -46,6 +47,7 @@ export function Fastener({ kind }: { kind: FastenerKind }) {
           height={46}
           alt=""
           aria-hidden="true"
+          data-fastener=""
           className="pointer-events-none absolute top-[22px] left-[calc(50%-20px)]"
         />
       );
@@ -59,6 +61,7 @@ export function Fastener({ kind }: { kind: FastenerKind }) {
           height={84}
           alt=""
           aria-hidden="true"
+          data-fastener=""
           className="pointer-events-none absolute top-[-1px] left-[calc(50%-42px)]"
         />
       );

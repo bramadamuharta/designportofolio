@@ -9,12 +9,7 @@
  * The 13 shots come from the Framer Playground
  * (myhumblebee.framer.website/Playground). Their categories were read from the
  * pictures themselves (a phone app or a website); the Framer page had none.
- *
- * ── NEEDS CONFIRMING ────────────────────────────────────────────────────────
- *   · `profile.available` — the status chip says Brama is taking work.
- * ────────────────────────────────────────────────────────────────────────────
  */
-import kawahPutihSrc from '@/assets/images/brama-kawah-putih.webp?w=160&format=webp&quality=80&url';
 import type { Bilingual } from './site';
 
 export const categories = {
@@ -162,29 +157,18 @@ export const playground = {
     en: 'UI explorations and shots by Brama Damuharta',
     id: 'Eksplorasi UI dan shot oleh Brama Damuharta',
   } as Bilingual,
-  profile: {
-    name: 'Brama Damuharta',
-    role: { en: 'Senior product designer', id: 'Desainer produk senior' } as Bilingual,
-    avatar: { src: kawahPutihSrc, width: 160, height: 183 },
-    available: true,
-    status: { en: 'Available for work', id: 'Terbuka untuk proyek' } as Bilingual,
-  },
-  nav: [
-    { label: { en: 'Home', id: 'Beranda' } as Bilingual, to: '/' },
-    { label: { en: 'Works', id: 'Karya' } as Bilingual, to: '/works' },
-    { label: { en: 'About me', id: 'Tentang saya' } as Bilingual, to: '/about' },
-    { label: { en: 'Contact', id: 'Kontak' } as Bilingual, to: '/#contact' },
-  ],
   all: { en: 'All', id: 'Semua' } as Bilingual,
   filterLabel: { en: 'Category', id: 'Kategori' } as Bilingual,
   viewLabel: { en: 'View', id: 'Tampilan' } as Bilingual,
-  grid: { en: 'Canvas', id: 'Kanvas' } as Bilingual,
+  grid: { en: 'Grid', id: 'Grid' } as Bilingual,
   list: { en: 'List', id: 'Daftar' } as Bilingual,
   canvasLabel: {
     en: 'Shots canvas. Drag, scroll or use the arrow keys to move around.',
     id: 'Kanvas shot. Geser, gulir, atau pakai tombol panah untuk berkeliling.',
   } as Bilingual,
-  hint: { en: 'Drag to explore', id: 'Geser untuk menjelajah' } as Bilingual,
+  pause: { en: 'Pause', id: 'Jeda' } as Bilingual,
+  play: { en: 'Play', id: 'Putar' } as Bilingual,
+  motionLabel: { en: 'Canvas movement', id: 'Gerakan kanvas' } as Bilingual,
   empty: {
     en: 'No shots here yet.',
     id: 'Belum ada shot di sini.',
@@ -193,7 +177,7 @@ export const playground = {
   close: { en: 'Close', id: 'Tutup' } as Bilingual,
   previous: { en: 'Previous shot', id: 'Shot sebelumnya' } as Bilingual,
   next: { en: 'Next shot', id: 'Shot berikutnya' } as Bilingual,
-  readCase: { en: 'Read the case study →', id: 'Baca studi kasusnya →' } as Bilingual,
+  readCase: { en: 'Read the case study', id: 'Baca studi kasusnya' } as Bilingual,
 };
 
 /* ── Pictures ─────────────────────────────────────────────────────────────── */
