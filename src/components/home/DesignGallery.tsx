@@ -4,35 +4,14 @@ import { useReducedMotion } from 'motion/react';
 import { Pill } from '@/components/kit/Actions';
 import { SectionHead } from '@/components/kit/SectionHead';
 import { shots, type Shot } from '@/content/playground';
+import { dealBands, fill } from '@/components/home/bands';
 import { gallery } from '@/content/site';
 import { useI18n } from '@/lib/i18n';
 
 /** Seconds each shot takes to pass: both bands move at the same pace. */
 const SECONDS_PER_SHOT = 9;
-/** A band's set is repeated until it holds at least this many shots, so even a
-    short band is wider than a very wide screen and the loop shows no gap. */
-const MIN_SET = 9;
 /** Below this many pixels a press is a click (opens the Playground), not a drag. */
 const DRAG_THRESHOLD = 6;
-
-/**
- * Shots go to the bands in turn: the first to the top, the second to the
- * bottom, the third to the top, and so on. A shot added to the end of the
- * Playground list therefore lands on whichever band is due, with nothing to
- * rearrange by hand.
- */
-function dealBands(list: readonly Shot[]) {
-  const top = list.filter((_, i) => i % 2 === 0);
-  const bottom = list.filter((_, i) => i % 2 === 1);
-  return { top, bottom };
-}
-
-function fill(set: Shot[]) {
-  if (set.length === 0) return set;
-  let out = set;
-  while (out.length < MIN_SET) out = [...out, ...set];
-  return out;
-}
 
 /**
  * One endless band. It drifts on its own (top to the right, bottom to the

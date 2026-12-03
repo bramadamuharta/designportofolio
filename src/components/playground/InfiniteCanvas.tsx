@@ -339,7 +339,7 @@ export function InfiniteCanvas({ shots, onOpen, reducedMotion, drift }: Props) {
                           ? () => reveal(bx * block.width + cell.x, by * block.height + cell.y)
                           : undefined
                       }
-                      className="print tilt group block w-full cursor-[inherit] p-[6px] text-left transition-transform duration-200 ease-[cubic-bezier(.22,1,.36,1)] focus-visible:outline-offset-4 motion-safe:hover:-translate-y-1"
+                      className="print tilt group block w-full cursor-[inherit] p-[6px] text-left transition-transform duration-200 ease-(--ease-quint) focus-visible:outline-offset-4 motion-safe:hover:-translate-y-1"
                       style={{ ['--tilt' as string]: `${cell.tilt}deg` }}
                     >
                       <img
@@ -357,7 +357,7 @@ export function InfiniteCanvas({ shots, onOpen, reducedMotion, drift }: Props) {
                       />
                       {/* The name and kind, shown on hover and on focus. */}
                       <span
-                        className="pointer-events-none absolute -bottom-3 left-3 max-w-[calc(100%-1.5rem)] rounded-[3px] bg-paper px-3 py-1.5 text-paper-ink opacity-0 shadow-[0_6px_10px_rgb(0_0_0/0.35)] transition-[opacity,translate] duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-safe:translate-y-1 motion-safe:group-hover:translate-y-0 motion-safe:group-focus-visible:translate-y-0" /* taste-skill-ignore: paper label lifts off the print */
+                        className="pointer-events-none absolute -bottom-3 left-3 max-w-[calc(100%-1.5rem)] rounded-[3px] bg-paper px-3 py-1.5 text-paper-ink opacity-0 shadow-tag transition-[opacity,translate] duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-safe:translate-y-1 motion-safe:group-hover:translate-y-0 motion-safe:group-focus-visible:translate-y-0" /* taste-skill-ignore: paper label lifts off the print */
                       >
                         <span className="block truncate text-[0.9375rem] leading-tight font-bold">
                           {shot.title}

@@ -397,7 +397,19 @@ export const worksPage = {
  * Words on a case study page.
  * RECONSTRUCTED 2026-12-03 except `back` (see workTypes): check the wording.
  */
+/** Words on the before/after image in a case study (ImageCompare). */
+export const compareUi = {
+  label: {
+    en: 'Slide to compare before and after',
+    id: 'Geser untuk membandingkan sebelum dan sesudah',
+  },
+  /** Read out after the percentage: "40% showing before". */
+  value: { en: 'showing before', id: 'tampilan sebelum' },
+  caption: { en: 'Before / after', id: 'Sebelum / sesudah' },
+} satisfies Record<string, Bilingual>;
+
 export const caseStudyUi = {
+  loading: { en: 'Loading…', id: 'Memuat…' },
   back: { en: 'Back to my works', id: 'Kembali ke proyek saya' },
   subject: { en: 'Subject', id: 'Subjek' },
   role: { en: 'Role', id: 'Peran' },
@@ -588,6 +600,16 @@ export const footer: {
 };
 
 /* ── Other pages ──────────────────────────────────────────────────────────── */
+
+/** The 404 page: a link that leads nowhere. */
+export const notFoundPage: { heading: Bilingual; body: Bilingual; back: Bilingual } = {
+  heading: { en: 'Page not found', id: 'Halaman tidak ditemukan' },
+  body: {
+    en: 'The link may be wrong, or the case study is not published yet.',
+    id: 'Tautannya mungkin salah, atau studi kasusnya belum terbit.',
+  },
+  back: { en: 'Back to home', id: 'Kembali ke beranda' },
+};
 
 export const placeholderPage: { heading: Bilingual; body: Bilingual; back: Bilingual } = {
   heading: { en: 'This page is on the drawing board', id: 'Halaman ini masih di meja gambar' },

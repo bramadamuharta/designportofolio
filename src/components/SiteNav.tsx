@@ -44,7 +44,7 @@ function WavyBackdrop() {
           </linearGradient>
         ))}
       </defs>
-      <path d={`${curve(0)} L1440 0 L0 0 Z`} fill="rgb(20 25 37 / 0.96)" />
+      <path d={`${curve(0)} L1440 0 L0 0 Z`} fill="var(--bar)" />
       {lines.map((l) => (
         <path
           key={l.key}
@@ -172,9 +172,7 @@ export function SiteNav({
     </NavLink>
   );
 
-  const motionClass = reduced
-    ? ''
-    : 'transition-[translate] duration-300 ease-[cubic-bezier(.22,1,.36,1)]';
+  const motionClass = reduced ? '' : 'transition-[translate] duration-300 ease-(--ease-quint)';
 
   return (
     <>

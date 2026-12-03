@@ -123,7 +123,7 @@ export function Dropdown<T extends string>({
         role="listbox"
         aria-label={label}
         hidden={!open}
-        className="absolute bottom-[calc(100%+0.75rem)] left-1/2 min-w-full -translate-x-1/2 rounded-[18px] bg-surface p-1.5 shadow-[0_12px_30px_rgb(0_0_0/0.45)]" /* taste-skill-ignore: floats over the canvas */
+        className="absolute bottom-[calc(100%+0.75rem)] left-1/2 min-w-full -translate-x-1/2 rounded-[18px] bg-surface p-1.5 shadow-float" /* taste-skill-ignore: floats over the canvas */
       >
         {options.map((o, i) => {
           const on = i === selected;

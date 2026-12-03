@@ -104,7 +104,7 @@ export function CareerJourney() {
             <path
               d={path(solid)}
               fill="none"
-              stroke="#d64545"
+              stroke="var(--pin)"
               strokeWidth="1.6"
               strokeLinejoin="round"
             />
@@ -112,7 +112,7 @@ export function CareerJourney() {
               <path
                 d={path([beforeLast, last])}
                 fill="none"
-                stroke="#d64545"
+                stroke="var(--pin)"
                 strokeWidth="1.6"
                 strokeDasharray="6 6"
               />
@@ -157,7 +157,7 @@ export function CareerJourney() {
                 <h3 className="text-[clamp(1.25rem,0.75rem+1.95vw,2.5rem)] leading-tight font-bold tracking-[-0.02em]">
                   {stop.role}
                 </h3>
-                <p className="mt-2 font-title text-[clamp(1.0625rem,0.85rem+0.85vw,1.75rem)] leading-tight text-[#9aa6bd]">
+                <p className="mt-2 font-title text-[clamp(1.0625rem,0.85rem+0.85vw,1.75rem)] leading-tight text-caption">
                   {stop.place} | {periodOf(stop, t(stop.to))}
                 </p>
               </div>

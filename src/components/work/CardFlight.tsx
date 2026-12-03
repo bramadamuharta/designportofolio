@@ -1,5 +1,8 @@
 import { useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import { animate } from 'motion/react';
+import { ease } from '@/lib/motion';
+import { nextFrame } from '@/lib/frames';
+import { loadCaseStudy, preload } from '@/lib/pages';
 
 /**
  * The flight between a work print and its case study.
@@ -50,10 +53,6 @@ const layer: { veil: HTMLDivElement | null; photo: HTMLImageElement | null } = {
   photo: null,
 };
 
-const EASE = [0.65, 0, 0.35, 1] as const;
-const nextFrame = () =>
-  new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
-
 function place(el: HTMLElement, r: { left: number; top: number; width: number; height: number }) {
   el.style.left = `${r.left}px`;
   el.style.top = `${r.top}px`;
@@ -80,6 +79,7 @@ export async function flyToCase(opts: {
   image: HTMLImageElement;
   pin: HTMLElement | null;
 }) {
+  preload(loadCaseStudy);
   flight = { to: opts.to, photo: opts.photo, scrollY: window.scrollY };
   shown = true;
   emit();
@@ -91,7 +91,7 @@ export async function flyToCase(opts: {
     await animate(
       opts.pin,
       { y: [0, -34], x: [0, 16], rotate: [0, 38], opacity: [1, 0] },
-      { duration: 0.32, ease: [0.4, 0, 0.6, 1] },
+      { duration: 0.32, ease: ease.sine },
     );
   }
 
@@ -108,7 +108,7 @@ export async function flyToCase(opts: {
       height: `${to.height}px`,
       borderRadius: ['2px', '0px'],
     },
-    { duration: 0.7, ease: EASE },
+    { duration: 0.7, ease: ease.flight },
   );
   await animate(veil, { opacity: [0, 1] }, { duration: 0.22 });
   photo.style.opacity = '0';
@@ -171,7 +171,7 @@ export async function landOnPrint(opts: { image: HTMLImageElement; pin: HTMLElem
       height: `${to.height}px`,
       borderRadius: ['0px', '2px'],
     },
-    { duration: 0.7, ease: EASE },
+    { duration: 0.7, ease: ease.flight },
   );
   opts.image.style.visibility = '';
   photo.style.opacity = '0';
@@ -180,7 +180,7 @@ export async function landOnPrint(opts: { image: HTMLImageElement; pin: HTMLElem
     await animate(
       opts.pin,
       { y: [-34, 0], x: [16, 0], rotate: [38, 0], opacity: [0, 1] },
-      { duration: 0.45, ease: [0.34, 1.56, 0.64, 1] },
+      { duration: 0.45, ease: ease.overshoot },
     );
     opts.pin.style.transform = '';
   }

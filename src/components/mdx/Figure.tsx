@@ -2,9 +2,9 @@ type FigureProps = {
   src: string;
   alt: string;
   caption?: string;
-  /** Intrinsic pixel dimensions. Supplying both prevents layout shift on load. */
-  width?: number;
-  height?: number;
+  /** Intrinsic pixel size, required: an image without it shifts the text under it as it loads. */
+  width: number;
+  height: number;
   /** Set on the one image above the fold; everything else should stay lazy. */
   priority?: boolean;
 };
@@ -26,7 +26,7 @@ export function Figure({ src, alt, caption, width, height, priority = false }: F
         loading={priority ? 'eager' : 'lazy'}
         decoding={priority ? 'sync' : 'async'}
         fetchPriority={priority ? 'high' : 'auto'}
-        className="w-full rounded-lg bg-surface"
+        className="h-auto w-full rounded-lg bg-surface"
       />
       {caption ? <figcaption className="mt-3 text-sm text-muted">{caption}</figcaption> : null}
     </figure>

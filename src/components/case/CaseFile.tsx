@@ -4,6 +4,7 @@ import { caseStudyUi } from '@/content/site';
 import { useI18n } from '@/lib/i18n';
 import { KRAFT, KRAFT_EDGE, KRAFT_TAB, kraftBoard } from '@/components/work/CaseFolder';
 import { CaseArrivalContext, useCase, type CaseImage } from './CaseContext';
+import { ease } from '@/lib/motion';
 
 /**
  * The cover of a case study — Figma "Open case folder (summary)" (71:954): the
@@ -20,13 +21,12 @@ import { CaseArrivalContext, useCase, type CaseImage } from './CaseContext';
  * lifts — the Back animation played forwards. Nothing else on the page moves.
  * Skipped under reduced motion.
  */
-const EASE = [0.7, 0, 0.2, 1] as const;
 
 /**
  * The open folder's board: darker at its outer edges and dipping into the fold
  * down the middle, where the two halves meet.
  */
-const openBoard = `linear-gradient(90deg, ${KRAFT_EDGE}, ${KRAFT} 4%, ${KRAFT} 44%, #c9ab72 49.2%, ${KRAFT} 50.8%, ${KRAFT} 96%, ${KRAFT_EDGE})`; // taste-skill-ignore: shading of the kraft fold
+const openBoard = `linear-gradient(90deg, ${KRAFT_EDGE}, ${KRAFT} 4%, ${KRAFT} 44%, var(--kraft-fold) 49.2%, ${KRAFT} 50.8%, ${KRAFT} 96%, ${KRAFT_EDGE})`; // taste-skill-ignore: shading of the kraft fold
 
 export function CaseFile({ image, caption }: { image: CaseImage; caption?: string }) {
   const entry = useCase();
@@ -75,13 +75,13 @@ export function CaseFile({ image, caption }: { image: CaseImage; caption?: strin
       const shrink = animate(
         el,
         { transform: [full, 'translate(0px, 0px) scale(1)'] },
-        { duration: 1.1, ease: EASE },
+        { duration: 1.1, ease: ease.flight },
       );
       const lift = veil.current
         ? animate(
             veil.current,
             { opacity: [1, 0] },
-            { duration: 0.7, delay: 0.45, ease: [0.4, 0, 0.2, 1] },
+            { duration: 0.7, delay: 0.45, ease: ease.standard },
           )
         : null;
       running.push(shrink, ...(lift ? [lift] : []));
@@ -131,7 +131,7 @@ export function CaseFile({ image, caption }: { image: CaseImage; caption?: strin
             className="absolute top-0 left-[clamp(0.875rem,2.2vw,1.875rem)] flex h-12 min-w-[11rem] items-start rounded-t-[8px] px-5 pt-2.5 lg:left-[calc(50%+1.75rem)]"
             style={{ backgroundColor: KRAFT_TAB }}
           >
-            <span className="text-[0.875rem] leading-none font-semibold text-[#4a3a1c]">
+            <span className="text-[0.875rem] leading-none font-semibold text-kraft-ink">
               {entry.tags[0]}
             </span>
           </div>
@@ -149,7 +149,7 @@ export function CaseFile({ image, caption }: { image: CaseImage; caption?: strin
             className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-10 -translate-x-1/2 lg:block"
             style={{
               backgroundImage:
-                'linear-gradient(90deg, transparent, rgb(74 58 28 / 0.12) 40%, rgb(74 58 28 / 0.28) 49%, rgb(255 246 222 / 0.35) 52%, transparent)', // taste-skill-ignore: the fold of the kraft folder
+                'linear-gradient(90deg, transparent, rgb(74 58 28 / 0.12) 40%, rgb(74 58 28 / 0.28) 49%, rgb(255 246 222 / 0.35) 52%, transparent)', // token-ignore: drawn shading of the fold; taste-skill-ignore: the fold of the kraft folder
             }}
           />
 
@@ -244,17 +244,23 @@ function PaperClip({ part }: { part: 'back' | 'front' }) {
     >
       <path
         d={d}
-        stroke="#7f8690"
+        stroke="var(--steel-dark)"
         strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
         opacity=".35"
         transform="translate(1.2 1.6)"
       />
-      <path d={d} stroke="#9aa1aa" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
       <path
         d={d}
-        stroke="#e4e7eb"
+        stroke="var(--steel)"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d={d}
+        stroke="var(--steel-light)"
         strokeWidth="1"
         strokeLinecap="round"
         strokeLinejoin="round"

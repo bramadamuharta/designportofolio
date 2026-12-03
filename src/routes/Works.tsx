@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
@@ -9,6 +9,8 @@ import { closeIntoFolder, openFolder, pendingClose } from '@/components/work/Fol
 import { SiteNav } from '@/components/SiteNav';
 import { work, workTypes, worksPage, type WorkItem, type WorkType } from '@/content/site';
 import { useI18n } from '@/lib/i18n';
+import { ease } from '@/lib/motion';
+import { useDocumentTitle } from '@/lib/document-title';
 
 type Filter = WorkType | 'all';
 type Published = Extract<WorkItem, { status: 'published' }>;
@@ -37,13 +39,7 @@ export function Works() {
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
   const opening = useRef(false);
 
-  useEffect(() => {
-    const previous = document.title;
-    document.title = `${t(worksPage.heading)} — Brama Damuharta`;
-    return () => {
-      document.title = previous;
-    };
-  }, [t]);
+  useDocumentTitle(t(worksPage.heading));
 
   // Back from a case study by its own Back link: restore the scroll, then
   // close the book into its folder in the grid.
@@ -162,7 +158,7 @@ export function Works() {
                   {on ? (
                     <motion.span
                       layoutId={`${id}-slip`}
-                      transition={{ duration: reduced ? 0 : 0.4, ease: [0.34, 1.3, 0.64, 1] }}
+                      transition={{ duration: reduced ? 0 : 0.4, ease: ease.overshootSoft }}
                       aria-hidden="true"
                       className="absolute inset-x-0 top-1.5 bottom-0 -z-10 -rotate-2 rounded-[2px] bg-paper shadow-(--shadow-print)"
                     >
@@ -200,7 +196,7 @@ export function Works() {
                 initial={{ opacity: 0, y: reduced ? 0 : 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: reduced ? 0 : -8 }}
-                transition={{ duration: reduced ? 0.15 : 0.35, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: reduced ? 0.15 : 0.35, ease: ease.expo }}
               >
                 {item.status === 'published' ? (
                   <CaseFolder

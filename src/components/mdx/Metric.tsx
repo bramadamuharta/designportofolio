@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { useInView, useReducedMotion } from 'motion/react';
+import { useCountUp } from '@/lib/count-up';
 
 type MetricProps = {
   /** The figure itself, e.g. "2.4x" or "61%". Rendered verbatim. */
@@ -23,25 +24,7 @@ export function Metric({ value, label }: MetricProps) {
   const suffix = match ? (match[2] ?? '') : '';
   const decimals = match?.[1]?.includes('.') ? 1 : 0;
 
-  const animatable = target !== null && !reduceMotion;
-  const [shown, setShown] = useState(animatable ? 0 : target);
-
-  useEffect(() => {
-    if (!animatable || !inView || target === null) return;
-
-    const duration = 900;
-    let frame = 0;
-    const start = performance.now();
-
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
-      // easeOutCubic: fast out of the gate, settles rather than stops dead.
-      setShown(target * (1 - Math.pow(1 - t, 3)));
-      if (t < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [animatable, inView, target]);
+  const shown = useCountUp(target, inView, 900, reduceMotion ?? false);
 
   return (
     <div ref={ref} className="my-10">

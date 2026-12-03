@@ -68,7 +68,7 @@ function Box({ tone = 'ink', children }: { tone?: 'ink' | 'red'; children: strin
 
 function Diamond({ label }: { label: string }) {
   return (
-    <span className="grid size-16 rotate-45 place-items-center rounded-[6px] border-2 border-paper-ink/70 bg-[#ffd75e]">
+    <span className="grid size-16 rotate-45 place-items-center rounded-[6px] border-2 border-paper-ink/70 bg-sticky">
       <span className="-rotate-45 font-hand text-[1.125rem] text-paper-ink">{label}</span>
     </span>
   );

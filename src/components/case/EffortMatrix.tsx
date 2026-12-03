@@ -68,7 +68,7 @@ export function EffortMatrix({
                 {q.notes.map((note, i) => (
                   <li
                     key={note}
-                    className="w-full max-w-[13rem] rounded-[1px] bg-[#ffd75e] px-4 py-3 text-[0.9375rem] leading-snug text-paper-ink shadow-[0_8px_10px_rgb(26_20_13/0.16)]" /* taste-skill-ignore: a sticky note lifts off the sheet */
+                    className="w-full max-w-[13rem] rounded-[1px] bg-sticky px-4 py-3 text-[0.9375rem] leading-snug text-paper-ink shadow-sticky-lg" /* taste-skill-ignore: a sticky note lifts off the sheet */
                     style={{ rotate: `${i % 2 ? 1.5 : -1.5}deg` }}
                   >
                     {note}

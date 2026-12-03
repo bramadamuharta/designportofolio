@@ -50,7 +50,7 @@ export function AboutLetter() {
           style={{ y }}
           className="absolute inset-x-0 -top-[18%] h-[136%] w-full object-cover object-[50%_35%] grayscale-[0.85] will-change-transform"
         />
-        <div className="absolute inset-0 bg-[rgb(10_13_20/0.62)]" />
+        <div className="absolute inset-0 bg-scrim" />
       </div>
 
       <Paper

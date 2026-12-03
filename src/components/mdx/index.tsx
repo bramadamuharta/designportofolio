@@ -41,7 +41,8 @@ export const mdxComponents: MDXComponents = {
       {...props}
     />
   ),
-  // Raw Markdown images still get lazy loading rather than blocking render.
+  // Markdown images cannot carry a size, so case studies use <Figure> instead
+  // (src/content/case-studies.test.ts fails on one); this is only a fallback.
   img: (props) => (
     <img loading="lazy" decoding="async" className="my-8 w-full rounded-lg" {...props} />
   ),

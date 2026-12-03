@@ -5,6 +5,8 @@ import { BrushFill, brushClasses } from '@/components/kit/Actions';
 import washiTape from '@/assets/fasteners/washi-tape.svg';
 import { hero } from '@/content/site';
 import { useI18n } from '@/lib/i18n';
+import { dialogFlight as F, ease } from '@/lib/motion';
+import { centreOf, fitScale, invert, type Box } from '@/lib/flip';
 
 /**
  * The hero's note, taped over the frame's corner. It is the page's h1.
@@ -36,7 +38,7 @@ export function HeroNote({ className }: { className: string }) {
   // The dialog is also the animation scope, so selectors stay inside it.
   const [dialog, animate] = useAnimate<HTMLDialogElement>();
   /** The small note's centre and size when it was opened, for the flight. */
-  const from = useRef({ cx: 0, cy: 0, w: 0, h: 0 });
+  const from = useRef<Box>({ cx: 0, cy: 0, w: 0, h: 0 });
 
   const speed = (s: number) => (reduced ? 0 : s);
   const away = phase === 'open' || phase === 'closing';
@@ -45,13 +47,12 @@ export function HeroNote({ className }: { className: string }) {
 
   const open = () => {
     if (phase !== 'idle' || !note.current) return;
-    const r = note.current.getBoundingClientRect();
-    from.current = {
-      cx: r.left + r.width / 2,
-      cy: r.top + r.height / 2,
-      w: note.current.offsetWidth,
-      h: note.current.offsetHeight,
-    };
+    // The note is tilted: take the centre of its rect but its untilted size.
+    from.current = centreOf(
+      note.current.getBoundingClientRect(),
+      note.current.offsetWidth,
+      note.current.offsetHeight,
+    );
     setPhase('peeling');
   };
 
@@ -62,26 +63,29 @@ export function HeroNote({ className }: { className: string }) {
     const d = dialog.current;
     if (!d) return;
     if (!d.open) d.showModal();
-    const { cx, cy, w, h } = from.current;
-    // The big note starts exactly on the small one (same place, size and tilt).
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const scale = Math.min(1.9, (vw * 0.9) / w, (vh * 0.72) / h);
-    void animate('[data-veil]', { opacity: [0, 1] }, { duration: speed(0.35) });
+    // The big note starts exactly on the small one (same place, size and
+    // tilt) and flies to the middle of the screen, a little above it to leave
+    // room for the Close button, grown as far as the screen allows.
+    const small = from.current;
+    const view = { width: window.innerWidth, height: window.innerHeight };
+    const scale = fitScale(small, view, { max: 1.9, width: 0.9, height: 0.72 });
+    const middle = {
+      cx: view.width / 2,
+      cy: view.height / 2 - 28,
+      w: small.w * scale,
+      h: small.h * scale,
+    };
+    const to = invert(middle, small);
+    void animate('[data-veil]', { opacity: [0, 1] }, { duration: speed(F.veilIn) });
     void animate(
       '[data-sheet]',
-      {
-        x: [0, vw / 2 - cx],
-        y: [0, vh / 2 - cy - 28],
-        scale: [1, scale],
-        rotate: [TILT, 0],
-      },
-      { duration: speed(0.6), ease: [0.22, 1, 0.36, 1] },
+      { x: [0, to.x], y: [0, to.y], scale: [1, scale], rotate: [TILT, 0] },
+      { duration: speed(F.sheetIn), ease: ease.quint },
     );
     void animate(
       '[data-close]',
       { opacity: [0, 1], y: [8, 0] },
-      { duration: speed(0.3), delay: speed(0.45) },
+      { duration: speed(F.closeIn.duration), delay: speed(F.closeIn.delay) },
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase]);
@@ -90,13 +94,17 @@ export function HeroNote({ className }: { className: string }) {
     if (phase !== 'open') return;
     setPhase('closing');
     await Promise.all([
-      animate('[data-close]', { opacity: 0 }, { duration: speed(0.15) }),
+      animate('[data-close]', { opacity: 0 }, { duration: speed(F.closeOut) }),
       animate(
         '[data-sheet]',
         { x: 0, y: 0, scale: 1, rotate: TILT },
-        { duration: speed(0.55), ease: [0.22, 1, 0.36, 1] },
+        { duration: speed(F.sheetOut), ease: ease.quint },
       ),
-      animate('[data-veil]', { opacity: 0 }, { duration: speed(0.4), delay: speed(0.1) }),
+      animate(
+        '[data-veil]',
+        { opacity: 0 },
+        { duration: speed(F.veilOut.duration), delay: speed(F.veilOut.delay) },
+      ),
     ]);
     dialog.current?.close();
     setPhase('taping');
@@ -120,7 +128,7 @@ export function HeroNote({ className }: { className: string }) {
         ruleStart={46}
         marginX={36}
         tilt={TILT}
-        className={`pt-[29px] pr-5 pb-4 pl-[49px] transition-[translate] duration-300 ease-[cubic-bezier(.22,1,.36,1)] [--shadow-letter:0_17px_17px_rgb(0_0_0/0.5),0_1.5px_1px_rgb(0_0_0/0.4)] ${away ? 'invisible' : ''} ${phase === 'idle' ? 'motion-safe:group-hover:-translate-y-1' : ''}`}
+        className={`pt-[29px] pr-5 pb-4 pl-[49px] transition-[translate] duration-300 ease-(--ease-quint) [--shadow-letter:var(--shadow-note)] ${away ? 'invisible' : ''} ${phase === 'idle' ? 'motion-safe:group-hover:-translate-y-1' : ''}`}
       >
         {/* Both languages sit in the same cell, the other one invisible, so
             the note keeps one height and only its words change. */}
@@ -209,7 +217,7 @@ export function HeroNote({ className }: { className: string }) {
                 rule={26}
                 ruleStart={46}
                 marginX={36}
-                className="pt-[29px] pr-5 pb-4 pl-[49px] [--shadow-letter:0_24px_40px_rgb(0_0_0/0.55),0_2px_2px_rgb(0_0_0/0.4)]"
+                className="pt-[29px] pr-5 pb-4 pl-[49px] [--shadow-letter:var(--shadow-note-open)]"
               >
                 <Hand className="text-[1.125rem]">
                   <span id="hero-note-big">{text(language)}</span>

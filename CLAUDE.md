@@ -35,10 +35,15 @@ file, then the skill**. In particular:
    session writing into it must first check the file has not changed since it
    last read it, and merge into the current version rather than replace it.
    Keep one area per session (home, works/case studies, playground).
-3. **There is no test runner yet.** `test-driven-development` applies once one is
-   added (the pure logic in `src/lib/`, `layout.ts`, `dealBands`, `periodOf`
-   and `schema.ts` is the place to start); until then, verification is the
-   commands under "Before saying a change works" plus a browser check.
+3. **Tests are Vitest** (`npm test`, files `*.test.ts` beside the code, run in
+   Node through the site's own Vite config). They cover pure logic: slide
+   order, the Playground layout, the gallery's bands, frontmatter validation,
+   `periodOf`. Follow `test-driven-development` for any new or changed logic:
+   keep it in a plain `.ts` module beside its component (as `bands.ts` is for
+   `DesignGallery.tsx`) so it can be tested without React, and expect literal
+   values worked out by hand. A test added for code that already exists must be
+   seen to fail once, by breaking the code on purpose, before it is trusted.
+   Animation, layout on screen and interaction are verified in a browser.
 
 ## Design direction comes from the skill, not from defaults
 
@@ -83,7 +88,15 @@ paper itself**. Decided so far:
 Every home section keeps the same gap between its title and the first thing seen under it (a pin, a shot): `--head-gap` (56px), each section subtracting the room its first object keeps above itself (Brama, 2026-12-03). Measure title-bottom to pin-top when changing it.
 
 Tokens live in `src/styles/index.css` and are exposed as Tailwind utilities (`bg-ground`,
-`text-slate`, `bg-paper`, `font-title`, `font-hand`, `font-marker`…). Two contrast limits
+`text-slate`, `bg-paper`, `font-title`, `font-hand`, `font-marker`…). **Every colour,
+shadow and easing curve is a token**, never a raw value in a component: colours and
+shadows are named in `:root` (the kraft folders, sticky notes, cork, pin, steel, brush
+streaks, `--shadow-float` for real overlays…) and mapped in `@theme`; SVG attributes use
+`var(--name)`. JS curves come from `src/lib/motion.ts` (`ease.quint`, `ease.flight`…),
+CSS ones from `--ease-<same name>` (`ease-(--ease-quint)`); both page flights, the
+works print and the Works folder, use `ease.flight`. `npm run lint:tokens` (part of
+`check`) fails on a hex, `rgb()`, `cubic-bezier()` or inline ease array in `src`; a line
+that must keep one says why with `token-ignore:`. Two contrast limits
 to respect: **`--slate` (#5e6880) is 3.5:1 — large type (24px+) only**; text at reading
 size that should look muted uses `--muted` (6.4:1).
 
@@ -141,15 +154,27 @@ Opening a work print plays a flight (`src/components/work/CardFlight.tsx`, overl
 1. **Content never goes in components.** A case study is one `.mdx` file in
    `src/content/case-studies/`. If a change would hardcode copy, a project name
    or a metric into a `.tsx` file, it belongs in frontmatter or prose instead.
+   Interface words (labels, `aria-label`s, a 404's sentence) are copy too: they
+   live in `src/content/site.ts` as `{ en, id }` and are read with `t()`, so a
+   page never shows Indonesian to an English visitor or the other way round.
 2. **Frontmatter changes go through `src/content/schema.ts`.** Adding a field
    means adding it to `CaseStudyFrontmatter` and validating it in
    `parseCaseStudy`, so a typo fails the build with the file named.
 3. **Never pair an eager glob with a lazy glob over the same files.** That is
    what `plugins/case-studies.ts` exists to avoid; it defeats code splitting and
    folds every case study body into the entry chunk. If you need more metadata
-   on the index page, extend the virtual module, not the runtime glob.
+   on the index page, extend the virtual module, not the runtime glob. The home
+   page carries only itself: Works and the case study page (with every
+   case-file block and the `MDXProvider`, which lives in `CaseStudy.tsx`, not in
+   `main.tsx`) are lazy routes whose loaders are in `src/lib/pages.ts`; a flight
+   calls `preload()` on take-off so the page is in when it lands. Anything only
+   a case study needs is imported from the case study side, never from `main.tsx`
+   or `App.tsx`.
 4. **Every image gets `width` and `height`**, and `loading="lazy"` unless it is
-   above the fold. Import images; never write their paths as strings.
+   above the fold. Import images; never write their paths as strings. In a case
+   study that means `<Figure>` or `<ImageCompare>` with both sizes, never a
+   Markdown `![]()` image: MDX is not typechecked, so
+   `src/content/case-studies.test.ts` checks every `.mdx` file instead.
 5. **Every animation respects `prefers-reduced-motion`** — `useReducedMotion()`
    for JS-driven motion. The CSS fallback in `src/styles/index.css` is a safety
    net, not a licence to skip the hook.
@@ -165,6 +190,13 @@ Opening a work print plays a flight (`src/components/work/CardFlight.tsx`, overl
 9. **The Career Journey string is measured**, not drawn
    (`src/components/home/CareerJourney.tsx`): it is drawn through the pins'
    rendered positions after layout and on resize. Do not hardcode its path.
+10. **Use the shared helpers instead of writing another copy** (each was two or
+   three copies once): `src/lib/flip.ts` (`centreOf`, `invert`, `fitScale`) for a
+   sheet flying into a dialog, with `dialogFlight` timings from
+   `src/lib/motion.ts`; `nextFrame` from `src/lib/frames.ts`; `useDocumentTitle`
+   from `src/lib/document-title.ts` for a page's tab title; `useCountUp` from
+   `src/lib/count-up.ts` for a number counting up. Derive state while rendering
+   rather than copying a prop or setting into state with an effect.
 
 ## Before saying a change works
 
@@ -172,7 +204,7 @@ Opening a work print plays a flight (`src/components/work/CardFlight.tsx`, overl
 npm run format && npm run check && npm run build
 ```
 
-`check` runs the typecheck, Prettier's check and the taste lint; CI runs the
+`check` runs the typecheck, Prettier's check, the taste lint and the tests; CI runs the
 same command, so a change that passes here passes there. The build must finish
 with no Rolldown warnings.
 
@@ -185,9 +217,10 @@ things to know when they meet the taste lint, which reads one line at a time:
   a mask) across lines, put `/* prettier-ignore */` above it and keep the
   declaration and its reason on one line, as in `src/styles/index.css`.
 - The lint also reads comments: a comment saying "shadow" is flagged like the
-  class. Describe what is drawn instead. `INEFFECTIVE_DYNAMIC_IMPORT`
-or a chunk-size warning means rule 3 was broken, not that the limit needs
-raising.
+  class. Describe what is drawn instead.
+
+`INEFFECTIVE_DYNAMIC_IMPORT` or a chunk-size warning in the build means rule 3
+was broken, not that the limit needs raising.
 
 ## Deployment
 
@@ -197,6 +230,7 @@ other branch gets a preview URL. `vercel.json` rewrites unknown paths to
 The site is served from the domain root, so leave `BASE_PATH` unset (it
 defaults to `/`); do not hardcode it.
 
-`.github/workflows/ci.yml` only runs typecheck and build — it does not deploy.
+`.github/workflows/ci.yml` runs `npm run check` (typecheck, format, taste lint,
+tests) and the build. It does not deploy.
 `plugins/spa-fallback.ts` is kept so the build still works on GitHub Pages or
 any host without rewrites; it is harmless on Vercel.

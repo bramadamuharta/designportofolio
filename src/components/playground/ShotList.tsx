@@ -22,7 +22,7 @@ export function ShotList({
           <button
             type="button"
             onClick={() => onOpen(i)}
-            className="print group block w-full p-[6px] text-left transition-transform duration-200 ease-[cubic-bezier(.22,1,.36,1)] motion-safe:hover:-translate-y-1"
+            className="print group block w-full p-[6px] text-left transition-transform duration-200 ease-(--ease-quint) motion-safe:hover:-translate-y-1"
           >
             <img
               src={shot.src}

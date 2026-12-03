@@ -96,7 +96,7 @@ export function HomeHero() {
                   loading="eager"
                   fetchPriority={i === 0 ? 'high' : 'low'}
                   decoding="async"
-                  className={`absolute inset-0 size-full object-cover transition-[opacity,scale] ease-[cubic-bezier(.22,1,.36,1)] ${
+                  className={`absolute inset-0 size-full object-cover transition-[opacity,scale] ease-(--ease-quint) ${
                     reduced ? 'duration-0' : 'duration-[1400ms]'
                   } ${i === current ? 'scale-100 opacity-100' : 'scale-[1.04] opacity-0'}`}
                 />
@@ -118,7 +118,7 @@ export function HomeHero() {
             aria-hidden="true"
             loading="eager"
             decoding="async"
-            className="pointer-events-none absolute inset-0 size-full drop-shadow-[0_18px_22px_rgb(0_0_0/0.55)]" /* taste-skill-ignore: the frame lifts off the table, like the paper */
+            className="pointer-events-none absolute inset-0 size-full drop-shadow-frame" /* taste-skill-ignore: the frame lifts off the table, like the paper */
           />
         </div>
 

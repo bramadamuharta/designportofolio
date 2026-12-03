@@ -3,9 +3,9 @@ import type React from 'react';
 import { Link } from 'react-router-dom';
 
 /** Kraft folder colours, sampled from Figma frame "Works" (71:854). */
-export const KRAFT = '#d8ba7f';
-export const KRAFT_EDGE = '#c5a975';
-export const KRAFT_TAB = '#c2a166';
+export const KRAFT = 'var(--kraft)';
+export const KRAFT_EDGE = 'var(--kraft-edge)';
+export const KRAFT_TAB = 'var(--kraft-tab)';
 
 /** The kraft board, a touch darker toward its folded edges. */
 export const kraftBoard = `linear-gradient(90deg, ${KRAFT_EDGE}, ${KRAFT} 6%, ${KRAFT} 94%, ${KRAFT_EDGE})`; // taste-skill-ignore: kraft board edge
@@ -42,7 +42,7 @@ export function FolderArt({
         className="absolute top-0 left-0 flex h-[11%] max-w-[70%] min-w-[36%] items-center rounded-t-[6px] px-[4%] pb-[1%] transition-transform duration-150 ease-out motion-safe:group-hover:-translate-y-1 motion-safe:group-has-[a:focus-visible]:-translate-y-1"
         style={{ backgroundColor: KRAFT_TAB }}
       >
-        <span className="truncate text-[clamp(0.6875rem,0.6rem+0.2vw,0.8125rem)] leading-none font-semibold text-[#4a3a1c]">
+        <span className="truncate text-[clamp(0.6875rem,0.6rem+0.2vw,0.8125rem)] leading-none font-semibold text-kraft-ink">
           {label}
         </span>
       </div>

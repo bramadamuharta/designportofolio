@@ -13,7 +13,7 @@ export function GoalCards({ goals }: { goals: Note[] }) {
       {goals.map((goal, i) => (
         <li key={goal.title} className="group relative">
           <Tape width={118} rotate={i % 2 ? -4 : 4} className="-top-4 left-[calc(50%-59px)] z-10" />
-          <div className="paper h-full origin-top px-6 pt-8 pb-6 transition-[rotate] duration-700 ease-[cubic-bezier(.34,1.56,.64,1)] motion-safe:group-hover:rotate-[1.5deg]">
+          <div className="paper h-full origin-top px-6 pt-8 pb-6 transition-[rotate] duration-700 ease-(--ease-overshoot) motion-safe:group-hover:rotate-[1.5deg]">
             <h3 className="font-hand text-[1.75rem] leading-[1.05] text-paper-ink">{goal.title}</h3>
             <p className="mt-3 text-[1rem] leading-relaxed text-paper-ink">{goal.text}</p>
           </div>

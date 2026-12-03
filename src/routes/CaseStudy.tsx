@@ -21,6 +21,10 @@ import { SiteNav } from '@/components/SiteNav';
 import { CaseArrivalContext, CaseContext } from '@/components/case/CaseContext';
 import { CaseIndex } from '@/components/case/CaseIndex';
 import { NotFound } from './NotFound';
+import { useDocumentTitle } from '@/lib/document-title';
+import { loadWorks, preload } from '@/lib/pages';
+import { MDXProvider } from '@mdx-js/react';
+import { mdxComponents } from '@/components/mdx';
 
 const kraftBar =
   'group block rounded-[10px] px-[clamp(1.25rem,3vw,2.5rem)] py-[clamp(1.5rem,2.5vw,2rem)] shadow-letter focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent';
@@ -86,14 +90,10 @@ function CaseStudyPage({ slug }: { slug: string }) {
     return load ? lazy(load) : null;
   }, [slug]);
 
-  useEffect(() => {
-    if (!entry) return;
-    const previous = document.title;
-    document.title = `${entry.title} — Portofolio`;
-    return () => {
-      document.title = previous;
-    };
-  }, [entry]);
+  useDocumentTitle(entry ? entry.title : null);
+
+  // Back to my works may fly into the Works page: have it ready.
+  useEffect(() => preload(loadWorks), []);
 
   if (!entry || !Body) return <NotFound />;
 
@@ -130,8 +130,10 @@ function CaseStudyPage({ slug }: { slug: string }) {
                 ref={article}
                 className={`relative mt-8 [&>*]:transition-opacity [&>*]:duration-500 [&>*]:ease-out ${arrived ? '' : '[&>*:not(header)]:opacity-0'}`}
               >
-                <Suspense fallback={<p className="text-muted">Memuat…</p>}>
-                  <Body />
+                <Suspense fallback={<p className="text-muted">{t(caseStudyUi.loading)}</p>}>
+                  <MDXProvider components={mdxComponents}>
+                    <Body />
+                  </MDXProvider>
                 </Suspense>
                 <CaseIndex root={article} />
               </article>
@@ -151,7 +153,7 @@ function CaseStudyPage({ slug }: { slug: string }) {
             <Link
               to={fromWorks ? '/works' : '/#work'}
               onClick={fromWorks ? backToWorks : back}
-              className="group block rounded-[10px] border-2 border-[#d8ba7f] px-[clamp(1.25rem,3vw,2.5rem)] py-[clamp(1.5rem,2.5vw,2rem)] text-[#d8ba7f] transition-colors duration-200 hover:bg-[#d8ba7f]/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              className="group block rounded-[10px] border-2 border-kraft px-[clamp(1.25rem,3vw,2.5rem)] py-[clamp(1.5rem,2.5vw,2rem)] text-kraft transition-colors duration-200 hover:bg-kraft/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               <span className="block text-small font-semibold">{t(caseStudyUi.allCases)}</span>
               <span className="mt-1 block font-hand text-[clamp(2rem,1.4rem+2vw,3.25rem)] leading-tight">
@@ -172,7 +174,7 @@ function CaseStudyPage({ slug }: { slug: string }) {
                 className={`${kraftBar} md:text-right`}
                 style={{ backgroundImage: kraftBoard }}
               >
-                <span className="block text-small font-semibold text-[#4a3a1c]">
+                <span className="block text-small font-semibold text-kraft-ink">
                   {t(caseStudyUi.nextCase)}
                 </span>
                 <span className="mt-1 block font-hand text-[clamp(2rem,1.4rem+2vw,3.25rem)] leading-tight text-balance text-paper-ink">
@@ -219,8 +221,10 @@ function CaseStudyPage({ slug }: { slug: string }) {
         </header>
 
         <article>
-          <Suspense fallback={<p className="text-muted">Memuat…</p>}>
-            <Body />
+          <Suspense fallback={<p className="text-muted">{t(caseStudyUi.loading)}</p>}>
+            <MDXProvider components={mdxComponents}>
+              <Body />
+            </MDXProvider>
           </Suspense>
         </article>
       </main>

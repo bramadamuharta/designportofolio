@@ -4,6 +4,8 @@ import pushPin from '@/assets/fasteners/push-pin.svg';
 import { BrushFill, brushClasses } from '@/components/kit/Actions';
 import { journey, periodOf, type JourneyStop, type Picture } from '@/content/site';
 import { useI18n } from '@/lib/i18n';
+import { dialogFlight as F, ease } from '@/lib/motion';
+import { centreOf, invert } from '@/lib/flip';
 
 /**
  * One stop of the Career Journey: a photo print pinned to the board.
@@ -53,19 +55,12 @@ export function JourneyPrint({
 
   /** The FLIP from the print to the sheet: where the sheet must start. */
   const fromPrint = () => {
-    const p = print.current?.getBoundingClientRect();
-    const s = dialog.current?.querySelector<HTMLElement>('[data-sheet]')?.getBoundingClientRect();
+    const p = print.current;
+    const s = dialog.current?.querySelector<HTMLElement>('[data-sheet]');
     if (!p || !s) return null;
-    // The print's box is enlarged by its tilt; take its size untilted.
-    const w = print.current!.offsetWidth;
-    const h = print.current!.offsetHeight;
-    return {
-      x: p.left + p.width / 2 - (s.left + s.width / 2),
-      y: p.top + p.height / 2 - (s.top + s.height / 2),
-      scaleX: w / s.width,
-      scaleY: h / s.height,
-      rotate: tilt,
-    };
+    // The print's rect is enlarged by its tilt; take its size untilted.
+    const from = centreOf(p.getBoundingClientRect(), p.offsetWidth, p.offsetHeight);
+    return { ...invert(from, centreOf(s.getBoundingClientRect())), rotate: tilt };
   };
 
   const open = async () => {
@@ -74,7 +69,7 @@ export function JourneyPrint({
     if (pin.current) {
       await animate(pin.current, POPPED, {
         duration: speed(0.3),
-        ease: [0.4, 0, 0.6, 1],
+        ease: ease.sine,
       });
     }
     setPhase('open');
@@ -86,7 +81,7 @@ export function JourneyPrint({
     if (!d) return;
     if (!d.open) d.showModal();
     const from = fromPrint();
-    void animateIn('[data-veil]', { opacity: [0, 1] }, { duration: speed(0.35) });
+    void animateIn('[data-veil]', { opacity: [0, 1] }, { duration: speed(F.veilIn) });
     if (from) {
       void animateIn(
         '[data-sheet]',
@@ -97,18 +92,18 @@ export function JourneyPrint({
           scaleY: [from.scaleY, 1],
           rotate: [from.rotate, 0],
         },
-        { duration: speed(0.6), ease: [0.22, 1, 0.36, 1] },
+        { duration: speed(F.sheetIn), ease: ease.quint },
       );
     }
     void animateIn(
       '[data-content]',
       { opacity: [0, 1] },
-      { duration: speed(0.25), delay: speed(0.4) },
+      { duration: speed(F.contentIn.duration), delay: speed(F.contentIn.delay) },
     );
     void animateIn(
       '[data-close]',
       { opacity: [0, 1], y: [8, 0] },
-      { duration: speed(0.3), delay: speed(0.45) },
+      { duration: speed(F.closeIn.duration), delay: speed(F.closeIn.delay) },
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase]);
@@ -118,8 +113,8 @@ export function JourneyPrint({
     setPhase('closing');
     const from = fromPrint();
     await Promise.all([
-      animateIn('[data-close]', { opacity: 0 }, { duration: speed(0.12) }),
-      animateIn('[data-content]', { opacity: 0 }, { duration: speed(0.15) }),
+      animateIn('[data-close]', { opacity: 0 }, { duration: speed(F.closeOut) }),
+      animateIn('[data-content]', { opacity: 0 }, { duration: speed(F.contentOut) }),
       from
         ? animateIn(
             '[data-sheet]',
@@ -130,17 +125,21 @@ export function JourneyPrint({
               scaleY: from.scaleY,
               rotate: from.rotate,
             },
-            { duration: speed(0.55), ease: [0.22, 1, 0.36, 1] },
+            { duration: speed(F.sheetOut), ease: ease.quint },
           )
         : Promise.resolve(),
-      animateIn('[data-veil]', { opacity: 0 }, { duration: speed(0.4), delay: speed(0.1) }),
+      animateIn(
+        '[data-veil]',
+        { opacity: 0 },
+        { duration: speed(F.veilOut.duration), delay: speed(F.veilOut.delay) },
+      ),
     ]);
     dialog.current?.close();
     setPhase('pinning');
     if (pin.current) {
       await animate(pin.current, PINNED, {
         duration: speed(0.45),
-        ease: [0.34, 1.56, 0.64, 1],
+        ease: ease.overshoot,
       });
     }
     setPhase('idle');
@@ -159,7 +158,7 @@ export function JourneyPrint({
     <div className={`group relative ${className}`}>
       <figure
         ref={print}
-        className={`print relative z-10 origin-[50%_0px] [rotate:var(--tilt)] p-[3.7%] pb-0 transition-[rotate] duration-700 ease-[cubic-bezier(.34,1.56,.64,1)] motion-safe:group-hover:[rotate:calc(var(--tilt)+var(--swing))] motion-safe:group-has-[button:focus-visible]:[rotate:calc(var(--tilt)+var(--swing))] ${away ? 'invisible' : ''}`}
+        className={`print relative z-10 origin-[50%_0px] [rotate:var(--tilt)] p-[3.7%] pb-0 transition-[rotate] duration-700 ease-(--ease-overshoot) motion-safe:group-hover:[rotate:calc(var(--tilt)+var(--swing))] motion-safe:group-has-[button:focus-visible]:[rotate:calc(var(--tilt)+var(--swing))] ${away ? 'invisible' : ''}`}
         style={{
           ['--tilt' as string]: `${tilt}deg`,
           ['--swing' as string]: `${swing}deg`,

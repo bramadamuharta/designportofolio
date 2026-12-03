@@ -73,7 +73,7 @@ export function ClueBoard({ clues, label }: { clues: Clue[]; label: string }) {
       ref={board}
       role="group"
       aria-label={label}
-      className="relative rounded-[6px] border-[clamp(8px,1vw,14px)] border-[#332417] bg-[#543d29] px-[clamp(1rem,3.5vw,3.5rem)] pt-[clamp(2rem,3.5vw,3rem)] pb-[clamp(2.5rem,4vw,3.5rem)] shadow-letter" /* taste-skill-ignore: the evidence board is a framed object on the ground */
+      className="relative rounded-[6px] border-[clamp(8px,1vw,14px)] border-cork-frame bg-cork px-[clamp(1rem,3.5vw,3.5rem)] pt-[clamp(2rem,3.5vw,3rem)] pb-[clamp(2.5rem,4vw,3.5rem)] shadow-letter" /* taste-skill-ignore: the evidence board is a framed object on the ground */
     >
       <ul className="grid gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-[clamp(2.5rem,4vw,3.5rem)] md:grid-cols-2 lg:grid-cols-3">
         {clues.map((clue, i) => (
@@ -113,11 +113,17 @@ export function ClueBoard({ clues, label }: { clues: Clue[]; label: string }) {
           <path
             d={path}
             fill="none"
-            stroke="rgb(0 0 0 / 0.3)"
+            stroke="var(--thread-shade)"
             strokeWidth="2.5"
             transform="translate(1.5 3)"
           />
-          <path d={path} fill="none" stroke="#cc3333" strokeWidth="2" strokeLinecap="round" />
+          <path
+            d={path}
+            fill="none"
+            stroke="var(--evidence)"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
         </svg>
       ) : null}
     </div>

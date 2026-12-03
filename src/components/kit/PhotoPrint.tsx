@@ -79,9 +79,9 @@ export function PhotoPrint({
       {/* Only the print swings, round the point where the fastener holds it
           (top centre, just below its edge); the fastener stays put. The
           overshooting ease lets it rock once, like paper hanging on a pin. */}
-      <div className="print h-full origin-[50%_10px] p-[3%] pb-5 transition-[rotate] duration-700 ease-[cubic-bezier(.34,1.56,.64,1)] motion-safe:group-hover:rotate-(--hover-tilt) motion-safe:group-has-[a:focus-visible]:rotate-(--hover-tilt)">
+      <div className="print h-full origin-[50%_10px] p-[3%] pb-5 transition-[rotate] duration-700 ease-(--ease-overshoot) motion-safe:group-hover:rotate-(--hover-tilt) motion-safe:group-has-[a:focus-visible]:rotate-(--hover-tilt)">
         <div
-          className="frame aspect-[3/2] rounded-[2px] bg-paper shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]" /* taste-skill-ignore: print edge */
+          className="frame aspect-[3/2] rounded-[2px] bg-paper shadow-print-edge" /* taste-skill-ignore: print edge */
         >
           {pending ? (
             <div

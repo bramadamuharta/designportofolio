@@ -73,7 +73,7 @@ export function Playground() {
       {/* Floating bar: view and category. */}
       <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center p-[clamp(0.75rem,2vw,1.5rem)]">
         <div
-          className="pointer-events-auto flex items-center gap-1 rounded-full bg-surface p-1.5 shadow-[0_12px_30px_rgb(0_0_0/0.45)]" /* taste-skill-ignore: floats over the canvas */
+          className="pointer-events-auto flex items-center gap-1 rounded-full bg-surface p-1.5 shadow-float" /* taste-skill-ignore: floats over the canvas */
         >
           <Dropdown<View>
             label={t(playground.viewLabel)}

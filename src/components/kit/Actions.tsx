@@ -10,9 +10,9 @@ export type BrushTone = 'primary' | 'white' | 'paper';
 
 /** Fill and lettering for each tone. */
 const TONES: Record<BrushTone, { fill: string; streak: string; ink: string }> = {
-  primary: { fill: 'text-cta', streak: '#e09f00', ink: 'text-cta-ink' },
-  white: { fill: 'text-ink', streak: '#d9dde6', ink: 'text-ground' },
-  paper: { fill: 'text-paper', streak: '#e6dcc4', ink: 'text-[#12141c]' },
+  primary: { fill: 'text-cta', streak: 'var(--cta-streak)', ink: 'text-cta-ink' },
+  white: { fill: 'text-ink', streak: 'var(--ink-streak)', ink: 'text-ground' },
+  paper: { fill: 'text-paper', streak: 'var(--paper-back)', ink: 'text-brush-ink' },
 };
 
 /**
@@ -61,7 +61,7 @@ export function BrushFill({ tone }: { tone: BrushTone }) {
   return (
     <BrushShape
       tone={tone}
-      className="-z-10 transition-transform duration-300 ease-[cubic-bezier(.22,1,.36,1)] motion-safe:group-hover:scale-x-[1.05] motion-safe:group-focus-visible:scale-x-[1.05]"
+      className="-z-10 transition-transform duration-300 ease-(--ease-quint) motion-safe:group-hover:scale-x-[1.05] motion-safe:group-focus-visible:scale-x-[1.05]"
     />
   );
 }

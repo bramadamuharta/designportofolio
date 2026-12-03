@@ -2,8 +2,8 @@ type Sticky = { text: string; direct?: boolean };
 type Row = { who: string; cells: Sticky[][] };
 
 /** Sticky-note colours: yellow for a direct effect on the feature, pink for an indirect one. */
-const DIRECT = '#ffd75e';
-const INDIRECT = '#f4d3f1';
+const DIRECT = 'var(--sticky)';
+const INDIRECT = 'var(--sticky-pink)';
 
 /**
  * The "How might we" board redrawn on paper. The Framer original was a white
@@ -110,7 +110,7 @@ function Row({ row }: { row: Row }) {
 function Note({ sticky }: { sticky: Sticky }) {
   return (
     <li
-      className="rounded-[1px] px-3 py-2.5 text-[0.8125rem] leading-snug text-paper-ink shadow-[0_6px_8px_rgb(26_20_13/0.14)]" /* taste-skill-ignore: a sticky note lifts off the sheet */
+      className="rounded-[1px] px-3 py-2.5 text-[0.8125rem] leading-snug text-paper-ink shadow-sticky" /* taste-skill-ignore: a sticky note lifts off the sheet */
       style={{ background: sticky.direct ? DIRECT : INDIRECT }}
     >
       {sticky.text}

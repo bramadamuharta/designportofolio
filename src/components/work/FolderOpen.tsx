@@ -1,6 +1,9 @@
 import { useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import { animate } from 'motion/react';
 import { KRAFT_TAB, kraftBoard } from './CaseFolder';
+import { ease } from '@/lib/motion';
+import { nextFrame } from '@/lib/frames';
+import { loadCaseStudy, preload } from '@/lib/pages';
 
 /**
  * Opening a case file on the Works page, and closing it again (Brama,
@@ -52,22 +55,19 @@ const layer: {
   curtain: HTMLDivElement | null;
 } = { veil: null, book: null, cover: null, curtain: null };
 
-const EASE = [0.7, 0, 0.2, 1] as const;
 /** How dark the veil over the page gets while the book is out. */
 const DIM = 0.82;
 const RATIO = 310 / 420;
 
 /** The inside watermark: the kraft, a few shades darker and see-through. */
-const WATERMARK = 'rgb(138 104 48 / 0.32)';
+const WATERMARK = 'var(--kraft-watermark)';
 
 /** The stack on the right-hand page, bottom sheet first. Flat, no lines. */
 const PAPERS = [
-  { inset: '5.5% 4% 3% 6%', rotate: 1.6, color: '#e6dcc4' },
-  { inset: '4.5% 5.5% 4% 4.5%', rotate: -1.2, color: '#ede4cf' },
-  { inset: '4% 5% 4.5% 5%', rotate: 0.4, color: '#f6f0e1' },
+  { inset: '5.5% 4% 3% 6%', rotate: 1.6, color: 'var(--paper-back)' },
+  { inset: '4.5% 5.5% 4% 4.5%', rotate: -1.2, color: 'var(--paper-mid)' },
+  { inset: '4% 5% 4.5% 5%', rotate: 0.4, color: 'var(--paper)' },
 ] as const;
-const nextFrame = () =>
-  new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
 const px = (n: number) => `${n}px`;
 
 /** The folder's size and place in the middle of the screen, closed and open. */
@@ -120,6 +120,7 @@ export async function openFolder(opts: {
   flight: Omit<Flight, 'scrollY'>;
   reduced: boolean;
 }) {
+  preload(loadCaseStudy);
   const { veil, book, cover, curtain } = await show({ ...opts.flight, scrollY: window.scrollY });
   if (!veil || !book || !cover || !curtain) return;
 
@@ -139,22 +140,22 @@ export async function openFolder(opts: {
     animate(
       book,
       { left: px(m.closedLeft), top: px(m.top), width: px(m.w * 2), height: px(m.h) },
-      { duration: 0.5, ease: EASE },
+      { duration: 0.5, ease: ease.flight },
     ),
   ]);
 
   // 2 open like a book: the cover swings over to the left, the spread centres.
   await Promise.all([
-    animate(cover, { rotateY: [0, -180] }, { duration: 0.7, ease: EASE }),
-    animate(book, { left: px(m.openLeft) }, { duration: 0.7, ease: EASE }),
+    animate(cover, { rotateY: [0, -180] }, { duration: 0.7, ease: ease.flight }),
+    animate(book, { left: px(m.openLeft) }, { duration: 0.7, ease: ease.flight }),
   ]);
 
   // 3 zoom in until it fills the screen, then settle on the ground.
   // The dark comes in early and slowly, under the zoom, so the change of
   // page never flickers.
   await Promise.all([
-    animate(book, { scale: [1, m.zoom] }, { duration: 0.75, ease: EASE }),
-    animate(curtain, { opacity: [0, 1] }, { duration: 0.6, delay: 0.15, ease: [0.4, 0, 0.2, 1] }),
+    animate(book, { scale: [1, m.zoom] }, { duration: 0.75, ease: ease.flight }),
+    animate(curtain, { opacity: [0, 1] }, { duration: 0.6, delay: 0.15, ease: ease.standard }),
   ]);
   opts.folder.style.visibility = '';
 }
@@ -166,7 +167,7 @@ export async function landFromFolder() {
   // lifting it shows the case study and nothing of the folder.
   if (layer.book) layer.book.style.opacity = '0';
   if (layer.veil) layer.veil.style.opacity = '0';
-  await animate(layer.curtain, { opacity: 0 }, { duration: 0.5, ease: [0.4, 0, 0.2, 1] });
+  await animate(layer.curtain, { opacity: 0 }, { duration: 0.5, ease: ease.standard });
   clear();
 }
 
@@ -193,7 +194,7 @@ export async function closeFromCase(reduced: boolean) {
   await animate(
     curtain,
     { opacity: [0, 1] },
-    { duration: reduced ? 0.25 : 0.45, ease: [0.4, 0, 0.2, 1] },
+    { duration: reduced ? 0.25 : 0.45, ease: ease.standard },
   );
   if (reduced) return;
   const m = middle();
@@ -225,13 +226,13 @@ export async function closeIntoFolder(opts: { folder: HTMLElement; reduced: bool
     const r = opts.folder.getBoundingClientRect();
     // 3 → zoom back out.
     await Promise.all([
-      animate(curtain, { opacity: 0 }, { duration: 0.55, ease: [0.4, 0, 0.2, 1] }),
-      animate(book, { scale: [m.zoom, 1] }, { duration: 0.75, ease: EASE }),
+      animate(curtain, { opacity: 0 }, { duration: 0.55, ease: ease.standard }),
+      animate(book, { scale: [m.zoom, 1] }, { duration: 0.75, ease: ease.flight }),
     ]);
     // 2 → close the cover.
     await Promise.all([
-      animate(cover, { rotateY: [-180, 0] }, { duration: 0.7, ease: EASE }),
-      animate(book, { left: px(m.closedLeft) }, { duration: 0.7, ease: EASE }),
+      animate(cover, { rotateY: [-180, 0] }, { duration: 0.7, ease: ease.flight }),
+      animate(book, { left: px(m.closedLeft) }, { duration: 0.7, ease: ease.flight }),
     ]);
     // 1 → back into its place, the veil lifts.
     await Promise.all([
@@ -243,7 +244,7 @@ export async function closeIntoFolder(opts: { folder: HTMLElement; reduced: bool
           width: px(r.width * 2),
           height: px(r.height),
         },
-        { duration: 0.5, ease: EASE },
+        { duration: 0.5, ease: ease.flight },
       ),
       animate(veil, { opacity: 0 }, { duration: 0.45, delay: 0.05 }),
     ]);
@@ -292,7 +293,7 @@ export function FolderOpenLayer() {
             className="absolute top-0 left-0 flex h-[11%] min-w-[36%] items-center rounded-t-[6px] px-[4%] pb-[1%]"
             style={{ backgroundColor: KRAFT_TAB }}
           >
-            <span className="truncate text-[clamp(0.6875rem,0.6rem+0.2vw,0.8125rem)] leading-none font-semibold text-[#4a3a1c]">
+            <span className="truncate text-[clamp(0.6875rem,0.6rem+0.2vw,0.8125rem)] leading-none font-semibold text-kraft-ink">
               {f.label}
             </span>
           </div>

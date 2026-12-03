@@ -101,10 +101,11 @@ export function ScreenVideo({ video }: { video: CaseVideo }) {
   const { t } = useI18n();
   const ref = useRef<HTMLVideoElement>(null);
   const reduced = useReducedMotion() ?? false;
-  const [userPaused, setUserPaused] = useState(reduced);
+  // Paused by the visitor's own choice once they make one; until then, paused
+  // only under reduced motion (derived, so it follows the setting if it changes).
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const userPaused = choice ?? reduced;
   const [playing, setPlaying] = useState(false);
-
-  useEffect(() => setUserPaused(reduced), [reduced]);
 
   useEffect(() => {
     const el = ref.current;
@@ -124,10 +125,10 @@ export function ScreenVideo({ video }: { video: CaseVideo }) {
     const el = ref.current;
     if (!el) return;
     if (el.paused) {
-      setUserPaused(false);
+      setChoice(false);
       void el.play().catch(() => {});
     } else {
-      setUserPaused(true);
+      setChoice(true);
       el.pause();
     }
   };

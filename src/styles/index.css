@@ -115,6 +115,42 @@
   --board: #ecebe6;
   /* Red pen of the case files: clue labels, the string, the CASE CLOSED stamp (4.9:1 on paper). */
   --evidence: #cc3333;
+  /* Kraft case folders (the Works page and the case files) and their ink. */
+  --kraft: #d8ba7f;
+  --kraft-edge: #c5a975;
+  --kraft-tab: #c2a166;
+  --kraft-fold: #c9ab72;
+  --kraft-ink: #4a3a1c;
+  --kraft-watermark: rgb(138 104 48 / 0.32);
+  /* The sheets stacked in an open folder, back to front (the front is --paper). */
+  --paper-back: #e6dcc4;
+  --paper-mid: #ede4cf;
+  /* Sticky notes on the case sheets. */
+  --sticky: #ffd75e;
+  --sticky-pink: #f4d3f1;
+  /* The cork board of the clue wall, its frame, and the string's shade on it. */
+  --cork: #543d29;
+  --cork-frame: #332417;
+  --thread-shade: rgb(0 0 0 / 0.3);
+  /* Head of the push pins on the career route. */
+  --pin: #d64545;
+  /* The rubber band on a nail, and its shade. */
+  --band: #d8893a;
+  --band-shade: rgb(26 20 13 / 0.18);
+  /* Steel of the paper clip, dark to light. */
+  --steel-dark: #7f8690;
+  --steel: #9aa1aa;
+  --steel-light: #e4e7eb;
+  /* The darker streak inside each brush tone, and the ink on the paper brush. */
+  --cta-streak: #e09f00;
+  --ink-streak: #d9dde6;
+  --brush-ink: #12141c;
+
+  /* On the dark ground: place and period under a career stop; the header's
+     wavy band; the scrim over the About me photograph. */
+  --caption: #9aa6bd;
+  --bar: rgb(20 25 37 / 0.96);
+  --scrim: rgb(10 13 20 / 0.62);
 
   color-scheme: dark;
 
@@ -146,6 +182,28 @@
   --shadow-print: 0 14px 14px rgb(26 20 13 / 0.12), 0 2px 2px rgb(26 20 13 / 0.1); /* taste-skill-ignore: paper lifts off the board */
   /* prettier-ignore */
   --shadow-letter: 0 30px 30px rgb(0 0 0 / 0.55), 0 2px 1.5px rgb(0 0 0 / 0.4); /* taste-skill-ignore: paper lifts off the ground */
+  /* The hero note at rest, and opened in the middle of the screen. */
+  /* prettier-ignore */
+  --shadow-note: 0 17px 17px rgb(0 0 0 / 0.5), 0 1.5px 1px rgb(0 0 0 / 0.4); /* taste-skill-ignore: paper lifts off the frame */
+  /* prettier-ignore */
+  --shadow-note-open: 0 24px 40px rgb(0 0 0 / 0.55), 0 2px 2px rgb(0 0 0 / 0.4); /* taste-skill-ignore: paper held up off the page */
+  /* A sticky note on a case sheet; the larger one on the effort matrix. */
+  /* prettier-ignore */
+  --shadow-sticky: 0 6px 8px rgb(26 20 13 / 0.14); /* taste-skill-ignore: a sticky note lifts off the sheet */
+  /* prettier-ignore */
+  --shadow-sticky-lg: 0 8px 10px rgb(26 20 13 / 0.16); /* taste-skill-ignore: a sticky note lifts off the sheet */
+  /* The paper label under a Playground shot. */
+  /* prettier-ignore */
+  --shadow-tag: 0 6px 10px rgb(0 0 0 / 0.35); /* taste-skill-ignore: a paper label lifts off the shot */
+  /* The hairline edge of a photograph inside its print. */
+  /* prettier-ignore */
+  --shadow-print-edge: inset 0 0 0 1px rgb(0 0 0 / 0.08); /* taste-skill-ignore: the edge of a photo print */
+  /* Real overlays that float over the page: the Playground's bottom bar and its menus. */
+  /* prettier-ignore */
+  --shadow-float: 0 12px 30px rgb(0 0 0 / 0.45); /* taste-skill-ignore: overlays float over the canvas */
+  /* The hero's wooden frame lifting off the wall (a filter, it follows the frame's shape). */
+  /* prettier-ignore */
+  --drop-shadow-frame: 0 18px 22px rgb(0 0 0 / 0.55); /* taste-skill-ignore: the frame lifts off the table, like the paper */
 }
 
 /* Expose the tokens as Tailwind utilities (bg-ground, text-ink, …) so every
@@ -170,6 +228,14 @@
   --color-evidence: var(--evidence);
   --color-paper-rule: var(--paper-rule);
   --color-paper-margin: var(--paper-margin);
+  --color-kraft: var(--kraft);
+  --color-kraft-ink: var(--kraft-ink);
+  --color-sticky: var(--sticky);
+  --color-cork: var(--cork);
+  --color-cork-frame: var(--cork-frame);
+  --color-brush-ink: var(--brush-ink);
+  --color-caption: var(--caption);
+  --color-scrim: var(--scrim);
 
   --font-sans: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   /* Section titles: Caveat at regular weight, set very large. */
@@ -192,6 +258,18 @@
   --shadow-print: var(--shadow-print); /* taste-skill-ignore: paper only */
   /* prettier-ignore */
   --shadow-letter: var(--shadow-letter); /* taste-skill-ignore: paper only */
+  /* prettier-ignore */
+  --shadow-sticky: var(--shadow-sticky); /* taste-skill-ignore: paper only */
+  /* prettier-ignore */
+  --shadow-sticky-lg: var(--shadow-sticky-lg); /* taste-skill-ignore: paper only */
+  /* prettier-ignore */
+  --shadow-tag: var(--shadow-tag); /* taste-skill-ignore: paper only */
+  /* prettier-ignore */
+  --shadow-print-edge: var(--shadow-print-edge); /* taste-skill-ignore: paper only */
+  /* prettier-ignore */
+  --shadow-float: var(--shadow-float); /* taste-skill-ignore: real overlays */
+  /* prettier-ignore */
+  --drop-shadow-frame: var(--drop-shadow-frame); /* taste-skill-ignore: the hero frame */
 }
 
 @layer base {
@@ -309,6 +387,8 @@ body {
   --ease-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
   --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  /* The same curves as src/lib/motion.ts, by the same names. */
+  --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
   --t-hover: 180ms;
   --t-reveal: 800ms;
   --t-open: 1100ms;

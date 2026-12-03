@@ -79,7 +79,7 @@ export function Fastener({ kind }: { kind: FastenerKind }) {
             <path
               d="M0 41 L300 4 L600 41"
               fill="none"
-              stroke="rgb(26 20 13 / 0.18)"
+              stroke="var(--band-shade)"
               strokeWidth="3"
               vectorEffect="non-scaling-stroke"
               transform="translate(0 2)"
@@ -87,7 +87,7 @@ export function Fastener({ kind }: { kind: FastenerKind }) {
             <path
               d="M0 41 L300 4 L600 41"
               fill="none"
-              stroke="#d8893a"
+              stroke="var(--band)"
               strokeWidth="2.5"
               strokeLinejoin="round"
               vectorEffect="non-scaling-stroke"
