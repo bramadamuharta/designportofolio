@@ -25,25 +25,38 @@ export function SiteFooter() {
           soft={t(footer.title[1])}
         />
 
-        <ul className="grid w-full max-w-[468px] grid-cols-1 gap-4 sm:grid-cols-2">
-          {footer.links.map((key) => {
-            const link = profiles[key];
-            const external = /^https?:\/\//.test(link.href);
-            return (
-              <li key={key}>
-                <a
-                  href={link.href}
-                  {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                  className={`${brushClasses('paper', 'lg')} h-[72px] w-full justify-start! px-8 text-[1.125rem]`}
-                >
-                  <BrushFill tone="paper" />
-                  {t(link.label)}
-                  {external ? <span className="sr-only"> ({t(ui.opensInNewTab)})</span> : null}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="w-full max-w-[468px]">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {footer.links.map((key) => {
+              const link = profiles[key];
+              const external = /^https?:\/\//.test(link.href);
+              return (
+                <li key={key}>
+                  <a
+                    href={link.href}
+                    download={'download' in link ? true : undefined}
+                    {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                    className={`${brushClasses('paper', 'lg')} h-[72px] w-full justify-start! px-8 text-[1.125rem]`}
+                  >
+                    <BrushFill tone="paper" />
+                    {t(link.label)}
+                    {external ? <span className="sr-only"> ({t(ui.opensInNewTab)})</span> : null}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          <p className="mt-5 text-[0.875rem] text-muted">
+            <a
+              href={footer.atsCv.href}
+              download
+              className="underline underline-offset-4 transition-colors duration-200 hover:text-ink"
+            >
+              {t(footer.atsCv.label)}
+            </a>
+          </p>
+        </div>
       </div>
 
       <div className="mt-24 flex items-center justify-between gap-6 text-[0.875rem] text-muted">

@@ -210,7 +210,7 @@ export function SiteNav({
               </Pill>
             </div>
             {/* Fixed widths, so switching language never resizes the bar. */}
-            <Pill href={profiles.cv.href} tone="primary" className="w-[9.5rem]">
+            <Pill href={profiles.cv.href} download tone="primary" className="w-[9.5rem]">
               {t(profiles.cv.label)}
             </Pill>
             <button

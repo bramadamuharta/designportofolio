@@ -57,7 +57,9 @@ export const identity = {
 export const profiles = {
   cv: {
     label: { en: 'Download CV', id: 'Unduh CV' } as Bilingual,
-    href: 'https://drive.google.com/file/d/1-l13N91T2-4c6RsnCQ9r_WjIki1L-rqs/view?usp=drive_link',
+    /** The designed two-page CV, served from public/cv. */
+    href: '/cv/Brama-Damuharta-CV.pdf',
+    download: true,
   },
   linkedin: {
     label: { en: 'LinkedIn', id: 'LinkedIn' } as Bilingual,
@@ -587,6 +589,7 @@ export const letter: {
 export const footer: {
   title: readonly [Bilingual, Bilingual];
   links: ReadonlyArray<keyof typeof profiles>;
+  atsCv: { label: Bilingual; href: string };
   copyright: string;
   backToTop: Bilingual;
 } = {
@@ -595,6 +598,11 @@ export const footer: {
     { en: 'magic together', id: 'keajaiban bersama' },
   ],
   links: ['cv', 'linkedin', 'dribbble', 'instagram'],
+  /** Plain single-column CV for applicant tracking systems. */
+  atsCv: {
+    label: { en: 'ATS-friendly CV version', id: 'Versi CV ramah ATS' },
+    href: '/cv/Brama-Damuharta-CV-ATS.pdf',
+  },
   copyright: '© 2026 Brama Damuharta',
   backToTop: { en: 'Back to top ↑', id: 'Kembali ke atas ↑' },
 };
