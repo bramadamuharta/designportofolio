@@ -12,6 +12,16 @@ import bigbirdSet from '@/assets/images/work-bigbird.png?w=512;768;1024&format=w
 import bigbirdSrc from '@/assets/images/work-bigbird.png?w=768&format=webp&quality=82&url';
 import goldenbirdSet from '@/assets/images/work-goldenbird.png?w=512;768;1024&format=webp&quality=82&as=srcset';
 import goldenbirdSrc from '@/assets/images/work-goldenbird.png?w=768&format=webp&quality=82&url';
+import logoHumblebeeSet from '@/assets/images/journey/journey-humblebee.png?w=320;552;1104&format=webp&quality=86&as=srcset';
+import logoHumblebeeSrc from '@/assets/images/journey/journey-humblebee.png?w=552&format=webp&quality=86&url';
+import logoBluebirdSet from '@/assets/images/journey/journey-bluebird.png?w=320;552;1104&format=webp&quality=86&as=srcset';
+import logoBluebirdSrc from '@/assets/images/journey/journey-bluebird.png?w=552&format=webp&quality=86&url';
+import logoTransjakartaSet from '@/assets/images/journey/journey-transjakarta.png?w=320;552;1104&format=webp&quality=86&as=srcset';
+import logoTransjakartaSrc from '@/assets/images/journey/journey-transjakarta.png?w=552&format=webp&quality=86&url';
+import logoGotradeSet from '@/assets/images/journey/journey-gotrade.png?w=320;552;1104&format=webp&quality=86&as=srcset';
+import logoGotradeSrc from '@/assets/images/journey/journey-gotrade.png?w=552&format=webp&quality=86&url';
+import logoBaliLoveSet from '@/assets/images/journey/journey-bali-love.png?w=320;552;1104&format=webp&quality=86&as=srcset';
+import logoBaliLoveSrc from '@/assets/images/journey/journey-bali-love.png?w=552&format=webp&quality=86&url';
 import { shots } from './playground';
 
 /**
@@ -24,8 +34,8 @@ import { shots } from './playground';
  *   · work.items[].to (until the case studies are published)
  *
  * ── NEEDS REAL PICTURES ─────────────────────────────────────────────────────
- *   · journey.stops[].photo — no team / office photos yet; a stop without one
- *     shows its place name handwritten on the print instead of a grey box.
+ *   · journey.stops[].photos — the open card still uses placeholder photos;
+ *     the prints themselves now show each company's logo.
  * ────────────────────────────────────────────────────────────────────────────
  */
 
@@ -445,6 +455,16 @@ export const gallery: {
   cta: { label: { en: 'See all', id: 'Lihat semua' }, to: '/playground' },
 };
 
+
+/** Career Journey prints: each company's logo centred on a soft brand tint (Figma "Design Showcase" → Experience, 276:200). */
+const logoPrint = (src: string, srcSet: string, place: string): Picture => ({
+  src,
+  srcSet,
+  width: 1104,
+  height: 800,
+  alt: { en: `${place} logo`, id: `Logo ${place}` },
+});
+
 export type JourneyStop = {
   role: string;
   place: string;
@@ -517,6 +537,7 @@ export const journey: {
     {
       role: 'Freelance Designer',
       place: 'Humblebee',
+      photo: logoPrint(logoHumblebeeSrc, logoHumblebeeSet, 'Humblebee'),
       from: '2019',
       to: { en: 'Present', id: 'Sekarang' },
       field: { en: 'Design studio', id: 'Studio desain' },
@@ -526,6 +547,7 @@ export const journey: {
     {
       role: 'Product Designer',
       place: 'Bluebird Group',
+      photo: logoPrint(logoBluebirdSrc, logoBluebirdSet, 'Bluebird Group'),
       from: '2022',
       to: { en: '2024', id: '2024' },
       field: { en: 'Transportation', id: 'Transportasi' },
@@ -535,6 +557,7 @@ export const journey: {
     {
       role: 'Lead Product Design',
       place: 'Transjakarta',
+      photo: logoPrint(logoTransjakartaSrc, logoTransjakartaSet, 'Transjakarta'),
       from: '2024',
       to: { en: '2025', id: '2025' },
       field: { en: 'Public transport', id: 'Transportasi publik' },
@@ -544,6 +567,7 @@ export const journey: {
     {
       role: 'Senior Product Designer',
       place: 'Gotrade',
+      photo: logoPrint(logoGotradeSrc, logoGotradeSet, 'Gotrade'),
       from: '2025',
       to: { en: '2025', id: '2025' },
       field: { en: 'Investing app', id: 'Aplikasi investasi' },
@@ -554,6 +578,7 @@ export const journey: {
     {
       role: 'UI/UX Lead',
       place: 'Bali Love',
+      photo: logoPrint(logoBaliLoveSrc, logoBaliLoveSet, 'Bali Love'),
       from: '2025',
       to: { en: '2026', id: '2026' },
       field: { en: 'Weddings & events', id: 'Pernikahan & acara' },
@@ -570,7 +595,6 @@ export const letter: {
   body: Bilingual;
   afterthought: Bilingual;
   signature: string;
-  cta: { label: Bilingual; to: string };
 } = {
   backdrop: kawahPutih,
   greeting: { en: 'hey you,', id: 'hai kamu,' },
@@ -583,7 +607,6 @@ export const letter: {
     id: 'Enam tahun dan beberapa persinggahan kemudian, saya masih terus membuat sketsa ke depan.',
   },
   signature: '— Brama',
-  cta: { label: { en: 'Read about me', id: 'Baca tentang saya' }, to: '/about' },
 };
 
 export const footer: {
