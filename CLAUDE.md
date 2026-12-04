@@ -238,5 +238,9 @@ defaults to `/`); do not hardcode it.
 
 `.github/workflows/ci.yml` runs `npm run check` (typecheck, format, taste lint,
 tests) and the build. It does not deploy.
+
+**Node is 26 (LTS) everywhere**: `.nvmrc` for the local machine (`nvm use`) and
+CI (`node-version-file`), and `"engines": { "node": "26.x" }` in `package.json`,
+which Vercel builds with. Change all three together, and only to an LTS line.
 `plugins/spa-fallback.ts` is kept so the build still works on GitHub Pages or
 any host without rewrites; it is harmless on Vercel.

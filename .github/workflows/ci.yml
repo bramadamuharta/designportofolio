@@ -1,8 +1,9 @@
 name: CI
 
 # Vercel builds and deploys every push (main → production, other branches →
-# previews). This job only guards the rules in CLAUDE.md: the types must check
-# and the build must pass before anything is merged.
+# previews). This job only guards the rules in CLAUDE.md: npm run check
+# (types, format, taste lint, tokens, tests) and the build must pass. Node comes
+# from .nvmrc, the same version Vercel builds with (package.json "engines").
 on:
   push:
     branches: [main]
@@ -24,13 +25,13 @@ jobs:
 
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Typecheck, format and taste lint
+      - name: Typecheck, format, lints and tests
         run: npm run check
 
       - name: Build
