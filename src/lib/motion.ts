@@ -13,6 +13,8 @@ export const ease = {
   quint: [0.22, 1, 0.36, 1],
   /** Goes past and springs back: a pin pressed in, a print swinging. */
   overshoot: [0.34, 1.56, 0.64, 1],
+  /** Pressed on with a small give: the hero note's tape going back on. */
+  press: [0.34, 1.4, 0.64, 1],
   /** A gentler spring, for a tab's marker sliding across. */
   overshootSoft: [0.34, 1.3, 0.64, 1],
   /** Fades and curtains. */

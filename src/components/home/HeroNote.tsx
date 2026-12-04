@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { motion, useAnimate, useReducedMotion } from 'motion/react';
+import { useAnimate, useReducedMotion } from 'motion/react';
 import { Hand, Paper } from '@/components/kit/Paper';
 import { BrushFill, brushClasses } from '@/components/kit/Actions';
 import washiTape from '@/assets/fasteners/washi-tape.svg';
@@ -37,6 +37,7 @@ export function HeroNote({ className }: { className: string }) {
   const opener = useRef<HTMLButtonElement>(null);
   // The dialog is also the animation scope, so selectors stay inside it.
   const [dialog, animate] = useAnimate<HTMLDialogElement>();
+  const tape = useRef<HTMLImageElement>(null);
   /** The small note's centre and size when it was opened, for the flight. */
   const from = useRef<Box>({ cx: 0, cy: 0, w: 0, h: 0 });
 
@@ -110,6 +111,36 @@ export function HeroNote({ className }: { className: string }) {
     setPhase('taping');
   };
 
+  // The tape rests on the note, set without animating when the note mounts.
+  useLayoutEffect(() => {
+    if (tape.current) void animate(tape.current, ON, { duration: 0 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Peeling takes the tape off before the note lifts; taping presses it back
+  // on after the note lands. Each step moves the note on when it is done.
+  useEffect(() => {
+    const el = tape.current;
+    if (!el || (phase !== 'peeling' && phase !== 'taping')) return;
+    const taping = phase === 'taping';
+    const run = animate(el, taping ? ON : PEELED, {
+      duration: speed(taping ? 0.4 : 0.35),
+      ease: taping ? ease.press : ease.sine,
+    });
+    let live = true;
+    void run.then(() => {
+      if (!live) return;
+      if (taping) {
+        setPhase('idle');
+        opener.current?.focus({ preventScroll: true });
+      } else setPhase('open');
+    });
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase]);
+
   // Under reduced motion the tape has nothing to animate, so step on.
   useEffect(() => {
     if (!reduced) return;
@@ -153,26 +184,14 @@ export function HeroNote({ className }: { className: string }) {
 
       {/* The tape bridges the note's top edge and the frame. It peels off
           before the note lifts, and is pressed on again after it lands. */}
-      <motion.img
+      <img
+        ref={tape}
         src={washiTape}
         width={TAPE.width}
         height={TAPE.height}
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute -top-[18px] left-[calc(50%-47px)]"
-        initial={false}
-        animate={phase === 'idle' || phase === 'taping' ? ON : PEELED}
-        transition={{
-          duration: speed(phase === 'taping' ? 0.4 : 0.35),
-          ease: phase === 'taping' ? [0.34, 1.4, 0.64, 1] : [0.4, 0, 0.6, 1],
-        }}
-        onAnimationComplete={() => {
-          if (phase === 'peeling') setPhase('open');
-          if (phase === 'taping') {
-            setPhase('idle');
-            opener.current?.focus({ preventScroll: true });
-          }
-        }}
       />
 
       {/* The whole note is the control that opens it. */}

@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { useEffect, useRef } from 'react';
+import { useReducedMotion, useScroll } from 'motion/react';
 import { BrushLink } from '@/components/kit/Actions';
 import { Hand, Paper } from '@/components/kit/Paper';
 import { letter } from '@/content/site';
@@ -25,7 +25,19 @@ export function AboutLetter() {
   // 0 when the section's top enters the bottom of the screen, 1 when its
   // bottom leaves the top.
   const { scrollYProgress } = useScroll({ target: section, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], reduced ? ['0%', '0%'] : ['-14%', '14%']);
+  const image = useRef<HTMLImageElement>(null);
+
+  // The photograph travels from 14% up to 14% down across that range, written
+  // straight to its style (no React render per frame).
+  useEffect(() => {
+    const el = image.current;
+    if (!el) return;
+    const place = (progress: number) => {
+      el.style.transform = reduced ? '' : `translateY(${-14 + 28 * progress}%)`;
+    };
+    place(scrollYProgress.get());
+    return scrollYProgress.on('change', place);
+  }, [scrollYProgress, reduced]);
 
   return (
     <section
@@ -38,7 +50,8 @@ export function AboutLetter() {
         aria-hidden="true"
         className="absolute inset-0 -z-10 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_22%,#000_78%,transparent)]" /* taste-skill-ignore: alpha mask fades the photograph into the wood */
       >
-        <motion.img
+        <img
+          ref={image}
           src={photo.src}
           srcSet={photo.srcSet}
           sizes="100vw"
@@ -47,7 +60,6 @@ export function AboutLetter() {
           alt=""
           loading="lazy"
           decoding="async"
-          style={{ y }}
           className="absolute inset-x-0 -top-[18%] h-[136%] w-full object-cover object-[50%_35%] grayscale-[0.85] will-change-transform"
         />
         <div className="absolute inset-0 bg-scrim" />

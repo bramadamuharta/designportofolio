@@ -56,11 +56,12 @@ export default defineConfig({
               test: /node_modules\/(react-router|react-router-dom)\//,
               priority: 20,
             },
-            {
-              name: 'motion',
-              test: /node_modules\/(motion|framer-motion|motion-dom|motion-utils)\//,
-              priority: 10,
-            },
+            // Motion is not grouped (measured 2026-12-03): the home page needs
+            // only its animate functions and hooks, and the heavier motion
+            // components follow Works and the case study into their own chunks.
+            // Grouping even just motion-dom put ~19 kB gzip more on the home
+            // page. Rolldown names the shared chunks after a module in them,
+            // so the one carrying Motion's engine may be called FolderOpen-*.
           ],
         },
       },

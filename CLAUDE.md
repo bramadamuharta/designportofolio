@@ -170,6 +170,12 @@ Opening a work print plays a flight (`src/components/work/CardFlight.tsx`, overl
    calls `preload()` on take-off so the page is in when it lands. Anything only
    a case study needs is imported from the case study side, never from `main.tsx`
    or `App.tsx`.
+   Motion's components (`motion.div`, `AnimatePresence`) cost ~24 kB gzip on
+   their own, so they stay off the home page: there, animate with `useAnimate` /
+   `animate` on a ref, or write a scroll value straight to a style (as
+   `AboutLetter` does with `useScroll`). Works and the case study may use them;
+   they load with those pages. `vite.config.ts` deliberately does not group
+   Motion into one chunk (grouping put it all back on the home page).
 4. **Every image gets `width` and `height`**, and `loading="lazy"` unless it is
    above the fold. Import images; never write their paths as strings. In a case
    study that means `<Figure>` or `<ImageCompare>` with both sizes, never a

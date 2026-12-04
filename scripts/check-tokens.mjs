@@ -19,6 +19,9 @@ const RAW = [
   [/\brgba?\(/, 'rgb() colour'],
   [/cubic-bezier\(/, 'cubic-bezier()'],
   [/\bease:\s*\[/, 'inline ease array'],
+  // A curve inside an expression (`ease: open ? [0.34, …] : …`): four numbers
+  // in brackets on a line that names an ease.
+  [/\bease\b.*\[\s*-?[\d.]+\s*(,\s*-?[\d.]+\s*){3}\]/, 'inline ease array'],
 ];
 
 const files = (dir) =>
