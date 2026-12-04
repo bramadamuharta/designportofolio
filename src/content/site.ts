@@ -595,6 +595,7 @@ export const letter: {
   body: Bilingual;
   afterthought: Bilingual;
   signature: string;
+  cta: { label: Bilingual; to: string };
 } = {
   backdrop: kawahPutih,
   greeting: { en: 'hey you,', id: 'hai kamu,' },
@@ -607,6 +608,7 @@ export const letter: {
     id: 'Enam tahun dan beberapa persinggahan kemudian, saya masih terus membuat sketsa ke depan.',
   },
   signature: '— Brama',
+  cta: { label: { en: 'Read about me', id: 'Baca tentang saya' }, to: '/about' },
 };
 
 export const footer: {
