@@ -152,6 +152,16 @@
   --bar: rgb(20 25 37 / 0.96);
   --scrim: rgb(10 13 20 / 0.62);
 
+  /* The deck (the home page's first screen). One radius for every card and
+     sheet; two flat fields for the type cards beside the CTA yellow; the veil
+     behind an opened card. */
+  --deck-radius: clamp(1rem, 1.6vw, 1.5rem);
+  --field-ice: #bfe3f0;
+  --field-ice-ink: #0a0d14;
+  --field-signal: #ff5a36;
+  --field-signal-ink: #0a0d14;
+  --veil: rgb(5 7 12 / 0.8);
+
   color-scheme: dark;
 
   /* Five type steps, far apart. Nothing sits between lead and head. */
@@ -610,4 +620,239 @@ body {
   --torch: clamp(170px, 21vw, 320px);
   /* prettier-ignore */
   background: radial-gradient(circle at var(--tx, 50%) var(--ty, 50%), transparent 0, transparent calc(var(--torch) * 0.55), rgb(4 4 6 / 0.82) var(--torch)); /* taste-skill-ignore: light falling on the painting, not a fill */
+}
+
+/* ---------------------------------------------------------------------------
+   The deck: the home page's first screen. Each card's transform is written by
+   script every frame (DeckStage.tsx); CSS gives the cards their shape and the
+   stage its perspective.
+--------------------------------------------------------------------------- */
+@layer components {
+  .deck-stage {
+    position: relative;
+    perspective: 1600px;
+    perspective-origin: 50% 0%;
+    /* The bottom edge is a slot: the next card rises out of it and the front
+       card drops back into it. Nothing is clipped above or beside. */
+    clip-path: inset(-100vh -100vw 0 -100vw);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .deck-card {
+    position: absolute;
+    left: 50%;
+    bottom: 0.75rem;
+    width: var(--card-w);
+    height: var(--card-h);
+    cursor: pointer;
+    transform-origin: 50% 0%;
+    will-change: transform, opacity;
+  }
+
+  /* Tilt and face are separate elements from the card so the pointer tilt
+     and the hover lift never fight the stack transform over one property. */
+  .deck-tilt {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 300ms var(--ease-quint);
+  }
+
+  .deck-face {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: clip;
+    border-radius: var(--deck-radius);
+    background: var(--surface);
+    transition: transform 420ms var(--ease-expo);
+  }
+
+  /* Depth: a veil in the ground's own colour, its opacity set per card by
+     script, so rear cards recede into the page. */
+  .deck-veil {
+    position: absolute;
+    inset: 0;
+    background: var(--ground);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .deck-type {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(1rem, 6%, 2rem);
+  }
+
+  .field-cta {
+    background: var(--cta);
+    color: var(--cta-ink);
+  }
+  .field-ice {
+    background: var(--field-ice);
+    color: var(--field-ice-ink);
+  }
+  .field-signal {
+    background: var(--field-signal);
+    color: var(--field-signal-ink);
+  }
+  .field-surface {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .deck-heading {
+    font-size: var(--step-head);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .deck-statement {
+    font-size: var(--step-lead);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+  }
+
+  /* The deck's one button shape: fully round, flat fill. */
+  .deck-button {
+    display: inline-flex;
+    min-height: 2.875rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding-inline: 1.375rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      background-color 180ms var(--ease-quint),
+      color 180ms var(--ease-quint),
+      transform 140ms var(--ease-quint);
+  }
+  .deck-button:active {
+    transform: scale(0.97);
+  }
+  .deck-button-primary {
+    background: var(--cta);
+    color: var(--cta-ink);
+  }
+  .deck-button-quiet {
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .deck-button-primary:hover,
+  .deck-button-quiet:hover {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  /* A round control that shows only an icon; it always carries an aria-label. */
+  .deck-icon-button {
+    display: grid;
+    width: 2.875rem;
+    height: 2.875rem;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    transition:
+      background-color 180ms var(--ease-quint),
+      color 180ms var(--ease-quint),
+      transform 140ms var(--ease-quint);
+  }
+  .deck-icon-button:hover {
+    background: var(--ink);
+    color: var(--ground);
+  }
+  .deck-icon-button:active {
+    transform: scale(0.94);
+  }
+
+  /* Inside a sheet the surface is the sheet, so quiet controls step to the ground. */
+  .deck-dialog .deck-button-quiet,
+  .deck-dialog .deck-icon-button {
+    background: var(--ground);
+  }
+
+  /* Filters: one row of round segments; the chosen one takes the CTA yellow. */
+  .deck-filter {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    padding-inline: 0.8rem;
+    transition:
+      background-color 180ms var(--ease-quint),
+      color 180ms var(--ease-quint),
+      transform 140ms var(--ease-quint);
+  }
+  @media (width >= 40rem) {
+    .deck-filter {
+      padding-inline: 1.05rem;
+    }
+  }
+  .deck-filter:hover {
+    background: var(--surface);
+  }
+  .deck-filter:active {
+    transform: scale(0.96);
+  }
+  .deck-filter[aria-pressed='true'] {
+    background: var(--cta);
+    color: var(--cta-ink);
+  }
+  .deck-filter-count {
+    font-size: var(--step-small);
+    font-variant-numeric: tabular-nums;
+    opacity: 0.72;
+  }
+
+  /* The opened card: a full-screen modal holding its own veil and scroller,
+     so the flight can run over the whole screen. */
+  .deck-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+  }
+  .deck-dialog::backdrop {
+    background: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .deck-card:hover .deck-face {
+    transform: translateY(-0.5rem);
+  }
+  .readout-swap {
+    animation: deck-rise 460ms var(--ease-expo);
+  }
+}
+
+@keyframes deck-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }

@@ -455,7 +455,6 @@ export const gallery: {
   cta: { label: { en: 'See all', id: 'Lihat semua' }, to: '/playground' },
 };
 
-
 /** Career Journey prints: each company's logo centred on a soft brand tint (Figma "Design Showcase" → Experience, 276:200). */
 const logoPrint = (src: string, srcSet: string, place: string): Picture => ({
   src,
@@ -631,6 +630,48 @@ export const footer: {
   copyright: '© 2026 Brama Damuharta',
   backToTop: { en: 'Back to top ↑', id: 'Kembali ke atas ↑' },
 };
+
+/* ── The deck (the home page's first screen) ─────────────────────────────── */
+
+/**
+ * Words around the deck: the filters, the controls and the lines on cards
+ * that have no copy of their own elsewhere. The cards themselves are built
+ * from the content above (works, journey, hero photos, letter, footer) in
+ * src/content/deck.ts, so nothing is written twice.
+ */
+export const deckUi = {
+  /** Names the deck for screen readers, and the filters' group. */
+  label: { en: 'Works, journey and moments', id: 'Karya, perjalanan, dan momen' },
+  filters: {
+    all: { en: 'All', id: 'Semua' },
+    works: { en: 'Works', id: 'Proyek' },
+    journey: { en: 'Journey', id: 'Perjalanan' },
+    moments: { en: 'Moments', id: 'Momen' },
+    info: { en: 'Info', id: 'Info' },
+  },
+  open: { en: 'Open', id: 'Buka' },
+  close: { en: 'Close', id: 'Tutup' },
+  previous: { en: 'Previous card', id: 'Kartu sebelumnya' },
+  next: { en: 'Next card', id: 'Kartu berikutnya' },
+  readCase: { en: 'Read the case study', id: 'Baca studi kasus' },
+  /** The card that leads to the Works page. */
+  allWorks: {
+    kind: { en: 'Case files, more in progress', id: 'Berkas kasus, lainnya menyusul' },
+    lead: {
+      en: 'Every case file in one place, with more being written up.',
+      id: 'Semua berkas kasus di satu tempat, dengan lainnya sedang ditulis.',
+    },
+  },
+  /** Moments are the hero photographs: they share one title. */
+  moment: {
+    title: { en: 'Off the screen', id: 'Di luar layar' },
+    kind: { en: 'Teams and communities', id: 'Tim dan komunitas' },
+  },
+  about: { en: 'About', id: 'Tentang' },
+  contact: {
+    kind: { en: 'CV, LinkedIn, Dribbble, Instagram', id: 'CV, LinkedIn, Dribbble, Instagram' },
+  },
+} as const;
 
 /* ── Other pages ──────────────────────────────────────────────────────────── */
 
