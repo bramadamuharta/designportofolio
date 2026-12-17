@@ -86,7 +86,7 @@ paper itself**. Decided so far:
 | Case study cover (Brama, 2026-12-03) | **Changed** | An open kraft folder: the tab with the work's kind (first tag) like the Works folders, just right of the fold; a crease down the middle (flat board when stacked on phones); the case sheet on the left half; the print fills the right half and hangs from the folder's top edge on a paper clip centred on it. The clip is drawn in two layers (`PaperClip` in `CaseFile.tsx`) so it grips the folder's edge: the whole wire behind the board (negative z-index inside the header's `isolate` context, so the outer loop disappears behind the folder below the edge but not behind the page), and the inner loop plus the bend over the print. The first chapter sits closer to the folder than chapters to each other. |
 | Case study arrival (Brama, 2026-12-03) | **Added** | Every case page opens under a dark blurred veil; the cover folder fades in filling the screen and shrinks into its place while the veil lifts (about 2s, ease cubic-bezier(0.7,0,0.2,1), scroll locked meanwhile). Only then does everything else (back link, chapters, index, bottom buttons) fade in over 0.5s (`CaseArrivalContext`). The folder sits above the bar only while arriving. Skipped under reduced motion. |
 | Case study ending (Brama, 2026-12-03) | **Added** | Two bars side by side: "Back to all case files" (secondary: kraft outline, not filled), which plays the same animation as the Back link at the top, and "Next case" (filled kraft, a plain page change, carries `from: works` so Back still returns to Works). The page is keyed by slug (`CaseStudyPage`), so Next mounts a fresh page at the top. Next offers only other case files with `subject`. |
-| Home hero, Selected Works, About, Career Journey (branch `claude/zealous-wright-8h3whr`) | **Changed** (Brama, 2026-12-17) | The top of the home page is one screen holding a deck of cards in perspective (`src/components/deck/`, geometry in `stack.ts`, cards built from `site.ts` in `src/content/deck.ts`): wheel over the deck, drag/swipe and arrow keys cycle it endlessly, filters with counts (All, Works, Journey, Moments, Info), the front card opens a sheet in a native `<dialog>` (FLIP via `lib/flip.ts`). Futuristic look: flat round buttons (`.deck-button`), no wood, no paper on the home page. The Design Gallery keeps its endless bands, restyled with rounded shots. The old home components are kept but unused. |
+| Home page (branch `claude/zealous-wright-8h3whr`) | **Replaced** (Brama, 2026-12-17) | The home is one screen: a realistic, interactive solar system in plain three.js (`src/components/universe/`: pure model and scales in `system.ts`, tested; the scene in `scene.ts`, loaded by a dynamic import; shaders in `shaders.ts`). A tilted view from above with glowing orbits, the eight planets at sizes and distances on square-root scales, an asteroid belt, stars and three far galaxies. Drag turns it, wheel or pinch zooms, arrows and +/− from the keyboard; clicking a planet (or its button: each body has a real `<button>` tracked over the canvas) flies the camera to it and shows its name with a Back button, Escape or a click on empty space returns. Planets are scenery: no content on them yet. "Welcome to my universe" rises word by word (it is the `h1` while it stands), then the camera comes down onto the system and the interface rises during the descent; any click, scroll or key skips, and it plays once per visit (`sessionStorage`). Download CV and LinkedIn at the top centre, the navbar at the bottom centre (Home, Exploration → /works, Career → /experience, Contact → /contact, a placeholder for now); the bottom bar is Brama's exception to the house ban on floating nav. Space look, not paper: type **Epilogue** (dealt by tasteskill, direction `type-only-statement`, seed 576427914), palette taken from the subject (`--space`, `--starlight`, `--sunlight`, `--orbit`…), flat round buttons (`.space-button`). Planet maps are Solar System Scope's (CC BY 4.0, credit on the page and in `src/assets/space/CREDITS.md`, converted by `scripts/space-textures.mjs`); phones get the 1k set. Without WebGL the page shows `overview.webp`, a still of the overview, under the same interface. Under reduced motion there is no intro, no orbiting and no camera flights. The deck that stood here before was removed; the paper home components (hero, works list, letter, Career Journey, Design Gallery) are kept but not mounted. |
 | Light theme | **Removed** | Figma is dark only. `theme.tsx` is gone; do not reintroduce a toggle. |
 | Hand-drawn fasteners (clip, pin, nail and band, tape, binder clip) and brush stroke | **Redrawn** at the Figma sizes: fasteners in `src/assets/fasteners/`, the brush inline in `kit/Actions.tsx` | The Figma exports could not be downloaded from the build sandbox. Replace each fastener file with the Figma export of the same name when available; the brush path is one `d` attribute. |
 
@@ -119,14 +119,23 @@ printf '#!/usr/bin/env bash\nexec /opt/pw-browsers/chromium --no-sandbox --disab
 ```
 
 Run the gate on the production build, never the dev server. The `--allow` list is
-exactly the paper devices kept in the table above; do not grow it without adding a row:
+exactly the paper devices kept in the table above, plus two for the solar system home
+(its row above); do not grow it without adding a row:
 
 ```bash
-npm run build && npx vite preview --port 4173 & node .claude/skills/design-taste-frontend/scripts/lint.mjs src index.html && node .claude/skills/design-taste-frontend/scripts/inspect.mjs http://127.0.0.1:4173 --allow shadow,gradient,palette-cream,font-count
+npm run build && npx vite preview --port 4173 & node .claude/skills/design-taste-frontend/scripts/lint.mjs src index.html && node .claude/skills/design-taste-frontend/scripts/inspect.mjs http://127.0.0.1:4173 --allow shadow,gradient,palette-cream,font-count,few-pictures,reduced-hidden
 ```
 
 Known inspector false positive: `eyebrow` on the Career Journey's last caption above the
 "?" slot (the slot is not a heading).
+
+On the solar system home: `few-pictures` (the whole screen is one rendered picture, a
+canvas painted with ten photographic planet maps, which the inspector does not count) and
+`reduced-hidden` (the planet names are labels that show on hover or keyboard focus, not
+an entrance held back by motion). Its accepted WARNs: `no-footage` (the scene itself
+moves), `small-title` (the large title is the opening line; once the system is in, the
+title steps down to the corner so the planets lead) and `pinned-over-picture` (the
+opening line stands over deep space while the system is still far away).
 
 ### Playground (`/playground`)
 
@@ -148,7 +157,7 @@ focus, while a shot is open, and by the Pause button in the bottom bar; never
 under reduced motion). There is no opening note or drag hint.
 
 Content that is still missing is listed at the top of `src/content/site.ts` (team photos).
-The home Design Gallery shows the Playground's shots, so there is one list of shots. Never fill a gap with a placeholder colour block or invented work. The works list holds six items (Brama, 2026-12-03): the two real case studies and four "in progress" notes (`status: 'in-progress'` in `site.ts`), which are honest placeholders, not invented projects; replace them one by one as case studies are written.
+The Design Gallery (not on the home page for now) shows the Playground's shots, so there is one list of shots. Never fill a gap with a placeholder colour block or invented work. The works list holds six items (Brama, 2026-12-03): the two real case studies and four "in progress" notes (`status: 'in-progress'` in `site.ts`), which are honest placeholders, not invented projects; replace them one by one as case studies are written.
 
 Career Journey (`CareerJourney.tsx`, `JourneyPrint.tsx`): the year range sits inside the title, a See all button (to `/experience`) on the right, no "it all started here" note. Each stop's print swings round its pin on hover like the works prints; clicking it pops the pin and flies the print (FLIP) to the middle, growing into a white card (not paper: Brama, 2026-12-03) in a native `<dialog>`: the job's photos taking turns at the top every 3 seconds with previous/next arrows, then the company as the heading, field / period / role as three columns at a glance (stacked on phones), and projects/products in their own block below (two columns, flowing down, since the list may grow), and a Close button; closing flies it back and pins it again. `field`, `projects` and `photos` per stop in `site.ts` are DUMMY for now (the photos are hero photographs via `dummyPhotos`); replace them with Brama's real ones before launch. Gotrade (Senior Product Designer, 2025) is real: its projects and photos are Brama's own Gotrade shots from the Playground. A stop that began and ended in the same year shows one year (`periodOf`).
 
@@ -177,8 +186,11 @@ Opening a work print plays a flight (`src/components/work/CardFlight.tsx`, overl
    or `App.tsx`.
    Motion's components (`motion.div`, `AnimatePresence`) cost ~24 kB gzip on
    their own, so they stay off the home page: there, animate with `useAnimate` /
-   `animate` on a ref, or write a scroll value straight to a style (as
-   `AboutLetter` does with `useScroll`). Works and the case study may use them;
+   `animate` on a ref, or write a value straight to a style (as `scene.ts`
+   moves the camera with `animate`). three.js is the one chunk allowed past
+   Vite's size warning: it has its own chunk group and loads with the home's
+   dynamic `import('./scene')`; `chunkBudgetPlugin` in `vite.config.ts` warns
+   when any other chunk passes 250 kB. Works and the case study may use them;
    they load with those pages. `vite.config.ts` deliberately does not group
    Motion into one chunk (grouping put it all back on the home page).
 4. **Every image gets `width` and `height`**, and `loading="lazy"` unless it is

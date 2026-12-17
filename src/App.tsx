@@ -78,6 +78,7 @@ export function App() {
         />
         <Route path="/experience" element={<Placeholder />} />
         <Route path="/about" element={<Placeholder />} />
+        <Route path="/contact" element={<Placeholder />} />
         <Route
           path="/kit"
           element={

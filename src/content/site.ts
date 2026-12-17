@@ -631,47 +631,71 @@ export const footer: {
   backToTop: { en: 'Back to top ↑', id: 'Kembali ke atas ↑' },
 };
 
-/* ── The deck (the home page's first screen) ─────────────────────────────── */
+/* ── Home: the universe ───────────────────────────────────────────────────── */
 
-/**
- * Words around the deck: the filters, the controls and the lines on cards
- * that have no copy of their own elsewhere. The cards themselves are built
- * from the content above (works, journey, hero photos, letter, footer) in
- * src/content/deck.ts, so nothing is written twice.
- */
-export const deckUi = {
-  /** Names the deck for screen readers, and the filters' group. */
-  label: { en: 'Works, journey and moments', id: 'Karya, perjalanan, dan momen' },
-  filters: {
-    all: { en: 'All', id: 'Semua' },
-    works: { en: 'Works', id: 'Proyek' },
-    journey: { en: 'Journey', id: 'Perjalanan' },
-    moments: { en: 'Moments', id: 'Momen' },
-    info: { en: 'Info', id: 'Info' },
+export type PlanetId =
+  'mercury' | 'venus' | 'earth' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune';
+
+export const universe: {
+  /** The opening line, one entry per word: each rises in turn. */
+  welcome: { en: ReadonlyArray<string>; id: ReadonlyArray<string> };
+  /** The page's h1 once the intro has played. */
+  title: Bilingual;
+  role: Bilingual;
+  wordmark: string;
+  nav: ReadonlyArray<{ label: Bilingual; to: string }>;
+  navLabel: Bilingual;
+  canvasLabel: Bilingual;
+  /** Alt text of the still picture shown when the browser cannot draw the scene. */
+  stillAlt: Bilingual;
+  planetsLabel: Bilingual;
+  backToOverview: Bilingual;
+  skipIntro: Bilingual;
+  planets: Record<PlanetId, Bilingual>;
+  sun: Bilingual;
+  credit: Bilingual;
+} = {
+  welcome: {
+    en: ['Welcome', 'to', 'my', 'universe'],
+    id: ['Selamat', 'datang', 'di', 'semestaku'],
   },
-  open: { en: 'Open', id: 'Buka' },
-  close: { en: 'Close', id: 'Tutup' },
-  previous: { en: 'Previous card', id: 'Kartu sebelumnya' },
-  next: { en: 'Next card', id: 'Kartu berikutnya' },
-  readCase: { en: 'Read the case study', id: 'Baca studi kasus' },
-  /** The card that leads to the Works page. */
-  allWorks: {
-    kind: { en: 'Case files, more in progress', id: 'Berkas kasus, lainnya menyusul' },
-    lead: {
-      en: 'Every case file in one place, with more being written up.',
-      id: 'Semua berkas kasus di satu tempat, dengan lainnya sedang ditulis.',
-    },
+  title: { en: 'Welcome to my universe', id: 'Selamat datang di semestaku' },
+  role: { en: 'Product designer', id: 'Product designer' },
+  wordmark: 'Brama Damuharta',
+  nav: [
+    { label: { en: 'Home', id: 'Beranda' }, to: '/' },
+    { label: { en: 'Exploration', id: 'Eksplorasi' }, to: '/works' },
+    { label: { en: 'Career', id: 'Karier' }, to: '/experience' },
+    { label: { en: 'Contact', id: 'Kontak' }, to: '/contact' },
+  ],
+  navLabel: { en: 'Main', id: 'Utama' },
+  canvasLabel: {
+    en: 'The solar system. Drag to turn it, scroll or pinch to zoom.',
+    id: 'Tata surya. Geser untuk memutar, gulir atau cubit untuk memperbesar.',
   },
-  /** Moments are the hero photographs: they share one title. */
-  moment: {
-    title: { en: 'Off the screen', id: 'Di luar layar' },
-    kind: { en: 'Teams and communities', id: 'Tim dan komunitas' },
+  stillAlt: {
+    en: 'The solar system seen from above at an angle: the Sun in the middle, the eight planets on their orbits, stars and distant galaxies behind.',
+    id: 'Tata surya dilihat miring dari atas: Matahari di tengah, delapan planet di orbitnya, bintang dan galaksi jauh di belakang.',
   },
-  about: { en: 'About', id: 'Tentang' },
-  contact: {
-    kind: { en: 'CV, LinkedIn, Dribbble, Instagram', id: 'CV, LinkedIn, Dribbble, Instagram' },
+  planetsLabel: { en: 'Planets', id: 'Planet' },
+  backToOverview: { en: 'Back to the whole system', id: 'Kembali ke seluruh sistem' },
+  skipIntro: { en: 'Press any key to skip', id: 'Tekan tombol apa saja untuk melewati' },
+  planets: {
+    mercury: { en: 'Mercury', id: 'Merkurius' },
+    venus: { en: 'Venus', id: 'Venus' },
+    earth: { en: 'Earth', id: 'Bumi' },
+    mars: { en: 'Mars', id: 'Mars' },
+    jupiter: { en: 'Jupiter', id: 'Jupiter' },
+    saturn: { en: 'Saturn', id: 'Saturnus' },
+    uranus: { en: 'Uranus', id: 'Uranus' },
+    neptune: { en: 'Neptune', id: 'Neptunus' },
   },
-} as const;
+  sun: { en: 'The Sun', id: 'Matahari' },
+  credit: {
+    en: 'Planet maps: Solar System Scope, CC BY 4.0',
+    id: 'Peta planet: Solar System Scope, CC BY 4.0',
+  },
+};
 
 /* ── Other pages ──────────────────────────────────────────────────────────── */
 

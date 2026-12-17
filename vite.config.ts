@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@mdx-js/rollup';
@@ -37,12 +37,15 @@ export default defineConfig({
     imagetools(),
     caseStudiesPlugin(),
     spaFallbackPlugin(),
+    chunkBudgetPlugin(),
   ],
   build: {
     target: 'es2022',
     // Surface accidental weight early: warn well below the point where a
-    // portfolio starts to feel slow on mobile.
-    chunkSizeWarningLimit: 250,
+    // portfolio starts to feel slow on mobile. three.js (the home page's
+    // universe, its own lazy chunk, ~150 kB gzip) is the one chunk allowed
+    // past 250 kB; chunkBudgetPlugin holds every other chunk to 250.
+    chunkSizeWarningLimit: 600,
     rolldownOptions: {
       output: {
         // Dependencies change far less often than the site does. Splitting them
@@ -51,6 +54,7 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: 'react', test: /node_modules\/(react|react-dom|scheduler)\//, priority: 30 },
+            { name: 'three', test: /node_modules\/three\//, priority: 25 },
             {
               name: 'router',
               test: /node_modules\/(react-router|react-router-dom)\//,
@@ -68,3 +72,18 @@ export default defineConfig({
     },
   },
 });
+
+/** Warns when any chunk but three.js's is over 250 kB minified (see build). */
+function chunkBudgetPlugin(): Plugin {
+  return {
+    name: 'chunk-budget',
+    apply: 'build',
+    generateBundle(_, bundle) {
+      for (const [file, chunk] of Object.entries(bundle)) {
+        if (chunk.type !== 'chunk' || chunk.name === 'three') continue;
+        const kB = Buffer.byteLength(chunk.code) / 1000;
+        if (kB > 250) this.warn(`${file} is ${kB.toFixed(0)} kB, over the 250 kB budget`);
+      }
+    },
+  };
+}

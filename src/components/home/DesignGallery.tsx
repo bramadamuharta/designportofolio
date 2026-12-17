@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useReducedMotion } from 'motion/react';
+import { Pill } from '@/components/kit/Actions';
+import { SectionHead } from '@/components/kit/SectionHead';
 import { shots, type Shot } from '@/content/playground';
 import { dealBands, fill } from '@/components/home/bands';
 import { gallery } from '@/content/site';
@@ -131,7 +133,7 @@ function Band({
             // band is exactly one set of shots and the loop lands on the same frame.
             <figure
               key={`${copy}-${i}-${shot.id}`}
-              className="mr-3 w-[clamp(15rem,9rem+19vw,25rem)] shrink-0 overflow-clip rounded-(--deck-radius) bg-surface sm:mr-4"
+              className="print mr-3 w-[clamp(15rem,9rem+19vw,25rem)] shrink-0 p-[9px] sm:mr-4"
             >
               <img
                 src={shot.src}
@@ -143,7 +145,7 @@ function Band({
                 draggable={false}
                 loading="lazy"
                 decoding="async"
-                className="aspect-[4/3] w-full object-cover"
+                className="aspect-[4/3] w-full rounded-[1px] object-cover"
               />
             </figure>
           )),
@@ -193,14 +195,18 @@ export function DesignGallery() {
 
   return (
     <section aria-labelledby="gallery-title" className="overflow-clip py-(--section-pad)">
-      <div className="wrap flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
-        <h2 id="gallery-title" className="deck-heading">
-          {t(gallery.title[0])} <span className="text-slate">{t(gallery.title[1])}</span>
-        </h2>
-        <Link to={gallery.cta.to} className="deck-button deck-button-primary">
-          {t(gallery.cta.label)}
-        </Link>
-      </div>
+      <SectionHead
+        id="gallery-title"
+        className="wrap"
+        layout="inline"
+        title={t(gallery.title[0])}
+        soft={t(gallery.title[1])}
+        aside={
+          <Pill to={gallery.cta.to} tone="primary" size="lg">
+            {t(gallery.cta.label)}
+          </Pill>
+        }
+      />
 
       <Link
         ref={region}

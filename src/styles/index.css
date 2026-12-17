@@ -26,6 +26,29 @@
     U+A720-A7FF;
 }
 
+/* The home page's universe is set in Epilogue (SIL OFL 1.1, via @fontsource). */
+@font-face {
+  font-family: 'Epilogue';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/epilogue-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Epilogue';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/epilogue-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
 /* Hands and labels. Each loads only when a glyph on the page asks for it
    (unicode-range + font-display: swap), so a page with no paper on it never
    downloads a handwriting face. Licences: SIL OFL 1.1 (fonts via @fontsource). */
@@ -152,15 +175,15 @@
   --bar: rgb(20 25 37 / 0.96);
   --scrim: rgb(10 13 20 / 0.62);
 
-  /* The deck (the home page's first screen). One radius for every card and
-     sheet; two flat fields for the type cards beside the CTA yellow; the veil
-     behind an opened card. */
-  --deck-radius: clamp(1rem, 1.6vw, 1.5rem);
-  --field-ice: #bfe3f0;
-  --field-ice-ink: #0a0d14;
-  --field-signal: #ff5a36;
-  --field-signal-ink: #0a0d14;
-  --veil: rgb(5 7 12 / 0.8);
+  /* The universe (the home page): deep space, starlight, one warm colour of
+     sunlight for the action, the active link and the orbits. */
+  --space: #05070d;
+  --space-surface: #10141f;
+  --starlight: #eef1f7;
+  --space-muted: #9aa3b8;
+  --sunlight: #ffb547;
+  --sunlight-ink: #140c00;
+  --orbit: #ff8a3d;
 
   color-scheme: dark;
 
@@ -246,6 +269,13 @@
   --color-brush-ink: var(--brush-ink);
   --color-caption: var(--caption);
   --color-scrim: var(--scrim);
+  --color-space: var(--space);
+  --color-space-surface: var(--space-surface);
+  --color-starlight: var(--starlight);
+  --color-space-muted: var(--space-muted);
+  --color-sunlight: var(--sunlight);
+  --color-sunlight-ink: var(--sunlight-ink);
+  --color-orbit: var(--orbit);
 
   --font-sans: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   /* Section titles: Caveat at regular weight, set very large. */
@@ -256,6 +286,8 @@
   --font-hand: 'Patrick Hand', 'Comic Sans MS', cursive;
   /* Marker on the brush call to action. */
   --font-marker: 'Permanent Marker', 'Patrick Hand', cursive;
+  /* The universe: display and text. */
+  --font-epilogue: 'Epilogue', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
   --text-small: var(--step-small);
   --text-body: var(--step-body);
@@ -623,233 +655,160 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
-   The deck: the home page's first screen. Each card's transform is written by
-   script every frame (DeckStage.tsx); CSS gives the cards their shape and the
-   stage its perspective.
+   The universe: the home page. The scene is a canvas (scene.ts); these are the
+   words and controls laid over it. One button shape, fully round and flat.
 --------------------------------------------------------------------------- */
 @layer components {
-  .deck-stage {
-    position: relative;
-    perspective: 1600px;
-    perspective-origin: 50% 0%;
-    /* The bottom edge is a slot: the next card rises out of it and the front
-       card drops back into it. Nothing is clipped above or beside. */
-    clip-path: inset(-100vh -100vw 0 -100vw);
-    touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-
-  .deck-card {
-    position: absolute;
-    left: 50%;
-    bottom: 0.75rem;
-    width: var(--card-w);
-    height: var(--card-h);
-    cursor: pointer;
-    transform-origin: 50% 0%;
-    will-change: transform, opacity;
-  }
-
-  /* Tilt and face are separate elements from the card so the pointer tilt
-     and the hover lift never fight the stack transform over one property. */
-  .deck-tilt {
-    display: block;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    transition: transform 300ms var(--ease-quint);
-  }
-
-  .deck-face {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: clip;
-    border-radius: var(--deck-radius);
-    background: var(--surface);
-    transition: transform 420ms var(--ease-expo);
-  }
-
-  /* Depth: a veil in the ground's own colour, its opacity set per card by
-     script, so rear cards recede into the page. */
-  .deck-veil {
-    position: absolute;
-    inset: 0;
-    background: var(--ground);
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .deck-type {
-    display: flex;
-    height: 100%;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: clamp(1rem, 6%, 2rem);
-  }
-
-  .field-cta {
-    background: var(--cta);
-    color: var(--cta-ink);
-  }
-  .field-ice {
-    background: var(--field-ice);
-    color: var(--field-ice-ink);
-  }
-  .field-signal {
-    background: var(--field-signal);
-    color: var(--field-signal-ink);
-  }
-  .field-surface {
-    background: var(--surface);
-    color: var(--ink);
-  }
-
-  .deck-heading {
-    font-size: var(--step-head);
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
-  }
-
-  .deck-statement {
-    font-size: var(--step-lead);
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    text-wrap: pretty;
-  }
-
-  /* The deck's one button shape: fully round, flat fill. */
-  .deck-button {
+  .space-button {
     display: inline-flex;
-    min-height: 2.875rem;
+    min-height: 2.75rem;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     border-radius: 999px;
-    padding-inline: 1.375rem;
+    padding-inline: 1.25rem;
     font-weight: 500;
-    text-decoration: none;
+    background: var(--space-surface);
+    color: var(--starlight);
     transition:
+      transform 180ms var(--ease-quint),
       background-color 180ms var(--ease-quint),
-      color 180ms var(--ease-quint),
-      transform 140ms var(--ease-quint);
+      color 180ms var(--ease-quint);
   }
-  .deck-button:active {
-    transform: scale(0.97);
+  .space-button:hover {
+    background: var(--starlight);
+    color: var(--space);
   }
-  .deck-button-primary {
-    background: var(--cta);
-    color: var(--cta-ink);
+  .space-button:active {
+    transform: scale(0.96);
   }
-  .deck-button-quiet {
-    background: var(--surface);
-    color: var(--ink);
+  .space-button-primary {
+    background: var(--sunlight);
+    color: var(--sunlight-ink);
   }
-  .deck-button-primary:hover,
-  .deck-button-quiet:hover {
-    background: var(--ink);
-    color: var(--ground);
+  .space-button-primary:hover {
+    background: var(--starlight);
+    color: var(--space);
   }
 
-  /* A round control that shows only an icon; it always carries an aria-label. */
-  .deck-icon-button {
-    display: grid;
-    width: 2.875rem;
-    height: 2.875rem;
-    place-items: center;
+  .space-nav {
+    display: flex;
+    gap: 0.25rem;
     border-radius: 999px;
-    background: var(--surface);
-    color: var(--ink);
-    transition:
-      background-color 180ms var(--ease-quint),
-      color 180ms var(--ease-quint),
-      transform 140ms var(--ease-quint);
+    background: var(--space-surface);
+    padding: 0.375rem;
   }
-  .deck-icon-button:hover {
-    background: var(--ink);
-    color: var(--ground);
-  }
-  .deck-icon-button:active {
-    transform: scale(0.94);
-  }
-
-  /* Inside a sheet the surface is the sheet, so quiet controls step to the ground. */
-  .deck-dialog .deck-button-quiet,
-  .deck-dialog .deck-icon-button {
-    background: var(--ground);
-  }
-
-  /* Filters: one row of round segments; the chosen one takes the CTA yellow. */
-  .deck-filter {
+  .space-nav a {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
-    gap: 0.4rem;
     border-radius: 999px;
-    padding-inline: 0.8rem;
-    transition:
-      background-color 180ms var(--ease-quint),
-      color 180ms var(--ease-quint),
-      transform 140ms var(--ease-quint);
+    justify-content: center;
+    padding-inline: 1rem;
+    color: var(--space-muted);
+    transition: color 180ms var(--ease-quint);
   }
-  @media (width >= 40rem) {
-    .deck-filter {
-      padding-inline: 1.05rem;
+  .space-nav a:hover {
+    color: var(--starlight);
+  }
+  /* On a phone the four links share the full width. */
+  @media (width < 40rem) {
+    .space-nav {
+      justify-content: space-between;
+    }
+    .space-nav a {
+      padding-inline: 0.625rem;
+      font-size: 0.9375rem;
     }
   }
-  .deck-filter:hover {
-    background: var(--surface);
-  }
-  .deck-filter:active {
-    transform: scale(0.96);
-  }
-  .deck-filter[aria-pressed='true'] {
-    background: var(--cta);
-    color: var(--cta-ink);
-  }
-  .deck-filter-count {
-    font-size: var(--step-small);
-    font-variant-numeric: tabular-nums;
-    opacity: 0.72;
+  .space-nav a[aria-current='page'] {
+    color: var(--sunlight);
   }
 
-  /* The opened card: a full-screen modal holding its own veil and scroller,
-     so the flight can run over the whole screen. */
-  .deck-dialog {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    max-width: none;
-    height: 100%;
-    max-height: none;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--ink);
+  /* A planet's button: a round hit area over it, its name beside it on
+     hover or focus. The scene writes the transform every frame. */
+  .space-body {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    border-radius: 999px;
   }
-  .deck-dialog::backdrop {
-    background: transparent;
+  .space-body > span:first-child {
+    display: block;
+    width: var(--hit, 2.75rem);
+    height: var(--hit, 2.75rem);
+    border-radius: 999px;
   }
+  .space-body > span:last-child {
+    padding-left: 0.25rem;
+    font-size: var(--step-small);
+    font-weight: 500;
+    color: var(--starlight);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 180ms var(--ease-quint);
+  }
+  .space-body:hover > span:last-child,
+  .space-body:focus-visible > span:last-child {
+    opacity: 1;
+  }
+  /* The body the camera is on: its big name is shown instead, and drags over
+     it turn the view. */
+  .space-body[data-focused] {
+    pointer-events: none;
+  }
+  .space-body[data-focused] > span:last-child {
+    opacity: 0;
+  }
+  .space-body:focus-visible {
+    outline: none;
+  }
+  .space-body:focus-visible > span:first-child {
+    outline: 2px solid var(--sunlight);
+    outline-offset: 2px;
+  }
+}
+
+/* The welcome line: each word rises from behind its own baseline. */
+.space-word {
+  display: inline-block;
+  overflow: clip;
+  /* Room inside the mask for the dot of an i and the tail of a y; the
+     margins give it back so the lines keep their tight leading. */
+  padding-block: 0.14em 0.08em;
+  margin-block: -0.14em -0.08em;
+  vertical-align: bottom;
+}
+.space-word > span {
+  display: inline-block;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .deck-card:hover .deck-face {
-    transform: translateY(-0.5rem);
+  .space-word > span {
+    animation: space-word-rise 700ms var(--ease-expo) both;
+    animation-delay: var(--d, 0ms);
   }
-  .readout-swap {
-    animation: deck-rise 460ms var(--ease-expo);
+  .space-rise {
+    animation: space-fade-up 700ms var(--ease-expo) both;
+    animation-delay: var(--d, 0ms);
   }
 }
 
-@keyframes deck-rise {
+@keyframes space-word-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes space-fade-up {
   from {
     opacity: 0;
-    transform: translateY(0.6em);
+    transform: translateY(1rem);
   }
   to {
     opacity: 1;
