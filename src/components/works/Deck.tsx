@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
-import { hiddenShare, nearestTo, offsetOf, poseAt, settleOn } from './stack';
+import { entranceAt, hiddenShare, nearestTo, offsetOf, poseAt, settleOn } from './stack';
 
 /** How long the scroll must be quiet before the deck settles on a card, ms. */
 const QUIET = 140;
@@ -47,10 +47,14 @@ export function Deck({
     let step = measure();
     const scrolled = () => window.scrollY / step;
 
-    // With nothing to come back to, the first card rises into its place.
+    // With nothing to come back to, the first card comes in by itself and the
+    // others slide out from behind it (`entranceAt`); the deck does not turn.
     window.scrollTo(0, startAt ?? middle * step);
-    let place = startAt === null ? middle - 1 : scrolled();
-    let rested = startAt === null ? middle : Math.round(place);
+    let place = startAt === null ? middle : scrolled();
+    let rested = Math.round(place);
+    /** When the entrance began; null once it is over, or with none to play. */
+    let began: number | null = startAt === null ? -1 : null;
+    let entrance = { front: 1, behind: 1 };
     let frame = 0;
     let last = 0;
     let quiet = 0;
@@ -78,11 +82,16 @@ export function Deck({
       holders.current.slice(0, count).forEach((holder, i) => {
         if (!holder) return;
         const offset = offsetOf(i, place, count);
-        const { lift, peek, scale, tilt, dim, show } = poseAt(offset, count);
+        const pose = poseAt(offset, count);
+        const { lift, scale, tilt, dim, show } = pose;
         const away = Math.abs(offset);
         const back = away >= 1;
+        // Entering, a card behind starts with its edge tucked under the front
+        // one (its lift already lines the two up) and slides out to it.
+        const peek = pose.peek * (i === front.current ? 1 : entrance.behind);
+        const coming = i === front.current ? entrance.front : entrance.behind;
         // Further back it sinks into the dark; while two pass it is gone.
-        const light = show * (1 - dim) * (back ? rest : 1);
+        const light = show * (1 - dim) * (back ? rest : 1) * coming;
         if (light === 0) {
           if (holder.style.visibility !== 'hidden') {
             holder.style.visibility = 'hidden';
@@ -100,7 +109,10 @@ export function Deck({
           Math.abs(turnX) + Math.abs(turnY) > 0.01
             ? ` perspective(1800px) rotateX(${turnX}deg) rotateY(${turnY}deg)`
             : '';
-        style.transform = `translate3d(0, calc(${lift * 100}% + var(--peek) * ${peek}), 0)${turned} scale(${scale})`;
+        // The card in front rises a little into its place as it comes in.
+        const rise = i === front.current ? (1 - entrance.front) * 2 : 0;
+        const grow = i === front.current ? 0.97 + 0.03 * entrance.front : 1;
+        style.transform = `translate3d(0, calc(${lift * 100}% + var(--peek) * ${peek} + ${rise}rem), 0)${turned} scale(${scale * grow})`;
         style.opacity = String(light);
         style.zIndex = String(100 - Math.round(away * 20));
         style.visibility = '';
@@ -130,6 +142,11 @@ export function Deck({
     };
 
     const tick = (now: number) => {
+      if (began === -1) began = now;
+      if (began !== null) {
+        entrance = entranceAt(now - began);
+        if (entrance.behind === 1) began = null;
+      }
       const target = scrolled();
       // Fallen behind by whole rounds (a throw, or the page put elsewhere):
       // skip them, they all look the same.
@@ -143,7 +160,7 @@ export function Deck({
       const level = Math.abs(pointer.x - lean.x) + Math.abs(pointer.y - lean.y) < 0.004;
       const arrived = Math.abs(target - place) < 0.0008;
       if (arrived) place = target;
-      const still = arrived && level;
+      const still = arrived && level && began === null;
       draw();
       frame = still ? 0 : requestAnimationFrame(tick);
     };
@@ -218,6 +235,7 @@ export function Deck({
       slideTo(to);
     };
 
+    if (began !== null) entrance = entranceAt(0);
     draw();
     wake();
     window.addEventListener('scroll', onScroll, { passive: true });

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   copiesFor,
+  entranceAt,
   hiddenShare,
   nearestTo,
   offsetOf,
@@ -73,6 +74,19 @@ describe('hiddenShare', () => {
     // Centres 0.91 of a height apart, each 0.97 high: 0.06 still overlaps.
     expect(hiddenShare(0.5, -0.5, 6)).toBeCloseTo(0.06 / 0.97, 9);
     expect(hiddenShare(0.6, -0.4, 6)).toBeLessThan(0.12);
+  });
+});
+
+describe('entranceAt', () => {
+  it('starts with nothing, the card in front first, the ones behind later', () => {
+    expect(entranceAt(0)).toEqual({ front: 0, behind: 0 });
+    expect(entranceAt(450)).toEqual({ front: 0.875, behind: 0 });
+    expect(entranceAt(1400)).toEqual({ front: 1, behind: 0.875 });
+  });
+
+  it('rests once the ones behind are out', () => {
+    expect(entranceAt(2100)).toEqual({ front: 1, behind: 1 });
+    expect(entranceAt(5000)).toEqual({ front: 1, behind: 1 });
   });
 });
 

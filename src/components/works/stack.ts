@@ -75,6 +75,25 @@ export function hiddenShare(offset: number, front: number, count: number): numbe
   return clamp((over.scale / 2 + card.scale / 2 - apart) / card.scale);
 }
 
+/**
+ * The entrance, in ms (Brama, 2026-12-18: the old one turned the whole deck
+ * and felt rushed). The card in front comes in by itself; when it has nearly
+ * settled, the ones behind slide out from under it, those before it upward and
+ * those to come downward.
+ */
+const ENTRANCE = { front: 900, wait: 700, behind: 1400 };
+
+/** Quick to start, a long glide to rest. */
+const glide = (x: number) => 1 - (1 - clamp(x)) ** 3;
+
+/** How far in the entrance is, `ms` after it began: 0 not yet seen, 1 in place. */
+export function entranceAt(ms: number): { front: number; behind: number } {
+  return {
+    front: glide(ms / ENTRANCE.front),
+    behind: glide((ms - ENTRANCE.wait) / ENTRANCE.behind),
+  };
+}
+
 /** How much of the way to the next card counts as meaning to go there. */
 const INTENT = 0.12;
 

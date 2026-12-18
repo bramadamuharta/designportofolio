@@ -120,7 +120,7 @@ export function CaseFile({ image, caption }: { image: CaseImage; caption?: strin
             {entry.outcome}
           </p>
         ) : null}
-        <dl className="mx-auto mt-[clamp(2rem,4vw,3rem)] grid max-w-[46rem] grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 sm:gap-x-8">
+        <dl className="mx-auto mt-[clamp(2rem,4vw,3rem)] grid max-w-[46rem] grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-3 sm:gap-x-8">
           {rows.map(([label, value]) =>
             value ? (
               <div key={label.en}>
