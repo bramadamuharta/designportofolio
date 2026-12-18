@@ -11,23 +11,37 @@ import {
 import type React from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { canFlyBack, flyBackFromCase, landOnCase } from '@/components/work/CardFlight';
-import { canCloseBack, closeFromCase, landFromFolder } from '@/components/work/FolderOpen';
-import { kraftBoard } from '@/components/work/CaseFolder';
 import { useReducedMotion } from 'motion/react';
 import { caseStudyUi } from '@/content/site';
 import { useI18n } from '@/lib/i18n';
 import { caseStudies, getCaseStudy, loadCaseStudyBody } from '@/content';
-import { SiteNav } from '@/components/SiteNav';
+import { Arrow } from '@/components/universe/Arrow';
+import { BottomNav } from '@/components/universe/BottomNav';
+import { SpaceBackdrop } from '@/components/works/SpaceBackdrop';
+import { OUTWARD_RIGHT } from '@/components/works/route';
 import { CaseArrivalContext, CaseContext } from '@/components/case/CaseContext';
-import { CaseIndex } from '@/components/case/CaseIndex';
+import { FlightPath } from '@/components/case/FlightPath';
 import { NotFound } from './NotFound';
 import { useDocumentTitle } from '@/lib/document-title';
 import { loadWorks, preload } from '@/lib/pages';
 import { MDXProvider } from '@mdx-js/react';
 import { mdxComponents } from '@/components/mdx';
 
-const kraftBar =
-  'group block rounded-[10px] px-[clamp(1.25rem,3vw,2.5rem)] py-[clamp(1.5rem,2.5vw,2rem)] shadow-letter focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent';
+/**
+ * Out in the universe (Brama, 2026-12-18), like About: the Milky Way behind,
+ * the planets passing as the case is read, the navbar at the bottom.
+ */
+function Space({ children, chapters }: { children: React.ReactNode; chapters?: boolean }) {
+  return (
+    <div className="works-space case-space isolate min-h-dvh font-epilogue">
+      <SpaceBackdrop route={OUTWARD_RIGHT} stopsAt={chapters ? '[data-case-section]' : undefined} />
+      {children}
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center p-(--margin)">
+        <BottomNav className="pointer-events-auto max-sm:w-full" />
+      </div>
+    </div>
+  );
+}
 
 /**
  * One page per case: keyed by the slug, so following "Next case" mounts a
@@ -44,7 +58,7 @@ function CaseStudyPage({ slug }: { slug: string }) {
   const { t } = useI18n();
   const navigate = useNavigate();
   const { pathname, state } = useLocation();
-  // Opened from a case file on the Works page: Back goes back there.
+  // Opened from a card on the Works page: Back goes back there.
   const fromWorks = (state as { from?: string } | null)?.from === 'works';
   const reduced = useReducedMotion() ?? false;
   const article = useRef<HTMLElement>(null);
@@ -55,14 +69,6 @@ function CaseStudyPage({ slug }: { slug: string }) {
   const hidden = arrived ? 'opacity-100' : 'opacity-0';
   const fade = 'transition-opacity duration-500 ease-out';
 
-  // Back to the Works page: the open folder zooms out and closes into the grid.
-  const backToWorks = async (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (!canCloseBack(pathname) || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault();
-    await closeFromCase(reduced);
-    navigate('/works', { state: { returnTo: pathname } });
-  };
-
   // A case always opens at its cover (Next case leaves the reader at the
   // bottom of the previous one).
   useLayoutEffect(() => {
@@ -72,16 +78,15 @@ function CaseStudyPage({ slug }: { slug: string }) {
   // Arrived from a work print: clear the dip the flight left on screen.
   useEffect(() => {
     void landOnCase();
-    void landFromFolder();
   }, []);
 
   // The Back link plays the flight in reverse when this page was opened from
-  // a print; otherwise it is a plain link to the works list.
+  // a print or a card; otherwise it is a plain link to the works list.
   const back = async (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (!canFlyBack(pathname) || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
-    await flyBackFromCase();
-    navigate('/', { state: { returnTo: pathname } });
+    const left = await flyBackFromCase();
+    navigate(fromWorks ? `/works${left?.search ?? ''}` : '/', { state: { returnTo: pathname } });
   };
 
   // Lazy so a visitor downloads this case study's body and nothing else.
@@ -98,12 +103,9 @@ function CaseStudyPage({ slug }: { slug: string }) {
   if (!entry || !Body) return <NotFound />;
 
   const backLink = (
-    <Link
-      to={fromWorks ? '/works' : '/#work'}
-      onClick={fromWorks ? backToWorks : back}
-      className="text-small font-semibold text-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-    >
-      ← {t(caseStudyUi.back)}
+    <Link to={fromWorks ? '/works' : '/#work'} onClick={back} className="space-glass space-button">
+      <Arrow to="left" />
+      {t(caseStudyUi.back)}
     </Link>
   );
 
@@ -117,53 +119,51 @@ function CaseStudyPage({ slug }: { slug: string }) {
     const next = files.length > 1 ? files[(here + 1) % files.length] : undefined;
 
     return (
-      <>
-        <SiteNav />
+      <Space chapters>
         <main
           id="main"
-          className="wrap overflow-x-clip pt-[clamp(2.5rem,5vw,5rem)] pb-(--section-pad)"
+          className="wrap overflow-x-clip pt-[clamp(2rem,4vw,3.5rem)] pb-[calc(var(--section-pad)+5rem)]"
         >
-          <div className={`${fade} ${hidden}`}>{backLink}</div>
+          <div className={`case-column ${fade} ${hidden}`}>{backLink}</div>
           <CaseContext value={entry}>
             <CaseArrivalContext value={onArrived}>
               <article
                 ref={article}
-                className={`relative mt-8 [&>*]:transition-opacity [&>*]:duration-500 [&>*]:ease-out ${arrived ? '' : '[&>*:not(header)]:opacity-0'}`}
+                className={`case-column relative mt-8 [&>*]:transition-opacity [&>*]:duration-500 [&>*]:ease-out ${arrived ? '' : '[&>*:not(header)]:opacity-0'}`}
               >
-                <Suspense fallback={<p className="text-muted">{t(caseStudyUi.loading)}</p>}>
+                <Suspense
+                  fallback={<p className="text-starlight-quiet">{t(caseStudyUi.loading)}</p>}
+                >
                   <MDXProvider components={mdxComponents}>
                     <Body />
                   </MDXProvider>
                 </Suspense>
-                <CaseIndex root={article} />
+                <FlightPath root={article} />
               </article>
             </CaseArrivalContext>
           </CaseContext>
 
-          {/* Two kraft bars close the case: back to all cases (plays the same
-              animation as the link at the top: the folder closing back into
-              its place on the Works page, or the print flying home) and the
-              next case file (a plain page change). */}
+          {/* Two panes close the case: back to all cases (plays the same
+              animation as the link at the top: the photograph shrinking back
+              into its card) and the next case file (a plain page change). */}
           <nav
-            aria-label={t(caseStudyUi.moreCases)}
-            className={`mt-[clamp(5rem,9vw,9rem)] grid gap-[clamp(1rem,2vw,1.5rem)] ${fade} ${hidden} ${next ? 'md:grid-cols-2' : ''}`}
+            aria-label={t(caseStudyUi.moreWorks)}
+            className={`case-column mt-[clamp(5rem,9vw,9rem)] grid gap-[clamp(1rem,2vw,1.5rem)] ${fade} ${hidden} ${next ? 'md:grid-cols-2' : ''}`}
           >
-            {/* Secondary: the same kraft, outlined instead of filled, so the
-                next case stays the primary way on. */}
+            {/* Secondary: plain glass, so the next case stays the way on. */}
             <Link
               to={fromWorks ? '/works' : '/#work'}
-              onClick={fromWorks ? backToWorks : back}
-              className="group block rounded-[10px] border-2 border-kraft px-[clamp(1.25rem,3vw,2.5rem)] py-[clamp(1.5rem,2.5vw,2rem)] text-kraft transition-colors duration-200 hover:bg-kraft/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              onClick={back}
+              className="case-ending group text-center"
             >
-              <span className="block text-small font-semibold">{t(caseStudyUi.allCases)}</span>
-              <span className="mt-1 block font-hand text-[clamp(2rem,1.4rem+2vw,3.25rem)] leading-tight">
-                <span
-                  aria-hidden="true"
-                  className="inline-block transition-transform duration-300 group-hover:-translate-x-2"
-                >
-                  ←
-                </span>{' '}
-                {t(caseStudyUi.allCasesTitle)}
+              <span className="block text-[0.9375rem] text-starlight-quiet">
+                {t(caseStudyUi.allWorks)}
+              </span>
+              <span className="mt-2 flex items-center justify-center gap-3 font-tall text-[clamp(2rem,1.4rem+2vw,3.25rem)] leading-tight uppercase">
+                <span className="inline-flex transition-transform duration-300 group-hover:-translate-x-2">
+                  <Arrow to="left" />
+                </span>
+                {t(caseStudyUi.allWorksTitle)}
               </span>
             </Link>
             {next ? (
@@ -171,63 +171,61 @@ function CaseStudyPage({ slug }: { slug: string }) {
                 to={`/case/${next.slug}`}
                 // Keep where the reader came from, so Back still returns there.
                 state={fromWorks ? { from: 'works' } : undefined}
-                className={`${kraftBar} md:text-right`}
-                style={{ backgroundImage: kraftBoard }}
+                data-next=""
+                className="case-ending group text-center"
               >
-                <span className="block text-small font-semibold text-kraft-ink">
-                  {t(caseStudyUi.nextCase)}
+                <span className="block text-[0.9375rem] text-starlight-quiet">
+                  {t(caseStudyUi.nextWork)}
                 </span>
-                <span className="mt-1 block font-hand text-[clamp(2rem,1.4rem+2vw,3.25rem)] leading-tight text-balance text-paper-ink">
-                  {next.title}{' '}
-                  <span
-                    aria-hidden="true"
-                    className="inline-block transition-transform duration-300 group-hover:translate-x-2"
-                  >
-                    →
+                <span className="mt-2 flex items-center justify-center gap-3 font-tall text-[clamp(2rem,1.4rem+2vw,3.25rem)] leading-tight text-balance uppercase">
+                  {next.title}
+                  <span className="inline-flex transition-transform duration-300 group-hover:translate-x-2">
+                    <Arrow />
                   </span>
                 </span>
               </Link>
             ) : null}
           </nav>
         </main>
-      </>
+      </Space>
     );
   }
 
   return (
-    <>
-      <SiteNav />
-      <main id="main" className="mx-auto max-w-2xl px-6 py-16 sm:px-8">
+    <Space>
+      <main id="main" className="mx-auto max-w-2xl px-6 pt-16 pb-40 sm:px-8">
         {backLink}
 
-        <header className="mt-10 mb-16">
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{entry.title}</h1>
-          <p className="mt-5 text-xl/relaxed text-muted">{entry.summary}</p>
+        <header className="glass-pane mt-10 mb-16">
+          <h1 className="font-tall text-[clamp(3rem,2rem+3vw,4.5rem)] leading-[0.9] font-light uppercase">
+            {entry.title}
+          </h1>
+          <p className="mt-5 text-xl/relaxed text-starlight-quiet">{entry.summary}</p>
 
-          <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 bg-surface p-6 text-sm sm:grid-cols-3">
+          <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 text-sm sm:grid-cols-3">
             <div>
-              <dt className="text-muted">{t(caseStudyUi.client)}</dt>
+              <dt className="text-starlight-quiet">{t(caseStudyUi.client)}</dt>
               <dd className="mt-1">{entry.client}</dd>
             </div>
             <div>
-              <dt className="text-muted">{t(caseStudyUi.role)}</dt>
+              <dt className="text-starlight-quiet">{t(caseStudyUi.role)}</dt>
               <dd className="mt-1">{entry.role}</dd>
             </div>
             <div>
-              <dt className="text-muted">{t(caseStudyUi.year)}</dt>
+              <dt className="text-starlight-quiet">{t(caseStudyUi.year)}</dt>
               <dd className="mt-1 tabular-nums">{entry.year}</dd>
             </div>
           </dl>
         </header>
 
         <article>
-          <Suspense fallback={<p className="text-muted">{t(caseStudyUi.loading)}</p>}>
+          <Suspense fallback={<p className="text-starlight-quiet">{t(caseStudyUi.loading)}</p>}>
             <MDXProvider components={mdxComponents}>
               <Body />
             </MDXProvider>
           </Suspense>
         </article>
       </main>
-    </>
+    </Space>
   );
 }

@@ -22,6 +22,19 @@ import logoGotradeSet from '@/assets/images/journey/journey-gotrade.png?w=320;55
 import logoGotradeSrc from '@/assets/images/journey/journey-gotrade.png?w=552&format=webp&quality=86&url';
 import logoBaliLoveSet from '@/assets/images/journey/journey-bali-love.png?w=320;552;1104&format=webp&quality=86&as=srcset';
 import logoBaliLoveSrc from '@/assets/images/journey/journey-bali-love.png?w=552&format=webp&quality=86&url';
+import schoolBusPhone from '@/assets/works/school-bus-phone.webp';
+import schoolBusArt from '@/assets/works/school-bus-art.webp';
+import schoolBusGlow from '@/assets/works/school-bus-glow.webp';
+import schoolBusSpill from '@/assets/works/school-bus-spill.webp';
+import goldenbirdArt from '@/assets/works/goldenbird-art.webp';
+import goldenbirdGlow from '@/assets/works/goldenbird-glow.webp';
+import goldenbirdSpill from '@/assets/works/goldenbird-spill.webp';
+import goldenbirdTablet from '@/assets/works/goldenbird-tablet.webp';
+import goldenbirdPhone from '@/assets/works/goldenbird-phone.webp';
+import marsStill from '@/assets/space/works/mars.webp';
+import jupiterStill from '@/assets/space/works/jupiter.webp';
+import saturnStill from '@/assets/space/works/saturn.webp';
+import neptuneStill from '@/assets/space/works/neptune.webp';
 import { shots } from './playground';
 
 /**
@@ -264,15 +277,15 @@ function heroPicture({ file, alt }: { file: string; alt: Bilingual }): Picture {
 /* ── Navigation ───────────────────────────────────────────────────────────── */
 
 /**
- * The bar's three links. Works points at the home section until the Works
- * page is built; About is reached from the letter on the home page.
+ * One list for every page (Brama, 2026-12-17): the capsule at the bottom of
+ * the home page and the bar at the top of the others.
  */
 export const nav: { home: Bilingual; links: ReadonlyArray<{ label: Bilingual; to: string }> } = {
   home: { en: 'Home', id: 'Beranda' },
   links: [
     { label: { en: 'Works', id: 'Proyek' }, to: '/works' },
-    { label: { en: 'Gallery', id: 'Galeri' }, to: '/playground' },
-    { label: { en: 'Experience', id: 'Pengalaman' }, to: '/experience' },
+    { label: { en: 'Exploration', id: 'Eksplorasi' }, to: '/exploration' },
+    { label: { en: 'About Me', id: 'Tentang Saya' }, to: '/about' },
   ],
 };
 
@@ -312,7 +325,16 @@ export const hero: {
 export type WorkType = 'mobile' | 'web';
 export const workTypes: Record<WorkType, Bilingual> = {
   mobile: { en: 'Mobile app', id: 'Aplikasi mobile' },
-  web: { en: 'Integrated platform', id: 'Platform terintegrasi' },
+  web: { en: 'Web', id: 'Web' },
+};
+
+/** A product on the device it runs on, cut out by scripts/work-pictures.mjs. */
+export type Device = {
+  kind: 'phone' | 'tablet';
+  src: string;
+  width: number;
+  height: number;
+  alt: Bilingual;
 };
 
 export type WorkItem =
@@ -321,8 +343,18 @@ export type WorkItem =
       title: string;
       kind: Bilingual;
       year: number;
-      /** Which Works tabs it shows under. */
+      /** Its platform: what the Works page filters by and names on the card. */
       types: readonly WorkType[];
+      company: string;
+      /** What changed because of it, in a sentence or two, on the Works card. */
+      impact: Bilingual;
+      /** The cover taken apart for the card, by scripts/work-pictures.mjs: its artwork
+       *  (1024 x 672), its colours, and those colours spilled into the glass. */
+      pane: { art: string; glow: string; spill: string };
+      /** The product itself, on its devices, from the back to the front of the card's picture. */
+      devices: readonly Device[];
+      /** Measured results only, never estimated; left out when there are none. */
+      results?: ReadonlyArray<{ value: string; label: Bilingual }>;
       /** Case-study route; omitted until the case study is published. */
       to?: string;
       cover: Picture;
@@ -333,6 +365,8 @@ export type WorkItem =
       title: Bilingual;
       kind: Bilingual;
       note: Bilingual;
+      /** A planet not visited yet, in place of the picture on the Works card. */
+      planet: string;
     };
 
 export const work: {
@@ -349,8 +383,30 @@ export const work: {
       kind: { en: 'Mobile app', id: 'Aplikasi mobile' },
       year: 2024,
       types: ['mobile'],
+      company: 'Bluebird Group',
+      impact: {
+        en: 'Parents used to phone staff to find their child’s bus. Now they follow it live, and every officer gets three hours of the day back.',
+        id: 'Dulu orang tua harus menelepon petugas untuk mencari bus anaknya. Sekarang mereka memantaunya langsung, dan tiap petugas hemat tiga jam sehari.',
+      },
+      devices: [
+        {
+          kind: 'phone',
+          src: schoolBusPhone,
+          width: 334,
+          height: 666,
+          alt: {
+            en: 'The tracker on a phone: the bus on a live map, its driver and the steps of the trip.',
+            id: 'Tracker di ponsel: posisi bus di peta, pengemudinya, dan tahap perjalanannya.',
+          },
+        },
+      ],
+      results: [
+        { value: '92%', label: { en: 'fewer daily calls', id: 'lebih sedikit telepon' } },
+        { value: '85%', label: { en: 'customer satisfaction', id: 'kepuasan pelanggan' } },
+      ],
       to: '/case/school-bus-tracker',
       cover: bigbird,
+      pane: { art: schoolBusArt, glow: schoolBusGlow, spill: schoolBusSpill },
     },
     {
       status: 'published',
@@ -358,14 +414,43 @@ export const work: {
       kind: { en: 'Integrated platform', id: 'Platform terintegrasi' },
       year: 2024,
       types: ['web'],
+      company: 'Goldenbird',
+      devices: [
+        {
+          kind: 'tablet',
+          src: goldenbirdTablet,
+          width: 917,
+          height: 663,
+          alt: {
+            en: 'The fleet list at the airport pool, with a batch of six cars just sent to Terminal 1.',
+            id: 'Daftar armada di pool bandara, dengan enam mobil baru saja dikirim ke Terminal 1.',
+          },
+        },
+        {
+          kind: 'phone',
+          src: goldenbirdPhone,
+          width: 380,
+          height: 777,
+          alt: {
+            en: 'The stock summary of a terminal on a phone, by type of car.',
+            id: 'Ringkasan stok sebuah terminal di ponsel, menurut jenis mobil.',
+          },
+        },
+      ],
+      impact: {
+        en: 'An airport fleet that ran on phone calls and WhatsApp. Now drivers check themselves in, and every terminal sees the cars live.',
+        id: 'Armada bandara yang dulu diatur lewat telepon dan WhatsApp. Sekarang pengemudi check-in sendiri, dan tiap terminal melihat mobilnya secara langsung.',
+      },
       to: '/case/goldenbird-stock-management',
       cover: goldenbird,
+      pane: { art: goldenbirdArt, glow: goldenbirdGlow, spill: goldenbirdSpill },
     },
     {
       status: 'in-progress',
       title: { en: 'Next case study', id: 'Studi kasus berikutnya' },
       kind: { en: 'In progress', id: 'Sedang dikerjakan' },
       note: { en: 'Being written up. Coming soon.', id: 'Sedang ditulis. Segera hadir.' },
+      planet: marsStill,
     },
     // Placeholders until more case studies are written (Brama, 2026-12-03):
     // honest "in progress" notes, never invented projects. Replace one by one.
@@ -374,21 +459,24 @@ export const work: {
       title: { en: 'Next case study', id: 'Studi kasus berikutnya' },
       kind: { en: 'In progress', id: 'Sedang dikerjakan' },
       note: { en: 'Still in the sketchbook.', id: 'Masih di buku sketsa.' },
+      planet: jupiterStill,
     },
     {
       status: 'in-progress',
       title: { en: 'Next case study', id: 'Studi kasus berikutnya' },
       kind: { en: 'In progress', id: 'Sedang dikerjakan' },
       note: {
-        en: 'Screens and notes, coming together.',
-        id: 'Layar dan catatannya sedang dirapikan.',
+        en: 'Screens coming together.',
+        id: 'Layarnya sedang dirapikan.',
       },
+      planet: saturnStill,
     },
     {
       status: 'in-progress',
       title: { en: 'Next case study', id: 'Studi kasus berikutnya' },
       kind: { en: 'In progress', id: 'Sedang dikerjakan' },
       note: { en: 'More to come.', id: 'Masih ada lagi.' },
+      planet: neptuneStill,
     },
   ],
 };
@@ -400,9 +488,14 @@ export const work: {
  */
 export const worksPage = {
   heading: { en: 'My works', id: 'Proyek saya' },
-  backHome: { en: 'Back to home', id: 'Kembali ke beranda' },
   all: { en: 'All', id: 'Semua' },
-  filterLabel: { en: 'Filter works by type', id: 'Saring proyek menurut jenis' },
+  platform: { en: 'Platform', id: 'Platform' },
+  view: { en: 'View', id: 'Tampilan' },
+  list: { en: 'List', id: 'Daftar' },
+  grid: { en: 'Grid', id: 'Kisi' },
+  company: { en: 'Company', id: 'Perusahaan' },
+  year: { en: 'Year', id: 'Tahun' },
+  open: { en: 'Open case', id: 'Buka kasus' },
 } satisfies Record<string, Bilingual>;
 
 /**
@@ -430,17 +523,16 @@ export const caseStudyUi = {
   duration: { en: 'Duration', id: 'Durasi' },
   platform: { en: 'Platform', id: 'Platform' },
   tools: { en: 'Tools', id: 'Alat' },
-  caseIndex: { en: 'Case index', id: 'Indeks kasus' },
+  flightPath: { en: 'Flight path', id: 'Jalur terbang' },
   solves: { en: 'Solves:', id: 'Menjawab:' },
   pause: { en: 'Pause', id: 'Jeda' },
   play: { en: 'Play', id: 'Putar' },
   learned: { en: 'What I learned', id: 'Yang saya pelajari' },
   whatsNext: { en: "What's next", id: 'Selanjutnya' },
-  caseClosed: { en: 'Case closed', id: 'Kasus ditutup' },
-  moreCases: { en: 'More cases', id: 'Kasus lainnya' },
-  allCases: { en: 'All cases', id: 'Semua kasus' },
-  allCasesTitle: { en: 'Back to every case file', id: 'Kembali ke semua berkas kasus' },
-  nextCase: { en: 'Next case', id: 'Kasus berikutnya' },
+  moreWorks: { en: 'More works', id: 'Proyek lainnya' },
+  allWorks: { en: 'All works', id: 'Semua proyek' },
+  allWorksTitle: { en: 'Back to my works', id: 'Kembali ke proyek saya' },
+  nextWork: { en: 'Next work', id: 'Proyek berikutnya' },
 } satisfies Record<string, Bilingual>;
 
 /** The home gallery shows the Playground's shots (src/content/playground.ts). */
@@ -452,7 +544,7 @@ export const gallery: {
     { en: 'Design', id: 'Galeri' },
     { en: 'Gallery', id: 'Desain' },
   ],
-  cta: { label: { en: 'See all', id: 'Lihat semua' }, to: '/playground' },
+  cta: { label: { en: 'See all', id: 'Lihat semua' }, to: '/exploration' },
 };
 
 /** Career Journey prints: each company's logo centred on a soft brand tint (Figma "Design Showcase" → Experience, 276:200). */
@@ -639,11 +731,11 @@ export type PlanetId =
 export const universe: {
   /** The opening line, one entry per word: each rises in turn. */
   welcome: { en: ReadonlyArray<string>; id: ReadonlyArray<string> };
-  /** The page's h1 once the intro has played. */
-  title: Bilingual;
-  role: Bilingual;
-  wordmark: string;
-  nav: ReadonlyArray<{ label: Bilingual; to: string }>;
+  /** Who this is, beside the system while it is left alone. The greeting is the page's h1. */
+  hello: { greeting: Bilingual; name: string; experience: Bilingual; belief: Bilingual };
+  /** The way in, under the opening line; its wording while the scene loads. */
+  start: Bilingual;
+  loading: Bilingual;
   navLabel: Bilingual;
   canvasLabel: Bilingual;
   /** Alt text of the still picture shown when the browser cannot draw the scene. */
@@ -653,29 +745,33 @@ export const universe: {
   skipIntro: Bilingual;
   planets: Record<PlanetId, Bilingual>;
   sun: Bilingual;
-  credit: Bilingual;
 } = {
   welcome: {
     en: ['Welcome', 'to', 'my', 'universe'],
     id: ['Selamat', 'datang', 'di', 'semestaku'],
   },
-  title: { en: 'Welcome to my universe', id: 'Selamat datang di semestaku' },
-  role: { en: 'Product designer', id: 'Product designer' },
-  wordmark: 'Brama Damuharta',
-  nav: [
-    { label: { en: 'Home', id: 'Beranda' }, to: '/' },
-    { label: { en: 'Exploration', id: 'Eksplorasi' }, to: '/works' },
-    { label: { en: 'Career', id: 'Karier' }, to: '/experience' },
-    { label: { en: 'Contact', id: 'Kontak' }, to: '/contact' },
-  ],
+  hello: {
+    greeting: { en: 'Hi, I’m', id: 'Halo, saya' },
+    name: 'Brama Damuharta',
+    experience: {
+      en: 'Designer with 6+ years of experience and 50+ products delivered.',
+      id: 'Desainer dengan 6+ tahun pengalaman dan 50+ produk yang sudah dikerjakan.',
+    },
+    belief: {
+      en: 'I design the way I look at the night sky: the further you explore, the more beauty you find.',
+      id: 'Saya mendesain seperti memandang langit malam: makin jauh menjelajah, makin banyak yang indah.',
+    },
+  },
+  start: { en: 'Start exploring', id: 'Mulai menjelajah' },
+  loading: { en: 'Lighting the stars', id: 'Menyalakan bintang' },
   navLabel: { en: 'Main', id: 'Utama' },
   canvasLabel: {
     en: 'The solar system. Drag to turn it, scroll or pinch to zoom.',
     id: 'Tata surya. Geser untuk memutar, gulir atau cubit untuk memperbesar.',
   },
   stillAlt: {
-    en: 'The solar system seen from above at an angle: the Sun in the middle, the eight planets on their orbits, stars and distant galaxies behind.',
-    id: 'Tata surya dilihat miring dari atas: Matahari di tengah, delapan planet di orbitnya, bintang dan galaksi jauh di belakang.',
+    en: 'The solar system seen from low over the orbits: the Sun shining at the top, Earth large in front on the right, the other planets small in the distance among dust and stars.',
+    id: 'Tata surya dilihat rendah di atas bidang orbit: Matahari bersinar di atas, Bumi besar di depan kanan, planet lain kecil di kejauhan di antara debu dan bintang.',
   },
   planetsLabel: { en: 'Planets', id: 'Planet' },
   backToOverview: { en: 'Back to the whole system', id: 'Kembali ke seluruh sistem' },
@@ -691,10 +787,20 @@ export const universe: {
     neptune: { en: 'Neptune', id: 'Neptunus' },
   },
   sun: { en: 'The Sun', id: 'Matahari' },
-  credit: {
-    en: 'Planet maps: Solar System Scope, CC BY 4.0',
-    id: 'Peta planet: Solar System Scope, CC BY 4.0',
-  },
+};
+
+/**
+ * Shown on the About and Contact pages. The home page's planet maps are licensed CC BY
+ * 4.0: the credit and both links must stay on the site as long as they do.
+ */
+export const mapCredit: {
+  label: Bilingual;
+  source: { name: string; href: string };
+  licence: { name: string; href: string };
+} = {
+  label: { en: 'Planet maps:', id: 'Peta planet:' },
+  source: { name: 'Solar System Scope', href: 'https://www.solarsystemscope.com/textures/' },
+  licence: { name: 'CC BY 4.0', href: 'https://creativecommons.org/licenses/by/4.0/' },
 };
 
 /* ── Other pages ──────────────────────────────────────────────────────────── */
@@ -712,8 +818,8 @@ export const notFoundPage: { heading: Bilingual; body: Bilingual; back: Bilingua
 export const placeholderPage: { heading: Bilingual; body: Bilingual; back: Bilingual } = {
   heading: { en: 'This page is on the drawing board', id: 'Halaman ini masih di meja gambar' },
   body: {
-    en: 'It is being built right now. The home page has the selected works in the meantime.',
-    id: 'Sedang dibangun. Sementara itu, karya pilihan ada di halaman beranda.',
+    en: 'It is being built right now. The Works page has the case studies in the meantime.',
+    id: 'Sedang dibangun. Sementara itu, studi kasus ada di halaman Proyek.',
   },
   back: { en: 'Back to home', id: 'Kembali ke beranda' },
 };

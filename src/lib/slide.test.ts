@@ -8,17 +8,17 @@ describe('slideFor', () => {
   });
 
   it('slides back to a page further left in the bar', () => {
-    expect(slideFor('/playground', '/')).toBe('back');
+    expect(slideFor('/exploration', '/')).toBe('back');
   });
 
   it('counts a case study as Works', () => {
-    expect(slideFor('/case/school-bus-tracker', '/playground')).toBe('forward');
+    expect(slideFor('/case/school-bus-tracker', '/exploration')).toBe('forward');
     expect(slideFor('/case/school-bus-tracker', '/')).toBe('back');
     expect(slideFor('/case/school-bus-tracker', '/works')).toBeNull();
   });
 
   it('ignores a trailing slash, a query and a hash', () => {
-    expect(slideFor('/works/', '/playground?view=list#top')).toBe('forward');
+    expect(slideFor('/works/', '/exploration?view=list#top')).toBe('forward');
   });
 
   it('does not slide to the same page or to a page outside the bar', () => {

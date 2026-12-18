@@ -1,26 +1,24 @@
 import type { ReactNode } from 'react';
-import { SectionHead } from '@/components/kit/SectionHead';
 
 type CaseSectionProps = {
-  /** Anchor for the case index, e.g. "brief". */
+  /** Anchor for the flight path, e.g. "background". */
   id: string;
-  /** The section's name, which the case index lists too: "Case brief". */
+  /** The chapter's short name, which the flight path lists: "Research". */
   kicker: string;
-  /** "Background". */
+  /** "Research & insights". */
   title: string;
-  /** The slate line carrying the section's message. Reading only these tells the story. */
+  /** The line carrying the chapter's message. Reading only these tells the story. */
   line: string;
   children: ReactNode;
 };
 
 /**
- * The first chapter sits closer to the cover folder than chapters sit to each
- * other (`header+&`), so the folder reads as the page's opening.
- *
- * One chapter of a case study (Figma 71:941 / case study v2): kicker, title
- * and slate message line, then the chapter's blocks. `data-case-section` is
- * what the sticky case index reads, so a section is listed there as soon as it
- * exists in the .mdx file.
+ * One chapter of a case study, out in the universe (Brama, 2026-12-18): each
+ * chapter is a planet passed on the way out, Earth first; the planet itself
+ * shows behind the page and in the flight path, so the heading carries only
+ * the title and the line with the chapter's message. Under them every block
+ * keeps the same width (the page's column) and the same gap (`.case-body`).
+ * `data-case-section` is what the flight path and the planets behind read.
  */
 export function CaseSection({ id, kicker, title, line, children }: CaseSectionProps) {
   return (
@@ -29,10 +27,18 @@ export function CaseSection({ id, kicker, title, line, children }: CaseSectionPr
       tabIndex={-1}
       data-case-section={kicker}
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-28 pt-[clamp(5rem,9vw,9rem)] outline-none xl:ml-[13.5rem] [header+&]:pt-[clamp(3rem,5vw,4.5rem)]"
+      className="scroll-mt-16 pt-[clamp(6rem,12vw,11rem)] outline-none [header+&]:pt-[clamp(4rem,7vw,6rem)]"
     >
-      <SectionHead id={`${id}-title`} kicker={kicker} title={title} line={line} />
-      <div className="mt-[clamp(2rem,4vw,3.5rem)]">{children}</div>
+      <h2
+        id={`${id}-title`}
+        className="mx-auto max-w-[18ch] text-center font-tall text-[clamp(3rem,1.5rem+5vw,6rem)] leading-[0.9] font-light text-balance uppercase"
+      >
+        {title}
+      </h2>
+      <p className="mx-auto mt-5 max-w-[30ch] text-center font-tall text-[clamp(1.375rem,1.2rem+0.5vw,1.75rem)] leading-[1.2] text-balance text-starlight-quiet">
+        {line}
+      </p>
+      <div className="case-body mt-[clamp(3rem,5vw,4rem)]">{children}</div>
     </section>
   );
 }

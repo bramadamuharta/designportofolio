@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   bodies,
+  buttonDelay,
   distanceOf,
-  fitCamera,
-  introLength,
   isOccluded,
   orbitPosition,
   periodOf,
@@ -16,8 +15,6 @@ const circle: Body = {
   id: 'earth',
   radius: 1,
   distance: 20,
-  eccentricity: 0,
-  inclination: 0,
   period: 40,
   spin: 1,
   tilt: 0,
@@ -25,19 +22,19 @@ const circle: Body = {
 };
 
 describe('the compressed scale', () => {
-  it('shrinks a planet by the square root of its radius', () => {
-    expect(sizeOf(6371)).toBeCloseTo(0.8834, 4);
-    expect(sizeOf(69911)).toBeCloseTo(2.9264, 3);
+  it('gives Earth a radius of 3.1 and Jupiter about twice that', () => {
+    expect(sizeOf(6371)).toBe(3.1);
+    expect(sizeOf(69911)).toBeCloseTo(6.36, 2);
   });
 
-  it('puts one astronomical unit at 22 and Neptune at 93.74', () => {
-    expect(distanceOf(1)).toBe(22);
-    expect(distanceOf(30.07)).toBeCloseTo(93.74, 2);
+  it('puts one astronomical unit at 126 and Neptune at 429', () => {
+    expect(distanceOf(1)).toBe(126);
+    expect(distanceOf(30.07)).toBeCloseTo(429.04, 2);
   });
 
-  it('gives Earth a 24 second year and Neptune 308 seconds', () => {
-    expect(periodOf(1)).toBe(24);
-    expect(periodOf(164.8)).toBeCloseTo(308.1, 1);
+  it('turns slowly: Earth takes a quarter of an hour, Neptune over three hours', () => {
+    expect(periodOf(1)).toBe(900);
+    expect(periodOf(164.8)).toBeCloseTo(11553.7, 1);
   });
 
   it('lists the eight planets from the sun outward', () => {
@@ -67,16 +64,14 @@ describe('orbitPosition', () => {
     expect(z).toBeCloseTo(20, 9);
   });
 
-  it('tips the orbit up out of the plane by its inclination', () => {
-    const [x, y, z] = orbitPosition({ ...circle, inclination: Math.PI / 2 }, 10);
-    expect(x).toBeCloseTo(0, 9);
-    expect(y).toBeCloseTo(20, 9);
-    expect(z).toBeCloseTo(0, 9);
-  });
-
-  it('is nearest the sun at its starting angle on an eccentric orbit', () => {
-    const [x] = orbitPosition({ ...circle, eccentricity: 0.5 }, 0);
-    expect(x).toBeCloseTo(10, 9); // a(1 - e²)/(1 + e) = 20 · 0.75 / 1.5
+  it('keeps every planet on a perfect circle in one plane', () => {
+    for (const body of bodies) {
+      for (const t of [0, 37, 1000]) {
+        const [x, y, z] = orbitPosition(body, t);
+        expect(y).toBe(0);
+        expect(Math.hypot(x, z)).toBeCloseTo(body.distance, 9);
+      }
+    }
   });
 });
 
@@ -85,8 +80,8 @@ describe('the intro', () => {
     expect(wordDelays(4)).toEqual([250, 390, 530, 670]);
   });
 
-  it('lands the camera 3770 ms in for four words', () => {
-    expect(introLength(4)).toBe(3770);
+  it('offers the button 1370 ms in, once four words have risen', () => {
+    expect(buttonDelay(4)).toBe(1370);
   });
 });
 
@@ -101,13 +96,5 @@ describe('isOccluded', () => {
 
   it('shows a point between the camera and the sun', () => {
     expect(isOccluded([0, 0, 20], [0, 0, 50], 6)).toBe(false);
-  });
-});
-
-describe('fitCamera', () => {
-  it('frames the whole system across the narrower side', () => {
-    expect(fitCamera(1.6).fov).toBe(40);
-    expect(fitCamera(1.6).distance).toBeCloseTo(279.5, 1);
-    expect(fitCamera(0.46).distance).toBeCloseTo(607.7, 1);
   });
 });

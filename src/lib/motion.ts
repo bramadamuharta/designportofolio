@@ -21,7 +21,7 @@ export const ease = {
   standard: [0.4, 0, 0.2, 1],
   /** A quick, even dip or lift. */
   sine: [0.4, 0, 0.6, 1],
-  /** The flights between pages: a folder opening, a print zooming into its case. */
+  /** The flights between pages: a print or a card zooming into its case. */
   flight: [0.7, 0, 0.2, 1],
   /** Falling and landing: a stamp. */
   accelerate: [0.5, 0, 0.75, 0],

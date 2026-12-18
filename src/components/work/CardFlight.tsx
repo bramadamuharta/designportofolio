@@ -5,7 +5,8 @@ import { nextFrame } from '@/lib/frames';
 import { loadCaseStudy, preload } from '@/lib/pages';
 
 /**
- * The flight between a work print and its case study.
+ * The flight between a work print (or a card on the Works page, which has no
+ * pin) and its case study.
  *
  * Leaving: the pin pops off the print, the print's photograph lifts off and
  * zooms to fill the screen, the screen dips to the page ground (a quick fade),
@@ -36,7 +37,12 @@ type Flight = {
   photo: FlightPhoto;
   /** Where the home page was scrolled when the print was opened. */
   scrollY: number;
+  /** The filters in the Works page's address, to come back to. */
+  search: string;
 };
+
+/** The corners of a paper print. */
+const PRINT = '2px';
 
 let flight: Flight | null = null;
 let shown = false;
@@ -76,11 +82,18 @@ function rectOf(el: Element) {
 export async function flyToCase(opts: {
   to: string;
   photo: FlightPhoto;
-  image: HTMLImageElement;
+  image: HTMLElement;
   pin: HTMLElement | null;
+  corners?: string;
+  search?: string;
 }) {
   preload(loadCaseStudy);
-  flight = { to: opts.to, photo: opts.photo, scrollY: window.scrollY };
+  flight = {
+    to: opts.to,
+    photo: opts.photo,
+    scrollY: window.scrollY,
+    search: opts.search ?? '',
+  };
   shown = true;
   emit();
   await nextFrame();
@@ -96,7 +109,7 @@ export async function flyToCase(opts: {
   }
 
   place(photo, rectOf(opts.image));
-  photo.style.opacity = '1';
+  void animate(photo, { opacity: [0, 1] }, { duration: opts.corners ? 0.18 : 0 });
   opts.image.style.visibility = 'hidden';
   const to = fullScreen();
   await animate(
@@ -106,7 +119,7 @@ export async function flyToCase(opts: {
       top: `${to.top}px`,
       width: `${to.width}px`,
       height: `${to.height}px`,
-      borderRadius: ['2px', '0px'],
+      borderRadius: [opts.corners ?? PRINT, '0px'],
     },
     { duration: 0.7, ease: ease.flight },
   );
@@ -145,14 +158,18 @@ export async function flyBackFromCase() {
   emit();
   await nextFrame();
   if (layer.veil) await animate(layer.veil, { opacity: [0, 1] }, { duration: 0.22 });
-  return { scrollY: flight.scrollY };
+  return { search: flight.search };
 }
 
 /**
  * Home, back from a case study: the photo starts full screen under the dip,
  * the dip clears, the photo shrinks into its print, the pin goes back in.
  */
-export async function landOnPrint(opts: { image: HTMLImageElement; pin: HTMLElement | null }) {
+export async function landOnPrint(opts: {
+  image: HTMLElement;
+  pin: HTMLElement | null;
+  corners?: string;
+}) {
   const { veil, photo } = layer;
   if (!flight || !veil || !photo) return;
   if (opts.pin) opts.pin.style.opacity = '0';
@@ -169,12 +186,14 @@ export async function landOnPrint(opts: { image: HTMLImageElement; pin: HTMLElem
       top: `${to.top}px`,
       width: `${to.width}px`,
       height: `${to.height}px`,
-      borderRadius: ['0px', '2px'],
+      borderRadius: ['0px', opts.corners ?? PRINT],
     },
     { duration: 0.7, ease: ease.flight },
   );
   opts.image.style.visibility = '';
-  photo.style.opacity = '0';
+  // A card has more in its window than the photograph: fade over to it.
+  if (opts.corners) await animate(photo, { opacity: 0 }, { duration: 0.25 });
+  else photo.style.opacity = '0';
   if (opts.pin) {
     opts.pin.style.opacity = '';
     await animate(

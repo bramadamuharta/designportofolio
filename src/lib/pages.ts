@@ -7,6 +7,7 @@
  */
 export const loadWorks = () => import('@/routes/Works');
 export const loadCaseStudy = () => import('@/routes/CaseStudy');
+export const loadAbout = () => import('@/routes/About');
 
 /** Starts fetching a page without waiting for it; a failure shows on arrival. */
 export function preload(load: () => Promise<unknown>) {

@@ -13,7 +13,7 @@ tags: ['Integrated platform']
 ---
 
 {/* Content from Brama's Framer case study (bramadamuharta.framer.website/stock-management),
-    tightened for the case-file template. The system flow and HMW board are redrawn as
+    tightened for the case study layout. The system flow and HMW board are redrawn as
     components; the stock illustrations of the Framer page are left out. The Framer page
     has no measured results, so the verdict carries none. */}
 
@@ -38,10 +38,10 @@ import stockSummaryPoster from '@/assets/case-studies/goldenbird-stock-managemen
     height: 1200,
     alt: 'Goldenbird stock management screens: the driver standby list with car types and times, a dispatch form sending Innova and Camry units to Terminal 1, the Request Stok mobile page for Sayap 2, a request confirmation, an empty search state and the Manajemen Stok sidebar.',
   }}
-  caption="Exhibit A: the stock management screens"
+  caption="The stock management screens"
 />
 
-<CaseSection id="brief" kicker="Case brief" title="Background" line="In 2023 Goldenbird’s airport fleet still moved by hand.">
+<CaseSection id="background" kicker="Background" title="Background" line="In 2023 Goldenbird’s airport fleet still moved by hand.">
 
 Goldenbird Airport Transfer has served passengers at Soekarno-Hatta Airport since 2014. In 2023 its fleet was still managed the old way: moving vehicles between holding areas, assigning them to orders, and keeping track of drivers waiting in the main parking lot were all manual. That meant delays, inefficiency, and a system that could not keep up with growing demand for fast, reliable rides.
 
@@ -55,37 +55,36 @@ Goldenbird Airport Transfer has served passengers at Soekarno-Hatta Airport sinc
 
 </CaseSection>
 
-<CaseSection id="mystery" kicker="The mystery" title="Problem" line="Every car that left PDCT was announced by hand, in a WhatsApp group.">
+<CaseSection id="problem" kicker="Problem" title="Problem" line="Every car that left PDCT was announced by hand, in a WhatsApp group.">
 
 <ProblemCard question="Why does getting a car to the terminal still take a phone call?" />
 
 Here is how a vehicle got from the main parking lot (PDCT) to a terminal. Half of it ran on the system, the other half on people telling each other.
 
-<div className="mt-10 grid items-start gap-x-[clamp(2rem,5vw,5rem)] gap-y-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-  <FlowSheet
-    title="System flow, as it was"
-    steps={[
-      { text: 'The vehicle enters the PDCT main parking lot' },
-      { text: 'The driver shows their SIO to PDCT staff' },
-      { text: 'PDCT staff register the SIO in the main parking queue' },
-      { text: 'The system says when a terminal needs vehicles' },
-      { text: 'PDCT staff dispatch vehicles to the terminal in the system' },
-      { text: 'PDCT staff tell the terminal which vehicles are coming, in the WhatsApp group' },
-    ]}
-  />
-  <NoteList
-    notes={[
-      { title: 'No real-time information', text: 'Staff struggled to get current vehicle locations, assignment status or movement schedules, which slowed their response to customers.' },
-      { title: 'Coordination by phone', text: 'PDCT staff, drivers and field officers talked by phone calls and WhatsApp groups, so messages got crossed and mistakes slipped in.' },
-      { title: 'Fleet availability out of sight', text: 'Without one system, PDCT staff found it hard to see how many vehicles were free, above all at peak hours or in a sudden rush.' },
-      { title: 'Too much at once', text: 'PDCT staff assigned vehicles to every terminal, entered SIO data for each new driver, called drivers to leave and handled incident reports, all at the same time.' },
-    ]}
-  />
-</div>
+<FlowSheet
+  title="System flow, as it was"
+  steps={[
+    { text: 'The vehicle enters the PDCT main parking lot' },
+    { text: 'The driver shows their SIO to PDCT staff' },
+    { text: 'PDCT staff register the SIO in the main parking queue' },
+    { text: 'The system says when a terminal needs vehicles' },
+    { text: 'PDCT staff dispatch vehicles to the terminal in the system' },
+    { text: 'PDCT staff tell the terminal which vehicles are coming, in the WhatsApp group' },
+  ]}
+/>
+
+<NoteList
+  notes={[
+    { title: 'No real-time information', text: 'Staff struggled to get current vehicle locations, assignment status or movement schedules, which slowed their response to customers.' },
+    { title: 'Coordination by phone', text: 'PDCT staff, drivers and field officers talked by phone calls and WhatsApp groups, so messages got crossed and mistakes slipped in.' },
+    { title: 'Fleet availability out of sight', text: 'Without one system, PDCT staff found it hard to see how many vehicles were free, above all at peak hours or in a sudden rush.' },
+    { title: 'Too much at once', text: 'PDCT staff assigned vehicles to every terminal, entered SIO data for each new driver, called drivers to leave and handled incident reports, all at the same time.' },
+  ]}
+/>
 
 </CaseSection>
 
-<CaseSection id="evidence" kicker="Evidence & clues" title="Research & insights" line="The terminals wanted vehicles they could see, not messages they had to chase.">
+<CaseSection id="research" kicker="Research" title="Research & insights" line="The terminals wanted vehicles they could see, not messages they had to chase.">
 
 We went to Terminal 3 and the PDCT main parking area at Soekarno-Hatta to watch the daily process and find what would make it faster, and interviewed the staff who run it.
 
@@ -100,18 +99,18 @@ We went to Terminal 3 and the PDCT main parking area at Soekarno-Hatta to watch 
 <ClueBoard
   label="Insights from observing the staff"
   clues={[
-    { id: 'Clue 1', title: 'Cars wait at the terminal', text: 'Vehicles sent from PDCT wait in the terminal parking, so a customer is not left waiting after they order.' },
-    { id: 'Clue 2', title: 'Terminal 3 has a “Sayap”', text: 'A dedicated area holds vehicles before they go to the terminal: one more step in the chain.' },
-    { id: 'Clue 3', title: 'Requests go through WhatsApp', text: 'Terminals ask PDCT for vehicles in a WhatsApp group, which delays and muddles requests.' },
-    { id: 'Clue 4', title: 'Requests come in batches', text: 'Staff often ask for several vehicles of the same class at once, which takes longer to prepare and coordinate.' },
-    { id: 'Clue 5', title: 'Let drivers check in', text: 'Staff believe drivers checking in to PDCT by themselves would cut their workload and speed things up.' },
-    { id: 'Clue 6', title: 'It depends on what’s at PDCT', text: 'Not every request can be met: it depends on the vehicles available at PDCT, which can delay service.' },
+    { id: 'Insight 1', title: 'Cars wait at the terminal', text: 'Vehicles sent from PDCT wait in the terminal parking, so a customer is not left waiting after they order.' },
+    { id: 'Insight 2', title: 'Terminal 3 has a “Sayap”', text: 'A dedicated area holds vehicles before they go to the terminal: one more step in the chain.' },
+    { id: 'Insight 3', title: 'Requests go through WhatsApp', text: 'Terminals ask PDCT for vehicles in a WhatsApp group, which delays and muddles requests.' },
+    { id: 'Insight 4', title: 'Requests come in batches', text: 'Staff often ask for several vehicles of the same class at once, which takes longer to prepare and coordinate.' },
+    { id: 'Insight 5', title: 'Let drivers check in', text: 'Staff believe drivers checking in to PDCT by themselves would cut their workload and speed things up.' },
+    { id: 'Insight 6', title: 'It depends on what’s at PDCT', text: 'Not every request can be met: it depends on the vehicles available at PDCT, which can delay service.' },
   ]}
 />
 
 </CaseSection>
 
-<CaseSection id="theory" kicker="The theory" title="Strategy" line="Better communication and less workload, for each person in the chain.">
+<CaseSection id="strategy" kicker="Strategy" title="Strategy" line="Better communication and less workload, for each person in the chain.">
 
 <ProblemCard question="How might we make stock management more effective and efficient?" />
 
@@ -156,11 +155,11 @@ The question split in two, and each half was answered for the three people who m
 
 </CaseSection>
 
-<CaseSection id="resolution" kicker="Resolution" title="Solution" line="Five changes that take PDCT and the terminals off the phone.">
+<CaseSection id="solution" kicker="Solution" title="Solution" line="Five changes that take PDCT and the terminals off the phone.">
 
 <SolutionBlock
   title="Self check-in with a QR code"
-  solves="Clue 5"
+  solves="Insight 5"
   videos={[{ src: selfCheckin, poster: selfCheckinPoster, width: 960, height: 720, label: 'Screen recording: the PDCT check-in screen with a QR code and steps, and a driver scanning it in the Driver App.', caption: 'The check-in screen at PDCT' }]}
 >
 
@@ -170,8 +169,7 @@ Drivers check in to PDCT themselves by scanning a QR code in the Driver App, so 
 
 <SolutionBlock
   title="Dispatch a batch in a few clicks"
-  solves="Clue 4"
-  flip
+  solves="Insight 4"
   videos={[{ src: batchDispatch, poster: batchDispatchPoster, width: 960, height: 720, label: 'Screen recording: sending several Innova and Camry units to a terminal from the Stok Armada page.', caption: 'Sending several vehicles at once' }]}
 >
 
@@ -181,7 +179,7 @@ PDCT staff pick the vehicle types, the number of each and the destination, and s
 
 <SolutionBlock
   title="One view of the whole fleet"
-  solves="Clues 1 & 2"
+  solves="Insights 1 & 2"
   videos={[{ src: fleetMonitoring, poster: fleetMonitoringPoster, width: 960, height: 720, label: 'Screen recording: the Monitoring Armada table switching between vehicles sent to the airport and those leaving it.', caption: 'Monitoring every vehicle on the move' }]}
 >
 
@@ -191,8 +189,7 @@ A single fleet management system shows PDCT staff every assignment and movement 
 
 <SolutionBlock
   title="Requests from a mobile web app"
-  solves="Clue 3"
-  flip
+  solves="Insight 3"
   videos={[{ src: requestVehicles, poster: requestVehiclesPoster, width: 480, height: 864, label: 'Screen recording: a terminal staff member choosing Sayap or PDCT, picking vehicle types and quantities, and submitting the request.', caption: 'Requesting vehicles from the terminal' }]}
 >
 
@@ -202,7 +199,7 @@ The WhatsApp group is replaced by a mobile web app. Terminal staff send structur
 
 <SolutionBlock
   title="Live vehicle stock for the terminals"
-  solves="Clue 6"
+  solves="Insight 6"
   videos={[{ src: stockSummary, poster: stockSummaryPoster, width: 480, height: 864, label: 'Screen recording: the stock summary tab listing available vehicles by type at Sayap and PDCT.', caption: 'Stock summary, by vehicle type' }]}
 >
 
@@ -212,7 +209,7 @@ Terminal staff see what is available at the Sayap and at PDCT before they ask, s
 
 </CaseSection>
 
-<CaseSection id="verdict" kicker="Verdict" title="Outcome" line="The groundwork for an airport operation that can grow.">
+<CaseSection id="outcome" kicker="Outcome" title="Outcome" line="The groundwork for an airport operation that can grow.">
 
 <Verdict
   statement="Drivers check themselves in, PDCT sends vehicles in batches, and the terminals see the stock live."

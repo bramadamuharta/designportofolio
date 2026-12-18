@@ -19,25 +19,31 @@ import { Verdict } from '@/components/case/Verdict';
  */
 export const mdxComponents: MDXComponents = {
   h2: (props) => (
-    <h2 className="mt-16 mb-4 text-2xl font-semibold tracking-tight sm:text-3xl" {...props} />
-  ),
-  h3: (props) => (
-    <h3
-      className="mt-14 mb-4 font-title text-[clamp(1.75rem,1.4rem+1vw,2.25rem)] leading-tight text-ink"
+    <h2
+      className="mt-16 mb-4 text-center font-tall text-[clamp(2.25rem,1.6rem+2vw,3.25rem)] leading-none font-light uppercase"
       {...props}
     />
   ),
-  p: (props) => <p className="my-5 max-w-[66ch] text-lg/relaxed text-ink" {...props} />,
+  h3: (props) => (
+    <h3
+      className="mt-14 mb-4 text-center font-tall text-[clamp(1.75rem,1.4rem+1vw,2.25rem)] leading-tight font-bold uppercase"
+      {...props}
+    />
+  ),
+  // The page reads down one centred column (Brama, 2026-12-18).
+  p: (props) => (
+    <p className="mx-auto my-5 max-w-[38rem] text-center text-lg/relaxed text-ink" {...props} />
+  ),
   ul: (props) => <ul className="my-5 list-disc space-y-2 pl-6 text-lg/relaxed" {...props} />,
   ol: (props) => <ol className="my-5 list-decimal space-y-2 pl-6 text-lg/relaxed" {...props} />,
   blockquote: (props) => (
-    <blockquote className="my-8 border-l-2 border-accent pl-5 text-xl/relaxed italic" {...props} />
+    <blockquote className="my-8 border-l-2 border-sunlight pl-5 text-xl/relaxed" {...props} />
   ),
   // Markdown's rule renders as space: a break in the text, with no line drawn.
   hr: () => <div role="separator" className="h-14" />,
   a: (props) => (
     <a
-      className="underline decoration-slate underline-offset-4 hover:decoration-accent"
+      className="underline decoration-starlight-quiet underline-offset-4 hover:decoration-starlight"
       {...props}
     />
   ),

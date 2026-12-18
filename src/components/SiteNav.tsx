@@ -70,7 +70,7 @@ function WavyBackdrop() {
  * hides while it holds keyboard focus or the menu is open; under reduced
  * motion it appears and disappears without sliding.
  *
- * Below the md breakpoint the links move into a full-screen sheet built on a
+ * Below the lg breakpoint the links move into a full-screen sheet built on a
  * native <dialog>, which brings focus trapping, Esc to close and the inert
  * page behind it for free.
  */
@@ -144,7 +144,7 @@ export function SiteNav({
         onClick?.();
       }}
       className={({ isActive }) =>
-        `relative inline-block no-underline transition-colors duration-200 hover:text-accent ${isActive ? 'text-accent' : 'text-ink'} ${extra}`
+        `relative inline-block whitespace-nowrap no-underline transition-colors duration-200 hover:text-accent ${isActive ? 'text-accent' : 'text-ink'} ${extra}`
       }
     >
       {({ isActive }) => (
@@ -187,7 +187,7 @@ export function SiteNav({
       >
         {atTop && !solid ? null : <WavyBackdrop />}
         <div className="wrap flex items-center justify-between gap-6 py-5">
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <nav aria-label={t(ui.mainNav)}>
               <ul className="flex items-center gap-9 text-[0.9375rem]">
                 {[{ to: '/', label: nav.home }, ...nav.links].map((link) => (
@@ -197,14 +197,14 @@ export function SiteNav({
             </nav>
           </div>
 
-          {/* On phones Home stands in for the links; the rest are in the menu. */}
-          <div className="md:hidden">{item('/', t(nav.home))}</div>
+          {/* On phones and tablets Home stands in for the links; the rest are in the menu. */}
+          <div className="lg:hidden">{item('/', t(nav.home))}</div>
 
           <div className="flex items-center gap-3">
-            <div className="hidden md:block">
+            <div className="hidden lg:block">
               <LanguageSwitch />
             </div>
-            <div className="hidden md:block">
+            <div className="hidden lg:block">
               <Pill href={profiles.linkedin.href} className="w-[7.5rem]">
                 {t(profiles.linkedin.label)}
               </Pill>
@@ -217,7 +217,7 @@ export function SiteNav({
               type="button"
               onClick={() => sheet.current?.showModal()}
               aria-haspopup="dialog"
-              className={`${brushClasses('white', 'sm')} md:hidden`}
+              className={`${brushClasses('white', 'sm')} lg:hidden`}
             >
               <BrushFill tone="white" />
               {t(ui.openMenu)}
@@ -232,7 +232,7 @@ export function SiteNav({
       <dialog
         ref={sheet}
         aria-label={t(ui.mainNav)}
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-ground p-0 text-ink backdrop:bg-ground md:hidden"
+        className="m-0 h-dvh max-h-none w-screen max-w-none bg-ground p-0 text-ink backdrop:bg-ground lg:hidden"
       >
         <div className="wrap flex h-full flex-col py-6">
           <div className="flex items-center justify-end">

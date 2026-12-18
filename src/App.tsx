@@ -1,18 +1,17 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Home } from './routes/Home';
 import { NotFound } from './routes/NotFound';
 import { CardFlightLayer } from './components/work/CardFlight';
-import { FolderOpenLayer } from './components/work/FolderOpen';
 import { Placeholder } from './routes/Placeholder';
 import { registerPreload } from './lib/slide';
-import { loadCaseStudy, loadWorks } from './lib/pages';
+import { loadAbout, loadCaseStudy, loadWorks } from './lib/pages';
 
 // The primitives sheet is a working page for building, not for visitors, so it
 // stays out of the entry chunk.
-// The Playground carries the canvas and every shot; it loads on its own.
+// Exploration carries the globe and every shot; it loads on its own.
 const loadPlayground = () => import('./routes/Playground');
-registerPreload('/playground', loadPlayground);
+registerPreload('/exploration', loadPlayground);
 const Playground = lazy(() => loadPlayground().then((m) => ({ default: m.Playground })));
 const Kit = lazy(() => import('./routes/Kit').then((m) => ({ default: m.Kit })));
 // Works and the case studies (with every case-file block) load on their own
@@ -20,6 +19,14 @@ const Kit = lazy(() => import('./routes/Kit').then((m) => ({ default: m.Kit })))
 registerPreload('/works', loadWorks);
 const Works = lazy(() => loadWorks().then((m) => ({ default: m.Works })));
 const CaseStudy = lazy(() => loadCaseStudy().then((m) => ({ default: m.CaseStudy })));
+registerPreload('/about', loadAbout);
+const About = lazy(() => loadAbout().then((m) => ({ default: m.About })));
+
+/** The page's old address, kept so that links to it still arrive (Brama, 2026-12-18). */
+function ToExploration() {
+  const { search, hash } = useLocation();
+  return <Navigate replace to={{ pathname: '/exploration', search, hash }} />;
+}
 
 /**
  * The router does not scroll. A new path starts at the top; a hash scrolls to
@@ -49,7 +56,6 @@ export function App() {
     <>
       <ScrollManager />
       <CardFlightLayer />
-      <FolderOpenLayer />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route
@@ -69,16 +75,25 @@ export function App() {
           }
         />
         <Route
-          path="/playground"
+          path="/exploration"
           element={
             <Suspense fallback={null}>
               <Playground />
             </Suspense>
           }
         />
+        <Route path="/playground" element={<ToExploration />} />
         <Route path="/experience" element={<Placeholder />} />
-        <Route path="/about" element={<Placeholder />} />
-        <Route path="/contact" element={<Placeholder />} />
+        <Route
+          path="/about"
+          element={
+            <Suspense fallback={null}>
+              <About />
+            </Suspense>
+          }
+        />
+        {/* The contact is the end of About now (Brama, 2026-12-18). */}
+        <Route path="/contact" element={<Navigate replace to="/about#contact" />} />
         <Route
           path="/kit"
           element={

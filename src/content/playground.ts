@@ -1,5 +1,5 @@
 /**
- * The Playground: design shots on an endless canvas.
+ * Exploration: design shots on a globe (the page is /playground).
  *
  * Shots are listed here by file name; the pictures live in
  * `src/assets/shots/` and are picked up by an import glob, resized and
@@ -152,7 +152,7 @@ const entries: ShotEntry[] = [
 ];
 
 export const playground = {
-  title: { en: 'Playground', id: 'Playground' } as Bilingual,
+  title: { en: 'Exploration', id: 'Eksplorasi' } as Bilingual,
   intro: {
     en: 'UI explorations and shots by Brama Damuharta',
     id: 'Eksplorasi UI dan shot oleh Brama Damuharta',
@@ -162,16 +162,9 @@ export const playground = {
   viewLabel: { en: 'View', id: 'Tampilan' } as Bilingual,
   grid: { en: 'Grid', id: 'Grid' } as Bilingual,
   list: { en: 'List', id: 'Daftar' } as Bilingual,
-  canvasLabel: {
-    en: 'Shots canvas. Drag, scroll or use the arrow keys to move around.',
-    id: 'Kanvas shot. Geser, gulir, atau pakai tombol panah untuk berkeliling.',
-  } as Bilingual,
-  pause: { en: 'Pause', id: 'Jeda' } as Bilingual,
-  play: { en: 'Play', id: 'Putar' } as Bilingual,
-  motionLabel: { en: 'Canvas movement', id: 'Gerakan kanvas' } as Bilingual,
-  empty: {
-    en: 'No shots here yet.',
-    id: 'Belum ada shot di sini.',
+  globeLabel: {
+    en: 'Every shot on the globe. The arrow keys turn it.',
+    id: 'Semua shot di globe ini. Tombol panah memutarnya.',
   } as Bilingual,
   open: { en: 'Open', id: 'Buka' } as Bilingual,
   close: { en: 'Close', id: 'Tutup' } as Bilingual,

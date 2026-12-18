@@ -32,6 +32,8 @@ const maps = {
   '2k_uranus.jpg': 'uranus',
   '2k_neptune.jpg': 'neptune',
 };
+/** Full of fine grain, which weighs a lot and hides the loss: compressed harder. */
+const detailed = new Set(['clouds', 'mercury', 'mars', 'sun', 'earth', 'jupiter']);
 /** The sky, once, at 4096 wide. */
 const sky = '8k_stars_milky_way.jpg';
 
@@ -56,7 +58,7 @@ for (const [name, ours] of Object.entries(maps)) {
     const file = path.join(out, `${prefix}-${ours}.webp`);
     await sharp(input)
       .resize({ width })
-      .webp({ quality: 82, alphaQuality: alpha ? 90 : 100 })
+      .webp({ quality: detailed.has(ours) ? 62 : 82, alphaQuality: alpha ? 90 : 100, effort: 6 })
       .toFile(file);
   }
   console.log('wrote', ours);

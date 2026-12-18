@@ -1,15 +1,11 @@
 type Sticky = { text: string; direct?: boolean };
 type Row = { who: string; cells: Sticky[][] };
 
-/** Sticky-note colours: yellow for a direct effect on the feature, pink for an indirect one. */
-const DIRECT = 'var(--sticky)';
-const INDIRECT = 'var(--sticky-pink)';
-
 /**
- * The "How might we" board redrawn on paper. The Framer original was a white
- * FigJam grid with blue headers, which clashed with the dark ground; here the
- * questions head the columns of a cream sheet, the people head the rows, and
- * the ideas are sticky notes. On smaller screens each question becomes its own
+ * The "How might we" board on a pane of glass (Brama, 2026-12-18; it was a
+ * cream sheet of sticky notes, and before that a white FigJam grid in Framer):
+ * the questions head the columns, the people head the rows, and the ideas are
+ * small tiles, edged in sunlight where they touch the feature directly. On smaller screens each question becomes its own
  * block with the people under it, so nothing has to shrink to fit.
  */
 export function HmwBoard({
@@ -23,15 +19,15 @@ export function HmwBoard({
   legend?: { direct: string; indirect: string };
 }) {
   return (
-    <figure className="paper rounded-[2px] p-[clamp(1rem,2.5vw,2rem)]">
+    <figure className="glass-pane">
       {/* Wide: one table-like grid. */}
       <div
-        className="hidden lg:grid lg:gap-x-4 lg:gap-y-5"
+        className="hidden lg:grid lg:gap-x-4 lg:gap-y-6"
         style={{ gridTemplateColumns: `7.5rem repeat(${questions.length}, minmax(0, 1fr))` }}
       >
         <div />
         {questions.map((q) => (
-          <p key={q} className="font-hand text-[1.3125rem] leading-tight text-paper-ink">
+          <p key={q} className="pb-1 font-tall text-[1.375rem] leading-tight">
             {q}
           </p>
         ))}
@@ -41,14 +37,16 @@ export function HmwBoard({
       </div>
 
       {/* Narrow: one block per question. */}
-      <div className="grid gap-10 lg:hidden">
+      <div className="grid gap-8 lg:hidden">
         {questions.map((q, qi) => (
-          <section key={q}>
-            <h3 className="font-hand text-[1.5rem] leading-tight text-paper-ink">{q}</h3>
+          <section key={q} className="hmw-block">
+            <h3 className="font-tall text-[1.625rem] leading-tight">{q}</h3>
             <div className="mt-4 grid gap-5">
               {rows.map((row) => (
                 <div key={row.who}>
-                  <p className="text-small font-semibold text-paper-ink-soft">{row.who}</p>
+                  <p className="font-tall text-[1.25rem] leading-tight font-bold text-starlight-quiet">
+                    {row.who}
+                  </p>
                   <ul className="mt-2 grid grid-cols-2 gap-3">
                     {row.cells[qi]?.map((s) => (
                       <Note key={s.text} sticky={s} />
@@ -62,21 +60,13 @@ export function HmwBoard({
       </div>
 
       {legend ? (
-        <figcaption className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-small font-medium text-paper-ink">
+        <figcaption className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-2 text-[0.9375rem] font-medium">
           <span className="flex items-center gap-2">
-            <span
-              className="size-4 rounded-[2px]"
-              style={{ background: DIRECT }}
-              aria-hidden="true"
-            />
+            <span data-direct="" className="glass-tile size-4 rounded-[4px]" aria-hidden="true" />
             {legend.direct}
           </span>
           <span className="flex items-center gap-2">
-            <span
-              className="size-4 rounded-[2px]"
-              style={{ background: INDIRECT }}
-              aria-hidden="true"
-            />
+            <span className="glass-tile size-4 rounded-[4px]" aria-hidden="true" />
             {legend.indirect}
           </span>
         </figcaption>
@@ -88,16 +78,11 @@ export function HmwBoard({
 function Row({ row }: { row: Row }) {
   return (
     <>
-      <p
-        className="border-t border-paper-ink/15 pt-4 text-[0.9375rem] font-semibold text-paper-ink" /* taste-skill-ignore: rows of the board sheet */
-      >
-        {row.who}
-      </p>
+      {/* A rule across the board above each person, so it is clear whose ideas are whose. */}
+      <div className="hmw-rule col-span-full" aria-hidden="true" />
+      <p className="font-tall text-[1.5rem] leading-tight font-bold">{row.who}</p>
       {row.cells.map((cell, i) => (
-        <ul
-          key={i}
-          className="grid content-start gap-3 border-t border-paper-ink/15 pt-4" /* taste-skill-ignore: rows of the board sheet */
-        >
+        <ul key={i} className="grid content-start gap-3">
           {cell.map((s) => (
             <Note key={s.text} sticky={s} />
           ))}
@@ -110,8 +95,8 @@ function Row({ row }: { row: Row }) {
 function Note({ sticky }: { sticky: Sticky }) {
   return (
     <li
-      className="rounded-[1px] px-3 py-2.5 text-[0.8125rem] leading-snug text-paper-ink shadow-sticky" /* taste-skill-ignore: a sticky note lifts off the sheet */
-      style={{ background: sticky.direct ? DIRECT : INDIRECT }}
+      data-direct={sticky.direct ? '' : undefined}
+      className="glass-tile px-3 py-2.5 text-[0.875rem] leading-snug"
     >
       {sticky.text}
       <span className="sr-only"> ({sticky.direct ? 'direct' : 'indirect'})</span>

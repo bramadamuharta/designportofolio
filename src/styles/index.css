@@ -26,7 +26,29 @@
     U+A720-A7FF;
 }
 
-/* The home page's universe is set in Epilogue (SIL OFL 1.1, via @fontsource). */
+/* The home page's universe: Big Shoulders, tall and narrow, for its display
+   lines and controls, and Epilogue for text (both SIL OFL 1.1, via @fontsource). */
+@font-face {
+  font-family: 'Big Shoulders';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/big-shoulders-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Big Shoulders';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/big-shoulders-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
 @font-face {
   font-family: 'Epilogue';
   font-style: normal;
@@ -176,14 +198,39 @@
   --scrim: rgb(10 13 20 / 0.62);
 
   /* The universe (the home page): deep space, starlight, one warm colour of
-     sunlight for the action, the active link and the orbits. */
-  --space: #05070d;
-  --space-surface: #10141f;
+     sunlight, quiet grey orbits, and glass: a dark pane the scene shows
+     through, with a thin bright edge. */
+  --space: #03050a;
   --starlight: #eef1f7;
-  --space-muted: #9aa3b8;
-  --sunlight: #ffb547;
-  --sunlight-ink: #140c00;
-  --orbit: #ff8a3d;
+  --sunlight: #ffb35c;
+  --orbit: #8d95a3;
+  --glass: rgb(9 13 23 / 0.6); /* white on it stays 4.5:1 even over the Sun */
+  --glass-pane: rgb(17 23 38 / 0.64); /* a work's card, the sky behind it */
+  --glass-bar: rgb(10 14 24 / 0.86); /* the bars on Works */
+  --glass-thick: rgb(10 14 24 / 0.95); /* the same over Exploration's bright cards */
+  --glass-tray: rgb(4 7 14 / 0.42); /* pressed into a card */
+  --air: #5f9bff; /* the thin air round the Exploration globe */
+  --space-veil: rgb(3 5 10 / 0.8); /* behind an open shot */
+  /* prettier-ignore */
+  --rim: linear-gradient(162deg, rgb(255 255 255 / 0.85), rgb(226 234 250 / 0.22) 14%, rgb(226 234 250 / 0.07) 42%, rgb(226 234 250 / 0.07) 68%, rgb(226 234 250 / 0.42)); /* taste-skill-ignore: the light caught on the edge of the glass, Brama's choice for the universe */
+  /* prettier-ignore */
+  --planet-edge: linear-gradient(to right, transparent, black 16%); /* taste-skill-ignore: a mask, a still melting into the dark pane */
+  /* prettier-ignore */
+  --rim-cut: linear-gradient(black, black) content-box exclude, linear-gradient(black, black); /* taste-skill-ignore: a mask, cuts the rim out of its light */
+  /* prettier-ignore */
+  --shadow-pane: inset 0 1px 0 rgb(255 255 255 / 0.08), inset 0 0 60px rgb(140 170 230 / 0.05); /* taste-skill-ignore: the thickness of the glass */
+  /* prettier-ignore */
+  --shadow-tray: inset 0 1px 3px rgb(0 0 0 / 0.55), 0 1px 0 rgb(226 234 250 / 0.1); /* taste-skill-ignore: pressed into the glass */
+  /* prettier-ignore */
+  --shadow-planet: inset -0.35rem -0.2rem 0.5rem rgb(0 0 0 / 0.8), inset 0.1rem 0.1rem 0.25rem rgb(255 255 255 / 0.15); /* taste-skill-ignore: the shade that rounds a small planet */
+  --shadow-window:
+    inset 0 2px 10px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(255 255 255 / 0.1); /* taste-skill-ignore: the window sits deep in the glass */
+  /* prettier-ignore */
+  --shadow-device: 0 2px 4px rgb(0 0 0 / 0.3), -18px 34px 60px rgb(3 5 12 / 0.55); /* taste-skill-ignore: a device standing before the window */
+  --starlight-quiet: #a9b4c8;
+  --glass-edge: rgb(226 234 250 / 0.2);
+  --glass-edge-lit: rgb(226 234 250 / 0.62);
+  --glass-lit: rgb(226 234 250 / 0.12);
 
   color-scheme: dark;
 
@@ -194,6 +241,10 @@
   --step-head: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
   /* Section titles in Caveat: 100px at 1440, 56px on a phone. */
   --step-display: clamp(3.5rem, 2.48rem + 4.19vw, 6.25rem);
+  /* The universe's opening line: as tall as the screen's width allows. */
+  --step-tall: clamp(4.5rem, 1.5rem + 11.5vw, 13rem);
+  /* The name beside the solar system: 96px at 1440, one line on a phone. */
+  --step-hello: clamp(2.5rem, min(1.85rem + 4.6vw, 12.5svh), 7rem);
   /* The footer's closing line: 128px at 1440. */
   --step-giant: clamp(4rem, 2.5rem + 6.1vw, 8rem);
 
@@ -270,11 +321,9 @@
   --color-caption: var(--caption);
   --color-scrim: var(--scrim);
   --color-space: var(--space);
-  --color-space-surface: var(--space-surface);
   --color-starlight: var(--starlight);
-  --color-space-muted: var(--space-muted);
+  --color-starlight-quiet: var(--starlight-quiet);
   --color-sunlight: var(--sunlight);
-  --color-sunlight-ink: var(--sunlight-ink);
   --color-orbit: var(--orbit);
 
   --font-sans: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -287,6 +336,7 @@
   /* Marker on the brush call to action. */
   --font-marker: 'Permanent Marker', 'Patrick Hand', cursive;
   /* The universe: display and text. */
+  --font-tall: 'Big Shoulders', 'Arial Narrow', 'Helvetica Neue', sans-serif;
   --font-epilogue: 'Epilogue', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
   --text-small: var(--step-small);
@@ -374,6 +424,50 @@ html {
    lightbox, the phone menu) the page behind it does not scroll. */
 html:has(dialog[open]) {
   overflow: hidden;
+}
+
+/* The scrollbar's room on the Works page is space too. */
+html:has(.works-space) {
+  background-color: var(--space);
+  scrollbar-color: var(--glass-edge-lit) transparent;
+}
+
+/* The deck has no end, so a scrollbar would have nothing true to say. */
+/* A whole number, so a result can count up (.work-count). */
+@property --count {
+  syntax: '<integer>';
+  inherits: true;
+  initial-value: 0;
+}
+html:has(.work-deck) {
+  scrollbar-width: none;
+}
+
+/* The globe is the whole screen: nothing to scroll, and no room kept for it. */
+/* Exploration's Grid and List take turns: the old one fades out, the new one in
+   (Playground.tsx). Opacity only, so the globe's canvas is not drawn again. */
+.view-in {
+  animation: view-in 0.5s var(--ease-quint) both;
+}
+.view-out {
+  animation: view-out 0.3s var(--ease-in-out) both;
+  pointer-events: none;
+}
+@keyframes view-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes view-out {
+  to {
+    opacity: 0;
+  }
+}
+
+html:has(.works-space[data-view='grid']) {
+  overflow: hidden;
+  overscroll-behavior: none;
+  scrollbar-gutter: auto;
 }
 
 body {
@@ -656,60 +750,97 @@ body {
 
 /* ---------------------------------------------------------------------------
    The universe: the home page. The scene is a canvas (scene.ts); these are the
-   words and controls laid over it. One button shape, fully round and flat.
+   words and controls laid over it: panes of glass with thin edges (Brama,
+   2026-12-17), fully round, lettered in the tall narrow face.
 --------------------------------------------------------------------------- */
 @layer components {
+  .space-glass {
+    border: 1px solid var(--glass-edge); /* taste-skill-ignore: the thin edge of the glass, Brama's choice for the universe */
+    border-radius: 999px;
+    background: var(--glass);
+    /* prettier-ignore */
+    backdrop-filter: blur(14px) saturate(1.3); /* taste-skill-ignore: glass over the scene, Brama's choice for the universe */
+  }
+
   .space-button {
     display: inline-flex;
-    min-height: 2.75rem;
+    min-height: 3rem;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    border-radius: 999px;
-    padding-inline: 1.25rem;
+    gap: 0.75rem;
+    padding-inline: 1.375rem 1.125rem;
+    font-family: var(--font-tall);
+    font-size: 1.25rem;
     font-weight: 500;
-    background: var(--space-surface);
+    line-height: 1;
+    letter-spacing: 0.015em;
     color: var(--starlight);
     transition:
       transform 180ms var(--ease-quint),
-      background-color 180ms var(--ease-quint),
-      color 180ms var(--ease-quint);
+      background-color 220ms var(--ease-quint),
+      border-color 220ms var(--ease-quint);
   }
   .space-button:hover {
-    background: var(--starlight);
-    color: var(--space);
+    border-color: var(--glass-edge-lit);
+    background: var(--glass-lit);
   }
   .space-button:active {
-    transform: scale(0.96);
+    transform: scale(0.97);
   }
-  .space-button-primary {
-    background: var(--sunlight);
-    color: var(--sunlight-ink);
+  .space-button:focus-visible,
+  .space-nav a:focus-visible {
+    border-radius: 999px;
+    outline-color: var(--sunlight);
   }
-  .space-button-primary:hover {
-    background: var(--starlight);
-    color: var(--space);
+  .space-button-large {
+    min-height: 3.75rem;
+    padding-inline: 1.875rem 1.5rem;
+    font-size: 1.625rem;
+    gap: 1rem;
+  }
+  .space-button[aria-busy='true'] {
+    cursor: progress;
+  }
+  .space-arrow {
+    flex: none;
+    transition: transform 260ms var(--ease-quint);
+  }
+  .space-button:hover .space-arrow {
+    transform: translateX(0.25rem);
+  }
+  .space-button:hover .space-arrow[data-to='left'] {
+    transform: translateX(-0.25rem);
+  }
+  .space-button:hover .space-arrow[data-to='down'] {
+    transform: translateY(0.1875rem);
+  }
+  .space-button:hover .space-arrow[data-to='out'] {
+    transform: translate(0.1875rem, -0.1875rem);
   }
 
   .space-nav {
     display: flex;
-    gap: 0.25rem;
-    border-radius: 999px;
-    background: var(--space-surface);
-    padding: 0.375rem;
+    padding: 0.3125rem;
   }
   .space-nav a {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
-    border-radius: 999px;
     justify-content: center;
-    padding-inline: 1rem;
-    color: var(--space-muted);
-    transition: color 180ms var(--ease-quint);
-  }
-  .space-nav a:hover {
+    border-radius: 999px;
+    padding-inline: 1.375rem;
+    font-family: var(--font-tall);
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.015em;
     color: var(--starlight);
+    white-space: nowrap;
+    transition: background-color 220ms var(--ease-quint);
+  }
+  .space-nav a:hover,
+  .space-nav a[aria-current='page'] {
+    background: var(--glass-lit);
   }
   /* On a phone the four links share the full width. */
   @media (width < 40rem) {
@@ -717,12 +848,70 @@ body {
       justify-content: space-between;
     }
     .space-nav a {
-      padding-inline: 0.625rem;
-      font-size: 0.9375rem;
+      padding-inline: clamp(0.5rem, 3vw, 0.875rem);
+      font-size: clamp(1rem, 4.8vw, 1.25rem);
     }
   }
-  .space-nav a[aria-current='page'] {
-    color: var(--sunlight);
+
+  /* Who this is: in the open sky at the lower left, level with Earth. A drag
+     passes through it to the system, and it steps aside meanwhile. */
+  .space-hello {
+    position: absolute;
+    bottom: clamp(8.5rem, 21svh, 14rem);
+    left: 8vw;
+    pointer-events: none;
+    /* Out of the way at once, back without hurry. */
+    transition: opacity 1400ms var(--ease-in-out);
+  }
+  .space-hello[data-aside] {
+    opacity: 0;
+    transition-duration: 220ms;
+  }
+  .space-hello h1 {
+    font-family: var(--font-tall);
+    font-size: var(--step-hello);
+    font-weight: 300;
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    /* The capitals carry their own side room: this lines them up with the text. */
+    margin-left: -0.045em;
+  }
+  .space-hello h1 > span {
+    display: block;
+  }
+  .space-hello p {
+    max-width: 29rem;
+    font-size: var(--step-body);
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+  .space-hello p + p {
+    margin-top: 0.625rem;
+  }
+  .space-hello div {
+    margin-top: 1.5rem;
+  }
+  @media (width < 40rem) {
+    .space-hello {
+      right: var(--margin);
+      bottom: 6.5rem;
+      left: var(--margin);
+    }
+    .space-hello h1 {
+      font-size: min(var(--step-hello), 6.2svh);
+    }
+    .space-hello div {
+      margin-top: 0.75rem;
+    }
+    .space-hello p {
+      font-size: 1rem;
+      line-height: 1.4;
+      text-wrap: pretty;
+    }
+    .space-hello p + p {
+      margin-top: 0.375rem;
+    }
   }
 
   /* A planet's button: a round hit area over it, its name beside it on
@@ -731,43 +920,823 @@ body {
     position: absolute;
     top: 0;
     left: 0;
-    display: flex;
-    align-items: center;
-    border-radius: 999px;
-  }
-  .space-body > span:first-child {
-    display: block;
     width: var(--hit, 2.75rem);
     height: var(--hit, 2.75rem);
     border-radius: 999px;
+    touch-action: none;
   }
-  .space-body > span:last-child {
-    padding-left: 0.25rem;
-    font-size: var(--step-small);
+  .space-body > span {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 0.375rem);
+    translate: 0 -50%;
+    font-family: var(--font-tall);
+    font-size: 1.25rem;
     font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.015em;
     color: var(--starlight);
     white-space: nowrap;
     opacity: 0;
     transition: opacity 180ms var(--ease-quint);
   }
-  .space-body:hover > span:last-child,
-  .space-body:focus-visible > span:last-child {
+  .space-body[data-flip] > span {
+    right: calc(100% + 0.375rem);
+    left: auto;
+  }
+  .space-body:hover > span,
+  .space-body:focus-visible > span {
     opacity: 1;
+  }
+  .space-body[data-away] {
+    pointer-events: none;
   }
   /* The body the camera is on: its big name is shown instead, and drags over
      it turn the view. */
   .space-body[data-focused] {
     pointer-events: none;
   }
-  .space-body[data-focused] > span:last-child {
+  .space-body[data-focused] > span {
     opacity: 0;
   }
   .space-body:focus-visible {
-    outline: none;
-  }
-  .space-body:focus-visible > span:first-child {
+    border-radius: 999px;
     outline: 2px solid var(--sunlight);
     outline-offset: 2px;
+  }
+}
+
+/* The Works page: large panes of glass over the same sky (Brama, 2026-12-17,
+   after his AetherFlow reference), in a deck or in columns. Deck.tsx writes
+   each holder's place; `data-front` brings a card's content in. */
+@layer components {
+  /* The page's name: over the columns, or in the sky beside the deck. */
+  .works-title {
+    padding: var(--margin) var(--margin) 0;
+    font-family: var(--font-tall);
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 700;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+  .works-title[data-over='columns'] {
+    max-width: 84rem;
+    margin-inline: auto;
+  }
+  /* The deck is one card and the sky: the lit link in the navigation names the page. */
+  .works-title[data-over='deck'] {
+    position: absolute;
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+
+  .work-deck {
+    /* The filters, the navigation and the room round them. */
+    --bars: calc(var(--margin) + 7.25rem);
+    /* How much of the next card shows behind the front one; the second shows 0.7 more. */
+    --peek: clamp(0.75rem, 2.5svh, 1.625rem);
+    --card-height: calc(100svh - var(--bars) - 3.4 * var(--peek) - 2.5rem);
+    --card-width: min(100vw - 2 * var(--margin), max(var(--card-height) * 2.1, 74rem), 96rem);
+    height: calc(100svh + var(--steps) * 70svh);
+  }
+  .work-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+  }
+  .work-stage > .work-holder {
+    position: absolute;
+    top: calc(1.7 * var(--peek) + 1.25rem);
+    left: 50%;
+    width: var(--card-width);
+    height: var(--card-height);
+    margin-left: calc(var(--card-width) / -2);
+    will-change: transform;
+  }
+
+  .work-card {
+    --corner: clamp(1.75rem, 2.6vw, 2.5rem);
+    --inset: 0.75rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    height: 100%;
+    border-radius: var(--corner);
+    /* Clear glass, the sky goes by behind it, with the picture's colours spilled in. */
+    background:
+      var(--spill, none) center / 100% 100% no-repeat,
+      var(--glass-pane);
+    /* prettier-ignore */
+    box-shadow: var(--shadow-pane); /* taste-skill-ignore: the thickness of the glass, Brama's choice for the universe */
+  }
+  /* The rim: light caught along the top edge and the lower corner, the rest all but dark. */
+  .work-card::before {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.25px;
+    background: var(--rim);
+    content: '';
+    mask: var(--rim-cut);
+    pointer-events: none;
+    transition: background-color 400ms var(--ease-quint);
+  }
+  .work-holder[data-front] > .work-card:has(a):hover::before {
+    background-color: var(--glass-edge);
+  }
+  .work-words {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: clamp(1.375rem, 4.2svh, 2.75rem) clamp(1.375rem, 2.8vw, 2.75rem);
+  }
+  /* Of a card behind only its edge shows, without half a line of its name. */
+  .work-words {
+    transition: opacity 250ms var(--ease-quint);
+  }
+  .work-holder[data-back] .work-words {
+    opacity: 0;
+  }
+  .work-name {
+    font-family: var(--font-tall);
+    font-size: clamp(2.5rem, min(4.4vw, 7.6svh), 5.5rem);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  /* The whole card is the link. */
+  .work-name a::after {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    border-radius: var(--corner);
+    content: '';
+  }
+  .work-words:has(a) {
+    position: static;
+  }
+  .work-name a:focus-visible {
+    outline: none;
+  }
+  .work-card:has(a:focus-visible) {
+    outline: 2px solid var(--sunlight);
+    outline-offset: 4px;
+  }
+  .work-impact {
+    max-width: 36ch;
+    margin-top: clamp(0.75rem, 2.2svh, 1.375rem);
+    font-size: clamp(1rem, 2.05svh, 1.5rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  /* Without measured results the sentence carries the card. */
+  .work-impact:has(+ .work-facts) {
+    max-width: 27ch;
+    font-size: clamp(1.125rem, 2.8svh, 1.875rem);
+    line-height: 1.35;
+  }
+  .work-results {
+    display: flex;
+    gap: clamp(1.25rem, 2.4vw, 2.25rem);
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+  .work-results li {
+    max-width: 10em;
+    font-size: clamp(0.9375rem, 1.65svh, 1.125rem);
+    line-height: 1.3;
+  }
+  .work-results strong {
+    display: block;
+    font-family: var(--font-tall);
+    font-size: clamp(2.75rem, 8.4svh, 5rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+  }
+  .work-count {
+    counter-reset: count var(--count);
+    --count: 0;
+    /* Back to nothing only once the card is out of sight. */
+    transition: --count 0s 700ms;
+  }
+  .work-count::before {
+    content: counter(count);
+  }
+  .work-holder[data-front] .work-count {
+    --count: var(--to);
+    transition: --count 1300ms var(--ease-expo) 260ms;
+  }
+  /* The facts lie in a tray pressed into the glass. */
+  .work-facts {
+    display: flex;
+    gap: clamp(0.75rem, 1.7vw, 1.5rem);
+    justify-content: space-between;
+    margin-top: auto;
+    border-radius: 16px;
+    background: var(--glass-tray);
+    padding: 0.75rem 1.125rem 0.8125rem;
+    font-size: clamp(1rem, 1.75svh, 1.1875rem);
+    line-height: 1.35;
+    /* prettier-ignore */
+    box-shadow: var(--shadow-tray); /* taste-skill-ignore: pressed into the glass, Brama's choice for the universe */
+  }
+  .work-results + .work-facts {
+    margin-top: clamp(0.75rem, 2.4svh, 1.5rem);
+  }
+  .work-facts dt {
+    color: var(--starlight-quiet);
+    font-size: 0.875em;
+  }
+
+  .work-picture {
+    position: relative;
+    margin: var(--inset) var(--inset) var(--inset) 0;
+    --window: calc(var(--corner) - var(--inset) + 0.125rem);
+  }
+  .work-window {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    container-type: size;
+    border-radius: var(--window);
+    background: var(--space) var(--glow, none) center / 100% 100%;
+  }
+  .work-window::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    /* prettier-ignore */
+    box-shadow: var(--shadow-window); /* taste-skill-ignore: the window sits deep in the glass, Brama's choice for the universe */
+    content: '';
+  }
+  .work-window img {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+  }
+  .work-window[data-cover] img {
+    position: absolute;
+    top: 48%;
+    left: -13%;
+    width: min(84%, 125cqh);
+    height: auto;
+    border-radius: 0;
+    translate: 0 -50%;
+  }
+  /* With two devices there is room for the name alone, above them. */
+  .work-window:has(+ [data-count='2']) img {
+    top: -1%;
+    left: 8%;
+    width: min(92%, 112cqh);
+    translate: none;
+  }
+  /* Open above, so a device can stand out of the window; cut off at its foot. */
+  .work-devices {
+    --open: 6rem;
+    --tall: calc(100cqh - var(--open));
+    position: absolute;
+    inset: calc(-1 * var(--open)) 0 0;
+    overflow: hidden;
+    container-type: size;
+    border-radius: 0 0 var(--window) var(--window);
+  }
+  .work-device {
+    position: absolute;
+    will-change: transform;
+    transform: translate(
+        calc(var(--lean-x, 0) * -0.875rem),
+        calc(var(--offset, 0) * 34% + var(--lean-y, 0) * -0.625rem)
+      )
+      perspective(1400px) rotateX(5deg) rotateY(var(--turn)) rotateZ(var(--roll));
+  }
+  .work-device img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--bezel);
+    /* prettier-ignore */
+    box-shadow: var(--shadow-device); /* taste-skill-ignore: a device standing before the window, Brama's choice for the universe */
+  }
+  .work-device[data-kind='phone'] {
+    --bezel: 15.5% / 7.8%;
+    --turn: -16deg;
+    --roll: 4deg;
+    top: calc(var(--open) - 0.035 * var(--tall));
+    right: 5%;
+    height: calc(1.04 * var(--tall));
+    aspect-ratio: 334 / 666;
+  }
+  .work-device[data-kind='tablet'] {
+    --bezel: 3.5% / 4.8%;
+    --turn: 14deg;
+    --roll: -3deg;
+    bottom: calc(-0.07 * var(--tall));
+    left: 5%;
+    width: min(80%, var(--tall));
+  }
+  .work-devices[data-count='2'] .work-device[data-kind='phone'] {
+    top: auto;
+    right: 3%;
+    bottom: calc(-0.14 * var(--tall));
+    height: calc(0.74 * var(--tall));
+    aspect-ratio: 380 / 777;
+  }
+  /* A work still being written: its planet fills the whole pane. */
+  @media (width >= 48rem) and (orientation: landscape) {
+    .work-deck [data-pending] > * {
+      grid-row: 1;
+    }
+    .work-deck [data-pending] .work-words {
+      z-index: 1;
+      grid-column: 1;
+      justify-content: space-between;
+    }
+    .work-deck [data-pending] .work-picture {
+      grid-column: 1 / -1;
+      margin: var(--inset);
+    }
+    .work-deck [data-pending] .work-window img {
+      width: auto;
+      margin-left: auto;
+      mask: var(--planet-edge);
+    }
+  }
+  .work-open {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    gap: 0;
+    width: 2.5rem;
+    min-height: 2.5rem;
+    padding: 0;
+    font-size: 0;
+    opacity: 0;
+    transition:
+      opacity 400ms var(--ease-quint),
+      background-color 300ms var(--ease-quint),
+      color 300ms var(--ease-quint);
+  }
+  .work-holder[data-front] .work-open {
+    opacity: 1;
+  }
+  .work-card:hover .work-open {
+    background: var(--starlight);
+    color: var(--space);
+  }
+  .work-card:hover .work-open .space-arrow {
+    transform: translateX(0.25rem);
+  }
+
+  /* In the deck there is room to say it; elsewhere the arrow alone. */
+  @media (width >= 48rem) {
+    .work-deck .work-open {
+      gap: 0.75rem;
+      width: auto;
+      min-height: 3rem;
+      padding-inline: 1.375rem 1.125rem;
+      font-size: 1.25rem;
+    }
+  }
+
+  /* Over cards that slide by, the bars are plain dark panes: a live blur under
+     them would be worked out again at every frame (Brama's laptop stuttered). */
+  .works-space .space-glass {
+    background: var(--glass-bar);
+    backdrop-filter: none; /* taste-skill-ignore: takes the blur away */
+  }
+  .works-space[data-view] .space-glass {
+    background: var(--glass-thick);
+  }
+
+  /* A card's content comes in part by part when the card arrives: the name
+     rises out of its line, the rest follows, the devices swing up. */
+  .work-card [data-in] {
+    opacity: 0;
+    translate: 0 1.5rem;
+    transition:
+      opacity 220ms var(--ease-quint),
+      translate 220ms var(--ease-quint);
+  }
+  .work-holder[data-front] [data-in] {
+    opacity: 1;
+    translate: 0 0;
+    transition-duration: 900ms;
+    transition-delay: calc(var(--i) * 80ms + 80ms);
+  }
+  .work-device img {
+    translate: 0 14%;
+    rotate: 5deg;
+    transition:
+      translate 300ms var(--ease-quint),
+      rotate 300ms var(--ease-quint);
+  }
+  .work-holder[data-front] .work-device img {
+    translate: 0 0;
+    rotate: 0deg;
+    transition-duration: 1200ms;
+    transition-timing-function: var(--ease-expo);
+  }
+  .work-holder[data-front] .work-device + .work-device img {
+    transition-delay: 110ms;
+  }
+
+  .work-columns {
+    display: grid;
+    gap: clamp(1rem, 2vw, 1.75rem);
+    max-width: 84rem;
+    margin-inline: auto;
+    padding: calc(var(--margin) + 0.5rem) var(--margin) calc(2 * var(--margin) + 8.5rem);
+  }
+  .work-columns .work-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .work-columns .work-picture {
+    order: -1;
+    margin: var(--inset) var(--inset) 0;
+    aspect-ratio: 3 / 2;
+  }
+  .work-columns .work-name {
+    font-size: clamp(2.25rem, 3.6vw, 3.5rem);
+  }
+  .work-columns .work-results strong {
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+  }
+  .work-columns .work-facts,
+  .work-columns .work-results {
+    margin-top: 1.25rem;
+    padding-top: 0.75rem;
+  }
+  .work-columns .work-impact + .work-facts {
+    margin-top: auto;
+  }
+  .work-columns .work-impact:has(+ .work-facts) {
+    margin-bottom: 1.25rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .work-columns > .work-holder {
+      opacity: 0;
+      translate: 0 4rem;
+      scale: 0.96;
+      transition:
+        opacity 900ms var(--ease-quint),
+        translate 1100ms var(--ease-expo),
+        scale 1100ms var(--ease-expo);
+    }
+    .work-columns > .work-holder[data-front] {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+  @media (width >= 48rem) {
+    .work-columns[data-layout='grid'] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .work-columns[data-layout='column'] {
+      max-width: 48rem;
+    }
+  }
+
+  /* Upright, the window stands over the words. */
+  @media (width < 48rem), (orientation: portrait) {
+    .work-card {
+      --corner: 28px;
+      --inset: 0.625rem;
+    }
+    .work-deck .work-card {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+    .work-deck .work-picture {
+      order: -1;
+      margin: var(--inset) var(--inset) 0;
+    }
+    .work-deck .work-words {
+      padding: 0.875rem 1.125rem 1.125rem;
+    }
+    .work-deck .work-name {
+      font-size: clamp(2rem, min(9.6vw, 5.4svh), 4.5rem);
+    }
+    .work-deck .work-impact {
+      max-width: 52ch;
+      margin-top: 0.5rem;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+    .work-deck .work-results {
+      margin-top: 0;
+    }
+    .work-deck .work-results strong {
+      flex: none;
+      font-size: clamp(2rem, 5svh, 4rem);
+    }
+    .work-deck .work-results li {
+      font-size: 0.875rem;
+    }
+    /* One line each, so the window keeps its room. */
+    .work-deck .work-results li {
+      display: flex;
+      max-width: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .work-deck .work-results li > span {
+      max-width: 8em;
+    }
+    .work-window[data-cover] img {
+      left: -6%;
+    }
+    .work-deck .work-facts dt {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+    .work-deck .work-facts {
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+      padding: 0.5rem 0.875rem 0.5625rem;
+      font-size: 0.9375rem;
+    }
+  }
+
+  .work-filter {
+    display: flex;
+    padding: 0.25rem;
+  }
+  .work-filter button {
+    display: inline-flex;
+    min-height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding-inline: 1rem;
+    font-family: var(--font-tall);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.015em;
+    white-space: nowrap;
+    transition: background-color 220ms var(--ease-quint);
+  }
+  .work-filter button:hover,
+  .work-filter button[aria-pressed='true'] {
+    background: var(--glass-lit);
+  }
+  .work-filter button:focus-visible {
+    outline: 2px solid var(--sunlight);
+    outline-offset: 2px;
+  }
+  @media (width < 40rem) {
+    .work-filter button {
+      padding-inline: clamp(0.625rem, 3.2vw, 0.875rem);
+    }
+  }
+}
+
+/* Exploration's cards: the same glass as the Works cards, round one shot. On the
+   globe they are painted (cardPicture.ts); these are the List's and the open one. */
+@layer components {
+  .shot-card {
+    --corner: 1.5rem;
+    --inset: 0.5rem;
+    position: relative;
+    border-radius: var(--corner);
+    background: var(--glass-bar);
+    /* prettier-ignore */
+    box-shadow: var(--shadow-pane); /* taste-skill-ignore: the thickness of the glass, Brama's choice for the universe */
+    text-align: left;
+  }
+  .shot-card::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.25px;
+    background: var(--rim);
+    content: '';
+    mask: var(--rim-cut);
+    pointer-events: none;
+    transition: background-color 300ms var(--ease-quint);
+  }
+  .shot-window {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    margin: var(--inset) var(--inset) 0;
+    border-radius: calc(var(--corner) - var(--inset));
+    background: var(--space);
+  }
+  .shot-window::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    /* prettier-ignore */
+    box-shadow: var(--shadow-window); /* taste-skill-ignore: the window sits deep in the glass, Brama's choice for the universe */
+    content: '';
+  }
+  .shot-window img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .shot-name {
+    display: block;
+    font-family: var(--font-tall);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .shot-kind {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--starlight-quiet);
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .shot-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: clamp(0.875rem, 1.4vw, 1.25rem);
+    max-width: 84rem;
+    margin-inline: auto;
+    padding: calc(var(--margin) + 0.5rem) var(--margin) calc(2 * var(--margin) + 8.5rem);
+  }
+  .shot-list li[data-taken] {
+    visibility: hidden;
+  }
+  .shot-list .shot-card {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    transition: translate 300ms var(--ease-quint);
+  }
+  .shot-list .shot-window {
+    grid-column: 1 / -1;
+    aspect-ratio: 3 / 2;
+  }
+  .shot-list .shot-words {
+    padding: 0.875rem 1.125rem 1.125rem;
+  }
+  .shot-list .space-arrow {
+    margin-right: 1.25rem;
+  }
+  .shot-list .shot-card:hover::before {
+    background-color: var(--glass-edge-lit);
+  }
+  .shot-list .shot-card:hover .space-arrow {
+    transform: translateX(0.25rem);
+  }
+  .shot-list .shot-card:focus-visible {
+    outline: 2px solid var(--sunlight);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .shot-list .shot-card:hover {
+      translate: 0 -0.25rem;
+    }
+  }
+
+  .shot-viewer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    overflow: hidden;
+    background: none;
+    padding: 0;
+    outline: none; /* the dialog itself; its buttons show their own focus */
+    font-family: var(--font-epilogue);
+    color: var(--starlight);
+  }
+  .shot-viewer[open] {
+    display: grid;
+    place-items: center;
+  }
+  .shot-viewer::backdrop {
+    background: none;
+  }
+  .shot-veil {
+    position: absolute;
+    inset: 0;
+    background: var(--space-veil);
+  }
+  .shot-viewer .shot-card {
+    --corner: clamp(1.5rem, 2.4vw, 2.25rem);
+    --inset: 0.625rem;
+    /* As wide as the screen allows, with room above, below and for the bar. */
+    width: min(
+      100vw - 2 * var(--margin),
+      (100dvh - 2 * var(--margin) - 6.5rem) * var(--ratio),
+      78rem
+    );
+    background: none;
+    /* prettier-ignore */
+    box-shadow: none; /* taste-skill-ignore: takes the List card's off; open, .shot-glass carries the glass */
+    will-change: transform;
+  }
+  .shot-viewer .shot-window {
+    aspect-ratio: var(--ratio);
+    will-change: transform;
+  }
+  .shot-viewer .shot-window img {
+    will-change: transform;
+  }
+  /* Open, the glass is a layer of its own: a shot flies out of its tile as the
+     picture alone, and the glass gathers round it on the way (ShotViewer.tsx). */
+  .shot-viewer .shot-card::before,
+  .shot-viewer .shot-window::after {
+    content: none;
+  }
+  .shot-glass {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--glass-bar);
+    /* prettier-ignore */
+    box-shadow: var(--shadow-pane); /* taste-skill-ignore: the thickness of the glass, Brama's choice for the universe */
+    pointer-events: none;
+  }
+  .shot-glass::before {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.25px;
+    background: var(--rim);
+    content: '';
+    mask: var(--rim-cut);
+  }
+  .shot-depth {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    /* prettier-ignore */
+    box-shadow: var(--shadow-window); /* taste-skill-ignore: the window sits deep in the glass, Brama's choice for the universe */
+    pointer-events: none;
+  }
+  .shot-viewer .shot-bar {
+    position: relative;
+  }
+  .shot-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.875rem 1.5rem;
+    padding: 1rem clamp(1rem, 2vw, 1.5rem) 1.125rem;
+  }
+  .shot-viewer .shot-name {
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  }
+  .shot-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .shot-controls .space-button:has(> .space-arrow:only-child) {
+    width: 3rem;
+    padding: 0;
+  }
+  @media (width < 40rem) {
+    .shot-controls {
+      width: 100%;
+    }
+    .shot-controls > :last-child {
+      flex: 1;
+    }
+  }
+  /* On a phone on its side the words stand beside the picture. */
+  @media (height < 32rem) and (orientation: landscape) {
+    .shot-viewer .shot-card {
+      --tall: calc(100dvh - 2 * var(--margin));
+      display: grid;
+      width: auto;
+      height: var(--tall);
+      grid-template-columns: auto minmax(0, 13rem);
+    }
+    .shot-viewer .shot-window {
+      height: calc(var(--tall) - 2 * var(--inset));
+      margin-right: 0;
+    }
+    .shot-bar {
+      flex-direction: column;
+      align-items: flex-start;
+      flex-wrap: nowrap;
+    }
   }
 }
 
@@ -783,6 +1752,17 @@ body {
 }
 .space-word > span {
   display: inline-block;
+}
+
+/* At the start of the warp the line grows past the camera and is gone. */
+.space-intro {
+  transition:
+    opacity 600ms var(--ease-in-out),
+    scale 900ms var(--ease-in-out);
+}
+.space-intro[data-leaving] {
+  opacity: 0;
+  scale: 1.6;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -814,4 +1794,492 @@ body {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   About (Brama, 2026-12-18): out in the universe like the home page, Works and
+   Exploration, read straight down: who, the career journey, the contact. The
+   words stand on the sky; the planets pass beside them (route.ts).
+--------------------------------------------------------------------------- */
+@layer components {
+  .about-page {
+    width: min(100%, 76rem);
+    margin-inline: auto;
+    padding: clamp(3rem, 9vh, 6rem) var(--margin) calc(var(--margin) + 7rem);
+    color: var(--starlight);
+  }
+
+  .about-intro {
+    display: grid;
+    min-height: calc(100dvh - 12rem);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+  @media (width >= 64rem) {
+    .about-intro {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+  /* Narrow, the planets pass behind the words: these stand on glass like the stops. */
+  @media (width < 64rem) {
+    .about-who {
+      padding: clamp(1.25rem, 4vw, 2rem);
+      border: 1px solid var(--glass-edge); /* taste-skill-ignore: the thin edge of the glass, Brama's choice for the universe */
+      border-radius: 1.5rem;
+      background: var(--glass-bar);
+    }
+  }
+  .about-photo {
+    max-width: 30rem;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--glass-edge); /* taste-skill-ignore: the thin edge of the glass, Brama's choice for the universe */
+    border-radius: 1.75rem;
+  }
+  .about-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .about-name {
+    font-family: var(--font-tall);
+    font-size: clamp(3.5rem, 2rem + 6vw, 7.5rem);
+    font-weight: 300;
+    line-height: 0.88;
+    text-transform: uppercase;
+  }
+  .about-roles {
+    margin-top: 1rem;
+    font-family: var(--font-tall);
+    font-size: 1.25rem;
+    color: var(--starlight-quiet);
+  }
+  .about-summary {
+    display: grid;
+    max-width: 38rem;
+    margin-top: 2rem;
+    gap: 1rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  .about-facts {
+    display: grid;
+    max-width: 38rem;
+    margin-top: 2.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .about-fact {
+    display: block;
+    font-family: var(--font-tall);
+    font-size: clamp(2.75rem, 2rem + 2.5vw, 4rem);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 2.5rem;
+    gap: 0.75rem;
+  }
+  .about-fact-label {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: var(--starlight-quiet);
+  }
+
+  .about-journey {
+    margin-top: clamp(6rem, 16vh, 12rem);
+  }
+  .about-heading {
+    font-family: var(--font-tall);
+    font-size: clamp(3rem, 1.5rem + 5vw, 6rem);
+    font-weight: 300;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+  .about-range {
+    color: var(--starlight-quiet);
+  }
+  /* The route: an orbit's line through the stops. */
+  .about-route {
+    position: relative;
+    display: grid;
+    max-width: 54rem;
+    margin-top: 3.5rem;
+    gap: 1.5rem;
+  }
+  .about-route::before {
+    position: absolute;
+    top: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.4rem;
+    width: 1px; /* taste-skill-ignore: the route's orbit, a thin line like the home page's orbits */
+    background: var(--orbit);
+    opacity: 0.5;
+    content: '';
+  }
+  .about-stop {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    padding-left: 2.25rem;
+  }
+  .about-stop::before {
+    position: absolute;
+    top: 2.1rem;
+    left: 0;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 50%;
+    background: var(--starlight);
+    content: '';
+  }
+  .about-when {
+    margin-bottom: 0.5rem;
+    font-family: var(--font-tall);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: var(--starlight-quiet);
+  }
+  /* A pane of glass on the sky: About's stops, every block of a case study. */
+  .about-pane,
+  .glass-pane {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--glass-edge); /* taste-skill-ignore: the thin edge of the glass, Brama's choice for the universe */
+    border-radius: 1.5rem;
+    background: var(--glass-bar);
+    /* prettier-ignore */
+    box-shadow: var(--shadow-pane); /* taste-skill-ignore: the thickness of the glass, Brama's choice for the universe */
+  }
+  .about-place {
+    font-family: var(--font-tall);
+    font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .about-where {
+    margin-top: 0.375rem;
+    font-size: 0.9375rem;
+    color: var(--starlight-quiet);
+  }
+  .about-roles-list {
+    display: grid;
+    margin-top: 1rem;
+    gap: 0.375rem;
+  }
+  .about-roles-list li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+  .about-role {
+    font-weight: 600;
+  }
+  .about-role-when {
+    font-size: 0.9375rem;
+    color: var(--starlight-quiet);
+  }
+  .about-note {
+    max-width: 46rem;
+    margin-top: 1rem;
+    line-height: 1.6;
+  }
+  .about-next {
+    margin-top: 3rem;
+    padding-left: 2.25rem;
+    font-family: var(--font-tall);
+    font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+    color: var(--sunlight);
+  }
+
+  .about-contact {
+    margin-top: clamp(8rem, 20vh, 14rem);
+  }
+  .about-heading-large span {
+    display: block;
+    color: var(--starlight-quiet);
+  }
+  .about-lead {
+    max-width: 36rem;
+    margin-top: 1.5rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+  .about-ways {
+    display: grid;
+    margin-top: 2.5rem;
+    gap: 1.5rem 3rem;
+  }
+  @media (width >= 48rem) {
+    .about-ways {
+      grid-template-columns: repeat(2, max-content);
+    }
+  }
+  .about-ways dt {
+    font-size: 0.9375rem;
+    color: var(--starlight-quiet);
+  }
+  .about-ways a {
+    font-family: var(--font-tall);
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .about-ways a:hover,
+  .about-ats a:hover,
+  .about-end a:hover {
+    color: var(--sunlight);
+  }
+  .about-links {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+    gap: 0.75rem;
+  }
+  @media (width < 40rem) {
+    .about-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .about-links .space-button {
+      width: 100%;
+      min-height: 3rem;
+      justify-content: space-between;
+      padding-inline: 1.125rem 1rem;
+      font-size: 1.25rem;
+      white-space: nowrap;
+    }
+    .about-links .space-button {
+      gap: 0.5rem;
+    }
+  }
+  .about-ats {
+    margin-top: 1.25rem;
+    font-size: 0.9375rem;
+    color: var(--starlight-quiet);
+  }
+  .about-ats a,
+  .about-end a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .about-end {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-top: 6rem;
+    gap: 1rem 2rem;
+    font-size: 0.9375rem;
+    color: var(--starlight-quiet);
+  }
+
+  /* Each part rises in once as it comes into view (About.tsx). */
+  .about [data-rise] {
+    opacity: 0;
+    translate: 0 1.5rem;
+    transition:
+      opacity 700ms var(--ease-quint),
+      translate 700ms var(--ease-quint);
+  }
+  .about [data-rise][data-seen] {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   A case study (Brama, 2026-12-18): out in the universe like About, the paper
+   world taken off. Every block is a pane of glass on the sky, every picture a
+   window sunk into one, the clue board a constellation.
+--------------------------------------------------------------------------- */
+@layer components {
+  .case-space main {
+    color: var(--starlight);
+  }
+  /* A picture or a recording sunk into the glass. */
+  .glass-window {
+    overflow: hidden;
+    border: 1px solid var(--glass-edge); /* taste-skill-ignore: the thin edge of the glass, Brama's choice for the universe */
+    border-radius: 1rem;
+    background: var(--glass-tray);
+  }
+  .glass-window img,
+  .glass-window video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* A picture inside a pane is already on glass: it keeps its rounding, not a second edge. */
+  .glass-pane .glass-window {
+    border-color: transparent;
+    background: none;
+  }
+  /* The HMW board's rules: under the questions, between one person and the next
+     (Brama asked for them, 2026-12-18), and between the questions when stacked. */
+  .hmw-rule {
+    height: 1px; /* taste-skill-ignore: Brama asked for rules between the board's rows */
+    background: var(--glass-edge);
+  }
+  .hmw-block + .hmw-block {
+    padding-top: 2rem;
+    border-top: 1px solid var(--glass-edge); /* taste-skill-ignore: Brama asked for rules between the board's parts */
+  }
+  /* A small tile of glass: an idea on the HMW board or the matrix, a method. */
+  .glass-tile {
+    border: 1px solid var(--glass-edge); /* taste-skill-ignore: the thin edge of the glass, Brama's choice for the universe */
+    border-radius: 0.75rem;
+    background: var(--glass-lit);
+  }
+  .glass-tile[data-direct] {
+    border-color: var(--sunlight);
+  }
+  /* The flow's steps, outlined like the orbits. */
+  .flow-box {
+    border: 1px solid var(--glass-edge-lit); /* taste-skill-ignore: a step of the flow chart, drawn like an orbit */
+    border-radius: 0.875rem;
+  }
+  .flow-box[data-tone='warm'] {
+    border-color: var(--sunlight);
+    color: var(--sunlight);
+  }
+  .flow-fork {
+    border: 1px solid var(--glass-edge-lit); /* taste-skill-ignore: the decision of the flow chart */
+    background: var(--glass-lit);
+  }
+  .case-ending {
+    display: block;
+    padding: clamp(1.5rem, 2.5vw, 2rem) clamp(1.25rem, 3vw, 2.5rem);
+    border: 1px solid var(--glass-edge); /* taste-skill-ignore: the thin edge of the glass, Brama's choice for the universe */
+    border-radius: 1.5rem;
+    background: var(--glass-bar);
+    transition: border-color 200ms var(--ease-out);
+  }
+  .case-ending:hover {
+    border-color: var(--glass-edge-lit);
+  }
+  .case-ending[data-next] {
+    background: var(--glass-pane);
+    border-color: var(--glass-edge-lit);
+  }
+  .case-ending[data-next]:hover {
+    border-color: var(--starlight);
+  }
+  /* The page's one column: every block, centred, the same width. */
+  .case-column {
+    width: min(100%, 56rem);
+    margin-inline: auto;
+  }
+
+  /* The chapters as a flight path down the left of the screen (FlightPath.tsx). */
+  .flight-path {
+    display: none;
+  }
+  @media (width >= 80rem) {
+    .flight-path {
+      position: fixed;
+      top: 50%;
+      left: var(--margin);
+      z-index: 20;
+      display: block;
+      translate: 0 -50%;
+    }
+  }
+  .flight-path ol {
+    --stop-gap: 1.75rem;
+    display: grid;
+    gap: var(--stop-gap);
+  }
+  .flight-path li {
+    position: relative;
+  }
+  /* The line flown: a short stretch between each planet and the next, stopping
+     clear of both, so it never runs across a planet. */
+  .flight-path li + li::before {
+    position: absolute;
+    top: calc(-1 * var(--stop-gap) + 0.4375rem);
+    left: calc(1.25rem - 0.5px);
+    width: 1px; /* taste-skill-ignore: the flight path, a thin line like the home page's orbits */
+    height: calc(var(--stop-gap) - 0.875rem);
+    background: var(--orbit);
+    content: '';
+  }
+  .flight-path a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    border-radius: 999px;
+  }
+  .flight-planet {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: none;
+    place-items: center;
+  }
+  /* The ball itself: the planet's own map in a circle, shaded to a sphere. */
+  .flight-planet::before {
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 50%;
+    background-image: var(--map);
+    background-size: 200% 100%;
+    background-position: 30% 50%;
+    /* prettier-ignore */
+    box-shadow: var(--shadow-planet); /* taste-skill-ignore: the shade that rounds a small planet */
+    transition:
+      width 400ms var(--ease-quint),
+      height 400ms var(--ease-quint),
+      outline-color 400ms var(--ease-quint);
+    outline: 1px solid transparent;
+    outline-offset: 4px;
+    content: '';
+  }
+  .flight-path [data-state='here'] .flight-planet::before {
+    width: 2.25rem;
+    height: 2.25rem;
+    outline-color: var(--sunlight);
+  }
+  .flight-label {
+    font-family: var(--font-tall);
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--starlight-quiet);
+    transition: color 300ms var(--ease-out);
+  }
+  .flight-path [data-state='ahead'] a {
+    opacity: 0.55;
+  }
+  .flight-path [data-state='here'] .flight-label,
+  .flight-path a:hover .flight-label {
+    color: var(--starlight);
+  }
+  .flight-path a:focus-visible {
+    outline: 2px solid var(--starlight);
+    outline-offset: 4px;
+  }
+}
+
+/* One rhythm down every chapter of a case study: each block the same distance
+   from the next, paragraphs of one passage closer, a sub-heading opening a new
+   stretch. Outside the layers so it settles the MDX elements' own margins. */
+.case-body > * {
+  margin-block: 0;
+}
+.case-body > * + * {
+  margin-top: clamp(2.5rem, 4vw, 3.5rem);
+}
+.case-body > p + p,
+.case-body > h3 + p {
+  margin-top: 1.25rem;
+}
+.case-body > * + h3 {
+  margin-top: clamp(4rem, 7vw, 6rem);
 }

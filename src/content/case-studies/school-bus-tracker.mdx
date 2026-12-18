@@ -13,7 +13,7 @@ tags: ['Mobile app']
 ---
 
 {/* Content from Brama's Framer case study (bramadamuharta.framer.website/school-bus-tracker),
-    tightened for the case-file template. The flow, HMW board and impact–effort matrix are
+    tightened for the case study layout. The flow, HMW board and impact–effort matrix are
     redrawn as components; the stock illustrations of the Framer page are left out. */}
 
 import screensSet from '@/assets/case-studies/school-bus-tracker/screens.png?w=800;1200;1600;2400&format=webp&quality=82&as=srcset';
@@ -46,10 +46,10 @@ import skipCalendarPoster from '@/assets/case-studies/school-bus-tracker/skip-ca
     height: 1200,
     alt: 'School Bus Tracker screens: student cards labelled Completed, On trip and No trip, the trip sheet with the bus DR7734 and its driver, the “Your child has arrived at school” and “at home” states, the Switch children sheet, the trip detail timeline, and the onboard CCTV view.',
   }}
-  caption="Exhibit A: the tracker’s screens"
+  caption="The tracker’s screens"
 />
 
-<CaseSection id="brief" kicker="Case brief" title="Background" line="Bluebird ran every school trip on one system only its staff could see.">
+<CaseSection id="background" kicker="Background" title="Background" line="Bluebird ran every school trip on one system only its staff could see.">
 
 Bluebird’s School Bus service has carried students between home and school since 1979. Pick-ups, drop-offs and fleet monitoring all ran through one internal tool, the School Bus System (SBS), open only to Bluebird staff. A parent who wanted to know where their child was had one way to find out: ask a Liaison Officer (LO).
 
@@ -65,49 +65,46 @@ The brief was to give parents that access themselves, without exposing the perso
 
 </CaseSection>
 
-<CaseSection id="mystery" kicker="The mystery" title="Problem" line="The only way to know where a child was: call an LO.">
+<CaseSection id="problem" kicker="Problem" title="Problem" line="The only way to know where a child was: call an LO.">
 
-<div className="grid items-center gap-x-[clamp(2rem,5vw,5rem)] gap-y-14 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-  <ProblemCard question="Why must every parent call an LO to find their child?" />
+<ProblemCard question="Why must every parent call an LO to find their child?">
   <TapedPrint
     image={{ src: loSrc, srcSet: loSet, width: 1600, height: 1131, alt: 'Illustration: a Bluebird Liaison Officer slumped at his desk, head in his hand, beside a cup of coffee.' }}
     caption="An LO’s day before the tracker"
-    tilt={2}
   />
-</div>
+</ProblemCard>
 
 Here is how a trip ran on SBS. Every step happened inside Bluebird’s own apps; none of it reached the parents waiting at home.
 
-<div className="mt-10 grid items-start gap-x-[clamp(2rem,5vw,5rem)] gap-y-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-  <FlowSheet
-    title="System flow, as it was"
-    steps={[
-      { text: 'The driver starts the service order on the Bigbird Driver app' },
-      { text: 'The bus picks up the chaperone at the pool' },
-      { text: 'The bus heads to the first pick-up' },
-      {
-        decision: 'If',
-        yes: { label: 'Student boards', text: 'The bus confirms the student has boarded' },
-        no: { label: 'Student doesn’t board', text: 'The bus confirms the student did not board' },
-      },
-      { text: 'The bus heads to the next pick-up', note: 'repeat until everyone is on board' },
-      { text: 'The bus heads to school' },
-      { text: 'The driver finishes the service order in the app' },
-    ]}
-  />
-  <NoteList
-    notes={[
-      { title: 'Inefficient communication', text: 'Parents had to contact an LO for every update on their child’s bus, so the inquiries piled up.' },
-      { title: 'No access to information', text: 'SBS was open to Bluebird staff only, so parents could not see where their child was in real time.' },
-      { title: 'An overloaded LO desk', text: 'Every question about bus status and absences went through the LOs, a heavy administrative load.' },
-      { title: 'Private data at stake', text: 'Any new design had to keep personal data confidential while still telling parents what they need.' },
-    ]}
-  />
-</div>
+<FlowSheet
+  title="System flow, as it was"
+  steps={[
+    { text: 'The driver starts the service order on the Bigbird Driver app' },
+    { text: 'The bus picks up the chaperone at the pool' },
+    { text: 'The bus heads to the first pick-up' },
+    {
+      decision: 'If',
+      yes: { label: 'Student boards', text: 'The bus confirms the student has boarded' },
+      no: { label: 'Student doesn’t board', text: 'The bus confirms the student did not board' },
+    },
+    { text: 'The bus heads to the next pick-up', note: 'repeat until everyone is on board' },
+    { text: 'The bus heads to school' },
+    { text: 'The driver finishes the service order in the app' },
+  ]}
+/>
+
+<NoteList
+  notes={[
+    { title: 'Inefficient communication', text: 'Parents had to contact an LO for every update on their child’s bus, so the inquiries piled up.' },
+    { title: 'No access to information', text: 'SBS was open to Bluebird staff only, so parents could not see where their child was in real time.' },
+    { title: 'An overloaded LO desk', text: 'Every question about bus status and absences went through the LOs, a heavy administrative load.' },
+    { title: 'Private data at stake', text: 'Any new design had to keep personal data confidential while still telling parents what they need.' },
+  ]}
+/>
 
 </CaseSection>
 
-<CaseSection id="evidence" kicker="Evidence & clues" title="Research & insights" line="Parents don’t want a map. They want to know their child is OK.">
+<CaseSection id="research" kicker="Research" title="Research & insights" line="Parents don’t want a map. They want to know their child is OK.">
 
 The school and Bluebird’s C-level asked us to fix the brief above, so we started by finding the real problems. We went to British School Jakarta (BSJ), the biggest user of Bluebird’s school buses: a questionnaire for parents to learn who they are and what they prefer, then in-depth interviews to dig deeper.
 
@@ -122,21 +119,20 @@ The school and Bluebird’s C-level asked us to fix the brief above, so we start
 <ClueBoard
   label="Insights from BSJ parents"
   clues={[
-    { id: 'Clue 1', title: 'Just tell me they’re OK', text: 'Parents want to know how their child is doing on the trip, and that they arrive safely. Nothing more, nothing less.' },
-    { id: 'Clue 2', title: 'More than one kid on the bus', text: 'Some parents have several children on the service and coordinate each one’s trip.' },
-    { id: 'Clue 3', title: 'Skips are planned days ahead', text: 'Parents rarely skip the bus on the day itself, and they don’t share why.' },
-    { id: 'Clue 4', title: 'No bus ≠ no school', text: 'Skipping the bus means another ride is arranged. The child still goes to school.' },
-    { id: 'Clue 5', title: '“On the way” isn’t enough', text: 'BSJ’s website only says “on the way”, so most parents call the LOs for the exact spot.' },
-    { id: 'Clue 6', title: '60% don’t have MyBB', text: 'Most BSJ parents never installed the app. Their children ride the school bus or a family car, so they saw no need.' },
+    { id: 'Insight 1', title: 'Just tell me they’re OK', text: 'Parents want to know how their child is doing on the trip, and that they arrive safely. Nothing more, nothing less.' },
+    { id: 'Insight 2', title: 'More than one kid on the bus', text: 'Some parents have several children on the service and coordinate each one’s trip.' },
+    { id: 'Insight 3', title: 'Skips are planned days ahead', text: 'Parents rarely skip the bus on the day itself, and they don’t share why.' },
+    { id: 'Insight 4', title: 'No bus ≠ no school', text: 'Skipping the bus means another ride is arranged. The child still goes to school.' },
+    { id: 'Insight 5', title: '“On the way” isn’t enough', text: 'BSJ’s website only says “on the way”, so most parents call the LOs for the exact spot.' },
+    { id: 'Insight 6', title: '60% don’t have MyBB', text: 'Most BSJ parents never installed the app. Their children ride the school bus or a family car, so they saw no need.' },
   ]}
 />
 
-### Clues from abroad
+### Insights from abroad
 
 I also studied school bus services in Malaysia, Japan, India, the Netherlands, England and Germany.
 
 <NoteList
-  columns={2}
   notes={[
     { title: 'Ref A: two trips, not one', text: 'Picking students up from home and dropping them at school are run as separate stages, often with their own routes and schedules.' },
     { title: 'Ref B: CCTV on board', text: 'In the Netherlands, England and Germany, buses carry CCTV so parents can check on their child’s comfort and safety during the ride.' },
@@ -145,7 +141,7 @@ I also studied school bus services in Malaysia, Japan, India, the Netherlands, E
 
 </CaseSection>
 
-<CaseSection id="theory" kicker="The theory" title="Strategy" line="Four problems became four questions, then a shortlist ranked by impact over effort.">
+<CaseSection id="strategy" kicker="Strategy" title="Strategy" line="Four problems became four questions, then a shortlist ranked by impact over effort.">
 
 <ProblemCard question="How might we improve our school bus service experience?" />
 
@@ -204,7 +200,7 @@ The HMW ideas were still too abstract, so I turned them into concrete solutions 
 
 </CaseSection>
 
-<CaseSection id="resolution" kicker="Resolution" title="Solution" line="One tracker inside MyBB: live trips, clear statuses, CCTV and self-serve skips.">
+<CaseSection id="solution" kicker="Solution" title="Solution" line="One tracker inside MyBB: live trips, clear statuses, CCTV and self-serve skips.">
 
 <SolutionBlock
   title="Call it the School Bus Tracker"
@@ -217,8 +213,7 @@ The name says what it does: it tracks the school bus. “Tracker” is already f
 
 <SolutionBlock
   title="Build it into the MyBB app"
-  solves="Clue 6"
-  flip
+  solves="Insight 6"
   videos={[{ src: inMybb, poster: inMybbPoster, width: 640, height: 642, label: 'Screen recording: the School Bus Tracker introduction in MyBB, then the list of the parent’s children.', caption: 'First open inside MyBB' }]}
 >
 
@@ -228,7 +223,7 @@ The name says what it does: it tracks the school bus. “Tracker” is already f
 
 <SolutionBlock
   title="A status label on every child"
-  solves="Clue 2"
+  solves="Insight 2"
   videos={[{ src: statusLabels, poster: statusLabelsPoster, width: 640, height: 828, label: 'Screen recording: the tracker list with each child labelled On trip, Completed or No trip.', caption: 'One card per child' }]}
 >
 
@@ -238,8 +233,7 @@ Each child gets a label: **On trip** while their bus is on the way, **Completed*
 
 <SolutionBlock
   title="The whole trip, in the open"
-  solves="Clues 1 & 5"
-  flip
+  solves="Insights 1 & 5"
   videos={[{ src: tripVisibility, poster: tripVisibilityPoster, width: 640, height: 808, label: 'Screen recording: the live map, the trip steps, the bus and driver card, and the trip detail timeline.', caption: 'Live map, bus, driver and trip detail' }]}
 >
 
@@ -262,8 +256,7 @@ Picking a child up from home and dropping them home from school are two separate
 
 <SolutionBlock
   title="CCTV on every bus"
-  solves="Clue 1 & Ref B"
-  flip
+  solves="Insight 1 & Ref B"
   videos={[{ src: cctv, poster: cctvPoster, width: 640, height: 752, label: 'Screen recording: opening See CCTV during a trip to watch the inside of the bus.', caption: 'See CCTV, mid-trip' }]}
 >
 
@@ -273,7 +266,7 @@ Each school bus carries CCTV cameras. Parents can see how their child is doing d
 
 <SolutionBlock
   title="Skip the bus, per child"
-  solves="Clues 3 & 4"
+  solves="Insights 3 & 4"
   videos={[
     { src: skipRequest, poster: skipRequestPoster, width: 640, height: 752, label: 'Screen recording: pressing Skip bus on the tracker and choosing which trip to skip.', caption: 'Skip from the tracker' },
     { src: skipCalendar, poster: skipCalendarPoster, width: 640, height: 692, label: 'Screen recording: picking several dates to skip in the calendar.', caption: 'Several dates at once' },
@@ -286,7 +279,7 @@ Parents tell the school when their child won’t take the bus, straight from the
 
 </CaseSection>
 
-<CaseSection id="verdict" kicker="Verdict" title="Impact" line="LO calls fell from about 60 a day to 4 or 5.">
+<CaseSection id="impact" kicker="Impact" title="Impact" line="LO calls fell from about 60 a day to 4 or 5.">
 
 <Verdict
   metrics={[

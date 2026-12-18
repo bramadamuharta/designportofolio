@@ -10,16 +10,17 @@ type Step =
     };
 
 /**
- * The as-is system flow redrawn on a sheet of paper. The Framer original was a
- * white FigJam-style chart with blue pills, which jarred on the dark ground;
- * here the steps are drawn in pen on the case sheet, top to bottom so it reads
- * the same on a phone, and the branch splits into two columns. The boxes are
- * real text in an ordered list, so it reads in order without the picture.
+ * The as-is system flow on a pane of glass (Brama, 2026-12-18; it was drawn in
+ * pen on a paper sheet, and before that a white FigJam chart in Framer): the
+ * steps outlined like the orbits, top to bottom so it reads the same on a
+ * phone, the branch split into two columns, the branch that ends early in
+ * sunlight. The boxes are real text in an ordered list, so it reads in order
+ * without the picture.
  */
 export function FlowSheet({ title, steps }: { title: string; steps: Step[] }) {
   return (
-    <figure className="paper -rotate-[0.6deg] rounded-[2px] px-[clamp(1rem,3vw,2rem)] py-[clamp(1.5rem,3vw,2rem)]">
-      <figcaption className="text-small font-semibold text-evidence">{title}</figcaption>
+    <figure className="glass-pane">
+      <figcaption className="text-center text-[0.9375rem] text-sunlight">{title}</figcaption>
       <ol className="mt-5 flex flex-col items-center">
         {steps.map((step, i) => (
           <Fragment key={i}>
@@ -33,8 +34,8 @@ export function FlowSheet({ title, steps }: { title: string; steps: Step[] }) {
                     <Box>{step.yes.text}</Box>
                   </div>
                   <div className="flex flex-col items-center">
-                    <Arrow label={step.no.label} tone="red" />
-                    <Box tone="red">{step.no.text}</Box>
+                    <Arrow label={step.no.label} tone="warm" />
+                    <Box tone="warm">{step.no.text}</Box>
                   </div>
                 </div>
               </li>
@@ -43,7 +44,7 @@ export function FlowSheet({ title, steps }: { title: string; steps: Step[] }) {
                 {i > 0 ? <Arrow /> : null}
                 <Box>{step.text}</Box>
                 {step.note ? (
-                  <p className="mt-2 -rotate-2 font-hand text-[1.125rem] leading-tight text-evidence">
+                  <p className="mt-2 font-tall text-[1.25rem] leading-tight text-sunlight">
                     ↺ {step.note}
                   </p>
                 ) : null}
@@ -56,10 +57,11 @@ export function FlowSheet({ title, steps }: { title: string; steps: Step[] }) {
   );
 }
 
-function Box({ tone = 'ink', children }: { tone?: 'ink' | 'red'; children: string }) {
+function Box({ tone = 'light', children }: { tone?: 'light' | 'warm'; children: string }) {
   return (
     <span
-      className={`block w-full max-w-[19rem] rounded-[14px_9px_16px_11px] border-2 px-4 py-2 text-center font-hand text-[1.1875rem] leading-snug ${tone === 'red' ? 'border-evidence/70 text-evidence' : 'border-paper-ink/70 text-paper-ink'}`} /* taste-skill-ignore: pen-drawn box on the case sheet */
+      data-tone={tone}
+      className="flow-box block w-full max-w-[19rem] px-4 py-2 text-center text-[1rem] leading-snug"
     >
       {children}
     </span>
@@ -68,20 +70,20 @@ function Box({ tone = 'ink', children }: { tone?: 'ink' | 'red'; children: strin
 
 function Diamond({ label }: { label: string }) {
   return (
-    <span className="grid size-16 rotate-45 place-items-center rounded-[6px] border-2 border-paper-ink/70 bg-sticky">
-      <span className="-rotate-45 font-hand text-[1.125rem] text-paper-ink">{label}</span>
+    <span className="flow-fork grid size-16 rotate-45 place-items-center rounded-[6px]">
+      <span className="-rotate-45 font-tall text-[1.25rem]">{label}</span>
     </span>
   );
 }
 
-/** A dashed pen arrow pointing down, with an optional label beside it. */
-function Arrow({ label, tone = 'ink' }: { label?: string; tone?: 'ink' | 'red' }) {
-  const colour = tone === 'red' ? 'var(--evidence)' : 'var(--paper-ink)';
+/** A dashed arrow pointing down, with an optional label beside it. */
+function Arrow({ label, tone = 'light' }: { label?: string; tone?: 'light' | 'warm' }) {
+  const colour = tone === 'warm' ? 'var(--sunlight)' : 'var(--starlight)';
   return (
     <span className="flex flex-col items-center py-1.5" aria-hidden={label ? undefined : true}>
       <svg width="16" height="34" viewBox="0 0 16 34" aria-hidden="true">
         <path
-          d="M8 1 C 9 12, 7 20, 8 31"
+          d="M8 1 L8 31"
           fill="none"
           stroke={colour}
           strokeWidth="1.8"
@@ -101,7 +103,7 @@ function Arrow({ label, tone = 'ink' }: { label?: string; tone?: 'ink' | 'red' }
       </svg>
       {label ? (
         <span
-          className={`mt-0.5 text-center text-[0.8125rem] leading-tight font-semibold ${tone === 'red' ? 'text-evidence' : 'text-paper-ink-soft'}`}
+          className={`mt-0.5 text-center text-[0.8125rem] leading-tight font-semibold ${tone === 'warm' ? 'text-sunlight' : 'text-starlight-quiet'}`}
         >
           {label}
         </span>

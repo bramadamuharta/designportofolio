@@ -1,34 +1,36 @@
 import { useReducedMotion } from 'motion/react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { Link } from 'react-router-dom';
-import { LanguageSwitch } from '@/components/LanguageSwitch';
 import { profiles, ui, universe as copy } from '@/content/site';
 import { useI18n } from '@/lib/i18n';
 import still from '@/assets/space/overview.webp';
+import stillTall from '@/assets/space/overview-tall.webp';
+import { Arrow } from './Arrow';
 import { BottomNav } from './BottomNav';
 import { IntroLine } from './IntroLine';
 import type { BodyId, ScreenPoint, Universe as Scene } from './scene';
-import { bodies, introLength } from './system';
+import { bodies } from './system';
 
-const SEEN = 'universe:seen';
 const ids: ReadonlyArray<BodyId> = ['sun', ...bodies.map((body) => body.id)];
 
-type Phase = 'intro' | 'arriving' | 'ready';
-
-const seenBefore = () => {
-  try {
-    return sessionStorage.getItem(SEEN) === '1';
-  } catch {
-    return false;
-  }
-};
+type Phase = 'intro' | 'warp' | 'ready';
 
 /**
- * The home page: the solar system, and the few words and controls laid over
- * it. On a fresh visit "Welcome to my universe" rises word by word, then the
- * camera comes down out of deep space onto the system and the interface
- * fades in. Any click, scroll or key skips straight to the end; coming back
- * to Home within the same visit skips it too.
+ * Whether the welcome is over. It greets only whoever opens the site on this
+ * page (Brama, 2026-12-17): opened on another page, or left for one, it is
+ * over, pressed or not. Read once, as the site loads; a refresh starts over.
+ */
+let opened = window.location.pathname !== import.meta.env.BASE_URL;
+
+/**
+ * The home page: the solar system, two buttons at the top, the navigation at
+ * the bottom, and beside the system a few words on who this is, which step
+ * aside while the visitor turns or zooms it or looks at a planet.
+ *
+ * Every time the site is opened or refreshed "Welcome to my universe" rises
+ * word by word over the open sky and a button offers the way in: the camera
+ * rushes through the stars, slows, and comes to rest low over the orbits with
+ * Earth in front. A click or a key cuts the flight short. Coming to Home from
+ * another page, and under reduced motion, the page starts at the end of it.
  */
 export function Universe() {
   const { t, language } = useI18n();
@@ -36,34 +38,51 @@ export function Universe() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<Scene | null>(null);
   const buttons = useRef<Partial<Record<BodyId, HTMLButtonElement | null>>>({});
-  const skipped = useRef(false);
   const back = useRef<HTMLButtonElement>(null);
   const cameFrom = useRef<BodyId | null>(null);
-  const [phase, setPhase] = useState<Phase>(() => (reduced || seenBefore() ? 'ready' : 'intro'));
+  const [phase, setPhase] = useState<Phase>(() => (reduced || opened ? 'ready' : 'intro'));
   const [focus, setFocus] = useState<BodyId | null>(null);
+  const [moving, setMoving] = useState(false);
   const [failed, setFailed] = useState(false);
-  /* How long into the descent the interface starts to rise (0 when skipped). */
-  const lead = useRef(0);
+  /* Start exploring was pressed before the scene was ready: it waits. */
+  const [waiting, setWaiting] = useState(false);
 
   const words = copy.welcome[language];
   const nameOf = (id: BodyId) => t(id === 'sun' ? copy.sun : copy.planets[id]);
 
   const finish = () => {
+    setWaiting(false);
     setPhase('ready');
-    try {
-      sessionStorage.setItem(SEEN, '1');
-    } catch {
-      /* private mode: the intro plays again next time */
-    }
   };
 
-  /* Build the scene, then play (or skip) the arrival. */
+  useEffect(
+    () => () => {
+      opened = true;
+    },
+    [],
+  );
+
+  const warp = (universe: Scene) => {
+    setWaiting(false);
+    setPhase('warp');
+    void universe.warp().then(finish);
+  };
+  const startExploring = () => {
+    if (failed) finish();
+    else if (scene.current) warp(scene.current);
+    else setWaiting(true);
+  };
+  /* Read when the scene is ready, which may be long after this render. */
+  const wanted = useRef(false);
+  useEffect(() => {
+    wanted.current = waiting;
+  }, [waiting]);
+
+  /* Build the scene; stand at the arrival at once when there is no intro. */
   useEffect(() => {
     const element = canvas.current!;
     const css = getComputedStyle(document.documentElement);
-    const startedSkipped = phase === 'ready';
-    if (startedSkipped) skipped.current = true;
-    const holdUntil = performance.now() + (introLength(words.length) - 1800);
+    const noIntro = phase === 'ready';
     let cancelled = false;
     let observer: ResizeObserver | undefined;
 
@@ -73,17 +92,15 @@ export function Universe() {
         if (!button) continue;
         const point = screen[id];
         const hit = Math.min(96, Math.max(44, point.size * 2));
+        // A body out of the picture, or behind the Sun, keeps its button for
+        // the keyboard: it waits at the edge nearest to it and shows on focus.
+        const room = hit / 2 + 8;
+        const x = Math.min(element.clientWidth - room, Math.max(room, point.x));
+        const y = Math.min(element.clientHeight - room, Math.max(room, point.y));
         button.style.setProperty('--hit', `${hit}px`);
-        button.style.transform = `translate3d(${point.x - hit / 2}px, ${point.y - hit / 2}px, 0)`;
-        // A body passing behind the Sun keeps its button while it has focus,
-        // so a keyboard user never loses their place.
-        const shownNow = point.visible || document.activeElement === button;
-        const visible = shownNow ? '1' : '0';
-        if (button.dataset.visible !== visible) {
-          button.dataset.visible = visible;
-          button.style.visibility = shownNow ? 'visible' : 'hidden';
-          button.tabIndex = shownNow ? 0 : -1;
-        }
+        button.style.transform = `translate3d(${x - hit / 2}px, ${y - hit / 2}px, 0)`;
+        button.toggleAttribute('data-away', !point.visible);
+        button.toggleAttribute('data-flip', x > element.clientWidth * 0.75);
       }
     };
 
@@ -99,9 +116,10 @@ export function Universe() {
           },
           onFrame,
           onFocusChange: setFocus,
+          onMoving: setMoving,
         }),
       )
-      .then(async (created) => {
+      .then((created) => {
         if (cancelled) {
           created.dispose();
           return;
@@ -114,22 +132,13 @@ export function Universe() {
         });
         observer.observe(element);
 
-        if (skipped.current) {
-          await created.arrive(true);
-          return;
-        }
-        const wait = holdUntil - performance.now();
-        if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
-        if (cancelled || skipped.current) return;
-        lead.current = 300;
-        setPhase('arriving');
-        await created.arrive(false);
-        if (!cancelled && !skipped.current) finish();
+        if (noIntro) created.arrive();
+        else if (wanted.current) warp(created);
       })
       .catch(() => {
         if (!cancelled) {
           setFailed(true);
-          finish();
+          if (wanted.current) finish();
         }
       });
 
@@ -143,25 +152,25 @@ export function Universe() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  /* Any click, scroll or key during the intro skips it. */
+  /* A click or a key during the warp cuts it short. */
   useEffect(() => {
-    if (phase === 'ready') return;
+    if (phase !== 'warp') return;
     const skip = (event: Event) => {
-      skipped.current = true;
-      finish();
-      void scene.current?.arrive(true);
-      // Tab should land on the first control, which only exists from now on.
-      if (event instanceof KeyboardEvent && event.key === 'Tab') {
-        event.preventDefault();
-        setTimeout(() => document.querySelector<HTMLElement>('[data-first-control]')?.focus());
+      if (event instanceof KeyboardEvent) {
+        // The held Enter that pressed the button, or a lone modifier.
+        if (event.repeat || ['Shift', 'Control', 'Alt', 'Meta'].includes(event.key)) return;
+        // Tab should land on the first control, which only exists from now on.
+        if (event.key === 'Tab') {
+          event.preventDefault();
+          setTimeout(() => document.querySelector<HTMLElement>('[data-first-control]')?.focus());
+        }
       }
+      scene.current?.arrive();
     };
     window.addEventListener('pointerdown', skip);
-    window.addEventListener('wheel', skip, { passive: true });
     window.addEventListener('keydown', skip);
     return () => {
       window.removeEventListener('pointerdown', skip);
-      window.removeEventListener('wheel', skip);
       window.removeEventListener('keydown', skip);
     };
   }, [phase]);
@@ -176,6 +185,48 @@ export function Universe() {
     return () => {
       root.style.overflow = previous.overflow;
       root.style.scrollbarGutter = previous.gutter;
+    };
+  }, []);
+
+  /* Two fingers swiped turn the system and pinched zoom it (wheel.ts).
+     Pinching on a trackpad reaches the page as a wheel with Ctrl held (in Safari
+     as a gesture), and over anything but the canvas the browser would magnify
+     the whole page: the two buttons and the navigation slid out of the window.
+     Wherever it happens, the zoom belongs to the system. Ctrl/Cmd and + still
+     enlarge the page. React listens passively, so these are added by hand. */
+  const page = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const root = page.current!;
+    const send = (event: WheelEvent) => canvas.current?.dispatchEvent(event);
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey) event.preventDefault();
+      if (event.target === canvas.current) return;
+      const copy = new WheelEvent('wheel', event);
+      // The old delta tells a trackpad's swipe from a mouse's wheel (wheel.ts).
+      Object.defineProperty(copy, 'wheelDeltaY', {
+        value: (event as WheelEvent & { wheelDeltaY?: number }).wheelDeltaY,
+      });
+      send(copy);
+    };
+    let spread = 1;
+    const onGesture = (event: Event) => {
+      event.preventDefault();
+      const { scale, clientX, clientY } = event as MouseEvent & { scale: number };
+      // Fingers on glass already reach the canvas as two pointers.
+      if (event.type === 'gesturechange' && navigator.maxTouchPoints === 0) {
+        const deltaY = -240 * Math.log(scale / spread);
+        send(
+          new WheelEvent('wheel', { deltaY, ctrlKey: true, clientX, clientY, cancelable: true }),
+        );
+      }
+      spread = scale;
+    };
+    const gestures = ['gesturestart', 'gesturechange', 'gestureend'];
+    root.addEventListener('wheel', onWheel, { passive: false });
+    for (const name of gestures) root.addEventListener(name, onGesture, { passive: false });
+    return () => {
+      root.removeEventListener('wheel', onWheel);
+      for (const name of gestures) root.removeEventListener(name, onGesture);
     };
   }, []);
 
@@ -205,40 +256,40 @@ export function Universe() {
   }, [focus]);
 
   const ready = phase === 'ready';
-  /* The interface rises while the camera is still coming down. */
-  const shown = phase !== 'intro';
-  const rise = (delay: number) => ({ '--d': `${delay + lead.current}ms` }) as CSSProperties;
+  /* A drag that begins over a planet's button still belongs to the
+     system; the scene itself tells a click on the planet from a drag. */
+  const forward = (event: Event) => canvas.current?.dispatchEvent(event);
+  const rise = (delay: number) => ({ '--d': `${delay}ms` }) as CSSProperties;
 
   return (
-    <main id="main" className="fixed inset-0 overflow-hidden bg-space font-epilogue text-starlight">
-      {shown ? (
-        <header className="pointer-events-none absolute inset-x-0 top-0 z-10 grid grid-cols-2 items-center gap-y-3 p-(--margin) sm:grid-cols-[1fr_auto_1fr]">
-          <Link
-            to="/"
+    <main
+      ref={page}
+      id="main"
+      className="fixed inset-0 touch-none overflow-hidden bg-space font-epilogue text-starlight"
+    >
+      {ready ? (
+        <header className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center gap-3 p-(--margin)">
+          <a
+            href={profiles.cv.href}
+            download
             data-first-control
-            className="space-rise pointer-events-auto justify-self-start text-[length:--step-body] font-bold tracking-[-0.02em]"
+            className="space-glass space-button space-rise pointer-events-auto"
             style={rise(0)}
           >
-            {copy.wordmark}
-          </Link>
-          <div
-            className="space-rise pointer-events-auto col-span-2 row-start-2 flex justify-center gap-2 sm:col-span-1 sm:col-start-2 sm:row-start-1"
+            {t(profiles.cv.label)}
+            <Arrow to="down" />
+          </a>
+          <a
+            href={profiles.linkedin.href}
+            target="_blank"
+            rel="noreferrer"
+            className="space-glass space-button space-rise pointer-events-auto"
             style={rise(80)}
           >
-            <a href={profiles.cv.href} download className="space-button space-button-primary">
-              {t(profiles.cv.label)}
-            </a>
-            <a
-              href={profiles.linkedin.href}
-              target="_blank"
-              rel="noreferrer"
-              className="space-button"
-            >
-              {t(profiles.linkedin.label)}
-              <span className="sr-only">, {t(ui.opensInNewTab)}</span>
-            </a>
-          </div>
-          <LanguageSwitch className="space-rise pointer-events-auto col-start-2 row-start-1 justify-self-end sm:col-start-3" />
+            {t(profiles.linkedin.label)}
+            <span className="sr-only">, {t(ui.opensInNewTab)}</span>
+            <Arrow to="out" />
+          </a>
         </header>
       ) : null}
 
@@ -250,14 +301,17 @@ export function Universe() {
         hidden={failed}
         className="absolute inset-0 size-full touch-none outline-none"
       />
-      {failed ? (
-        <img
-          src={still}
-          width={2400}
-          height={1500}
-          alt={t(copy.stillAlt)}
-          className="absolute inset-0 size-full object-cover"
-        />
+      {failed && ready ? (
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcSet={stillTall} width={1000} height={2000} />
+          <img
+            src={still}
+            width={2400}
+            height={1500}
+            alt={t(copy.stillAlt)}
+            className="absolute inset-0 size-full object-cover"
+          />
+        </picture>
       ) : null}
 
       {failed ? null : (
@@ -266,6 +320,7 @@ export function Universe() {
           aria-label={t(copy.planetsLabel)}
           inert={!ready}
           className="pointer-events-none absolute inset-0"
+          onPointerDown={(event) => forward(new PointerEvent('pointerdown', event.nativeEvent))}
         >
           {ids.map((id) => (
             <button
@@ -274,59 +329,74 @@ export function Universe() {
                 buttons.current[id] = node;
               }}
               type="button"
-              tabIndex={-1}
-              style={{ visibility: 'hidden' }}
+              data-away=""
               data-focused={focus === id ? '' : undefined}
               className="space-body pointer-events-auto"
               onClick={() => scene.current?.flyTo(id)}
             >
-              <span aria-hidden="true" />
               <span>{nameOf(id)}</span>
             </button>
           ))}
         </div>
       )}
 
-      {ready ? null : <IntroLine words={words} leaving={shown} instant={reduced} />}
-      {ready ? null : <p className="sr-only">{t(copy.skipIntro)}</p>}
+      {ready ? null : (
+        <IntroLine words={words} leaving={phase === 'warp'}>
+          <button
+            type="button"
+            aria-busy={waiting}
+            className="space-glass space-button space-button-large"
+            onClick={startExploring}
+          >
+            {t(waiting ? copy.loading : copy.start)}
+            <Arrow />
+          </button>
+        </IntroLine>
+      )}
+      {phase === 'warp' ? (
+        <p role="status" className="sr-only">
+          {t(copy.skipIntro)}
+        </p>
+      ) : null}
+
+      {ready ? (
+        <div className="space-hello" data-aside={moving || focus ? '' : undefined}>
+          <h1 className="space-rise" style={rise(200)}>
+            <span>{t(copy.hello.greeting)}</span> <span>{copy.hello.name}</span>
+          </h1>
+          <div className="space-rise" style={rise(320)}>
+            <p>{t(copy.hello.experience)}</p>
+            <p>{t(copy.hello.belief)}</p>
+          </div>
+        </div>
+      ) : null}
 
       {ready && focus ? (
         <div
-          className="space-rise pointer-events-none absolute top-1/2 left-(--margin) z-10 -translate-y-1/2 max-sm:top-auto max-sm:bottom-52 max-sm:translate-y-0"
-          style={{ '--d': '150ms' } as CSSProperties}
+          className="space-rise pointer-events-none absolute top-1/2 left-(--margin) z-10 -translate-y-1/2 max-sm:top-auto max-sm:bottom-32 max-sm:translate-y-0 sm:left-[8vw]"
+          style={rise(250)}
         >
           <p
             aria-live="polite"
-            className="text-[clamp(3rem,8vw,7.5rem)] leading-[0.9] font-black tracking-[-0.04em]"
+            className="font-tall text-(length:--step-tall) leading-[0.86] font-light tracking-[-0.01em] uppercase"
           >
             {nameOf(focus)}
           </p>
           <button
             ref={back}
             type="button"
-            className="space-button pointer-events-auto mt-6"
+            className="space-glass space-button pointer-events-auto mt-6"
             onClick={() => scene.current?.overview()}
           >
+            <Arrow to="left" />
             {t(copy.backToOverview)}
           </button>
         </div>
       ) : null}
 
-      {shown ? (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-4 p-(--margin) sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-end">
-          <div className="space-rise" style={rise(160)}>
-            <h1 className="text-[length:--step-lead] leading-[1.1] font-bold tracking-[-0.03em]">
-              {t(copy.title)}
-            </h1>
-            <p className="mt-1 text-space-muted">{t(copy.role)}</p>
-          </div>
-          <BottomNav className="space-rise pointer-events-auto sm:justify-self-center" />
-          <p
-            className="space-rise text-center text-[length:--step-small] text-space-muted sm:justify-self-end sm:text-right"
-            style={rise(240)}
-          >
-            {t(copy.credit)}
-          </p>
+      {ready ? (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center p-(--margin)">
+          <BottomNav className="space-rise pointer-events-auto max-sm:w-full" style={rise(160)} />
         </div>
       ) : null}
     </main>

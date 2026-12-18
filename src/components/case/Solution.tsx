@@ -5,83 +5,73 @@ import { useI18n } from '@/lib/i18n';
 import type { CaseImage, CaseVideo } from './CaseContext';
 
 /**
- * One design decision of the resolution (case study v2): the decision as a
- * title, the clue it answers, a few sentences, and the screens beside it on
- * prints. Blocks alternate sides down the page (`flip`).
+ * One design decision of the solution, on its own pane of glass the width of
+ * the page's column (Brama, 2026-12-18): the decision as a title, a few
+ * sentences and the finding it answers, centred, then its screens in windows
+ * of glass under them. Every block is built the same way, so the chapter reads
+ * as one series.
  */
 export function SolutionBlock({
   title,
   solves,
   videos,
   image,
-  flip = false,
   children,
 }: {
   title: string;
-  /** The clue(s) this decision answers, e.g. "Clue 6". */
+  /** The finding(s) this decision answers, e.g. "Insight 6". */
   solves?: string;
   videos?: (CaseVideo & { caption?: string })[];
   image?: CaseImage & { caption?: string };
-  flip?: boolean;
   children: ReactNode;
 }) {
   const { t } = useI18n();
-  // A desktop recording needs room to be read: it takes the wider column.
-  const landscape = videos?.some((v) => v.width > v.height) ?? false;
-  const cols = landscape
-    ? flip
-      ? 'lg:grid-cols-[3fr_2fr]'
-      : 'lg:grid-cols-[2fr_3fr]'
-    : 'lg:grid-cols-2';
   return (
-    <article
-      className={`grid items-center gap-x-[clamp(2rem,5vw,5rem)] gap-y-10 py-[clamp(2.5rem,5vw,4.5rem)] ${cols}`}
-    >
-      <div className={flip ? 'lg:order-2' : ''}>
+    <article className="glass-pane text-center">
+      <div className="mx-auto max-w-[38rem] pt-[clamp(0.5rem,1.5vw,1rem)]">
+        <h3 className="font-tall text-[clamp(1.75rem,1.3rem+1.2vw,2.25rem)] leading-[1.05] font-bold text-balance uppercase">
+          {title}
+        </h3>
+        <div className="mt-4 [&_p]:my-0 [&_p]:text-[1.0625rem] [&_p]:text-starlight-quiet [&_p+p]:mt-4">
+          {children}
+        </div>
         {solves ? (
-          <p
-            /* taste-skill-ignore: a cross-reference to the clue board, not an eyebrow */ className="inline-block -rotate-2 rounded-[2px] bg-paper px-3 py-1 text-[0.875rem] font-semibold text-evidence"
-          >
+          <p className="glass-tile mt-5 inline-block px-3 py-1 text-[0.875rem] font-semibold text-sunlight">
             {t(caseStudyUi.solves)} {solves}
           </p>
         ) : null}
-        <h3 className="mt-4 font-title text-[clamp(1.875rem,1.5rem+1.2vw,2.5rem)] leading-[1.05] text-balance text-ink">
-          {title}
-        </h3>
-        <div className="[&_p]:text-muted">{children}</div>
       </div>
 
-      <div
-        className={`flex items-start justify-center gap-[clamp(0.75rem,2vw,1.5rem)] ${flip ? 'lg:order-1' : ''}`}
-      >
+      <div className="mt-[clamp(2rem,4vw,2.75rem)] flex items-start justify-center gap-[clamp(0.75rem,3vw,2rem)]">
         {videos?.map((video) => (
           <figure
             key={video.src}
-            className={`print w-full p-2 pb-3 ${video.width > video.height ? 'max-w-[46rem]' : 'max-w-[19rem]'}`}
+            className={`w-full ${video.width > video.height ? 'max-w-[46rem]' : 'max-w-[19rem]'}`}
           >
             <ScreenVideo video={video} />
             {video.caption ? (
-              <figcaption className="mt-2 px-1 text-small font-medium text-print-ink-soft">
+              <figcaption className="mt-3 px-1 text-[0.875rem] text-starlight-quiet">
                 {video.caption}
               </figcaption>
             ) : null}
           </figure>
         ))}
         {image ? (
-          <figure className="print w-full max-w-[34rem] p-[2.5%] pb-3">
-            <img
-              src={image.src}
-              srcSet={image.srcSet}
-              sizes={image.sizes ?? '(min-width: 64rem) 34rem, 90vw'}
-              width={image.width}
-              height={image.height}
-              alt={image.alt}
-              loading="lazy"
-              decoding="async"
-              className="block h-auto w-full"
-            />
+          <figure className="w-full max-w-[40rem]">
+            <div className="glass-window">
+              <img
+                src={image.src}
+                srcSet={image.srcSet}
+                sizes={image.sizes ?? '(min-width: 64rem) 40rem, 90vw'}
+                width={image.width}
+                height={image.height}
+                alt={image.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
             {image.caption ? (
-              <figcaption className="mt-2 px-1 text-small font-medium text-print-ink-soft">
+              <figcaption className="mt-3 px-1 text-[0.875rem] text-starlight-quiet">
                 {image.caption}
               </figcaption>
             ) : null}
@@ -134,7 +124,7 @@ export function ScreenVideo({ video }: { video: CaseVideo }) {
   };
 
   return (
-    <div className="relative">
+    <div className="glass-window relative">
       <video
         ref={ref}
         src={video.src}
@@ -148,12 +138,12 @@ export function ScreenVideo({ video }: { video: CaseVideo }) {
         aria-label={video.label}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        className="block h-auto w-full rounded-[2px] bg-white"
+        className="bg-white"
       />
       <button
         type="button"
         onClick={toggle}
-        className="absolute right-2 bottom-2 cursor-pointer rounded-full bg-paper-ink/85 px-3 py-1.5 text-[0.8125rem] font-semibold text-print focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="space-glass space-button absolute right-2 bottom-2 cursor-pointer px-3 py-1.5 text-[0.9375rem]"
       >
         {playing ? t(caseStudyUi.pause) : t(caseStudyUi.play)}
         <span className="sr-only">: {video.label}</span>

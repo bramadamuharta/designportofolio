@@ -1,10 +1,10 @@
 type Quadrant = { impact: 'high' | 'low'; effort: 'low' | 'high'; notes: string[] };
 
 /**
- * The impact × effort matrix redrawn on paper. The Framer original was a white
- * chart with blue axes and grey panels; here the axes are drawn in pen across
- * a cream sheet, the four ends lettered in marker, and the ideas are the same
- * yellow sticky notes as the HMW board. From `md` up it is the 2 × 2 grid; on a
+ * The impact × effort matrix on a pane of glass (Brama, 2026-12-18; it was
+ * drawn in pen on a cream sheet, and before that a white chart in Framer): two
+ * thin axes like the orbits, the four ends lettered in Big Shoulders, and the
+ * ideas are the same tiles as the HMW board. From `md` up it is the 2 × 2 grid; on a
  * phone each quadrant is a block with its name, read top-left to bottom-right.
  */
 export function EffortMatrix({
@@ -18,21 +18,22 @@ export function EffortMatrix({
   const sorted = [...quadrants].sort((a, b) => order(a) - order(b));
 
   return (
-    <figure className="paper relative rounded-[2px] px-[clamp(1rem,3vw,3rem)] py-[clamp(1.5rem,3vw,2.5rem)]">
+    <figure className="glass-pane relative">
       <p
-        className="hidden text-center font-marker text-[1.5rem] text-paper-ink md:block"
+        className="hidden text-center font-tall text-[1.625rem] uppercase md:block"
         aria-hidden="true"
       >
         {axes.highImpact}
       </p>
 
       <div className="relative md:my-4 md:grid md:grid-cols-[auto_1fr_auto] md:items-center md:gap-4">
-        <p className="hidden font-marker text-[1.25rem] text-paper-ink md:block" aria-hidden="true">
+        <p className="hidden font-tall text-[1.375rem] uppercase md:block" aria-hidden="true">
           {axes.lowEffort}
         </p>
 
-        <div className="relative grid gap-8 md:grid-cols-2 md:gap-0">
-          {/* Pen axes, only where the grid is a grid. */}
+        {/* Rows of one height, so the axes drawn at the middle fall between them, never across a tile. */}
+        <div className="relative grid gap-8 md:auto-rows-fr md:grid-cols-2 md:gap-0">
+          {/* The axes, only where the grid is a grid. */}
           <svg
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 hidden size-full overflow-visible md:block"
@@ -40,17 +41,17 @@ export function EffortMatrix({
             preserveAspectRatio="none"
           >
             <path
-              d="M50 -2 C 50.6 30, 49.4 70, 50 102"
+              d="M50 -2 L50 102"
               fill="none"
-              stroke="var(--paper-ink)"
-              strokeWidth="2"
+              stroke="var(--orbit)"
+              strokeWidth="1"
               vectorEffect="non-scaling-stroke"
             />
             <path
-              d="M-2 50 C 30 50.8, 70 49.2, 102 50"
+              d="M-2 50 L102 50"
               fill="none"
-              stroke="var(--paper-ink)"
-              strokeWidth="2"
+              stroke="var(--orbit)"
+              strokeWidth="1"
               vectorEffect="non-scaling-stroke"
             />
           </svg>
@@ -58,18 +59,17 @@ export function EffortMatrix({
           {sorted.map((q) => (
             <section
               key={`${q.impact}-${q.effort}`}
-              className="md:min-h-[15rem] md:p-[clamp(1rem,2.5vw,2rem)]"
+              className="md:flex md:min-h-[15rem] md:items-center md:justify-center md:p-[clamp(1.5rem,3vw,2.5rem)]"
             >
-              <h3 className="text-small font-semibold text-paper-ink-soft md:sr-only">
+              <h3 className="text-[0.9375rem] font-semibold text-starlight-quiet md:sr-only">
                 {q.impact === 'high' ? axes.highImpact : axes.lowImpact} ·{' '}
                 {q.effort === 'low' ? axes.lowEffort : axes.highEffort}
               </h3>
-              <ul className="mt-3 flex flex-wrap justify-center gap-4 md:mt-0">
-                {q.notes.map((note, i) => (
+              <ul className="mt-3 flex flex-wrap justify-center gap-4 md:mt-0 md:w-full">
+                {q.notes.map((note) => (
                   <li
                     key={note}
-                    className="w-full max-w-[13rem] rounded-[1px] bg-sticky px-4 py-3 text-[0.9375rem] leading-snug text-paper-ink shadow-sticky-lg" /* taste-skill-ignore: a sticky note lifts off the sheet */
-                    style={{ rotate: `${i % 2 ? 1.5 : -1.5}deg` }}
+                    className="glass-tile w-full max-w-[13rem] px-4 py-3 text-[0.9375rem] leading-snug"
                   >
                     {note}
                   </li>
@@ -79,13 +79,13 @@ export function EffortMatrix({
           ))}
         </div>
 
-        <p className="hidden font-marker text-[1.25rem] text-paper-ink md:block" aria-hidden="true">
+        <p className="hidden font-tall text-[1.375rem] uppercase md:block" aria-hidden="true">
           {axes.highEffort}
         </p>
       </div>
 
       <p
-        className="hidden text-center font-marker text-[1.5rem] text-paper-ink md:block"
+        className="hidden text-center font-tall text-[1.625rem] uppercase md:block"
         aria-hidden="true"
       >
         {axes.lowImpact}
