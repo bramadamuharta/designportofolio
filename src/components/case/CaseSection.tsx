@@ -3,12 +3,18 @@ import type { ReactNode } from 'react';
 type CaseSectionProps = {
   /** Anchor for the flight path, e.g. "background". */
   id: string;
-  /** The chapter's short name, which the flight path lists: "Research". */
+  /**
+   * The chapter's short name, which the flight path lists: "Research". A chapter
+   * set from the left also shows it inside its heading, so that a reader in a
+   * hurry finds the problem, the insight and the rest by name (Brama, 2026-12-23).
+   */
   kicker: string;
   /** "Research & insights". */
   title: string;
   /** The line carrying the chapter's message. Reading only these tells the story. */
   line: string;
+  /** Set from the left instead of centred (School Bus Tracker, Brama 2026-12-23). */
+  start?: boolean;
   children: ReactNode;
 };
 
@@ -20,7 +26,7 @@ type CaseSectionProps = {
  * keeps the same width (the page's column) and the same gap (`.case-body`).
  * `data-case-section` is what the flight path and the planets behind read.
  */
-export function CaseSection({ id, kicker, title, line, children }: CaseSectionProps) {
+export function CaseSection({ id, kicker, title, line, start, children }: CaseSectionProps) {
   return (
     <section
       id={id}
@@ -31,14 +37,24 @@ export function CaseSection({ id, kicker, title, line, children }: CaseSectionPr
     >
       <h2
         id={`${id}-title`}
-        className="mx-auto max-w-[18ch] text-center font-tall text-[clamp(3rem,1.5rem+5vw,6rem)] leading-[0.9] font-light text-balance uppercase"
+        className={`font-tall text-[clamp(3rem,1.5rem+5vw,6rem)] leading-[0.9] font-light text-balance uppercase ${start ? '' : 'mx-auto max-w-[18ch] text-center'}`}
       >
+        {start ? (
+          <span className="mb-4 block text-[clamp(1.375rem,1.2rem+0.5vw,1.75rem)] leading-none font-normal text-sunlight normal-case">
+            {kicker}
+            <span className="sr-only">: </span>
+          </span>
+        ) : null}
         {title}
       </h2>
-      <p className="mx-auto mt-5 max-w-[30ch] text-center font-tall text-[clamp(1.375rem,1.2rem+0.5vw,1.75rem)] leading-[1.2] text-balance text-starlight-quiet">
+      <p
+        className={`mt-5 font-tall text-[clamp(1.375rem,1.2rem+0.5vw,1.75rem)] leading-[1.2] text-balance text-starlight-quiet ${start ? 'max-w-[44ch]' : 'mx-auto max-w-[30ch] text-center'}`}
+      >
         {line}
       </p>
-      <div className="case-body mt-[clamp(3rem,5vw,4rem)]">{children}</div>
+      <div className={`case-body mt-[clamp(3rem,5vw,4rem)] ${start ? 'case-start' : ''}`}>
+        {children}
+      </div>
     </section>
   );
 }

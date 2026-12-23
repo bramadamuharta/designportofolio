@@ -11,6 +11,20 @@ import { HmwBoard } from '@/components/case/HmwBoard';
 import { EffortMatrix } from '@/components/case/EffortMatrix';
 import { SolutionBlock } from '@/components/case/Solution';
 import { Verdict } from '@/components/case/Verdict';
+import { Day } from '@/components/case/Day';
+import {
+  Beside,
+  FadingStars,
+  Findings,
+  HandOffs,
+  Obstacle,
+  Choices,
+  Ending,
+  InAndOut,
+  Places,
+  Relay,
+  Results,
+} from '@/components/case/Story';
 
 /**
  * Components available inside every .mdx file without an import, plus the
@@ -69,4 +83,16 @@ export const mdxComponents: MDXComponents = {
   EffortMatrix,
   SolutionBlock,
   Verdict,
+  Beside,
+  Relay,
+  Findings,
+  Places,
+  HandOffs,
+  Day,
+  Obstacle,
+  Choices,
+  Ending,
+  InAndOut,
+  FadingStars,
+  Results,
 };

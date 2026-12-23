@@ -1,0 +1,1633 @@
+/* The Goldenbird prototype (Stock.tsx): PDCT's screens and the terminals' phone
+   as Brama drew them, in their own points (1440 × 956 and 414 × 896). It stands
+   on the School Bus Tracker's phone, finger and typeface (tracker.css). Its
+   colours are the app's, not the site's, so they live here. */
+.gb-app {
+  --gb-gold: #c89b00;
+  --gb-gold-soft: #cfae36;
+  --gb-cream: #f8f4e6;
+  --gb-tint: #fcf5e6;
+  --gb-ink: #2f3133;
+  --gb-text: #4a4d50;
+  --gb-soft: #7a7d80;
+  --gb-faint: #a6a9ab;
+  --gb-line: #e6e7e9;
+  --gb-field: #f6f6f8;
+  --gb-stripe: #f7f7f9;
+  --gb-off: #dedede;
+  --gb-red: #cb5b4b;
+  --gb-teal: #35c5a8;
+  --gb-tag: #0fae8c;
+  --gb-tag-soft: #e7f7f5;
+  --gb-blue: #2a6fb0;
+  --gb-blue-soft: #edf5fc;
+  --gb-keep: #ee8a6a;
+  --gb-keep-soft: #fdeee8;
+  --gb-badge: #b3281f;
+  --gb-navy: #35425e;
+  --gb-notice: #d9f3ec;
+  --gb-notice-ink: #1c6f5d;
+  --gb-brown: #6d4b10;
+  --gb-lift: 0 1px 4px rgb(60 50 20 / 0.14);
+  --gb-float: 0 6px 18px rgb(30 30 30 / 0.16);
+  color: var(--gb-text);
+}
+.gb-app em,
+.gb-app i {
+  font-style: normal;
+}
+.gb-app p {
+  white-space: nowrap;
+}
+.gb-app img {
+  display: block;
+}
+
+/* The tablet: a thin black rim. */
+.gb-tablet {
+  position: relative;
+  width: 100%;
+  padding: 1.7%;
+  border-radius: 3.4% / 5%;
+  background: black;
+}
+.gb-tablet[data-ui] {
+  box-shadow:
+    inset 0 0 0 0.09rem #6d6f70,
+    inset 0 0 0 0.16rem #2a2b2c;
+}
+.gb-frame {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1440 / 956;
+  border-radius: 1.6% / 2.4%;
+  background: white;
+  isolation: isolate;
+}
+.gb-wide {
+  width: 1440px;
+  height: 956px;
+}
+.gb-view {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  transition: transform 650ms ease-in-out;
+}
+.gb-app[data-still] .gb-view {
+  transition: none;
+}
+
+/* The phone of these recordings: a thinner rim and a smaller notch. */
+.gb-phone {
+  padding: 3.3%;
+  border-radius: 15.2% / 7.3%;
+}
+.gb-phone .bb-notch {
+  left: 125px;
+  width: 164px;
+  height: 31px;
+}
+.gb-phone .bb-notch rect {
+  opacity: 0;
+}
+
+/* Buttons and fields, on both. */
+.gb-app .gb-gold {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 6px;
+  background: var(--gb-gold);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  transition:
+    background-color 300ms ease-in-out,
+    color 300ms ease-in-out;
+}
+.gb-app .gb-gold[data-line] {
+  border: 1.5px solid var(--gb-gold);
+  background: white;
+  color: var(--gb-gold);
+}
+.gb-app .gb-gold[data-off] {
+  background: var(--gb-off);
+  color: var(--gb-faint);
+}
+.gb-app .gb-link {
+  position: absolute;
+  color: var(--gb-gold);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.gb-select {
+  display: flex;
+  height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border: 1px solid var(--gb-line);
+  border-radius: 5px;
+  background: white;
+  color: var(--gb-soft);
+  font-size: 15px;
+}
+.gb-select[data-unfolded] {
+  border-color: var(--gb-gold);
+}
+.gb-select[data-filled] p {
+  color: var(--gb-ink);
+  font-size: 17px;
+  line-height: 1.2;
+}
+.gb-select small {
+  display: block;
+  color: var(--gb-faint);
+  font-size: 11.5px;
+}
+.gb-list {
+  position: absolute;
+  z-index: 5;
+  padding: 6px 0;
+  border-radius: 6px;
+  background: white;
+}
+[data-ui] .gb-list {
+  box-shadow: var(--gb-float);
+}
+.gb-list p {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 15px;
+}
+.gb-wide .gb-list p[data-lit] {
+  background: var(--gb-tint);
+}
+.gb-list b {
+  color: black;
+  font-size: 14px;
+}
+
+/* Everything round a page on the tablet. */
+.gb-board {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--gb-cream);
+}
+.gb-board > *,
+.gb-menu > * {
+  position: absolute;
+}
+.gb-menu {
+  inset: 0 auto 0 0;
+  width: 272px;
+  background: white;
+  font-size: 14px;
+  font-weight: 500;
+}
+.gb-menu > b {
+  color: var(--gb-ink);
+  font-size: 16px;
+  text-align: center;
+}
+.gb-menu > i {
+  height: 1px; /* taste-skill-ignore: the app's own line, as Brama drew it */
+  background: var(--gb-line);
+}
+.gb-menu > p {
+  color: var(--gb-soft);
+}
+.gb-menu > .gb-menu-link {
+  display: flex;
+  width: 195px;
+  height: 45px;
+  align-items: center;
+  gap: 6px;
+  padding-left: 15px;
+  border-radius: 23px;
+}
+.gb-menu > .gb-menu-link[data-on] {
+  background: var(--gb-cream);
+  color: var(--gb-gold);
+  font-weight: 700;
+}
+.gb-menu em {
+  display: grid;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gb-badge);
+  color: white;
+  font-size: 10px;
+}
+.gb-fold {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gb-gold-soft);
+  color: white;
+}
+.gb-title {
+  color: var(--gb-ink);
+  font-size: 24px;
+  font-weight: 500;
+}
+.gb-pill {
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  background: white;
+}
+.gb-site {
+  justify-content: space-between;
+  padding: 0 20px 0 14px;
+  color: var(--gb-ink);
+  font-size: 16px;
+  font-weight: 500;
+}
+.gb-grid {
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 8px;
+}
+.gb-grid i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gb-text);
+}
+.gb-me {
+  justify-content: space-between;
+  padding: 0 11px 0 8px;
+}
+.gb-panel {
+  inset: 98px 14px 15px 312px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: white;
+}
+.gb-panel > * {
+  position: absolute;
+}
+.gb-pool {
+  display: flex;
+  top: 26px;
+  left: 23px;
+  align-items: center;
+  gap: 9px;
+  color: var(--gb-text);
+  font-size: 20px;
+  font-weight: 500;
+}
+.gb-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px 0 10px;
+  border-radius: 6px;
+  background: var(--gb-field);
+  color: var(--gb-soft);
+  font-size: 14px;
+}
+.gb-field svg:nth-child(2) {
+  margin-left: auto;
+}
+.gb-match {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 12px;
+  border: 1px solid var(--gb-line);
+  border-radius: 6px;
+  font-size: 13.5px;
+}
+.gb-match i {
+  width: 19px;
+  height: 19px;
+  border: 1px solid var(--gb-off);
+  border-radius: 4px;
+}
+.gb-chips {
+  display: flex;
+  top: 143px;
+  left: 24px;
+  gap: 9px;
+}
+.gb-chips p {
+  display: flex;
+  width: 99px;
+  height: 37px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  border: 1px solid var(--gb-line);
+  border-radius: 19px;
+  color: var(--gb-soft);
+  font-size: 14px;
+}
+.gb-chips p[data-on] {
+  width: 108px;
+  border: 1.5px solid var(--gb-gold);
+  color: var(--gb-gold);
+}
+
+/* Both tables. */
+.gb-table {
+  right: 24px;
+  left: 24px;
+  font-size: 13.5px;
+}
+.gb-queue {
+  --cols: 90px 151px 120px 321px 120px 120px 1fr;
+  top: 206px;
+}
+.gb-moving {
+  --cols: 50px 308px 109px 101px 99px 99px 100px 120px 1fr;
+  top: 224px;
+}
+.gb-head,
+.gb-row {
+  display: grid;
+  align-items: center;
+  padding-left: 12px;
+  grid-template-columns: var(--cols);
+}
+.gb-head {
+  height: 49px;
+  border-radius: 8px 8px 0 0;
+  background: var(--gb-tint);
+  color: var(--gb-ink);
+  font-size: 13px;
+}
+.gb-rows {
+  position: absolute;
+  inset: 49px 0 auto;
+  background: white;
+}
+.gb-row {
+  height: 64px;
+  background: white;
+}
+.gb-row:nth-child(even) {
+  background: var(--gb-stripe);
+}
+.gb-row[data-out] {
+  color: var(--gb-faint);
+}
+.gb-status {
+  display: grid;
+  width: 88px;
+  height: 27px;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--gb-blue-soft);
+  color: var(--gb-blue);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.gb-status[data-status='Keep'] {
+  width: 73px;
+  background: var(--gb-keep-soft);
+  color: var(--gb-keep);
+}
+.gb-status[data-status='Timeout'] {
+  background: var(--gb-line);
+  color: var(--gb-soft);
+}
+.gb-who {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.gb-app .gb-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gb-ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.gb-name span {
+  overflow: hidden;
+  max-width: 195px;
+  text-overflow: ellipsis;
+}
+.gb-moving .gb-name span {
+  max-width: none;
+}
+.gb-row[data-out] .gb-name,
+.gb-row[data-out] .gb-nip b {
+  color: var(--gb-soft);
+}
+.gb-name em {
+  padding: 2px 9px 3px;
+  border-radius: 10px;
+  background: var(--gb-tag);
+  color: white;
+  font-size: 11px;
+}
+.gb-nip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--gb-faint);
+  font-size: 12.5px;
+  white-space: pre;
+}
+.gb-app .gb-nip b {
+  color: var(--gb-text);
+  font-weight: 400;
+}
+.gb-do {
+  display: flex;
+  gap: 8px;
+}
+.gb-do i {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--gb-gold-soft);
+  color: white;
+}
+.gb-do i[data-grey] {
+  background: #8c90a8;
+}
+.gb-moving .gb-do {
+  padding-left: 0;
+}
+.gb-bar {
+  width: 3px;
+  height: 156px;
+  border-radius: 2px;
+  background: var(--gb-gold-soft);
+}
+.gb-tabs {
+  display: grid;
+  top: 80px;
+  left: 24px;
+  width: 360px;
+  height: 48px;
+  align-items: center;
+  border-bottom: 1px solid var(--gb-line); /* taste-skill-ignore: the app's own line, as Brama drew it */
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+}
+.gb-tabs b {
+  color: var(--gb-soft);
+  font-size: 16px;
+  transition: color 300ms ease-in-out;
+}
+.gb-tabs b[data-on] {
+  color: var(--gb-gold);
+}
+.gb-tabs i {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 180px;
+  height: 2px;
+  background: var(--gb-gold);
+  transition: translate 300ms ease-in-out;
+}
+.gb-tabs[data-second] i {
+  translate: 180px 0;
+}
+
+/* Over the page: the dim, a dialog in the middle, a notice at the corner. */
+.gb-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: rgb(0 0 0 / 0.42);
+}
+.gb-over {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+}
+.gb-dialog {
+  position: absolute;
+  border-radius: 14px;
+  background: white;
+  font-size: 15px;
+}
+.gb-dialog > * {
+  position: absolute;
+}
+.gb-dialog-title {
+  top: 17px;
+  left: 16px;
+  color: var(--gb-ink);
+  font-size: 16px;
+}
+.gb-line {
+  height: 1px; /* taste-skill-ignore: the app's own line, as Brama drew it */
+  background: var(--gb-line);
+}
+.gb-send-line {
+  left: 16px;
+  width: 684px;
+  height: 55px;
+}
+.gb-send-line + .gb-send-line::before {
+  position: absolute;
+  top: -18px;
+  left: 0;
+  width: 668px;
+  border-top: 1px dashed var(--gb-line); /* taste-skill-ignore: the app's own line, as Brama drew it */
+  content: '';
+}
+.gb-send-line > * {
+  position: absolute;
+}
+.gb-send-line .gb-select {
+  width: 300px;
+  height: 55px;
+}
+.gb-send-line > p {
+  top: 17px;
+  right: 242px;
+}
+.gb-count {
+  display: flex;
+  align-items: center;
+}
+.gb-count i {
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+}
+.gb-count b {
+  color: var(--gb-ink);
+  text-align: center;
+}
+.gb-send-line .gb-count {
+  top: 7px;
+  right: 86px;
+}
+.gb-send-line .gb-count i {
+  width: 41px;
+  height: 41px;
+  border-radius: 5px;
+  background: var(--gb-off);
+  color: white;
+}
+.gb-send-line .gb-count[data-ready] i {
+  background: var(--gb-teal);
+}
+.gb-send-line .gb-count[data-ready] i[data-less] {
+  background: var(--gb-red);
+}
+.gb-send-line .gb-count b {
+  width: 60px;
+  font-size: 19px;
+  font-weight: 500;
+}
+.gb-bin {
+  top: 15px;
+  right: 14px;
+  color: var(--gb-off);
+}
+.gb-bin[data-ready] {
+  color: var(--gb-text);
+}
+.gb-send-line .gb-list {
+  top: 58px;
+  width: 300px;
+  height: 252px;
+}
+.gb-send-line .gb-list p {
+  height: 37px;
+  align-items: center;
+}
+.gb-send-line .gb-list p:first-child {
+  height: 50px;
+}
+.gb-dialog-sub {
+  left: 16px;
+  color: var(--gb-ink);
+  font-size: 16px;
+}
+.gb-send-to {
+  left: 16px;
+  width: 668px;
+}
+.gb-send-to .gb-select {
+  height: 55px;
+}
+.gb-send-to .gb-list {
+  top: 58px;
+  width: 100%;
+}
+.gb-send-to .gb-list p {
+  height: 37px;
+  align-items: center;
+}
+.gb-app .gb-no {
+  bottom: 36px;
+  left: 390px;
+}
+.gb-yes {
+  right: 23px;
+  bottom: 25px;
+  width: 160px;
+  height: 40px;
+}
+.gb-six {
+  inset: 72px 0 86px;
+  overflow: hidden;
+}
+.gb-six > div {
+  transition: translate 500ms ease-in-out;
+}
+.gb-six > div[data-scrolled] {
+  translate: 0 -50px;
+}
+.gb-six > div > div + div {
+  margin-top: 21px;
+}
+.gb-six > div > div + div {
+  border-top: 1px dashed var(--gb-line); /* taste-skill-ignore: the app's own line, as Brama drew it */
+}
+.gb-six-type {
+  display: block;
+  height: 57px;
+  padding: 18px 16px 0;
+  color: var(--gb-ink);
+  font-size: 18px;
+}
+.gb-six-row {
+  position: relative;
+  display: flex;
+  height: 64px;
+  align-items: center;
+  gap: 11px;
+  padding-left: 31px;
+}
+.gb-six-row .gb-name span {
+  max-width: 190px;
+}
+.gb-six-row > span,
+.gb-six-row > em {
+  position: absolute;
+  display: flex;
+  align-items: center;
+}
+.gb-six-row > span {
+  left: 278px;
+  gap: 8px;
+  color: var(--gb-ink);
+  font-size: 15px;
+}
+.gb-six-row > span svg {
+  color: var(--gb-gold);
+}
+.gb-six-row > span ~ span {
+  left: 467px;
+}
+.gb-six-row > em {
+  right: 14px;
+  height: 27px;
+  gap: 5px;
+  padding: 0 10px 0 8px;
+  border-radius: 4px;
+  background: var(--gb-red);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+.gb-notice {
+  position: absolute;
+  top: 104px;
+  right: 26px;
+  z-index: 12;
+  display: flex;
+  height: 52px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 22px 0 16px;
+  border-radius: 8px;
+  background: var(--gb-notice);
+  color: var(--gb-notice-ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+[data-ui] .gb-notice {
+  box-shadow: var(--gb-float);
+}
+
+/* The pointer: an arrow on its way, a hand where it presses. */
+.gb-pointer,
+.gb-touch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  transition: transform 700ms ease-in-out;
+}
+.gb-pointer svg {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  fill: white;
+  stroke: black;
+  stroke-linejoin: round;
+  stroke-width: 1.4;
+}
+.gb-pointer svg + svg {
+  top: -2px;
+  left: -9px;
+  opacity: 0;
+}
+.gb-pointer[data-hand] svg + svg {
+  animation: gb-hand 200ms step-start both;
+}
+@keyframes gb-hand {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+.gb-touch {
+  top: -13px;
+  left: -13px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgb(205 205 205 / 0.75);
+  transition:
+    transform 500ms ease-in-out,
+    opacity 200ms ease-in-out;
+}
+.gb-touch[data-hidden] {
+  opacity: 0;
+}
+
+/* The screen at PDCT's entrance. */
+.gb-gate {
+  position: absolute;
+  inset: 0;
+  background: white;
+  color: var(--gb-ink);
+}
+.gb-gate > * {
+  position: absolute;
+}
+.gb-gate-code {
+  inset: 0 auto 0 0;
+  display: flex;
+  width: 838px;
+  flex-direction: column;
+  align-items: center;
+}
+.gb-app .gb-gate-title {
+  margin-top: 160px;
+  font-size: 46px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.gb-app .gb-gate-date {
+  margin-top: 9px;
+  padding: 5px 24px 7px;
+  border-radius: 22px;
+  background: var(--gb-tint);
+  color: var(--gb-brown);
+  font-size: 23px;
+}
+.gb-qr {
+  width: 302px;
+  height: 302px;
+  margin-top: 62px;
+  padding: 19px;
+  border: 2px solid var(--gb-gold-soft);
+  border-radius: 9px;
+  color: black;
+}
+.gb-app .gb-gate-place {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 32px;
+  font-size: 23px;
+}
+.gb-gate-place svg {
+  fill: var(--gb-badge);
+}
+.gb-app .gb-gate-scan {
+  margin-top: 68px;
+  font-size: 22px;
+  font-weight: 500;
+}
+.gb-waves {
+  top: 0;
+  right: 0;
+  fill: var(--gb-cream);
+}
+.gb-app .gb-gate-easy {
+  top: 45px;
+  left: 886px;
+  width: 470px;
+  color: var(--gb-brown);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.48;
+  white-space: normal;
+}
+.gb-gate-steps {
+  top: 660px;
+  left: 886px;
+  width: 520px;
+  font-size: 19px;
+  line-height: 1.56;
+}
+.gb-gate-steps ol {
+  margin: 8px 0 0;
+  padding-left: 30px;
+  list-style: decimal;
+}
+.gb-gate-steps li {
+  padding-bottom: 8px;
+}
+
+/* The driver's phone inside it: 360 × 664 points, drawn at 0.52. */
+.gd-phone {
+  width: 198px;
+  height: 345px;
+  padding: 6px;
+  border-radius: 17px;
+  background: #15181a;
+}
+.gd-screen {
+  position: relative;
+  overflow: hidden;
+  width: 186px;
+  height: 333px;
+  border-radius: 11px;
+  background: white;
+}
+.gd-page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 360px;
+  height: 644.5px;
+  background: white;
+  font-size: 14px;
+  scale: 0.51667;
+  transform-origin: 0 0;
+}
+.gd-page > * {
+  position: absolute;
+}
+.gd-top {
+  inset: 0 0 auto;
+  height: 24px;
+  background: white;
+}
+.gd-page[data-gold] .gd-top {
+  background: var(--gb-gold);
+}
+.gd-top svg {
+  position: absolute;
+  top: 7px;
+  right: 12px;
+  fill: var(--gb-soft);
+}
+.gd-page[data-gold] .gd-top svg {
+  fill: white;
+}
+.gd-bar {
+  top: 24px;
+  display: flex;
+  width: 100%;
+  height: 58px;
+  align-items: center;
+  gap: 16px;
+  padding: 0 18px;
+  background: white;
+  color: var(--gb-ink);
+  font-size: 18px;
+  transition: translate 300ms ease-in-out;
+}
+.gd-bar b + svg {
+  margin-left: auto;
+}
+.gd-page[data-down] .gd-bar {
+  translate: 0 -82px;
+}
+[data-ui] .gd-bar {
+  box-shadow: var(--gb-lift);
+}
+.gd-start {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 235px;
+  color: var(--gb-gold);
+}
+.gd-start b {
+  margin-top: 20px;
+  font-size: 16px;
+}
+.gd-start i {
+  width: 46px;
+  height: 46px;
+  margin-top: 86px;
+  border: 4px solid var(--gb-gold);
+  border-left-color: transparent;
+  border-radius: 50%;
+  /* Twenty-four steps a second: a smooth turn would redraw the page sixty times. */
+  animation: gd-turn 1s steps(24) infinite;
+}
+.gb-app[data-still] .gd-start i {
+  animation: none;
+}
+@keyframes gd-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+.gd-title {
+  top: 46px;
+  left: 16px;
+  color: var(--gb-ink);
+  font-size: 19px;
+  font-weight: 700;
+}
+.gd-history {
+  top: 49px;
+  right: 18px;
+}
+.gd-tabs {
+  top: 98px;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  padding: 0 14px 0 28px;
+  font-size: 15px;
+}
+.gd-tabs b {
+  padding: 6px 4px 12px;
+}
+.gd-tabs b[data-on] {
+  border-bottom: 3px solid var(--gb-gold);
+  color: var(--gb-gold);
+}
+.gd-order {
+  left: 14px;
+  width: 332px;
+  height: 182px;
+  padding: 40px 18px 0;
+  border-top: 24px solid var(--gb-gold);
+  border-radius: 8px;
+  background: white;
+}
+[data-ui] .gd-order {
+  box-shadow: var(--gb-lift);
+}
+.gd-order[data-late] {
+  border-top-color: #f3774f;
+}
+.gd-order img {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+}
+.gd-order > b {
+  position: absolute;
+  top: 15px;
+  left: 56px;
+  color: var(--gb-ink);
+  font-size: 16px;
+}
+.gd-order small {
+  display: block;
+  color: var(--gb-soft);
+  font-size: 13px;
+}
+.gd-order small + small {
+  margin-top: 26px;
+}
+.gd-order p {
+  color: var(--gb-ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.gd-order > b + small {
+  margin-left: 38px;
+}
+.gd-nav {
+  bottom: 0;
+  display: flex;
+  width: 100%;
+  height: 64px;
+  align-items: center;
+  justify-content: space-around;
+  background: white;
+  color: var(--gb-soft);
+}
+[data-ui] .gd-nav {
+  box-shadow: var(--gb-lift);
+}
+.gd-nav span {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  font-size: 12px;
+}
+.gd-nav [data-on] {
+  color: var(--gb-gold);
+}
+.gd-page > img {
+  top: 82px;
+}
+/* The part of the camera's picture that is read, the rest dimmed round it. */
+.gd-finder {
+  top: 217px;
+  left: 42px;
+  width: 276px;
+  height: 276px;
+}
+.gd-finder svg {
+  display: block;
+  fill: none;
+  stroke: var(--gb-gold-soft);
+  stroke-width: 6;
+}
+[data-ui] .gd-finder {
+  box-shadow: 0 0 0 500px rgb(0 0 0 / 0.55);
+}
+.gd-code {
+  top: 217px;
+  left: 42px;
+  width: 276px;
+  height: 276px;
+  padding: 18px;
+  border: 3px solid var(--gb-gold-soft);
+  background: white;
+  color: black;
+}
+.gd-form {
+  inset: 82px 0 0;
+  padding: 26px 22px;
+  transition: translate 300ms ease-in-out;
+}
+.gd-form[data-down] {
+  translate: 0 -86px;
+}
+.gd-who {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+.gd-who p > b {
+  display: block;
+  color: var(--gb-ink);
+  font-size: 17px;
+}
+.gd-who span {
+  color: var(--gb-soft);
+}
+.gd-fact {
+  display: flex;
+  height: 58px;
+  align-items: center;
+  gap: 18px;
+  color: var(--gb-gold);
+}
+.gd-fact small {
+  display: block;
+  color: var(--gb-faint);
+  font-size: 12px;
+}
+.gd-fact b {
+  color: var(--gb-ink);
+  font-size: 15px;
+}
+.gd-km {
+  margin-top: 6px;
+  padding-top: 13px;
+  border-top: 1px solid var(--gb-line); /* taste-skill-ignore: the app's own line, as Brama drew it */
+  color: var(--gb-ink);
+}
+.gd-km > p {
+  margin-bottom: 10px;
+  color: var(--gb-text);
+  font-size: 13.5px;
+}
+.gd-km > div {
+  display: flex;
+  height: 50px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding: 0 18px;
+  border: 1px solid var(--gb-line);
+  border-radius: 6px;
+  color: var(--gb-text);
+  font-size: 15px;
+}
+.gd-km [data-typing]::after {
+  display: block;
+  width: 1.5px;
+  height: 20px;
+  background: var(--gb-ink);
+  content: '';
+}
+.gd-foot {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  height: 84px;
+  align-items: center;
+  gap: 16px;
+  padding: 0 18px;
+  background: white;
+  font-size: 16px;
+  font-weight: 700;
+  grid-template-columns: 1fr 1fr;
+  translate: 0 100%;
+  transition: translate 300ms ease-in-out;
+}
+.gd-foot[data-up] {
+  translate: 0 0;
+}
+.gd-foot span {
+  display: grid;
+  height: 48px;
+  place-items: center;
+  border: 1.5px solid var(--gb-gold);
+  border-radius: 6px;
+  color: var(--gb-gold);
+}
+.gd-foot [data-gold] {
+  background: var(--gb-gold);
+  color: white;
+}
+.gd-done {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding-top: 208px;
+  text-align: center;
+}
+.gd-done b {
+  color: var(--gb-ink);
+  font-size: 23px;
+}
+/* The blue plate first, a light opening on it, then the thumb. */
+.gd-thumb {
+  position: relative;
+}
+.gd-thumb::before,
+.gd-thumb::after {
+  position: absolute;
+  animation: gd-light 900ms ease-in-out both;
+  content: '';
+}
+.gd-thumb::before {
+  inset: 10px 0 0;
+  border-radius: 30px;
+  background: #2f7fc6;
+}
+.gd-thumb::after {
+  top: 45px;
+  left: 94px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #6fa9dd;
+}
+[data-still] .gd-thumb::before,
+[data-still] .gd-thumb::after {
+  display: none;
+}
+@keyframes gd-light {
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.gd-done p {
+  max-width: 280px;
+  font-size: 15px;
+  white-space: normal;
+}
+
+/* The terminals' phone. */
+.gb-terminal > *,
+.gb-request > * {
+  position: absolute;
+}
+.gb-url {
+  top: 48px;
+  right: 14px;
+  left: 14px;
+  display: flex;
+  height: 48px;
+  align-items: center;
+  gap: 11px;
+  color: var(--gb-text);
+}
+.gb-url p {
+  width: 280px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  background: var(--gb-field);
+  color: var(--gb-soft);
+  font-size: 12.6px;
+  line-height: 31px;
+}
+.gb-url svg:nth-of-type(2) {
+  margin-left: 5px;
+}
+.gb-url svg:last-child {
+  margin-left: auto;
+}
+.gb-app .gb-terminal-title {
+  top: 112px;
+  left: 113px;
+  color: var(--gb-soft);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.gb-terminal-title b {
+  display: block;
+  color: var(--gb-ink);
+  font-size: 16px;
+  font-weight: 500;
+}
+.gb-terminal-tabs {
+  top: 172px;
+  z-index: 2;
+  width: 100%;
+  height: 45px;
+  background: white;
+}
+[data-ui] .gb-terminal-tabs {
+  box-shadow: var(--gb-lift);
+}
+.gb-terminal-tabs b {
+  position: absolute;
+  top: 12px;
+  color: #8c8f91;
+  font-size: 15.5px;
+  white-space: nowrap;
+  transition: color 300ms ease-in-out;
+}
+.gb-terminal-tabs b:nth-child(1) {
+  left: 39px;
+}
+.gb-terminal-tabs b:nth-child(2) {
+  left: 143px;
+}
+.gb-terminal-tabs b:nth-child(3) {
+  right: 13px;
+}
+.gb-terminal-tabs b[data-on] {
+  color: var(--gb-gold);
+}
+.gb-terminal-tabs i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 139px;
+  height: 2px;
+  background: var(--gb-gold);
+  transition: translate 300ms ease-in-out;
+}
+.gb-terminal-tabs[data-third] i {
+  translate: 275px 0;
+}
+.gb-terminal-body {
+  inset: 217px 0 100px;
+  overflow: hidden;
+  background: var(--gb-cream);
+}
+.gb-standby {
+  display: grid;
+  gap: 8.5px;
+  padding: 16px 16px 0 20px;
+}
+.gb-standby p {
+  display: grid;
+  height: 38px;
+  align-items: center;
+  padding: 0 11px 0 15px;
+  border-radius: 6px;
+  background: white;
+  color: var(--gb-text);
+  font-size: 14px;
+  grid-template-columns: 134px 1fr auto;
+}
+[data-ui] .gb-standby p {
+  box-shadow: 0 0 0 1px rgb(120 110 80 / 0.14);
+}
+.gb-standby em {
+  padding: 2px 8px 3px;
+  border-radius: 10px;
+  background: var(--gb-tag-soft);
+  color: var(--gb-tag);
+  font-size: 11px;
+  font-weight: 500;
+}
+.gb-places {
+  display: flex;
+  gap: 9px;
+  padding: 25px 8px 0 14px;
+}
+.gb-places p {
+  flex: 1;
+  height: 36px;
+  border: 1px solid var(--gb-off);
+  border-radius: 18px;
+  background: white;
+  color: var(--gb-soft);
+  font-size: 14px;
+  line-height: 33px;
+  text-align: center;
+}
+.gb-places p[data-on] {
+  border: 1.5px solid var(--gb-gold);
+  color: var(--gb-gold);
+}
+.gb-free {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 23px 8px 0 14px;
+  color: #8a6a00;
+  font-size: 13px;
+}
+.gb-free > b {
+  font-size: 16px;
+}
+.gb-free p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.gb-stock {
+  overflow: hidden;
+  margin: 17px 9px 0 14px;
+  border-radius: 9px;
+  background: white;
+}
+.gb-stock p {
+  display: grid;
+  height: 47.5px;
+  align-items: center;
+  font-size: 15.5px;
+  grid-template-columns: 200px 180px;
+  text-align: center;
+}
+.gb-stock p:first-child {
+  height: 44px;
+  color: var(--gb-soft);
+  font-size: 14px;
+}
+.gb-stock p:nth-child(odd):not(:first-child) {
+  background: var(--gb-stripe);
+}
+.gb-stock b {
+  font-weight: 500;
+}
+.gb-ask {
+  bottom: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100px;
+  padding: 15px 13px 0 15px;
+  background: white;
+}
+[data-ui] .gb-ask {
+  box-shadow: 0 -2px 6px rgb(60 50 20 / 0.12);
+}
+.gb-ask .gb-gold {
+  height: 39px;
+  border-radius: 7px;
+  font-size: 15px;
+}
+.gb-toast {
+  position: absolute;
+  top: 114px;
+  left: 21px;
+  z-index: 12;
+  display: flex;
+  width: 373px;
+  height: 40px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-radius: 6px;
+  background: var(--gb-navy);
+  color: white;
+  font-size: 14.5px;
+}
+.gb-request-bar {
+  top: 0;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  height: 101px;
+  align-items: center;
+  gap: 16px;
+  padding: 41px 0 0 25px;
+  background: white;
+  color: var(--gb-ink);
+  font-size: 20px;
+}
+[data-ui] .gb-request-bar {
+  box-shadow: var(--gb-lift);
+}
+.gb-request-to {
+  top: 118px;
+  left: 16px;
+  font-size: 14.5px;
+}
+.gb-request-to b {
+  color: var(--gb-ink);
+}
+.gb-card {
+  left: 16px;
+  width: 384px;
+  height: 142px;
+  border-radius: 9px;
+  background: white;
+}
+[data-ui] .gb-card {
+  box-shadow:
+    0 0 0 1px rgb(120 120 120 / 0.1),
+    0 2px 5px rgb(60 60 60 / 0.1);
+}
+.gb-card[data-unfolded] {
+  z-index: 3;
+}
+.gb-card > * {
+  position: absolute;
+}
+.gb-card .gb-select {
+  top: 16px;
+  left: 14px;
+  width: 354px;
+}
+.gb-card > p {
+  top: 98px;
+  left: 26px;
+  font-size: 15px;
+}
+.gb-card .gb-count {
+  top: 89px;
+  right: 27px;
+}
+.gb-card .gb-count i {
+  width: 38px;
+  height: 38px;
+  border: 1.6px solid var(--gb-gold);
+  color: var(--gb-gold);
+}
+.gb-card .gb-count i[data-off] {
+  border: 1px solid var(--gb-line);
+  background: var(--gb-field);
+  color: var(--gb-off);
+}
+.gb-card .gb-count b {
+  width: 63px;
+  font-size: 21px;
+  font-weight: 500;
+}
+.gb-card em {
+  top: -34px;
+  right: 0;
+  display: flex;
+  height: 33px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  border-radius: 6px 6px 0 0;
+  background: #fdf0ee;
+  color: var(--gb-red);
+  font-size: 14px;
+  font-weight: 500;
+}
+.gb-card .gb-list {
+  top: 70px;
+  left: 14px;
+  width: 354px;
+  height: 278px;
+}
+.gb-card .gb-list p {
+  height: 42.7px;
+  align-items: center;
+}
+.gb-card .gb-list p:first-child {
+  height: 49px;
+}
+.gb-more {
+  left: 16px;
+  width: 187px;
+  height: 39px;
+}
+.gb-submit {
+  top: 795px;
+  left: 22px;
+  width: 372px;
+  height: 46px;
+}
+.gb-asking {
+  z-index: 11;
+}
+.gb-ask-box {
+  border-radius: 7px;
+  text-align: center;
+}
+.gb-ask-box > b {
+  left: 0;
+  top: 15px;
+  width: 100%;
+  color: var(--gb-ink);
+  font-size: 19.5px;
+}
+.gb-ask-box .gb-ask-text {
+  left: 0;
+  top: 54px;
+  width: 100%;
+  color: var(--gb-soft);
+}
+.gb-ask-lines {
+  top: 82px;
+  left: 30px;
+  display: grid;
+  width: 303px;
+  height: 71px;
+  align-content: center;
+  gap: 9px;
+  border: 1px solid var(--gb-line);
+  border-radius: 7px;
+}
+.gb-ask-lines b {
+  font-weight: 500;
+}
+.gb-targets,
+.gb-answers {
+  right: 15px;
+  left: 15px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr;
+}
+.gb-targets {
+  top: 59px;
+}
+.gb-targets p {
+  display: grid;
+  height: 78px;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  border: 1px solid var(--gb-line);
+  border-radius: 6px;
+  color: var(--gb-soft);
+  font-size: 16px;
+  font-weight: 500;
+}
+.gb-targets p[data-on] {
+  border: 1.5px solid var(--gb-gold);
+  background: var(--gb-tint);
+  color: var(--gb-gold);
+}
+.gb-answers {
+  bottom: 14px;
+}
+.gb-answers p {
+  height: 39px;
+  border: 1.5px solid var(--gb-text);
+  border-radius: 6px;
+  color: var(--gb-ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 36px;
+}
+.gb-app .gb-answers .gb-gold {
+  border: 0;
+}

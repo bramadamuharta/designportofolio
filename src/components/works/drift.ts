@@ -145,7 +145,8 @@ export async function createDrift(
         total: journey.total,
         size: route[i]!.size,
         wide,
-        stop: journey.stops[i],
+        // Fewer chapters than planets: those left over stay away.
+        stop: journey.stops.length ? (journey.stops[i] ?? null) : undefined,
         side: route[i]!.side,
       });
       return place.shown ? place : null;

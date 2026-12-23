@@ -32,6 +32,20 @@ describe('routePlace', () => {
     ).toBe(false);
   });
 
+  it('leaves out a planet the page has no chapter for', () => {
+    // Five chapters, six planets: spread evenly, the sixth would stand at screen 11.
+    const place = routePlace({
+      i: 5,
+      count: 6,
+      travelled: 11,
+      total: 15,
+      size: 0.3,
+      wide: true,
+      stop: null,
+    });
+    expect(place.shown).toBe(false);
+  });
+
   it('keeps a planet on the side its route gives it', () => {
     expect(
       routePlace({ i: 1, count: 6, travelled: 3, total: 15, size: 0.3, wide: true, side: 1 }).x,

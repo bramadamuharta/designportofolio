@@ -75,7 +75,7 @@ export function Verdict({
 }
 
 /** "+45", "85%", "3h": counts the number up once, keeping what sits around it. */
-function CountUp({ value, run }: { value: string; run: boolean }) {
+export function CountUp({ value, run }: { value: string; run: boolean }) {
   const reduced = useReducedMotion() ?? false;
   const match = /^([^\d]*)(\d+(?:\.\d+)?)(.*)$/.exec(value);
   const target = match ? Number(match[2]) : null;

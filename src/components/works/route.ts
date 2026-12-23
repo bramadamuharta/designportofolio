@@ -27,8 +27,11 @@ export type RouteStop = {
   /** Its radius at its stop, in half-heights of a wide screen. */
   size: number;
   wide: boolean;
-  /** Where the page wants this planet, in screens (a case study's chapter); else spread evenly. */
-  stop?: number;
+  /**
+   * Where the page wants this planet, in screens (a case study's chapter); null
+   * when the page has no chapter left for it; else spread evenly.
+   */
+  stop?: number | null;
   /** Which side it passes on, right (1) or left (−1); else every other planet changes sides. */
   side?: 1 | -1;
 };
@@ -43,7 +46,7 @@ export function routePlace({ i, count, travelled, total, size, wide, ...asked }:
     y,
     size: grown,
     // A ring reaches past the ball: a little room before it counts as gone.
-    shown: Math.abs(y) < 1 + grown * 1.5,
+    shown: asked.stop !== null && Math.abs(y) < 1 + grown * 1.5,
   };
 }
 

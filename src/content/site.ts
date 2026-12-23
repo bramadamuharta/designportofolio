@@ -385,8 +385,8 @@ export const work: {
       types: ['mobile'],
       company: 'Bluebird Group',
       impact: {
-        en: 'Parents used to phone staff to find their child’s bus. Now they follow it live, and every officer gets three hours of the day back.',
-        id: 'Dulu orang tua harus menelepon petugas untuk mencari bus anaknya. Sekarang mereka memantaunya langsung, dan tiap petugas hemat tiga jam sehari.',
+        en: 'Parents used to ask staff where their child’s bus was, about 60 times a day. Now they follow it live, and staff hear 4 or 5 questions.',
+        id: 'Dulu orang tua bertanya ke petugas soal bus anaknya, sekitar 60 kali sehari. Sekarang mereka memantaunya langsung, dan pertanyaannya tinggal 4 atau 5.',
       },
       devices: [
         {
@@ -401,7 +401,7 @@ export const work: {
         },
       ],
       results: [
-        { value: '92%', label: { en: 'fewer daily calls', id: 'lebih sedikit telepon' } },
+        { value: '92%', label: { en: 'fewer daily questions', id: 'lebih sedikit pertanyaan' } },
         { value: '85%', label: { en: 'customer satisfaction', id: 'kepuasan pelanggan' } },
       ],
       to: '/case/school-bus-tracker',

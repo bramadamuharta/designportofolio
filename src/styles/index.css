@@ -2171,6 +2171,563 @@ body {
   .case-ending[data-next]:hover {
     border-color: var(--starlight);
   }
+  /* The prototype on its phone, its Pause/Play button under it. */
+  .case-phone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.875rem;
+  }
+
+  /* One day, hour by hour (Day.tsx). A phone's width: every hour carries its own. */
+  .day-hours {
+    display: grid;
+    gap: clamp(5rem, 18vw, 7rem);
+  }
+  .day-hours .case-phone {
+    width: min(100%, 21rem);
+    margin: 2.25rem auto 0;
+  }
+  .day-time {
+    display: block;
+    font-family: var(--font-tall);
+    font-size: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--sunlight);
+  }
+  .day-title {
+    display: block;
+    margin-top: 0.5rem;
+    font-family: var(--font-tall);
+    font-size: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .day-words p {
+    max-width: 30rem;
+    margin-top: 1rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  /* With room beside it: the hours go by on the left while one phone stays
+     still on the right, large, in the middle of the screen. */
+  @media (width >= 48rem) and (height >= 36rem) {
+    .day {
+      /* As tall as the screen lets it be above the navbar; 0.486 is its shape. */
+      --phone-height: min(100svh - 11.5rem, 50rem, 42vw / 0.486);
+      display: grid;
+      grid-template-columns: 1fr calc(var(--phone-height) * 0.486);
+      gap: clamp(2rem, 5vw, 4rem);
+    }
+    .day-hours {
+      gap: 0;
+    }
+    .day-words {
+      display: flex;
+      min-height: min(76svh, 46rem);
+      flex-direction: column;
+      justify-content: center;
+    }
+    /* The first and the last stand level with the phone where it starts and ends. */
+    .day-hours > li:is(:first-child, :last-child) .day-words {
+      min-height: var(--phone-height);
+    }
+    .day-phone {
+      position: sticky;
+      top: max(2rem, (100svh - var(--phone-height) - 9rem) / 2);
+      align-self: start;
+    }
+  }
+  /* Wide enough to stand clear of the navbar, it takes nearly the whole height,
+     centred, and its button moves to its side. */
+  @media (width >= 80rem) and (height >= 36rem) {
+    .day {
+      --phone-height: min(100svh - 7.5rem, 54rem, (50vw - 17rem) / 0.486);
+      width: calc(42.5rem + var(--phone-height) * 0.486);
+    }
+    .day-time {
+      font-size: 4.25rem;
+    }
+    .day-title {
+      font-size: 3.75rem;
+    }
+    .day-words p {
+      max-width: 33rem;
+      margin-top: 1.25rem;
+      font-size: 1.25rem;
+    }
+    .day-phone {
+      top: calc((100svh - var(--phone-height)) / 2);
+    }
+    .day-phone .case-phone-pause {
+      position: absolute;
+      right: calc(100% + 1.25rem);
+      bottom: 4rem;
+    }
+  }
+
+  /* The way from the main parking to the terminal, and the cars on it (Road.tsx). */
+  .road {
+    position: relative;
+    height: 7rem;
+    font-family: var(--font-tall);
+  }
+  .road-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--orbit);
+  }
+  .road-lines path {
+    vector-effect: non-scaling-stroke;
+  }
+  .road-lines .road-news {
+    stroke: var(--sunlight);
+    stroke-width: 2;
+    stroke-dasharray: 7 6;
+  }
+  .road-stop {
+    position: absolute;
+    top: 40%;
+    display: grid;
+    justify-items: center;
+    translate: -50% -100%;
+  }
+  .road-stop b {
+    padding-bottom: 0.6rem;
+    font-size: 1.375rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .road-stop i {
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-bottom: -0.4375rem;
+    border: 2px solid var(--starlight);
+    border-radius: 50%;
+    background: var(--ground);
+  }
+  /* The Sayap stands on its own bend, off the straight way. */
+  .road-stop:nth-of-type(2) {
+    top: 74%;
+    flex-direction: column-reverse;
+    translate: -50% calc(-100% + 0.0625rem);
+  }
+  .road-stop:nth-of-type(2) b {
+    padding-bottom: 0.4rem;
+    color: var(--starlight-quiet);
+    font-size: 1.125rem;
+  }
+  .road-stop:nth-of-type(2) i {
+    border-color: var(--starlight-quiet);
+  }
+  /* A car's box is as wide as the road, so moving it by a share of itself is a share of the road. */
+  .road-car {
+    position: absolute;
+    top: 40%;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    transform: translate(var(--along), calc(var(--row) * 1.3rem));
+    transition: transform 1400ms var(--ease-flight);
+    transition-delay: calc(var(--i) * 90ms);
+  }
+  .road-car svg {
+    display: block;
+    width: clamp(0.6875rem, 2.6%, 1.875rem);
+    height: auto;
+    fill: var(--ground);
+    translate: -50% -50%;
+  }
+  .road-car-body {
+    fill: var(--sunlight);
+  }
+  /* The request goes the other way: from the terminal back to the parking. */
+  .road-ask {
+    position: absolute;
+    top: 40%;
+    right: 8%;
+    width: 80%;
+    height: 2px;
+    opacity: 0;
+    transition: opacity 400ms var(--ease-out);
+  }
+  .road-ask::after {
+    position: absolute;
+    inset: 0;
+    background: var(--starlight);
+    transform-origin: 100% 50%;
+    content: '';
+    scale: 0 1;
+  }
+  .road-ask b {
+    position: absolute;
+    right: 9%;
+    bottom: 0.6rem;
+    font-size: 1.125rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .road-ask[data-on] {
+    opacity: 1;
+  }
+  .road-ask[data-on]::after {
+    scale: 1 1;
+    transition: scale 1800ms var(--ease-flight) 500ms;
+  }
+  .road-news-name {
+    position: absolute;
+    bottom: -2.1rem;
+    left: 50%;
+    color: var(--sunlight);
+    font-size: 1.375rem;
+    line-height: 1;
+    translate: -50% 0;
+    white-space: nowrap;
+  }
+  .road[data-news] {
+    height: 8.5rem;
+    margin-bottom: 2.75rem;
+  }
+  @media (width < 40rem) {
+    .road {
+      height: 6rem;
+    }
+    .road-stop b {
+      font-size: 1.125rem;
+    }
+    .road-car {
+      transform: translate(var(--along), calc(var(--row) * 0.7rem));
+    }
+    /* The last name keeps to the page's margin. */
+    .road-stop:nth-of-type(3) b {
+      translate: -0.625rem 0;
+    }
+    /* Clear of the terminal's name. */
+    .road-ask b {
+      right: 34%;
+    }
+  }
+
+  /* One batch, place by place (Haul.tsx): each step with its own road and device. */
+  .haul-list {
+    display: grid;
+    gap: clamp(5rem, 14vw, 8rem);
+  }
+  .haul-list .case-phone {
+    margin-top: 2rem;
+  }
+  .haul-list [data-phone] .case-phone {
+    width: min(100%, 21rem);
+    margin-inline: auto;
+  }
+  .haul-list .haul-words {
+    margin-top: 2rem;
+  }
+  .haul-who {
+    font-family: var(--font-tall);
+    font-size: 1.5rem;
+    line-height: 1.1;
+    color: var(--sunlight);
+  }
+  .haul-words h3 {
+    margin-top: 0.5rem;
+    font-family: var(--font-tall);
+    font-size: clamp(2.5rem, 1.8rem + 2.2vw, 3.75rem);
+    font-weight: 700;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+  .haul-words h3 + p {
+    max-width: 32rem;
+    margin-top: 1rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  /* The stage: still while the page scrolls, it moves sideways from place to place. */
+  @media (width >= 64rem) and (height >= 40rem) {
+    .haul {
+      --stage-width: 100%;
+      position: relative;
+      width: var(--stage-width);
+    }
+    .haul-stage {
+      position: sticky;
+      top: 0;
+      display: flex;
+      height: 100svh;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.25rem;
+      padding-bottom: 5rem;
+      overflow-x: clip;
+    }
+    .haul-view {
+      /* The tablet is 1.48 wide for 1 high, the phone 0.486. */
+      --high: min(100svh - 17rem, 46rem);
+      --words: 20rem;
+      --gap: clamp(2rem, 4vw, 3.5rem);
+      --tablet: min(100% - var(--words) - var(--gap), var(--high) * 1.48);
+      position: relative;
+      height: var(--high);
+    }
+    .haul-view li,
+    .haul-device {
+      position: absolute;
+      top: 0;
+      display: flex;
+      height: 100%;
+      align-items: center;
+      transition:
+        transform 900ms var(--ease-flight),
+        opacity 450ms var(--ease-out),
+        visibility 0s 450ms;
+      visibility: hidden;
+      opacity: 0;
+    }
+    .haul-view li {
+      left: calc(var(--tablet) + var(--gap));
+      width: var(--words);
+      transform: translateY(1.5rem);
+    }
+    .haul-view li[data-phone] {
+      left: max(0rem, 50% - 26rem);
+      width: 27rem;
+    }
+    .haul-device {
+      left: 0;
+      width: var(--tablet);
+      transform: translateX(-70%);
+    }
+    .haul-device[data-phone] {
+      left: calc(max(0rem, 50% - 26rem) + 32rem);
+      width: calc(var(--high) * 0.486);
+      transform: translateX(170%);
+    }
+    .haul-view li[data-now],
+    .haul-device[data-here] {
+      transform: none;
+      transition:
+        transform 900ms var(--ease-flight),
+        opacity 600ms var(--ease-out) 250ms,
+        visibility 0s;
+      visibility: visible;
+      opacity: 1;
+    }
+    .haul-device .case-phone {
+      width: 100%;
+    }
+    /* Beside the device: under it there is only the navbar. */
+    .haul-device .case-phone-pause {
+      position: absolute;
+      bottom: 0;
+      left: calc(100% + var(--gap));
+      margin: 0;
+    }
+    .haul-device[data-phone] .case-phone-pause {
+      bottom: 1rem;
+      left: calc(100% + 1.25rem);
+    }
+    .haul-words h3 {
+      font-size: clamp(3rem, 1.5rem + 2.4vw, 3.75rem);
+    }
+  }
+  @media (width >= 80rem) and (height >= 40rem) {
+    /* From the column's left edge to the page's right margin. */
+    .haul {
+      --stage-width: min(50vw + 28rem - var(--margin), 76rem);
+    }
+  }
+
+  /* The places of the haul under their road. */
+  .places {
+    display: grid;
+    gap: 1.5rem clamp(2rem, 5vw, 4rem);
+  }
+  .places dt {
+    font-family: var(--font-tall);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .places dd {
+    margin-top: 0.375rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  /* Before and now, hand-off by hand-off. */
+  .hand-offs {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 1rem;
+    text-align: left;
+  }
+  .hand-offs thead th {
+    padding-right: 1.5rem;
+    font-family: var(--font-tall);
+    font-size: 1.375rem;
+    font-weight: 400;
+    color: var(--sunlight);
+  }
+  .hand-offs thead th:last-child {
+    padding-left: 1.5rem;
+  }
+  .hand-offs tbody th {
+    width: 32%;
+    padding-right: 1.5rem;
+    font-family: var(--font-tall);
+    font-size: 1.5rem;
+    line-height: 1.15;
+  }
+  .hand-offs td {
+    width: 34%;
+    padding: 1.125rem 1.5rem 1.125rem 0;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--starlight-quiet);
+  }
+  .hand-offs td.glass-tile {
+    padding-left: 1.5rem;
+    color: var(--starlight);
+  }
+  @media (width >= 48rem) {
+    .places {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (width < 48rem) {
+    .hand-offs,
+    .hand-offs tbody {
+      display: block;
+    }
+    .hand-offs tbody :is(tr, th, td) {
+      display: block;
+      width: auto;
+    }
+    .hand-offs thead {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+    .hand-offs tr + tr {
+      margin-top: 2.5rem;
+    }
+    .hand-offs td::before {
+      display: block;
+      font-size: 1rem;
+      color: var(--sunlight);
+      content: attr(data-head);
+    }
+  }
+
+  /* How news travels: boxes in a row joined by a line, stacked on a phone. */
+  .relay {
+    --stretch: 2.5rem;
+    display: grid;
+    gap: var(--stretch);
+  }
+  .relay > li {
+    position: relative;
+  }
+  .relay-stop {
+    padding: 1rem 1.25rem;
+  }
+  .relay > li + li::before {
+    position: absolute;
+    bottom: 100%;
+    left: 1.75rem;
+    height: var(--stretch);
+    border-left: 1px solid var(--glass-edge-lit); /* taste-skill-ignore: the line news travels along, thin like the orbits */
+    content: '';
+  }
+  .relay > li[data-asks]::before {
+    height: calc(var(--stretch) + 2.75rem);
+    bottom: auto;
+    top: calc(-1 * var(--stretch));
+    border-left: 2px dashed var(--sunlight); /* taste-skill-ignore: the stretch where nothing arrives by itself */
+  }
+  .relay-gap {
+    height: 2.75rem;
+    padding-left: 3rem;
+    font-family: var(--font-tall);
+    font-size: 1.25rem;
+    line-height: 1.1;
+    color: var(--sunlight);
+  }
+  @media (width >= 60rem) {
+    .relay {
+      --stretch: 1.75rem;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 0 var(--stretch);
+    }
+    .relay-stop {
+      height: 100%;
+    }
+    .relay > li + li::before {
+      top: 50%;
+      bottom: auto;
+      left: calc(-1 * var(--stretch));
+      width: var(--stretch);
+      height: 0;
+      border-top: 1px solid var(--glass-edge-lit); /* taste-skill-ignore: the line news travels along, thin like the orbits */
+      border-left: 0;
+    }
+    .relay > li[data-asks] {
+      width: 17rem;
+      padding-left: 6rem;
+    }
+    .relay > li[data-asks]::before {
+      top: 50%;
+      width: calc(var(--stretch) + 6rem);
+      height: 0;
+      border-top: 2px dashed var(--sunlight); /* taste-skill-ignore: the stretch where nothing arrives by itself */
+      border-left: 0;
+    }
+    .relay-gap {
+      position: absolute;
+      bottom: calc(50% + 0.5rem);
+      left: -0.75rem;
+      width: 6.25rem;
+      height: auto;
+      padding: 0;
+      font-size: 1.125rem;
+      text-align: center;
+    }
+  }
+
+  /* The questions a day as stars: those no longer asked go out one by one. */
+  .fading-stars {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: clamp(0.75rem, 2.4vw, 1.5rem);
+  }
+  .fading-stars span {
+    width: clamp(0.625rem, 1.8vw, 1rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--starlight);
+    justify-self: center;
+    transition:
+      opacity 500ms var(--ease-out),
+      scale 500ms var(--ease-out);
+    transition-delay: calc(300ms + var(--i) * 22ms);
+  }
+  .fading-stars [data-stays] {
+    background: var(--sunlight);
+  }
+  [data-seen] .fading-stars span:not([data-stays]) {
+    opacity: 0.16;
+    scale: 0.6;
+  }
+
   /* The page's one column: every block, centred, the same width. */
   .case-column {
     width: min(100%, 56rem);
@@ -2282,4 +2839,17 @@ body {
 }
 .case-body > * + h3 {
   margin-top: clamp(4rem, 7vw, 6rem);
+}
+/* A case set from the left: its passages too, wherever they stand. */
+.case-start > p,
+.case-prose > p {
+  max-width: 38rem;
+  margin-inline: 0;
+  text-align: left;
+}
+.case-prose > p {
+  margin-block: 0;
+}
+.case-prose > p + p {
+  margin-top: 1.25rem;
 }

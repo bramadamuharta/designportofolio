@@ -16,7 +16,19 @@ import { ease } from '@/lib/motion';
  * cover appears filling the screen and shrinks into its place while the veil
  * lifts. Nothing else on the page moves. Skipped under reduced motion.
  */
-export function CaseFile({ image, caption }: { image: CaseImage; caption?: string }) {
+export function CaseFile({
+  image,
+  caption,
+  start,
+}: {
+  image: CaseImage;
+  caption?: string;
+  /**
+   * Set from the left, with the summary under what changed in place of the
+   * subject (School Bus Tracker, Brama 2026-12-23).
+   */
+  start?: boolean;
+}) {
   const entry = useCase();
   const { t } = useI18n();
   const reduced = useReducedMotion() ?? false;
@@ -88,7 +100,7 @@ export function CaseFile({ image, caption }: { image: CaseImage; caption?: strin
   }, [reduced, arrived]);
 
   const rows = [
-    [caseStudyUi.subject, entry.subject],
+    [caseStudyUi.subject, start ? undefined : entry.subject],
     [caseStudyUi.role, entry.role],
     [caseStudyUi.client, entry.client],
     [
@@ -110,17 +122,26 @@ export function CaseFile({ image, caption }: { image: CaseImage; caption?: strin
       ) : null}
       <header
         ref={folder}
-        className={`glass-pane relative text-center ${arriving ? 'z-[56]' : ''}`}
+        className={`glass-pane relative ${start ? 'case-cover-start' : 'text-center'} ${arriving ? 'z-[56]' : ''}`}
       >
-        <h1 className="mx-auto max-w-[16ch] pt-[clamp(0.5rem,2vw,1.5rem)] font-tall text-[clamp(3rem,1.8rem+4.2vw,6rem)] leading-[0.9] font-light text-balance uppercase">
+        <h1
+          className={`pt-[clamp(0.5rem,2vw,1.5rem)] font-tall text-[clamp(3rem,1.8rem+4.2vw,6rem)] leading-[0.9] font-light text-balance uppercase ${start ? '' : 'mx-auto max-w-[16ch]'}`}
+        >
           {entry.title}
         </h1>
         {entry.outcome ? (
-          <p className="mx-auto mt-5 max-w-[32ch] font-tall text-[clamp(1.5rem,1.2rem+0.8vw,2rem)] leading-tight text-balance text-sunlight">
+          <p
+            className={`mt-5 font-tall text-[clamp(1.5rem,1.2rem+0.8vw,2rem)] leading-tight text-balance text-sunlight ${start ? 'max-w-[40ch]' : 'mx-auto max-w-[32ch]'}`}
+          >
             {entry.outcome}
           </p>
         ) : null}
-        <dl className="mx-auto mt-[clamp(2rem,4vw,3rem)] grid max-w-[46rem] grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-3 sm:gap-x-8">
+        {start ? (
+          <p className="mt-5 max-w-[40rem] text-[1.125rem] leading-relaxed">{entry.summary}</p>
+        ) : null}
+        <dl
+          className={`mt-[clamp(2rem,4vw,3rem)] grid gap-x-6 gap-y-6 ${start ? 'grid-cols-2 md:grid-cols-4' : 'mx-auto max-w-[46rem] grid-cols-1 sm:grid-cols-3 sm:gap-x-8'}`}
+        >
           {rows.map(([label, value]) =>
             value ? (
               <div key={label.en}>
