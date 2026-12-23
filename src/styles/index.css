@@ -1797,155 +1797,551 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
-   About (Brama, 2026-12-18): out in the universe like the home page, Works and
-   Exploration, read straight down: who, the career journey, the contact. The
-   words stand on the sky; the planets pass beside them (route.ts).
+   About (Brama, 2026-12-18; recomposed 2026-12-23): out in the universe like the
+   home page, Works and Exploration. One dark room with lit things in it: Brama
+   on the crater, the results, the map of the years, the people. Words and
+   pictures stand on the sky; planets pass beside them (route.ts).
 --------------------------------------------------------------------------- */
 @layer components {
   .about-page {
-    width: min(100%, 76rem);
+    width: min(100%, 104rem);
     margin-inline: auto;
-    padding: clamp(3rem, 9vh, 6rem) var(--margin) calc(var(--margin) + 7rem);
+    padding: 0 var(--margin) calc(var(--margin) + 7rem);
     color: var(--starlight);
+    container-type: inline-size;
+    /* The crater is wider than a phone. */
+    overflow-x: clip;
+  }
+  .about-section {
+    margin-top: clamp(6.5rem, 11vw, 11rem);
+    scroll-margin-top: 4rem;
+  }
+  .about-heading {
+    font-family: var(--font-tall);
+    font-size: clamp(3rem, 2.25rem + 2.6vw, 5rem);
+    font-weight: 300;
+    line-height: 0.9;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .about-wave-line {
+    display: block;
+  }
+  .about-wave-word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .about-wave-word > span {
+    display: inline-block;
+  }
+  .about-lead {
+    max-width: 34rem;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    text-wrap: balance;
   }
 
-  .about-intro {
+  /* The first screen, from back to front: the sky (the backdrop), the name, the
+     crater with Brama on it, the words. The picture hangs from the name: its
+     ridge, a quarter of the way down it, always runs just under the letters. */
+  .about-hero {
+    --name: min(16.4cqi, 33svh);
+    --top: clamp(1.5rem, 5svh, 3.5rem);
+    --tall: 66cqi;
+    position: relative;
     display: grid;
-    min-height: calc(100dvh - 12rem);
-    align-items: center;
-    gap: clamp(2rem, 5vw, 4.5rem);
+    padding-top: var(--top);
+  }
+  .about-name {
+    font-family: var(--font-tall);
+    font-size: var(--name);
+    font-weight: 300;
+    line-height: 0.82;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .about-crater {
+    position: absolute;
+    top: calc(var(--top) + 0.86 * var(--name) - 0.245 * var(--tall));
+    right: calc(-0.5 * var(--margin));
+    width: auto;
+    max-width: none;
+    height: var(--tall);
+    pointer-events: none;
+  }
+  .about-who {
+    position: relative;
+  }
+  .about-roles {
+    font-family: var(--font-tall);
+    font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    gap: 0.75rem;
+  }
+  /* The one thing to do on this screen stands in full light. */
+  .works-space .about-main-action {
+    border-color: var(--starlight);
+    background: var(--starlight);
+    color: var(--space);
+  }
+  .works-space .about-main-action:hover {
+    border-color: var(--sunlight);
+    background: var(--sunlight);
+  }
+  .about-facts {
+    display: flex;
+    margin-top: 2.5rem;
+    gap: clamp(1.5rem, 3vw, 2.75rem);
+  }
+  .about-figure {
+    position: relative;
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+  }
+  .about-fact {
+    display: block;
+    font-family: var(--font-tall);
+    font-size: clamp(2.5rem, 2rem + 1.5vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1;
+  }
+  .about-fact-label {
+    display: block;
+    max-width: 22rem;
+    margin-top: 0.375rem;
+    font-size: 1rem;
+    line-height: 1.4;
+    text-wrap: balance;
+    color: var(--starlight-quiet);
   }
   @media (width >= 64rem) {
-    .about-intro {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    .about-hero {
+      --tall: clamp(44rem, 104svh, 74cqi);
+      min-height: max(100svh, 48rem);
+      grid-template-rows: auto 1fr;
+    }
+    .about-who {
+      width: 36cqi;
+      max-width: 34rem;
+      padding-block: clamp(2rem, 6svh, 4rem) 7.5rem;
     }
   }
-  /* Narrow, the planets pass behind the words: these stand on glass like the stops. */
+  /* Narrow, the name takes two lines, and the words follow under the ground. */
   @media (width < 64rem) {
+    .about-hero {
+      --name: min(26cqi, 13rem, 17svh);
+      --tall: min(108cqi, 54rem, 46svh);
+    }
+    .about-name {
+      display: grid;
+      justify-items: start;
+    }
+    .about-crater {
+      top: calc(var(--top) + 1.7 * var(--name) - 0.245 * var(--tall));
+      right: auto;
+      left: 50%;
+      margin-left: calc(var(--tall) * -0.47);
+    }
     .about-who {
-      padding: clamp(1.25rem, 4vw, 2rem);
+      margin-top: calc(0.72 * var(--tall));
+    }
+    .about-roles {
+      font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2rem);
+    }
+    .about-actions {
+      margin-top: 1.5rem;
+    }
+  }
+
+  /* One grid for every part under the first screen: what it is about on the
+     left, held still while what there is to say goes by on the right. */
+  .about-split {
+    display: grid;
+    gap: 1.75rem;
+  }
+  @media (width >= 64rem) {
+    .about-split {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: clamp(3rem, 5vw, 6rem);
+    }
+    .about-side {
+      position: sticky;
+      top: clamp(2rem, 11svh, 7rem);
+      align-self: start;
+    }
+  }
+  .about-opening {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .about-quiet {
+    color: var(--starlight-quiet);
+  }
+  .about-role {
+    display: block;
+    font-weight: 600;
+  }
+  .about-size {
+    display: block;
+    font-family: var(--font-tall);
+    font-size: clamp(3.75rem, 3rem + 2vw, 5rem);
+    font-weight: 300;
+    line-height: 0.95;
+  }
+
+  .about-statement {
+    display: grid;
+    gap: 1.5rem;
+    font-family: var(--font-tall);
+    font-size: clamp(1.625rem, 1.35rem + 1vw, 2.25rem);
+    font-weight: 400;
+    line-height: 1.32;
+    text-wrap: pretty;
+  }
+  .about-word[data-mark] {
+    white-space: nowrap;
+  }
+  .about-word img {
+    display: inline-block;
+    width: 1.05em;
+    height: 1.05em;
+    margin-right: 0.22em;
+    border-radius: 50%;
+    vertical-align: -0.2em;
+  }
+
+  /* The map of the years: a line for each place, an orbit like the home page's,
+     with the stay on it as long as it lasted. Sunlit where Brama led. */
+  .orbits {
+    --names: 11.5rem;
+    --row: 3rem;
+    margin-top: clamp(3rem, 5vw, 5rem);
+  }
+  .orbit-years {
+    position: relative;
+    height: 2.5rem;
+    font-family: var(--font-tall);
+    font-size: 1.25rem;
+    color: var(--starlight-quiet);
+  }
+  .orbit-years span {
+    position: absolute;
+  }
+  .orbit button,
+  .orbit-next {
+    display: grid;
+    width: 100%;
+    align-items: center;
+    border-radius: 0.875rem;
+    text-align: left;
+    transition: background-color 220ms var(--ease-quint);
+  }
+  .orbit button:hover,
+  .orbit-next:hover {
+    background: var(--glass-lit);
+  }
+  .orbit button:focus-visible,
+  .orbit-next:focus-visible {
+    border-radius: 0.875rem;
+    outline-color: var(--sunlight);
+    outline-offset: -2px;
+  }
+  .orbit[data-chosen] button {
+    background: var(--glass-lit);
+  }
+  .orbit-name {
+    font-family: var(--font-tall);
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.1;
+  }
+  .orbit-when {
+    font-size: 1rem;
+    color: var(--starlight-quiet);
+  }
+  .orbit-line {
+    position: relative;
+    height: 0.625rem;
+  }
+  .orbit-line::before {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    height: 1px; /* taste-skill-ignore: an orbit, a thin line like the home page's orbits */
+    background: var(--orbit);
+    opacity: 0.32;
+    content: '';
+  }
+  .orbit-stay {
+    position: absolute;
+    top: 0;
+    min-width: 0.375rem;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--starlight-quiet);
+    transform-origin: left;
+    transition: scale 260ms var(--ease-quint);
+  }
+  .orbit-stay[data-led] {
+    background: var(--sunlight);
+  }
+  /* A role that grew out of the one before it: a gap between the two. */
+  .orbit-stay + .orbit-stay {
+    margin-left: 2px;
+  }
+  .orbit button:hover .orbit-stay,
+  .orbit[data-chosen] .orbit-stay {
+    scale: 1 1.6;
+  }
+  .orbit:not([data-chosen]) .orbit-stay:not([data-led]) {
+    opacity: 0.8;
+  }
+  .orbit-next {
+    color: var(--sunlight);
+  }
+  .orbit-next .orbit-stay {
+    border: 1.5px dashed var(--sunlight); /* taste-skill-ignore: a stay not begun yet, on the map of the years */
+    background: none;
+  }
+
+  /* The place that is chosen, told in short on a pane of glass. */
+  .orbit-pane:not([hidden]) {
+    display: grid;
+    gap: 1.25rem;
+    line-height: 1.5;
+  }
+  .orbit-head {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  /* A company's logo, always a square of the same size. */
+  .orbit-logo {
+    width: 6rem;
+    height: 6rem;
+    border-radius: 1.125rem;
+  }
+  .orbit-place {
+    margin-bottom: 0.375rem;
+    font-family: var(--font-tall);
+    font-size: clamp(2.25rem, 1.8rem + 1.2vw, 3rem);
+    font-weight: 400;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+  .orbit-roles {
+    display: grid;
+    gap: 0.375rem;
+  }
+  .orbit-roles li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+  }
+  .orbit-roles li > :first-child,
+  .orbit-pane h4 {
+    font-weight: 600;
+  }
+  .orbit-roles li[data-led] > :first-child {
+    color: var(--sunlight);
+  }
+  .orbit-projects {
+    display: grid;
+    margin-top: 0.375rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem 1.25rem;
+    font-family: var(--font-tall);
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+  @media (width >= 64rem) {
+    /* The lines keep their places whatever stands beside them: only the last
+       row, an empty one, gives way to a pane taller than the map. */
+    .orbits {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      grid-template-rows: repeat(17, auto) 1fr;
+      column-gap: clamp(2rem, 4vw, 4rem);
+    }
+    .orbits > ol,
+    .orbits > ol > li {
+      display: contents;
+    }
+    .orbit-years,
+    .orbit h3,
+    .orbit-next {
+      grid-column: 1;
+    }
+    .orbit-years {
+      margin-left: calc(var(--names) + 0.875rem);
+      margin-right: 0.875rem;
+    }
+    .orbit button,
+    .orbit-next {
+      min-height: var(--row);
+      padding-inline: 0.875rem;
+      grid-template-columns: var(--names) minmax(0, 1fr);
+    }
+    .orbit-when {
+      display: none;
+    }
+    /* The pane is narrow: every period stands under its role. */
+    .orbit-roles {
+      gap: 0.625rem;
+    }
+    .orbit-roles li {
+      display: grid;
+    }
+    .orbit-pane:not([hidden]) {
+      position: sticky;
+      top: 2rem;
+      grid-area: 1 / 2 / -1 / 3;
+      align-self: start;
+      padding: clamp(1.25rem, 2vw, 2rem);
       border: 1px solid var(--glass-edge); /* taste-skill-ignore: the thin edge of the glass, Brama's choice for the universe */
       border-radius: 1.5rem;
       background: var(--glass-bar);
     }
   }
-  .about-photo {
-    max-width: 30rem;
-    margin: 0;
+  @media (width < 64rem) {
+    .orbit-years {
+      font-size: 1rem;
+    }
+    .orbit button,
+    .orbit-next {
+      padding-block: 0.875rem;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.625rem 1rem;
+    }
+    .orbit-line {
+      grid-column: 1 / -1;
+    }
+    .orbit button,
+    .orbit-next,
+    .orbit[data-chosen] button {
+      background: none;
+    }
+    .orbit-pane:not([hidden]) {
+      margin-block: 0.5rem 2rem;
+    }
+    /* Its name is on the line just above it. */
+    .orbit-place,
+    .orbit-roles [data-whole] {
+      display: none;
+    }
+  }
+
+  .about-moments {
+    display: grid;
+    justify-items: center;
+    margin-top: clamp(3rem, 5vw, 5rem);
+    gap: 2.5rem;
+  }
+  .about-moment {
     overflow: hidden;
-    border: 1px solid var(--glass-edge); /* taste-skill-ignore: the thin edge of the glass, Brama's choice for the universe */
-    border-radius: 1.75rem;
+    width: min(100%, 68rem, (100svh - 14rem) * 1.65);
+    margin: 0;
+    border-radius: 1.5rem;
+    background: var(--space);
   }
-  .about-photo img {
-    display: block;
+  .about-moment img {
     width: 100%;
-    height: auto;
+    aspect-ratio: 12 / 7;
+    border-radius: 1.5rem;
+    object-fit: cover;
   }
-  .about-name {
-    font-family: var(--font-tall);
-    font-size: clamp(3.5rem, 2rem + 6vw, 7.5rem);
-    font-weight: 300;
-    line-height: 0.88;
-    text-transform: uppercase;
-  }
-  .about-roles {
-    margin-top: 1rem;
-    font-family: var(--font-tall);
-    font-size: 1.25rem;
-    color: var(--starlight-quiet);
-  }
-  .about-summary {
-    display: grid;
-    max-width: 38rem;
-    margin-top: 2rem;
-    gap: 1rem;
-    font-size: 1.125rem;
-    line-height: 1.6;
-  }
-  .about-facts {
-    display: grid;
-    max-width: 38rem;
-    margin-top: 2.5rem;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
-  }
-  .about-fact {
-    display: block;
-    font-family: var(--font-tall);
-    font-size: clamp(2.75rem, 2rem + 2.5vw, 4rem);
-    font-weight: 700;
-    line-height: 1;
-  }
-  .about-actions {
-    display: flex;
-    flex-wrap: wrap;
-    margin-top: 2.5rem;
-    gap: 0.75rem;
-  }
-  .about-fact-label {
-    display: block;
-    margin-top: 0.5rem;
-    font-size: 0.9375rem;
-    line-height: 1.4;
+  .about-moment figcaption {
+    padding: 0.875rem 1rem 1rem;
+    text-align: center;
+    text-wrap: balance;
     color: var(--starlight-quiet);
   }
 
-  .about-journey {
-    margin-top: clamp(6rem, 16vh, 12rem);
+  .about-awards,
+  .about-certificates {
+    display: grid;
+    gap: 2rem 2.5rem;
+    line-height: 1.5;
   }
-  .about-heading {
-    font-family: var(--font-tall);
-    font-size: clamp(3rem, 1.5rem + 5vw, 6rem);
-    font-weight: 300;
-    line-height: 0.9;
-    text-transform: uppercase;
+  .about-awards .about-size {
+    margin-bottom: 0.75rem;
   }
-  .about-range {
+  .about-certificates {
+    margin-top: 3.5rem;
+    gap: 1.5rem 2.5rem;
+  }
+  .about-certificates .about-quiet {
+    display: block;
+  }
+
+  /* The end, no louder than any other part: a line, two buttons, a bar. */
+  .about-contact .about-heading {
+    font-size: clamp(2.75rem, 2.1rem + 2.2vw, 4.25rem);
+  }
+  .about-ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (width >= 40rem) {
+    .about-awards,
+    .about-certificates {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .about-end {
+    display: grid;
+    margin-top: clamp(5rem, 9vw, 8rem);
+    padding: 1.25rem clamp(1.25rem, 3vw, 2rem);
+    gap: 1.25rem;
+    border: 1px solid var(--glass-edge); /* taste-skill-ignore: the thin edge of the glass, Brama's choice for the universe */
+    border-radius: 1.5rem;
+    background: var(--glass-bar);
+    font-size: 1rem;
     color: var(--starlight-quiet);
   }
-  /* The route: an orbit's line through the stops. */
-  .about-route {
-    position: relative;
-    display: grid;
-    max-width: 54rem;
-    margin-top: 3.5rem;
-    gap: 1.5rem;
+  .about-links,
+  .about-small {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 2rem;
   }
-  .about-route::before {
-    position: absolute;
-    top: 0.75rem;
-    bottom: 0.75rem;
-    left: 0.4rem;
-    width: 1px; /* taste-skill-ignore: the route's orbit, a thin line like the home page's orbits */
-    background: var(--orbit);
-    opacity: 0.5;
-    content: '';
-  }
-  .about-stop {
-    position: relative;
-    display: grid;
-    gap: 0.75rem;
-    padding-left: 2.25rem;
-  }
-  .about-stop::before {
-    position: absolute;
-    top: 2.1rem;
-    left: 0;
-    width: 0.85rem;
-    height: 0.85rem;
-    border-radius: 50%;
-    background: var(--starlight);
-    content: '';
-  }
-  .about-when {
-    margin-bottom: 0.5rem;
+  .about-links a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
     font-family: var(--font-tall);
     font-size: 1.25rem;
-    line-height: 1.2;
-    color: var(--starlight-quiet);
+    font-weight: 500;
+    color: var(--starlight);
   }
-  /* A pane of glass on the sky: About's stops, every block of a case study. */
-  .about-pane,
+  .about-small a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .about-end a:hover {
+    color: var(--sunlight);
+  }
+  @media (width >= 64rem) {
+    .about-links,
+    .about-small {
+      justify-content: space-between;
+    }
+  }
+
+  /* A pane of glass on the sky: every block of a case study. */
   .glass-pane {
     padding: clamp(1.25rem, 3vw, 2rem);
     border: 1px solid var(--glass-edge); /* taste-skill-ignore: the thin edge of the glass, Brama's choice for the universe */
@@ -1953,131 +2349,6 @@ body {
     background: var(--glass-bar);
     /* prettier-ignore */
     box-shadow: var(--shadow-pane); /* taste-skill-ignore: the thickness of the glass, Brama's choice for the universe */
-  }
-  .about-place {
-    font-family: var(--font-tall);
-    font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
-    font-weight: 700;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-  .about-where {
-    margin-top: 0.375rem;
-    font-size: 0.9375rem;
-    color: var(--starlight-quiet);
-  }
-  .about-roles-list {
-    display: grid;
-    margin-top: 1rem;
-    gap: 0.375rem;
-  }
-  .about-roles-list li {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.25rem 1rem;
-  }
-  .about-role {
-    font-weight: 600;
-  }
-  .about-role-when {
-    font-size: 0.9375rem;
-    color: var(--starlight-quiet);
-  }
-  .about-note {
-    max-width: 46rem;
-    margin-top: 1rem;
-    line-height: 1.6;
-  }
-  .about-next {
-    margin-top: 3rem;
-    padding-left: 2.25rem;
-    font-family: var(--font-tall);
-    font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
-    color: var(--sunlight);
-  }
-
-  .about-contact {
-    margin-top: clamp(8rem, 20vh, 14rem);
-  }
-  .about-heading-large span {
-    display: block;
-    color: var(--starlight-quiet);
-  }
-  .about-lead {
-    max-width: 36rem;
-    margin-top: 1.5rem;
-    font-size: 1.125rem;
-    line-height: 1.5;
-  }
-  .about-ways {
-    display: grid;
-    margin-top: 2.5rem;
-    gap: 1.5rem 3rem;
-  }
-  @media (width >= 48rem) {
-    .about-ways {
-      grid-template-columns: repeat(2, max-content);
-    }
-  }
-  .about-ways dt {
-    font-size: 0.9375rem;
-    color: var(--starlight-quiet);
-  }
-  .about-ways a {
-    font-family: var(--font-tall);
-    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
-    overflow-wrap: anywhere;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-  }
-  .about-ways a:hover,
-  .about-ats a:hover,
-  .about-end a:hover {
-    color: var(--sunlight);
-  }
-  .about-links {
-    display: flex;
-    flex-wrap: wrap;
-    margin-top: 3rem;
-    gap: 0.75rem;
-  }
-  @media (width < 40rem) {
-    .about-links {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .about-links .space-button {
-      width: 100%;
-      min-height: 3rem;
-      justify-content: space-between;
-      padding-inline: 1.125rem 1rem;
-      font-size: 1.25rem;
-      white-space: nowrap;
-    }
-    .about-links .space-button {
-      gap: 0.5rem;
-    }
-  }
-  .about-ats {
-    margin-top: 1.25rem;
-    font-size: 0.9375rem;
-    color: var(--starlight-quiet);
-  }
-  .about-ats a,
-  .about-end a {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-  .about-end {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    margin-top: 6rem;
-    gap: 1rem 2rem;
-    font-size: 0.9375rem;
-    color: var(--starlight-quiet);
   }
 
   /* Each part rises in once as it comes into view (About.tsx). */
@@ -2091,6 +2362,132 @@ body {
   .about [data-rise][data-seen] {
     opacity: 1;
     translate: 0 0;
+  }
+
+  /* The page opens: the ground comes up out of the dark, the name rises from
+     behind the ridge, the words follow. Scrolling on, the name sinks slowly
+     and the ground stays a little behind, so the layers part. */
+  @media (prefers-reduced-motion: no-preference) {
+    .about-crater {
+      animation: about-ground 1.4s var(--ease-quint) both;
+    }
+    .about-name > span {
+      display: inline-block;
+      animation: about-name-rise 1.5s var(--ease-expo) 0.25s both;
+    }
+    .about-name > span + span {
+      animation-delay: 0.37s;
+    }
+    .about-who > * {
+      animation: space-fade-up 0.8s var(--ease-expo) both;
+      animation-delay: calc(0.75s + 0.09s * var(--i, 0));
+    }
+    .about-who > :nth-child(2) {
+      --i: 1;
+    }
+    .about-who > :nth-child(3) {
+      --i: 2;
+    }
+    .about-who > :nth-child(4) {
+      --i: 3;
+    }
+    .orbit-pane:not([hidden]) > * {
+      animation: space-fade-up 0.45s var(--ease-quint) both;
+    }
+    @supports (animation-timeline: view()) {
+      .about-hero .about-name {
+        animation: about-sink linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100svh;
+      }
+      /* A title comes up letter by letter, the light running along it. */
+      .about-wave {
+        view-timeline: --wave;
+      }
+      .about-wave-word {
+        clip-path: inset(-0.2em -0.2em -0.02em);
+      }
+      .about-wave-word > span {
+        animation: about-wave linear both;
+        animation-timeline: --wave;
+        animation-range: cover calc(6% + 0.55% * var(--i)) cover calc(19% + 0.55% * var(--i));
+      }
+      /* The statement is read out by the scroll, one word after another. */
+      .about-statement p {
+        view-timeline: --statement;
+      }
+      .about-word {
+        animation: about-word linear both;
+        animation-timeline: --statement;
+        animation-range: cover calc(22% + 30% * var(--i) / var(--count)) cover
+          calc(28% + 30% * var(--i) / var(--count));
+      }
+      .about [data-rise][data-seen] .orbit-stay {
+        animation: about-stay 1s var(--ease-expo) both;
+      }
+      /* The photographs hold where they stop, the next one coming up over them. */
+      .about-moments {
+        --gap: 34svh;
+        --stop: 5svh;
+        gap: var(--gap);
+        view-timeline: --moments;
+      }
+      @media (width < 40rem) {
+        .about-moments {
+          --gap: 12svh;
+          --stop: 18svh;
+        }
+      }
+      .about-moment {
+        position: sticky;
+        top: calc(var(--stop) + 0.875rem * var(--i));
+      }
+      .about-moment:not([data-last]) {
+        transform-origin: 50% 0;
+        animation: about-behind linear both;
+        animation-timeline: --moments;
+        animation-range: contain calc(45% * var(--i)) exit calc(30% * (var(--i) + 1));
+      }
+    }
+  }
+}
+
+@keyframes about-ground {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+}
+@keyframes about-name-rise {
+  from {
+    opacity: 0;
+    transform: translateY(62%);
+  }
+}
+@keyframes about-sink {
+  to {
+    transform: translateY(30%);
+  }
+}
+@keyframes about-wave {
+  from {
+    opacity: 0.2;
+    transform: translateY(105%);
+  }
+}
+@keyframes about-word {
+  from {
+    opacity: 0.22;
+  }
+}
+@keyframes about-behind {
+  to {
+    transform: scale(0.94);
+  }
+}
+@keyframes about-stay {
+  from {
+    transform: scaleX(0);
   }
 }
 

@@ -12,22 +12,9 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <script>
-      // Applies the stored language before first paint, so the page never
-      // flashes in the wrong language.
-      (function () {
-        try {
-          var lang = localStorage.getItem('brama.lang');
-          // English unless the visitor has picked Indonesian.
-          if (lang !== 'id' && lang !== 'en') lang = 'en';
-          document.documentElement.lang = lang;
-
-          // Gates every hidden motion state: without it the page renders
-          // finished rather than invisible.
-          document.documentElement.dataset.js = '';
-        } catch (e) {
-          /* Storage blocked: the default language stands. */
-        }
-      })();
+      // Gates every hidden motion state: without it the page renders finished
+      // rather than invisible.
+      document.documentElement.dataset.js = '';
     </script>
   </head>
   <body>

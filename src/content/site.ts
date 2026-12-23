@@ -6,8 +6,8 @@
  */
 import kawahPutihSet from '@/assets/images/brama-kawah-putih.webp?w=640;1024;1600&format=webp&quality=78&as=srcset';
 import kawahPutihSrc from '@/assets/images/brama-kawah-putih.webp?w=1024&format=webp&quality=78&url';
-import siapBantuSet from '@/assets/images/siap-bantu.webp?w=640;1024;1600;2000&format=webp&quality=78&as=srcset';
-import siapBantuSrc from '@/assets/images/siap-bantu.webp?w=1600&format=webp&quality=78&url';
+import kitaBisaSet from '@/assets/images/kitabisa.webp?w=640;1024;1600;2000&format=webp&quality=78&as=srcset';
+import kitaBisaSrc from '@/assets/images/kitabisa.webp?w=1600&format=webp&quality=78&url';
 import bigbirdSet from '@/assets/images/work-bigbird.png?w=512;768;1024&format=webp&quality=82&as=srcset';
 import bigbirdSrc from '@/assets/images/work-bigbird.png?w=768&format=webp&quality=82&url';
 import goldenbirdSet from '@/assets/images/work-goldenbird.png?w=512;768;1024&format=webp&quality=82&as=srcset';
@@ -66,22 +66,24 @@ export type Picture = {
   alt: Bilingual;
 };
 
-export const languageNames: Record<Language, string> = {
-  id: 'Bahasa Indonesia',
-  en: 'English',
-};
-
 export const identity = {
   fullName: 'Brama Damuharta',
   firstName: 'Brama',
 };
 
+/**
+ * A CV in Brama's Drive (2026-12-23), as the address that downloads it at once.
+ * A new version uploaded over the same file needs no change here; the file must
+ * stay open to anyone with the link.
+ */
+const cvInDrive = (id: string) => `https://drive.google.com/uc?export=download&id=${id}`;
+
 /** One place for every outside link, so the bar and the footer never disagree. */
 export const profiles = {
   cv: {
     label: { en: 'Download CV', id: 'Unduh CV' } as Bilingual,
-    /** The designed two-page CV, served from public/cv. */
-    href: '/cv/Brama-Damuharta-CV.pdf',
+    /** The designed two-page CV. */
+    href: cvInDrive('1RpSQPFIqnVTsGm-Z2EcIthbQZMa6fKOd'),
     download: true,
   },
   linkedin: {
@@ -100,14 +102,14 @@ export const profiles = {
 
 /* ── Pictures ─────────────────────────────────────────────────────────────── */
 
-const siapBantu: Picture = {
-  src: siapBantuSrc,
-  srcSet: siapBantuSet,
+const kitaBisa: Picture = {
+  src: kitaBisaSrc,
+  srcSet: kitaBisaSet,
   width: 2000,
   height: 1265,
   alt: {
-    en: 'Brama with the Siap Bantu volunteers and the children they hosted, gathered on the steps of a gallery.',
-    id: 'Brama bersama relawan Siap Bantu dan anak-anak yang mereka dampingi, berkumpul di tangga sebuah galeri.',
+    en: 'Brama with the KitaBisa volunteers and the children they hosted, gathered on the steps of a gallery.',
+    id: 'Brama bersama relawan KitaBisa dan anak-anak yang mereka dampingi, berkumpul di tangga sebuah galeri.',
   },
 };
 
@@ -228,8 +230,8 @@ const heroMoments: ReadonlyArray<{ file: string; alt: Bilingual }> = [
   {
     file: 'hero-09.webp',
     alt: {
-      en: 'Siap Bantu volunteers and children waving on a hillside lawn under a large tree.',
-      id: 'Relawan Siap Bantu dan anak-anak melambai di halaman rumput di lereng bukit, di bawah pohon besar.',
+      en: 'KitaBisa volunteers and children waving on a hillside lawn under a large tree.',
+      id: 'Relawan KitaBisa dan anak-anak melambai di halaman rumput di lereng bukit, di bawah pohon besar.',
     },
   },
   {
@@ -303,7 +305,7 @@ export const hero: {
   /** Seconds each photograph stays before the next fades in. */
   interval: number;
 } = {
-  photos: [siapBantu, ...heroMoments.map(heroPicture)],
+  photos: [kitaBisa, ...heroMoments.map(heroPicture)],
   greeting: {
     en: "Hi, I'm Brama, a designer with 6+ years of experience.",
     id: 'Halo, saya Brama, desainer dengan 6+ tahun pengalaman.',
@@ -705,7 +707,7 @@ export const letter: {
 export const footer: {
   title: readonly [Bilingual, Bilingual];
   links: ReadonlyArray<keyof typeof profiles>;
-  atsCv: { label: Bilingual; href: string };
+  atsCv: { label: Bilingual; href: string; download: true };
   copyright: string;
   backToTop: Bilingual;
 } = {
@@ -717,7 +719,8 @@ export const footer: {
   /** Plain single-column CV for applicant tracking systems. */
   atsCv: {
     label: { en: 'ATS-friendly CV version', id: 'Versi CV ramah ATS' },
-    href: '/cv/Brama-Damuharta-CV-ATS.pdf',
+    href: cvInDrive('19OVlSFNxTX6dhDUEsZ2VXTwzb3qH1yZS'),
+    download: true,
   },
   copyright: '© 2026 Brama Damuharta',
   backToTop: { en: 'Back to top ↑', id: 'Kembali ke atas ↑' },
@@ -754,8 +757,8 @@ export const universe: {
     greeting: { en: 'Hi, I’m', id: 'Halo, saya' },
     name: 'Brama Damuharta',
     experience: {
-      en: 'Designer with 6+ years of experience and 50+ products delivered.',
-      id: 'Desainer dengan 6+ tahun pengalaman dan 50+ produk yang sudah dikerjakan.',
+      en: 'Designer with 6+ years of experience and 10+ products delivered.',
+      id: 'Desainer dengan 6+ tahun pengalaman dan 10+ produk yang sudah dikerjakan.',
     },
     belief: {
       en: 'I design the way I look at the night sky: the further you explore, the more beauty you find.',
@@ -826,7 +829,6 @@ export const placeholderPage: { heading: Bilingual; body: Bilingual; back: Bilin
 
 export const ui = {
   skipToContent: { en: 'Skip to content', id: 'Lompat ke konten' },
-  languageLabel: { en: 'Language', id: 'Bahasa' },
   mainNav: { en: 'Main', id: 'Utama' },
   openMenu: { en: 'Menu', id: 'Menu' },
   closeMenu: { en: 'Close', id: 'Tutup' },

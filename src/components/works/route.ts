@@ -65,3 +65,14 @@ export const OUTWARD: Route = [
 
 /** The same planets, all passing on the right: on a case study the left holds its flight path. */
 export const OUTWARD_RIGHT: Route = OUTWARD.map((planet) => ({ ...planet, side: 1 }));
+
+/**
+ * About (Brama, 2026-12-23): Earth is the ground he stands on in the first
+ * screen, so the way out starts at Mars. All on the right: the left holds the
+ * title of what is being read.
+ */
+export const FROM_EARTH: Route = [
+  { id: 'mars', size: 0.34, side: 1 },
+  { id: 'uranus', size: 0.26, side: 1 },
+  { id: 'neptune', size: 0.26, side: 1 },
+];

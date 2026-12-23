@@ -128,6 +128,7 @@ function CaseStudyPage({ slug }: { slug: string }) {
           <CaseContext value={entry}>
             <CaseArrivalContext value={onArrived}>
               <article
+                lang="en"
                 ref={article}
                 className={`case-column relative mt-8 [&>*]:transition-opacity [&>*]:duration-500 [&>*]:ease-out ${arrived ? '' : '[&>*:not(header)]:opacity-0'}`}
               >

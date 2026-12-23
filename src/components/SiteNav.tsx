@@ -5,7 +5,6 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { nav, profiles, ui } from '@/content/site';
 import { useI18n } from '@/lib/i18n';
 import { BrushFill, brushClasses, Pill } from './kit/Actions';
-import { LanguageSwitch } from './LanguageSwitch';
 
 /** Past this many pixels the bar starts to hide on the way down. */
 const TOP_ZONE = 80;
@@ -202,14 +201,11 @@ export function SiteNav({
 
           <div className="flex items-center gap-3">
             <div className="hidden lg:block">
-              <LanguageSwitch />
-            </div>
-            <div className="hidden lg:block">
               <Pill href={profiles.linkedin.href} className="w-[7.5rem]">
                 {t(profiles.linkedin.label)}
               </Pill>
             </div>
-            {/* Fixed widths, so switching language never resizes the bar. */}
+            {/* Fixed widths, the same in both languages. */}
             <Pill href={profiles.cv.href} download tone="primary" className="w-[9.5rem]">
               {t(profiles.cv.label)}
             </Pill>
@@ -261,7 +257,6 @@ export function SiteNav({
 
           <div className="mt-auto flex flex-wrap items-center gap-4">
             <Pill href={profiles.linkedin.href}>{t(profiles.linkedin.label)}</Pill>
-            <LanguageSwitch />
           </div>
         </div>
       </dialog>

@@ -35,3 +35,40 @@ export function byStart<T extends { roles: readonly Stay[] }>(places: readonly T
   const first = (place: T) => place.roles.map((role) => role.from).sort()[0]!;
   return [...places].sort((a, b) => first(a).localeCompare(first(b)));
 }
+
+/* ── The map of the years ─────────────────────────────────────────────────
+   Every stay on one line of time: where each begins and how long it lasts, in
+   percent of the map's width. */
+
+/** The first and the last month on the map, both included. */
+export type Span = { from: Month; to: Month };
+
+const count = (month: Month) => {
+  const at = split(month);
+  return Number(at.year) * 12 + at.month;
+};
+const named = (months: number): Month =>
+  `${Math.floor(months / 12)}-${String((months % 12) + 1).padStart(2, '0')}` as Month;
+const monthsOn = (map: Span) => count(map.to) - count(map.from) + 1;
+
+/** Where a stay stands on the map; one still going is drawn up to `now`. */
+export function stretch({ from, to }: Stay, map: Span, now: Month) {
+  const end = to === 'present' ? now : to;
+  const all = monthsOn(map);
+  return {
+    left: ((count(from) - count(map.from)) / all) * 100,
+    width: ((count(end) - count(from) + 1) / all) * 100,
+  };
+}
+
+/** The years that begin on the map, each where its January stands. */
+export function yearsOn(map: Span) {
+  const first = count(map.from);
+  const years: Array<{ year: number; at: number }> = [];
+  for (let year = Math.ceil(first / 12); year * 12 <= count(map.to); year++)
+    years.push({ year, at: ((year * 12 - first) / monthsOn(map)) * 100 });
+  return years;
+}
+
+export const monthsAfter = (month: Month, more: number): Month => named(count(month) + more);
+export const monthOf = (date: Date): Month => named(date.getFullYear() * 12 + date.getMonth());
