@@ -14,6 +14,16 @@ export const cars = ['Innova', 'Avanza', 'Alphard', 'Camry', 'Ioniq'] as const;
 export type Car = (typeof cars)[number];
 export type Stock = Partial<Record<Car, number>>;
 
+/**
+ * The names on the page's own road (Road.tsx), in plain words: a reader doesn't
+ * know PDCT or Sayap, which only the app's screens say (Brama, 2026-12-23).
+ */
+export const roadStops = {
+  pdct: 'Main parking',
+  sayap: 'Holding area',
+  terminal: 'Terminal 2',
+} as const;
+
 export const pdct: Stock = { Innova: 10, Avanza: 9, Alphard: 8, Camry: 6, Ioniq: 4 };
 /** The batch the whole page follows. */
 export const batch = [

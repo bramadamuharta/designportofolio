@@ -1,13 +1,13 @@
 ---
 title: 'Goldenbird Stock Management'
-summary: 'I researched and designed the tools that three groups use to pass a car along: the drivers, the staff at the main parking and the staff at the terminals.'
+summary: 'Goldenbird’s cars wait in one big parking lot, and are sent to the airport’s terminals when passengers need them. I researched and designed the system that drivers and staff use to get them there.'
 client: 'Goldenbird Airport Transfer'
 year: 2024
 role: 'Researcher & product designer'
 subject: 'An airport fleet still run on calls and WhatsApp'
 duration: '1 month'
-platform: 'Desktop web for PDCT, mobile web for the terminals'
-outcome: 'One system for moving cars from the airport’s main parking to its terminals.'
+platform: 'Desktop web at the main parking lot, mobile web at the terminals'
+outcome: 'One system for sending cars from the main parking lot to the terminals, instead of calls and WhatsApp.'
 tags: ['Integrated platform']
 ---
 
@@ -16,7 +16,11 @@ tags: ['Integrated platform']
     Brama's Framer case study (bramadamuharta.framer.website/stock-management) and from him:
     the system is in use at the airport, and he left before he could test or measure it, so
     no result is claimed. The tablet and the phone are the app rebuilt from his recordings
-    (components/case/stock): `scene` names what they play. They load only with this page. */}
+    (components/case/stock): `scene` names what they play. They load only with this page.
+
+    Plain words (Brama, 2026-12-23: a friend got lost in the terms): no internal names. PDCT is
+    "the main parking lot" and a Sayap "a holding area"; their names in the app are given once,
+    in Places, because the screens show them. */}
 
 import { Haul } from '@/components/case/stock/Haul';
 import { Road } from '@/components/case/stock/Road';
@@ -35,141 +39,141 @@ import screensSrc from '@/assets/case-studies/goldenbird-stock-management/screen
   }}
 />
 
-<CaseSection start id="problem" kicker="Problem" title="The cars moved, the news didn’t" line="Every car sent to a terminal was announced by hand, in a WhatsApp group.">
+<CaseSection start id="problem" kicker="Problem" title="A fleet run on WhatsApp" line="Asking for cars and sending them happened by phone and in a group chat.">
 
-Goldenbird has driven passengers from Soekarno-Hatta Airport since 2014. A system kept the queue of cars. The people moving them had phone calls and a chat group.
+Goldenbird is Bluebird’s car service with a driver. It has driven passengers from Soekarno-Hatta, Jakarta’s airport, since 2014. Its cars first wait in one main parking lot, and are sent to a terminal when that terminal runs low. A system knew which cars were waiting, but the people sending them only had phone calls and a chat group.
 
-The goal: get cars to the terminals faster, with requests people can follow and less for staff to do by hand.
+The goal: get cars to the terminals faster, make every request easy to follow, and leave staff with less to do by hand.
 
 <Road step={4} news="WhatsApp and phone calls" />
 
 <Places
   places={[
-    { name: 'PDCT', text: 'The main parking lot. Every car waits here first, and its staff decide which ones leave.' },
-    { name: 'Sayap', text: 'A holding area closer to the terminal. Some cars stop here on the way.' },
+    { name: 'Main parking lot', text: 'Every car waits here first, and the staff here decide which ones leave. The app calls it PDCT.' },
+    { name: 'Holding area', text: 'Closer to the terminal. Some cars stop here on the way. The app calls it Sayap.' },
     { name: 'Terminal', text: 'Where passengers are picked up. Its staff ask for cars when they run low.' },
   ]}
 />
 
 </CaseSection>
 
-<CaseSection start id="insight" kicker="Insight" title="Asking without seeing" line="Terminals asked for cars without knowing which ones were there.">
+<CaseSection start id="insight" kicker="Insight" title="Asking without seeing" line="Terminals asked for cars without knowing which ones were available.">
 
 <Methods
   title="How we found out"
   methods={[
-    { name: 'Watching the work', text: 'On site at Terminal 3 and at PDCT, the main parking.', why: 'To see the daily routine as it is, at both ends of the road.' },
+    { name: 'Watching the work', text: 'On site at Terminal 3 and at the main parking lot.', why: 'To see a normal day, at both ends of the road.' },
     { name: 'Talking to the terminals', text: 'Interviews with two staff at each arrival terminal.', why: 'They ask for the cars, so they know what goes wrong with a request.' },
-    { name: 'Talking to PDCT', text: 'Interviews with two staff at the main parking.', why: 'They send the cars, so they know what it takes to answer one.' },
+    { name: 'Talking to the parking lot', text: 'Interviews with two staff at the main parking lot.', why: 'They send the cars, so they know what it takes to answer one.' },
   ]}
 />
 
 <Findings
   title="What we found"
   findings={[
-    { name: 'It depends on what is at PDCT', text: 'Not every request can be met, and the terminals couldn’t see why.' },
-    { name: 'Requests go through WhatsApp', text: 'Terminals ask for cars in a group chat, where requests get delayed and mixed up.' },
-    { name: 'Requests come in batches', text: 'Staff often ask for several cars of the same class at once.' },
-    { name: 'PDCT does everything at once', text: 'Its staff enter every arriving driver, send cars out and call drivers. They believed drivers could check in by themselves.' },
-    { name: 'Cars wait at the terminal', text: 'They are sent ahead, so that a customer doesn’t have to wait.' },
-    { name: 'Some stop on the way', text: 'A Sayap holds cars before they go on to the terminal: one more step in the chain.' },
+    { name: 'There isn’t always a car', text: 'The parking lot can’t meet every request, and the terminals couldn’t see why.' },
+    { name: 'Requests get lost in the chat', text: 'Terminals ask for cars in a WhatsApp group, where requests get delayed and mixed up.' },
+    { name: 'They ask for several at once', text: 'Terminal staff often need several cars of the same type in one go.' },
+    { name: 'One team does everything', text: 'Staff at the parking lot type in every arriving driver, send cars out and call drivers. They believed drivers could check in by themselves.' },
+    { name: 'Cars wait at the terminal too', text: 'Some are sent ahead, so that a customer doesn’t have to wait.' },
+    { name: 'Some stop on the way', text: 'They wait in a holding area before going on to the terminal, which is one more place to keep track of.' },
   ]}
 />
 
 </CaseSection>
 
-<CaseSection start id="strategy" kicker="Strategy" title="Let the news travel with the car" line="Every move a car makes should tell the next person by itself.">
+<CaseSection start id="strategy" kicker="Strategy" title="Let the system pass it on" line="When a car moves, the next person should see it without a call or a message.">
 
-We asked ourselves two questions: how might we improve the way we communicate, and how might we reduce the workload? Given that news about a car depended on someone passing it on, and that the people passing it on were already the busiest, I decided to answer both at once. Every step in the system should also be the message to the next person.
+We wanted two things: better communication, and less work for the staff. Given that every step depended on someone calling or messaging the next person, and that those people were already the busiest, I decided to solve both at once. Doing a step in the system should also tell the next person about it.
 
 <Decisions
   decisions={[
-    { given: 'Given that not every request can be met, and that the terminals couldn’t see what PDCT had,', decided: 'I decided to show the stock first, and to let every request start from it.' },
-    { given: 'Since requests got mixed up in a chat, and often came for several cars of one class,', decided: 'I decided to replace the chat with one request, by type and number, that PDCT can send as one batch.' },
-    { given: 'Because PDCT did everything at once, and its own staff believed drivers could check in by themselves,', decided: 'I decided to let drivers scan a code at the gate, so nobody has to type them in.' },
-    { given: 'Seeing that cars also wait at the terminal, and that some stop at a Sayap on the way,', decided: 'I decided to count the stock at each place, and to give every move a “from” and a “to”.' },
+    { given: 'Given that not every request can be met, and that the terminals couldn’t see which cars were available,', decided: 'I decided to show the available cars first, and to let every request start from there.' },
+    { given: 'Since requests got mixed up in a chat, and were often for several cars of one type,', decided: 'I decided to replace the chat with one request: which cars, how many, all sent together.' },
+    { given: 'Because one team did everything, and believed drivers could check in by themselves,', decided: 'I decided to let drivers scan a QR code at the gate, so nobody has to type them in.' },
+    { given: 'Seeing that cars also wait at the terminal, and that some stop in a holding area on the way,', decided: 'I decided to count the cars at each place, and to show where every moving car comes from and is going.' },
   ]}
 />
 
 </CaseSection>
 
-<CaseSection start id="obstacles" kicker="Obstacles" title="More than replacing a chat" line="Two things came up as requests moved from WhatsApp into a system.">
+<CaseSection start id="obstacles" kicker="Obstacles" title="More than replacing a chat" line="Two problems came up while we moved requests from WhatsApp into a system.">
 
 <Obstacle
   title="Asking for cars that aren’t there"
-  aside={<div className="mx-auto w-full max-w-[20rem]"><Stock scene="counting" label="Adding four Innova to a request while the number left at PDCT falls from ten to six." /></div>}
+  aside={<div className="mx-auto w-full max-w-[20rem]"><Stock scene="counting" label="Adding four Innova to a request while the number left at the main parking lot falls from ten to six." /></div>}
   parts={[
-    { name: 'What got in the way', text: 'A form instead of a chat message was the obvious answer. But not every request can be met: it depends on the cars at PDCT, and a tidier request doesn’t change that.' },
-    { name: 'What I did', text: 'A request starts from the stock. The number in brackets is what PDCT has left of that type, and it falls with every car added.' },
-    { name: 'What it took', text: 'The terminals had to see PDCT’s stock, so the design got a stock summary of its own.' },
+    { name: 'What got in the way', text: 'A form instead of a chat message was the obvious answer. But a tidier request doesn’t help when the parking lot has no such car to send.' },
+    { name: 'What I did', text: 'The request form shows how many cars of each type are left. That is the number in brackets, and it falls with every car added.' },
+    { name: 'What it took', text: 'Terminals needed to see the parking lot’s numbers, so the design got one more page: the cars available at each place.' },
   ]}
 />
 
 <Obstacle
-  title="A batch hides who is in it"
-  under={<Stock scene="check" label="The last check before sending: six drivers with their cars, each with a button to swap them, then the batch is sent." />}
+  title="Nobody had picked the drivers"
+  under={<Stock scene="check" label="The last check before sending: six drivers with their cars, each with a button to swap them, then all six are sent." />}
   parts={[
-    { name: 'What got in the way', text: 'Sending by type and number is quick, but then nobody has picked the drivers. Staff know things the queue doesn’t.' },
-    { name: 'What I did', text: 'The system fills in the drivers, and PDCT decides: a list shows who is about to go, with a “Ganti” (swap) button on each.' },
-    { name: 'What it took', text: 'One more step before every batch leaves.' },
+    { name: 'What got in the way', text: '“Send four Innovas” is quick, but it doesn’t say which drivers go. Staff know things the system doesn’t.' },
+    { name: 'What I did', text: 'The system fills in the drivers, and the staff have the last word: a list shows who is about to go, with a “Ganti” (swap) button on each.' },
+    { name: 'What it took', text: 'One more step every time cars are sent.' },
   ]}
 />
 
 </CaseSection>
 
-<CaseSection start id="solution" kicker="Solution" title="Six cars to the terminal" line="Follow one batch from the gate of the main parking to Terminal 2.">
+<CaseSection start id="solution" kicker="Solution" title="Six cars to the terminal" line="Follow six cars from the main parking lot to Terminal 2. The app is in Indonesian, like its users.">
 
 <Haul
   steps={[
     {
-      who: 'The driver, at the PDCT gate',
+      who: 'The driver, at the main parking lot',
       title: 'Checking in',
-      text: 'The driver scans a code at the entrance, enters the mileage and confirms. The car joins the queue without anyone typing it in.',
+      text: 'The driver scans a QR code at the gate, enters the mileage and confirms. The car joins the line of waiting cars, and no staff member has to type it in.',
       scene: 'checkin',
-      label: 'The screen at the PDCT gate with a code to scan, and the Driver App scanning it, taking the mileage and confirming the car is in.',
+      label: 'The screen at the gate of the main parking lot with a code to scan, and the Driver App scanning it, taking the mileage and confirming the car is in.',
     },
     {
       who: 'Terminal staff, at Terminal 2',
       title: 'Looking first',
-      text: 'Before asking, they see how many cars of each type are at the terminal, at the Sayap and at PDCT.',
+      text: 'Before asking, they see how many cars of each type are at the terminal, in the holding area and in the main parking lot.',
       scene: 'summary',
-      label: 'The stock summary on a phone, by type of car, for Terminal 2, Sayap 2 and PDCT.',
+      label: 'The stock summary on a phone, by type of car, for Terminal 2, the holding area (Sayap 2) and the main parking lot (PDCT).',
     },
     {
       who: 'Terminal staff, at Terminal 2',
       title: 'Asking once',
-      text: 'One request holds several types, with a number for each: four Innovas and two Camrys.',
+      text: 'One request can hold several types of car. Here: four Innovas and two Camrys.',
       scene: 'request',
-      label: 'A request to PDCT on a phone: four Innova, two Camry, checked and sent.',
+      label: 'A request to the main parking lot on a phone: four Innova, two Camry, checked and sent.',
     },
     {
-      who: 'PDCT staff, at the main parking',
+      who: 'Staff at the main parking lot',
       title: 'Sending together',
-      text: 'They pick the types, the numbers and the destination, check the drivers, and all six leave at once.',
+      text: 'They choose which cars, how many and where to, check the drivers, and all six leave at once.',
       scene: 'dispatch',
-      label: 'The queue at PDCT on a tablet: four Innova and two Camry are picked, their drivers checked and sent to Terminal 2.',
+      label: 'The line of waiting cars on a tablet: four Innova and two Camry are picked, their drivers checked and sent to Terminal 2.',
     },
     {
-      who: 'PDCT staff, at the main parking',
+      who: 'Staff at the main parking lot',
       title: 'Seeing them leave',
       text: 'One table lists every car on the move, with where it came from and where it is going.',
       scene: 'monitoring',
-      label: 'The table of cars on the move, the six on their way from PDCT to Terminal 2 at the top.',
+      label: 'The table of cars on the move, the six on their way to Terminal 2 at the top.',
     },
   ]}
 />
 
 </CaseSection>
 
-<CaseSection start id="result" kicker="Result" title="The same chain, connected" line="The system is in use at the airport, and each hand-off has a place in it.">
+<CaseSection start id="result" kicker="Result" title="From a chat to a system" line="It is in use at the airport. This is what changed at each step.">
 
 <HandOffs
-  head={['Hand-off', 'Before', 'Now']}
+  head={['Step', 'Before', 'Now']}
   rows={[
-    { what: 'A car arrives at PDCT', before: 'Staff type in each driver', now: 'The driver scans a code' },
-    { what: 'A terminal checks what is there', before: 'Ask PDCT', now: 'Look at the stock' },
-    { what: 'A terminal needs cars', before: 'A message in the WhatsApp group', now: 'A request with types and numbers' },
-    { what: 'PDCT sends cars', before: 'Announced again in the group', now: 'Listed with where they left and where they are going' },
+    { what: 'A car arrives at the parking lot', before: 'Staff type in each driver', now: 'The driver scans a QR code' },
+    { what: 'A terminal checks which cars are available', before: 'Ask the parking lot', now: 'See the numbers on the phone' },
+    { what: 'A terminal needs cars', before: 'A message in the WhatsApp group', now: 'One request: which cars, and how many' },
+    { what: 'The parking lot sends cars', before: 'Another message in the group', now: 'A list shows every car on the move' },
   ]}
 />
 
@@ -178,7 +182,7 @@ We asked ourselves two questions: how might we improve the way we communicate, a
     { name: 'What I learned', text: 'Modernising an operation is design work too. The cars already moved. What needed designing was what each person knows, and when.' },
     { name: 'What I can’t tell you', text: 'I left Bluebird before I could test the system with the people using it, so I have no numbers to show. I would start with two: the time from a request to the cars leaving, and how many requests can’t be met.' },
   ]}
-  conclusion={{ name: 'Conclusion', text: 'Drivers check themselves in, terminals see the stock before they ask, and PDCT sends a whole batch at once. The news now travels with the cars.' }}
+  conclusion={{ name: 'Conclusion', text: 'Drivers check themselves in, terminals see which cars are available before they ask, and the parking lot sends them all at once. The system passes the news on, instead of a WhatsApp group.' }}
 />
 
 </CaseSection>

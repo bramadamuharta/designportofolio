@@ -1,13 +1,13 @@
 ---
 title: 'School Bus Tracker'
-summary: 'I led the design of a tracker inside the MyBB app that shows parents how their child’s school run is going, without having to ask anyone.'
+summary: 'Parents had no way to see where their child’s school bus was, so they kept asking Bluebird’s staff. I led the design of a tracker in Bluebird’s app that shows them.'
 client: 'Bluebird School Bus'
 year: 2024
 role: 'Lead designer: research, illustration, UI/UX'
 subject: 'Parents who had to ask where their child’s bus was'
 duration: '1 month'
-platform: 'iOS & Android, inside MyBB'
-outcome: 'Questions to Bluebird’s staff fell from about 60 a day to 4 or 5.'
+platform: 'iOS & Android, inside Bluebird’s app'
+outcome: 'Parents’ questions to Bluebird’s staff fell from about 60 a day to 4 or 5.'
 tags: ['Mobile app']
 ---
 
@@ -16,7 +16,10 @@ tags: ['Mobile app']
     from Brama's Framer case study (bramadamuharta.framer.website/school-bus-tracker), his
     CV (the 8% engagement) and what his recordings show. The phone is the app rebuilt from
     those recordings, screen by screen (components/case/tracker): `scene` names what it
-    plays, and the times are the clocks on it. */}
+    plays, and the times are the clocks on it.
+
+    Plain words (Brama, 2026-12-23: a friend got lost in the terms): no internal names. The
+    Liaison Officers are "Bluebird’s staff", MyBB is "Bluebird’s app" (named once). */}
 
 import screensSet from '@/assets/case-studies/school-bus-tracker/screens.png?w=800;1200;1600;2400&format=webp&quality=82&as=srcset';
 import screensSrc from '@/assets/case-studies/school-bus-tracker/screens.png?w=1200&format=webp&quality=82&url';
@@ -34,22 +37,22 @@ import loSrc from '@/assets/case-studies/school-bus-tracker/lo-workload.png?w=80
   }}
 />
 
-<CaseSection start id="problem" kicker="Problem" title="Sixty questions a day" line="Parents had one way to find out where their child was: ask a Liaison Officer.">
+<CaseSection start id="problem" kicker="Problem" title="Sixty questions a day" line="Parents had one way to find out where the school bus was: ask Bluebird’s staff.">
 
-<Beside image={{ src: loSrc, srcSet: loSet, width: 1600, height: 1131, alt: 'Illustration: a Bluebird Liaison Officer slumped at his desk, head in his hand, beside a cup of coffee.' }}>
+<Beside image={{ src: loSrc, srcSet: loSet, width: 1600, height: 1131, alt: 'Illustration: a member of Bluebird’s staff slumped at his desk, head in his hand, beside a cup of coffee.' }}>
 
-Bluebird has driven children to and from school since 1979. Every pick-up and drop-off ran through its School Bus System, which only staff could open. So parents asked the Liaison Officers (LOs), about 60 times a day.
+Bluebird is an Indonesian taxi company that has also driven children to and from school since 1979. It kept track of every trip in a system that only its staff could open. So when parents wanted to know where the bus was, they had to ask, about 60 times a day.
 
-The school and Bluebird’s leadership asked us for a way in. The goal: let parents follow their child’s trip themselves and take the questions off the LOs, without exposing the personal data the system holds.
+The school and Bluebird’s leadership asked us to change that. The goal: let parents follow their child’s trip themselves, so that staff get fewer questions and every family’s personal data stays private.
 
 </Beside>
 
 <Relay
   gap="asked about 60 times a day"
   stops={[
-    { name: 'Driver’s app', text: 'Starts and finishes every trip' },
-    { name: 'School Bus System', text: 'Open to Bluebird’s staff only' },
-    { name: 'Liaison Officer', text: 'Answers every question' },
+    { name: 'Driver’s app', text: 'Records when each trip starts and ends' },
+    { name: 'Bluebird’s system', text: 'Holds every trip, but only staff can open it' },
+    { name: 'Bluebird’s staff', text: 'Answer every question by hand' },
     { name: 'Parents', text: 'See nothing' },
   ]}
 />
@@ -61,9 +64,9 @@ The school and Bluebird’s leadership asked us for a way in. The goal: let pare
 <Methods
   title="How we found out"
   methods={[
-    { name: 'Questionnaire', text: 'Sent to more than 300 parents at British School Jakarta, the biggest user of the service.', why: 'To learn who the parents are and what they prefer.' },
-    { name: 'In-depth interviews', text: 'With five parents at the school.', why: 'To understand the reasons a questionnaire can’t show.' },
-    { name: 'Comparison abroad', text: 'School buses in Malaysia, Japan, India, the Netherlands, England and Germany.', why: 'To see how others had already solved it.' },
+    { name: 'Questionnaire', text: 'Sent to more than 300 parents at British School Jakarta, the school that uses the service most.', why: 'To learn who the parents are and what they prefer.' },
+    { name: 'Interviews', text: 'With five parents at the school.', why: 'To understand the reasons a questionnaire can’t show.' },
+    { name: 'A look at other countries', text: 'School buses in Malaysia, Japan, India, the Netherlands, England and Germany.', why: 'To see how others had already solved it.' },
   ]}
 />
 
@@ -71,12 +74,12 @@ The school and Bluebird’s leadership asked us for a way in. The goal: let pare
   title="What we found"
   findings={[
     { name: 'Just tell me they’re OK', text: 'Parents want to know how their child is doing on the way, and that they arrive safely. Nothing more, nothing less.' },
-    { name: '“On the way” isn’t enough', text: 'That is all the school’s website said, so most parents contacted an LO for the exact spot.' },
+    { name: '“On the way” isn’t enough', text: 'That is all the school’s website said, so most parents still asked the staff exactly where the bus was.' },
     { name: 'More than one child on the bus', text: 'Some parents have several children on the service, and keep track of each one’s trip.' },
-    { name: 'Skips are planned days ahead', text: 'Parents rarely skip the bus on the day itself.' },
+    { name: 'Skipping the bus is planned', text: 'Parents usually know days ahead. They rarely decide on the day itself.' },
     { name: 'No bus doesn’t mean no school', text: 'A child who skips the bus still goes to school. The parents have arranged another ride.' },
-    { name: 'Most don’t have MyBB', text: 'Six in ten parents had never installed Bluebird’s own app. They saw no need for it.' },
-    { name: 'Abroad, two trips instead of one', text: 'The ride to school and the ride home are run separately, often with their own routes and times.' },
+    { name: 'Most don’t have Bluebird’s app', text: 'Six in ten parents had never installed it. They saw no need for it.' },
+    { name: 'Abroad, there and back are two trips', text: 'The ride to school and the ride home are run separately, often with their own routes and times.' },
     { name: 'Abroad, a camera on board', text: 'In the Netherlands, England and Germany, parents can check on their child during the ride.' },
   ]}
 />
@@ -85,27 +88,27 @@ The school and Bluebird’s leadership asked us for a way in. The goal: let pare
 
 <CaseSection start id="strategy" kicker="Strategy" title="Answer before they ask" line="If parents can see the trip, nobody has to ask about it.">
 
-Given that parents contacted the LOs because they couldn’t see the trip themselves, and that the LOs were overloaded with those questions, I decided not to help the LOs answer faster. I decided to make the question unnecessary.
+Given that parents asked because they couldn’t see the trip themselves, and that the staff were overloaded with those questions, I decided not to help the staff answer faster. I decided to make the question unnecessary.
 
 <Decisions
   decisions={[
-    { given: 'Given that “on the way” sent most parents to an LO, and that what they really wanted to know was whether their child was OK,', decided: 'I decided to show both: the bus on a live map, and next to it, in plain words, what that means for the child.' },
-    { given: 'Since some parents have several children on the bus, and abroad the two rides of a day are run as separate trips,', decided: 'I decided to give every child a card, and every ride its own steps and its own arrival.' },
-    { given: 'Because skips are planned days ahead, and the child still goes to school another way,', decided: 'I decided to let parents skip a single ride, or several dates at once.' },
+    { given: 'Given that “on the way” wasn’t enough for most parents, and that what they really wanted to know was whether their child was OK,', decided: 'I decided to show both: the bus on a live map and, in plain words, what that means for the child.' },
+    { given: 'Since some parents have several children on the bus, and abroad the ride there and the ride home are separate trips,', decided: 'I decided to give every child their own card, and to show the ride to school and the ride home separately.' },
+    { given: 'Because parents know days ahead when their child won’t take the bus, and the child still goes to school another way,', decided: 'I decided to let them skip one ride, or several days at once.' },
     { given: 'Seeing that parents abroad can look inside the bus, and that parents here wanted to be sure their child was safe,', decided: 'I decided to open the onboard camera to them, but only during the trip.' },
   ]}
 />
 
-Then came the order. We had turned each problem into a “How might we” question and answered it for parents, LOs and drivers, which gave us more ideas than could go first. So I made them concrete and weighed them by impact and effort.
+We had more ideas, for parents, staff and drivers, than we could build at once. So I compared them on two things: how much each one would help, and how much work it would take.
 
 <Weighed
-  head={['Idea', 'How it weighed', 'What I chose, and why']}
+  head={['Idea', 'How it compared', 'What I chose, and why']}
   rows={[
-    { idea: 'Live location and status for parents', weight: 'High impact, low effort', why: 'First. Nothing else did so much for so little work.' },
-    { idea: 'Protecting personal data', weight: 'High impact, high effort', why: 'Together with it. The tracker couldn’t go to parents without it.' },
-    { idea: 'Messages between parents, LOs and drivers', weight: 'High impact, high effort', why: 'Later. Worth doing, but parents seeing the trip came first.', left: true },
-    { idea: 'Drivers reporting problems and delays', weight: 'Low impact, low effort', why: 'Not now. Easy to add, but it would change little.', left: true },
-    { idea: 'Better tools for the LOs', weight: 'Only an indirect effect on the tracker', why: 'Not chosen. The same questions would keep coming in.', left: true },
+    { idea: 'Showing parents where the bus is', weight: 'Helps a lot, little work', why: 'First. Nothing else did so much for so little work.' },
+    { idea: 'Protecting personal data', weight: 'Helps a lot, a lot of work', why: 'At the same time. Parents couldn’t get the tracker without it.' },
+    { idea: 'Messages between parents, staff and drivers', weight: 'Helps a lot, a lot of work', why: 'Later. Worth doing, but parents seeing the trip came first.', left: true },
+    { idea: 'Drivers reporting problems and delays', weight: 'Helps a little, little work', why: 'Not now. Easy to add, but it would change little.', left: true },
+    { idea: 'Better tools for the staff', weight: 'Helps parents only indirectly', why: 'Not chosen. The same questions would keep coming in.', left: true },
   ]}
 />
 
@@ -115,11 +118,11 @@ Then came the order. We had turned each problem into a “How might we” questi
 
 <Obstacle
   title="An app most parents didn’t have"
-  phone={{ scene: 'welcome', label: 'The message “School bus tracker available” in MyBB, a short introduction, then the parent’s children.' }}
+  phone={{ scene: 'welcome', label: 'The message “School bus tracker available” in Bluebird’s app, a short introduction, then the parent’s children.' }}
   parts={[
-    { name: 'What got in the way', text: 'MyBB, Bluebird’s own app, was the natural home for the tracker. But our research showed that six in ten parents had never installed it. They saw no need for it.' },
-    { name: 'What I did', text: 'I turned it around: the tracker became the reason to install MyBB. I put that to Bluebird’s leadership too, since more active users could mean more bookings.' },
-    { name: 'What it took', text: 'MyBB opens on a screen full of taxis, so a message greets each registered parent and leads them to their children. After launch, engagement in MyBB rose 8%.' },
+    { name: 'What got in the way', text: 'The natural place for the tracker was Bluebird’s own app, MyBB, which people use to book taxis. But our research showed that six in ten parents had never installed it. They saw no need for it.' },
+    { name: 'What I did', text: 'I turned it around: the tracker became the reason to install the app. I told Bluebird’s leadership so too, since more people using it could mean more bookings.' },
+    { name: 'What it took', text: 'The app opens on a screen full of taxis, so a message greets each registered parent and takes them to their children. After launch, engagement in the app rose 8%.' },
   ]}
 />
 
@@ -128,21 +131,21 @@ Then came the order. We had turned each problem into a “How might we” questi
   aside={
     <InAndOut
       sides={[
-        { title: 'Stays with Bluebird’s staff', items: ['The School Bus System itself', 'Every other family’s trips'] },
+        { title: 'Stays with Bluebird’s staff', items: ['The system itself', 'Every other family’s trips'] },
         { title: 'Opens to a parent', lit: true, items: ['Their own children', 'Each child’s trip, bus and driver', 'The onboard camera, during the trip'] },
       ]}
     />
   }
   parts={[
-    { name: 'What got in the way', text: 'Everything parents wanted to know sat in the School Bus System, next to every other family’s personal data.' },
-    { name: 'What I did', text: 'Instead of opening the system, I gave parents a view of their own, with only their own children in it.' },
+    { name: 'What got in the way', text: 'Everything parents wanted to know was in the staff’s system, next to every other family’s personal data.' },
+    { name: 'What I did', text: 'Instead of opening that system, I gave parents their own screens, which show only their own children.' },
     { name: 'What stayed hard', text: 'The camera shows every child on board. In the design it goes away once the child has arrived.' },
   ]}
 />
 
 </CaseSection>
 
-<CaseSection start id="solution" kicker="Solution" title="One school day" line="Follow Christian from his front door to school, and home again.">
+<CaseSection start id="solution" kicker="Solution" title="One school day" line="Follow one child, Christian, from the front door to school and home again.">
 
 <Day
   moments={[
@@ -155,25 +158,25 @@ Then came the order. We had turned each problem into a “How might we” questi
     {
       time: '5:52',
       title: 'The bus is here',
-      text: 'The map shows where the bus is. The steps under it say what that means for Christian.',
+      text: 'The map shows where the bus is. The list under it says in words what is happening: the bus has arrived to pick Christian up.',
       phone: { scene: 'pickup', label: 'The bus driving to the pick-up on the live map, then the step “Bus arrived at pickup location”.' },
     },
     {
       time: '6:32',
       title: 'Picking up the others',
-      text: 'School buses in the Netherlands, England and Germany carry cameras for parents. Here, one tap shows the inside of the bus while it collects the other students.',
+      text: 'One tap shows the inside of the bus while it collects the other students. The idea came from the school buses we looked at abroad.',
       phone: { scene: 'camera', label: 'Pressing See CCTV during the trip to see the inside of the bus.' },
     },
     {
       time: '7:20',
       title: 'Arrived at school',
-      text: 'The steps give way to the one sentence parents were waiting for: your child has arrived at school. The full trip stays one tap away.',
+      text: 'Parents see the one sentence they were waiting for: your child has arrived at school. The details of the trip are one tap away.',
       phone: { scene: 'arrived', label: '“Your child has arrived at school”, then the trip detail with the time of every step.' },
     },
     {
       time: '13:50',
       title: 'Home again',
-      text: 'The ride home is a trip of its own, with its own steps and its own arrival.',
+      text: 'The ride home is followed the same way, until the app says the child is home.',
       phone: { scene: 'home', label: 'The bus waiting at school, the ride home, then “Your child has arrived at home”.' },
     },
     {
@@ -205,18 +208,18 @@ Then came the order. We had turned each problem into a “How might we” questi
 <Results
   results={[
     { value: '85%', label: 'customer satisfaction after launch' },
-    { value: '+45', label: 'Net Promoter Score' },
-    { value: '3 hrs', label: 'saved a day, as the LOs reported it' },
-    { value: '8%', label: 'more engagement in MyBB' },
+    { value: '+45', label: 'Net Promoter Score: how willing people are to recommend it' },
+    { value: '3 hrs', label: 'saved a day, as the staff reported it' },
+    { value: '8%', label: 'more engagement in Bluebird’s app' },
   ]}
 />
 
 <Ending
   parts={[
     { name: 'What I learned', text: 'Parents asked where the bus was, but wanted to know their child was OK. Designing for the worry behind the question mattered more than the map. And ease of use and privacy have to be designed together: what helps one parent can expose another family.' },
-    { name: 'What I’d do next', text: 'Give parents, LOs and drivers more ways to reach each other when a trip doesn’t go to plan.' },
+    { name: 'What I’d do next', text: 'Give parents, staff and drivers more ways to reach each other when a trip doesn’t go to plan.' },
   ]}
-  conclusion={{ name: 'Conclusion', text: 'Parents can follow their child’s trip themselves, and the LOs went from about 60 questions a day to 4 or 5.' }}
+  conclusion={{ name: 'Conclusion', text: 'Parents can follow their child’s trip themselves, and the staff went from about 60 questions a day to 4 or 5.' }}
 />
 
 </CaseSection>

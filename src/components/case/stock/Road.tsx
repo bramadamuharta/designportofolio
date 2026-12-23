@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { batch } from '@/content/goldenbird-app';
+import { batch, roadStops } from '@/content/goldenbird-app';
 import { carsAt, STOPS } from './steps';
 
 /** A car from above, its nose to the right. */
@@ -35,9 +35,9 @@ export function Road({
       </svg>
       {(
         [
-          ['PDCT', STOPS.pdct],
-          ['Sayap 2', STOPS.sayap],
-          ['Terminal 2', STOPS.terminal],
+          [roadStops.pdct, STOPS.pdct],
+          [roadStops.sayap, STOPS.sayap],
+          [roadStops.terminal, STOPS.terminal],
         ] as const
       ).map(([name, along]) => (
         <span key={name} className="road-stop" style={{ left: `${along}%` }}>
