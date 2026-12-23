@@ -58,15 +58,26 @@ The school and Bluebird’s leadership asked us for a way in. The goal: let pare
 
 <CaseSection start id="insight" kicker="Insight" title="What parents were really asking" line="They asked where the bus was. They wanted to know their child was OK.">
 
-We sent a questionnaire to more than 300 parents at British School Jakarta, the biggest user of the service, and interviewed five in depth. I also compared school buses in six countries.
+<Methods
+  title="How we found out"
+  methods={[
+    { name: 'Questionnaire', text: 'Sent to more than 300 parents at British School Jakarta, the biggest user of the service.', why: 'To learn who the parents are and what they prefer.' },
+    { name: 'In-depth interviews', text: 'With five parents at the school.', why: 'To understand the reasons a questionnaire can’t show.' },
+    { name: 'Comparison abroad', text: 'School buses in Malaysia, Japan, India, the Netherlands, England and Germany.', why: 'To see how others had already solved it.' },
+  ]}
+/>
 
 <Findings
-  learned="What we learned"
-  changed="What it changed"
-  rows={[
-    { learned: 'The school’s website only said “on the way”, so most parents contacted an LO for the exact spot.', changed: 'Name every step of the trip, next to a live map.' },
-    { learned: 'Some parents have several children on the service.', changed: 'One card per child, its status first.' },
-    { learned: 'Parents rarely skip the bus on the day itself. They plan it days ahead and arrange another ride.', changed: 'Skip one ride, or several dates at once.' },
+  title="What we found"
+  findings={[
+    { name: 'Just tell me they’re OK', text: 'Parents want to know how their child is doing on the way, and that they arrive safely. Nothing more, nothing less.' },
+    { name: '“On the way” isn’t enough', text: 'That is all the school’s website said, so most parents contacted an LO for the exact spot.' },
+    { name: 'More than one child on the bus', text: 'Some parents have several children on the service, and keep track of each one’s trip.' },
+    { name: 'Skips are planned days ahead', text: 'Parents rarely skip the bus on the day itself.' },
+    { name: 'No bus doesn’t mean no school', text: 'A child who skips the bus still goes to school. The parents have arranged another ride.' },
+    { name: 'Most don’t have MyBB', text: 'Six in ten parents had never installed Bluebird’s own app. They saw no need for it.' },
+    { name: 'Abroad, two trips instead of one', text: 'The ride to school and the ride home are run separately, often with their own routes and times.' },
+    { name: 'Abroad, a camera on board', text: 'In the Netherlands, England and Germany, parents can check on their child during the ride.' },
   ]}
 />
 
@@ -74,13 +85,27 @@ We sent a questionnaire to more than 300 parents at British School Jakarta, the 
 
 <CaseSection start id="strategy" kicker="Strategy" title="Answer before they ask" line="If parents can see the trip, nobody has to ask about it.">
 
-Our first ideas were too broad to build. I turned them into concrete features and weighed each one: how much it would change, and how much work it would take.
+Given that parents contacted the LOs because they couldn’t see the trip themselves, and that the LOs were overloaded with those questions, I decided not to help the LOs answer faster. I decided to make the question unnecessary.
 
-<Choices
-  choices={[
-    { name: 'First', title: 'Where the bus is, and what that means', text: 'Live location and status had the most impact for the least effort, so the tracker is built around them.', lead: true },
-    { name: 'Together with it', title: 'Each family’s privacy', text: 'It took more work, but the tracker couldn’t go to parents without it.' },
-    { name: 'Later', title: 'Messages between all sides', text: 'Parents, LOs and drivers writing to each other is just as valuable, but much more work. It could wait until parents could see the trip.' },
+<Decisions
+  decisions={[
+    { given: 'Given that “on the way” sent most parents to an LO, and that what they really wanted to know was whether their child was OK,', decided: 'I decided to show both: the bus on a live map, and next to it, in plain words, what that means for the child.' },
+    { given: 'Since some parents have several children on the bus, and abroad the two rides of a day are run as separate trips,', decided: 'I decided to give every child a card, and every ride its own steps and its own arrival.' },
+    { given: 'Because skips are planned days ahead, and the child still goes to school another way,', decided: 'I decided to let parents skip a single ride, or several dates at once.' },
+    { given: 'Seeing that parents abroad can look inside the bus, and that parents here wanted to be sure their child was safe,', decided: 'I decided to open the onboard camera to them, but only during the trip.' },
+  ]}
+/>
+
+Then came the order. We had turned each problem into a “How might we” question and answered it for parents, LOs and drivers, which gave us more ideas than could go first. So I made them concrete and weighed them by impact and effort.
+
+<Weighed
+  head={['Idea', 'How it weighed', 'What I chose, and why']}
+  rows={[
+    { idea: 'Live location and status for parents', weight: 'High impact, low effort', why: 'First. Nothing else did so much for so little work.' },
+    { idea: 'Protecting personal data', weight: 'High impact, high effort', why: 'Together with it. The tracker couldn’t go to parents without it.' },
+    { idea: 'Messages between parents, LOs and drivers', weight: 'High impact, high effort', why: 'Later. Worth doing, but parents seeing the trip came first.', left: true },
+    { idea: 'Drivers reporting problems and delays', weight: 'Low impact, low effort', why: 'Not now. Easy to add, but it would change little.', left: true },
+    { idea: 'Better tools for the LOs', weight: 'Only an indirect effect on the tracker', why: 'Not chosen. The same questions would keep coming in.', left: true },
   ]}
 />
 

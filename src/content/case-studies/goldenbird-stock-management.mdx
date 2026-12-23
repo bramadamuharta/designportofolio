@@ -55,16 +55,24 @@ The goal: get cars to the terminals faster, with requests people can follow and 
 
 <CaseSection start id="insight" kicker="Insight" title="Asking without seeing" line="Terminals asked for cars without knowing which ones were there.">
 
-We watched the work at Terminal 3 and at PDCT, and interviewed two staff at each arrival terminal and two at PDCT.
+<Methods
+  title="How we found out"
+  methods={[
+    { name: 'Watching the work', text: 'On site at Terminal 3 and at PDCT, the main parking.', why: 'To see the daily routine as it is, at both ends of the road.' },
+    { name: 'Talking to the terminals', text: 'Interviews with two staff at each arrival terminal.', why: 'They ask for the cars, so they know what goes wrong with a request.' },
+    { name: 'Talking to PDCT', text: 'Interviews with two staff at the main parking.', why: 'They send the cars, so they know what it takes to answer one.' },
+  ]}
+/>
 
 <Findings
-  learned="What we saw"
-  changed="What it changed"
-  rows={[
-    { learned: 'Not every request could be met. It depended on the cars at PDCT, which the terminals couldn’t see.', changed: 'Show the stock before the request.' },
-    { learned: 'Staff often asked for several cars of the same class at once.', changed: 'Ask and send by type and number, not car by car.' },
-    { learned: 'PDCT staff entered every arriving driver by hand, while also sending cars out and calling drivers.', changed: 'Let drivers check themselves in.' },
-    { learned: 'A car could stop at a Sayap on its way to the terminal.', changed: 'Give every movement a “from” and a “to”.' },
+  title="What we found"
+  findings={[
+    { name: 'It depends on what is at PDCT', text: 'Not every request can be met, and the terminals couldn’t see why.' },
+    { name: 'Requests go through WhatsApp', text: 'Terminals ask for cars in a group chat, where requests get delayed and mixed up.' },
+    { name: 'Requests come in batches', text: 'Staff often ask for several cars of the same class at once.' },
+    { name: 'PDCT does everything at once', text: 'Its staff enter every arriving driver, send cars out and call drivers. They believed drivers could check in by themselves.' },
+    { name: 'Cars wait at the terminal', text: 'They are sent ahead, so that a customer doesn’t have to wait.' },
+    { name: 'Some stop on the way', text: 'A Sayap holds cars before they go on to the terminal: one more step in the chain.' },
   ]}
 />
 
@@ -72,12 +80,14 @@ We watched the work at Terminal 3 and at PDCT, and interviewed two staff at each
 
 <CaseSection start id="strategy" kicker="Strategy" title="Let the news travel with the car" line="Every move a car makes should tell the next person by itself.">
 
-We asked one question: how might we make stock management more effective and efficient? It split in two, and I answered each half for the driver, the terminal and PDCT.
+We asked ourselves two questions: how might we improve the way we communicate, and how might we reduce the workload? Given that news about a car depended on someone passing it on, and that the people passing it on were already the busiest, I decided to answer both at once. Every step in the system should also be the message to the next person.
 
-<Choices
-  choices={[
-    { name: 'Less asking around', title: 'Everyone sees the same stock', text: 'Terminals see what PDCT has before they ask, and ask in the system. PDCT sees every car on the move.' },
-    { name: 'Less work by hand', title: 'Each step is done once, by whoever is there', text: 'Drivers check themselves in at the gate. PDCT sends a whole batch at once instead of car by car.' },
+<Decisions
+  decisions={[
+    { given: 'Given that not every request can be met, and that the terminals couldn’t see what PDCT had,', decided: 'I decided to show the stock first, and to let every request start from it.' },
+    { given: 'Since requests got mixed up in a chat, and often came for several cars of one class,', decided: 'I decided to replace the chat with one request, by type and number, that PDCT can send as one batch.' },
+    { given: 'Because PDCT did everything at once, and its own staff believed drivers could check in by themselves,', decided: 'I decided to let drivers scan a code at the gate, so nobody has to type them in.' },
+    { given: 'Seeing that cars also wait at the terminal, and that some stop at a Sayap on the way,', decided: 'I decided to count the stock at each place, and to give every move a “from” and a “to”.' },
   ]}
 />
 

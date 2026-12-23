@@ -60,45 +60,76 @@ export function Relay({
   );
 }
 
-/** What was learned on the left, on the sky; what it changed in the design on the right, on glass. */
-export function Findings({
-  learned,
-  changed,
-  rows,
+/** How the research was done: each way of finding out, on glass, with why it was used. */
+export function Methods({
+  title,
+  methods,
 }: {
-  learned: string;
-  changed: string;
-  rows: { learned: string; changed: string }[];
+  title: string;
+  methods: readonly { name: string; text: string; why: string }[];
 }) {
   return (
     <div>
-      <div
-        aria-hidden="true"
-        className="hidden gap-x-[clamp(2rem,4vw,3.5rem)] font-tall text-[1.375rem] text-sunlight md:grid md:grid-cols-2"
-      >
-        <p>{learned}</p>
-        <p>{changed}</p>
-      </div>
-      <ul className="mt-5 grid gap-y-10 md:gap-y-5">
-        {rows.map((row) => (
-          <li
-            key={row.changed}
-            className="grid items-center gap-x-[clamp(2rem,4vw,3.5rem)] gap-y-4 md:grid-cols-2"
-          >
-            <p className="text-[1.125rem] leading-relaxed">
-              <span className="sr-only">{learned}: </span>
-              {row.learned}
-            </p>
-            <div className="glass-tile px-6 py-5">
-              <p className="pb-1 text-[1rem] text-sunlight md:sr-only">{changed}</p>
-              <p className="font-tall text-[1.5rem] leading-[1.15] font-bold text-balance">
-                {row.changed}
-              </p>
-            </div>
+      <h3 className="font-tall text-[1.375rem] leading-tight text-sunlight">{title}</h3>
+      <ul className="mt-5 grid gap-5 lg:grid-cols-3">
+        {methods.map((method) => (
+          <li key={method.name} className="glass-tile px-6 py-6">
+            <h4 className="font-tall text-[1.625rem] leading-[1.1] font-bold">{method.name}</h4>
+            <p className="mt-3 text-[1rem] leading-relaxed">{method.text}</p>
+            <p className="mt-3 text-[1rem] leading-relaxed text-starlight-quiet">{method.why}</p>
           </li>
         ))}
       </ul>
     </div>
+  );
+}
+
+/** Everything the research turned up, each finding under its own short name. */
+export function Findings({
+  title,
+  findings,
+}: {
+  title: string;
+  findings: readonly { name: string; text: string }[];
+}) {
+  return (
+    <div>
+      <h3 className="font-tall text-[1.375rem] leading-tight text-sunlight">{title}</h3>
+      <dl className="mt-5 grid gap-x-[clamp(2rem,4vw,3.5rem)] gap-y-8 md:grid-cols-2">
+        {findings.map((finding) => (
+          <div key={finding.name}>
+            <dt className="font-tall text-[1.625rem] leading-[1.1] font-bold">{finding.name}</dt>
+            <dd className="mt-2 max-w-[34rem] text-[1.0625rem] leading-relaxed">{finding.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+/**
+ * What was decided and what it rests on, each read as one sentence (Brama,
+ * 2026-12-23): "Given A and B," on the sky, "I decided to…" on glass.
+ */
+export function Decisions({
+  decisions,
+}: {
+  decisions: readonly { given: string; decided: string }[];
+}) {
+  return (
+    <ul className="grid gap-y-10 md:gap-y-5">
+      {decisions.map((decision) => (
+        <li
+          key={decision.decided}
+          className="grid items-center gap-x-[clamp(2rem,4vw,3.5rem)] gap-y-4 md:grid-cols-2"
+        >
+          <p className="text-[1.125rem] leading-relaxed">{decision.given}</p>
+          <p className="glass-tile px-6 py-5 font-tall text-[1.5rem] leading-[1.2] font-bold text-pretty">
+            {decision.decided}
+          </p>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -156,28 +187,22 @@ function NamedPart({ name, text }: { name: string; text: string }) {
   );
 }
 
-/** The few choices a strategy comes down to, side by side; the first may lead. */
-export function Choices({
-  choices,
+/**
+ * The ideas weighed against each other, each with the reason it was taken or
+ * left (Brama, 2026-12-23): those taken end on glass, those left stay on the sky.
+ */
+export function Weighed({
+  head,
+  rows,
 }: {
-  choices: readonly { name: string; title: string; text: string; lead?: boolean }[];
+  head: readonly [idea: string, weight: string, why: string];
+  rows: readonly { idea: string; weight: string; why: string; left?: boolean }[];
 }) {
   return (
-    <ul className={`grid gap-5 ${choices.length === 3 ? 'lg:grid-cols-3' : 'md:grid-cols-2'}`}>
-      {choices.map((choice) => (
-        <li
-          key={choice.title}
-          className="glass-tile px-6 py-6"
-          data-direct={choice.lead || undefined}
-        >
-          <p className="text-[1rem] text-sunlight">{choice.name}</p>
-          <h3 className="mt-2 font-tall text-[1.625rem] leading-[1.1] font-bold text-balance">
-            {choice.title}
-          </h3>
-          <p className="mt-3 text-[1rem] leading-relaxed">{choice.text}</p>
-        </li>
-      ))}
-    </ul>
+    <CaseTable
+      head={head}
+      rows={rows.map((row) => ({ cells: [row.idea, row.weight, row.why], quiet: row.left }))}
+    />
   );
 }
 
@@ -300,7 +325,7 @@ export function Results({ results }: { results: { value: string; label: string }
   );
 }
 
-/** Each hand-off, how it went and how it goes now: a table, its rows stacked on a phone. */
+/** Each hand-off, how it went and how it goes now. */
 export function HandOffs({
   head,
   rows,
@@ -309,7 +334,22 @@ export function HandOffs({
   rows: readonly { what: string; before: string; now: string }[];
 }) {
   return (
-    <table className="hand-offs">
+    <CaseTable head={head} rows={rows.map((row) => ({ cells: [row.what, row.before, row.now] }))} />
+  );
+}
+
+type Three = readonly [string, string, string];
+
+/** A table of three columns, the last on glass unless its row is quiet; its rows stack on a phone. */
+function CaseTable({
+  head,
+  rows,
+}: {
+  head: Three;
+  rows: readonly { cells: Three; quiet?: boolean }[];
+}) {
+  return (
+    <table className="case-table">
       <thead>
         <tr>
           {head.map((h) => (
@@ -320,12 +360,12 @@ export function HandOffs({
         </tr>
       </thead>
       <tbody>
-        {rows.map((row) => (
-          <tr key={row.what}>
-            <th scope="row">{row.what}</th>
-            <td data-head={head[1]}>{row.before}</td>
-            <td data-head={head[2]} className="glass-tile">
-              {row.now}
+        {rows.map(({ cells: [name, middle, last], quiet }) => (
+          <tr key={name}>
+            <th scope="row">{name}</th>
+            <td data-head={head[1]}>{middle}</td>
+            <td data-head={head[2]} className={quiet ? undefined : 'glass-tile'}>
+              {last}
             </td>
           </tr>
         ))}

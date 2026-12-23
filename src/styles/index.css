@@ -2561,39 +2561,41 @@ body {
     font-size: 1rem;
     line-height: 1.5;
   }
-  /* Before and now, hand-off by hand-off. */
-  .hand-offs {
+  /* Three columns compared row by row: before and now, or ideas weighed. */
+  .case-table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0 1rem;
     text-align: left;
   }
-  .hand-offs thead th {
+  .case-table thead th {
     padding-right: 1.5rem;
     font-family: var(--font-tall);
     font-size: 1.375rem;
     font-weight: 400;
     color: var(--sunlight);
   }
-  .hand-offs thead th:last-child {
+  .case-table thead th:last-child {
     padding-left: 1.5rem;
   }
-  .hand-offs tbody th {
+  .case-table tbody th {
     width: 32%;
     padding-right: 1.5rem;
     font-family: var(--font-tall);
     font-size: 1.5rem;
     line-height: 1.15;
   }
-  .hand-offs td {
+  .case-table td {
     width: 34%;
     padding: 1.125rem 1.5rem 1.125rem 0;
     font-size: 1.0625rem;
     line-height: 1.5;
     color: var(--starlight-quiet);
   }
-  .hand-offs td.glass-tile {
+  .case-table td:last-child {
     padding-left: 1.5rem;
+  }
+  .case-table td.glass-tile {
     color: var(--starlight);
   }
   @media (width >= 48rem) {
@@ -2602,25 +2604,28 @@ body {
     }
   }
   @media (width < 48rem) {
-    .hand-offs,
-    .hand-offs tbody {
+    .case-table,
+    .case-table tbody {
       display: block;
     }
-    .hand-offs tbody :is(tr, th, td) {
+    .case-table tbody :is(tr, th, td) {
       display: block;
       width: auto;
     }
-    .hand-offs thead {
+    .case-table thead {
       position: absolute;
       overflow: hidden;
       width: 1px;
       height: 1px;
       clip-path: inset(50%);
     }
-    .hand-offs tr + tr {
+    .case-table tr + tr {
       margin-top: 2.5rem;
     }
-    .hand-offs td::before {
+    .case-table td:last-child:not(.glass-tile) {
+      padding-left: 0;
+    }
+    .case-table td::before {
       display: block;
       font-size: 1rem;
       color: var(--sunlight);
