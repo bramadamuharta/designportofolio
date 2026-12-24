@@ -2814,12 +2814,21 @@ body {
     font-size: 1.125rem;
     line-height: 1.6;
   }
-  /* The stage: still while the page scrolls, it moves sideways from place to place. */
+  /* The road, the steps and the device stay on screen while the words go by
+     beside them with the page; Haul.tsx moves the rest with the scroll. */
   @media (width >= 64rem) and (height >= 40rem) {
     .haul {
       --stage-width: 100%;
+      /* From one step's words to the next. */
+      --apart: 78svh;
+      /* The tablet is 1.48 wide for 1 high and has its button under it, the phone 0.486. */
+      --high: min(100svh - 19rem, 46rem);
+      --words: 20rem;
+      --gap: clamp(2rem, 4vw, 3.5rem);
+      --tablet: min(100% - var(--words) - var(--gap), (var(--high) - 3.5rem) * 1.48);
       position: relative;
       width: var(--stage-width);
+      height: calc(100svh + (var(--steps) - 1) * var(--apart));
     }
     .haul-stage {
       position: sticky;
@@ -2830,73 +2839,95 @@ body {
       justify-content: center;
       gap: 1.25rem;
       padding-bottom: 5rem;
-      overflow-x: clip;
+    }
+    .haul .road {
+      flex: none;
+    }
+    .haul .road-car {
+      transition: none;
+    }
+    .haul-steps {
+      display: grid;
+      height: 2.25rem;
+      flex: none;
+      grid-auto-columns: 1fr;
+      grid-auto-flow: column;
+      gap: 0.75rem;
+    }
+    .haul-steps button {
+      display: grid;
+      align-content: space-between;
+      font-family: var(--font-tall);
+      font-size: 1.125rem;
+      line-height: 1.2;
+      text-align: left;
+      white-space: nowrap;
+      color: var(--starlight-quiet);
+      cursor: pointer;
+      transition: color 200ms var(--ease-out);
+    }
+    .haul-steps button:is(:hover, [aria-current]) {
+      color: var(--starlight);
+    }
+    .haul-steps span {
+      height: 0.25rem;
+      overflow: clip;
+      border-radius: 1rem;
+      background: var(--glass-edge);
+    }
+    .haul-steps i {
+      display: block;
+      height: 100%;
+      background: var(--sunlight);
+      transform-origin: 0 50%;
+      scale: 0 1;
     }
     .haul-view {
-      /* The tablet is 1.48 wide for 1 high, the phone 0.486. */
-      --high: min(100svh - 17rem, 46rem);
-      --words: 20rem;
-      --gap: clamp(2rem, 4vw, 3.5rem);
-      --tablet: min(100% - var(--words) - var(--gap), var(--high) * 1.48);
       position: relative;
       height: var(--high);
+      flex: none;
     }
-    .haul-view li,
-    .haul-device {
+    .haul > ol {
       position: absolute;
-      top: 0;
-      display: flex;
-      height: 100%;
-      align-items: center;
-      transition:
-        transform 900ms var(--ease-flight),
-        opacity 450ms var(--ease-out),
-        visibility 0s 450ms;
-      visibility: hidden;
-      opacity: 0;
+      inset: 0;
+      pointer-events: none;
     }
-    .haul-view li {
+    /* Level with the middle of the device when it is this step's turn: half of
+       what stands over the view (12rem), less half of the room under it (5rem). */
+    .haul > ol > li {
+      position: absolute;
+      top: calc(50svh + 3.5rem + var(--i) * var(--apart));
       left: calc(var(--tablet) + var(--gap));
       width: var(--words);
-      transform: translateY(1.5rem);
+      translate: 0 -50%;
     }
-    .haul-view li[data-phone] {
+    .haul > ol > li[data-phone] {
       left: max(0rem, 50% - 26rem);
       width: 27rem;
     }
     .haul-device {
+      position: absolute;
+      top: 0;
       left: 0;
+      display: flex;
       width: var(--tablet);
-      transform: translateX(-70%);
+      height: 100%;
+      align-items: center;
+      visibility: hidden;
     }
     .haul-device[data-phone] {
       left: calc(max(0rem, 50% - 26rem) + 32rem);
       width: calc(var(--high) * 0.486);
-      transform: translateX(170%);
-    }
-    .haul-view li[data-now],
-    .haul-device[data-here] {
-      transform: none;
-      transition:
-        transform 900ms var(--ease-flight),
-        opacity 600ms var(--ease-out) 250ms,
-        visibility 0s;
-      visibility: visible;
-      opacity: 1;
     }
     .haul-device .case-phone {
       width: 100%;
     }
-    /* Beside the device: under it there is only the navbar. */
-    .haul-device .case-phone-pause {
-      position: absolute;
-      bottom: 0;
-      left: calc(100% + var(--gap));
-      margin: 0;
-    }
+    /* Beside the phone: under it there is only the navbar. */
     .haul-device[data-phone] .case-phone-pause {
+      position: absolute;
       bottom: 1rem;
       left: calc(100% + 1.25rem);
+      margin: 0;
     }
     .haul-words h3 {
       font-size: clamp(3rem, 1.5rem + 2.4vw, 3.75rem);

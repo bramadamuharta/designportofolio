@@ -630,6 +630,7 @@ export const caseStudyUi = {
   platform: { en: 'Platform', id: 'Platform' },
   tools: { en: 'Tools', id: 'Alat' },
   flightPath: { en: 'Flight path', id: 'Jalur terbang' },
+  steps: { en: 'Steps', id: 'Langkah' },
   solves: { en: 'Solves:', id: 'Menjawab:' },
   pause: { en: 'Pause', id: 'Jeda' },
   play: { en: 'Play', id: 'Putar' },
