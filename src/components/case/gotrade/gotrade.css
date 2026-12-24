@@ -1,0 +1,470 @@
+/* Gotrade's phone (GotradePhone.tsx): pictures of Brama's screens, laid out in
+   the app's own points on a 375 × 812 screen and scaled to the phone they stand
+   in. The phone itself is the School Bus Tracker's (tracker.css). The colours
+   are the app's, not the site's, so they live here. */
+.gt-app {
+  --gt-green: #00c580;
+  --gt-blue: #0062ed;
+  --gt-dot: #e4e5e8;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  width: 375px;
+  height: 812px;
+  scale: var(--scale, 1);
+  transform-origin: 0 0;
+}
+.gt-app img {
+  display: block;
+  max-width: none;
+  height: auto;
+}
+.gt-app .bb-notch {
+  left: 76px;
+  width: 223px;
+  height: auto;
+}
+/* Until its picture is in, a screen is already the colour that tells it apart. */
+.gt-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--gt-blue);
+}
+.gt-screen[data-nav='green'] {
+  background: var(--gt-green);
+}
+.gt-page {
+  position: relative;
+  transition: transform 900ms ease-in-out;
+}
+/* The cards lie over the first one, which is in the picture under them. */
+.gt-cards {
+  position: absolute;
+  top: 536px;
+  left: 0;
+  overflow: hidden;
+  width: 375px;
+  height: 376px;
+  background: white;
+}
+.gt-row {
+  display: flex;
+  gap: 40px;
+  width: max-content;
+  transition: transform 300ms ease-out;
+}
+.gt-dots {
+  position: absolute;
+  top: 360px;
+  left: 142px;
+  display: flex;
+  gap: 8px;
+}
+.gt-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gt-dot);
+  scale: 0.6;
+  transition:
+    scale 300ms ease-out,
+    background-color 300ms ease-out;
+}
+.gt-dots i[data-on] {
+  background: var(--gt-green);
+  scale: 1;
+}
+/* The clock turns dark on white once the blue has scrolled away from under it. */
+.gt-status {
+  position: absolute;
+  inset: 0 0 auto;
+  padding-bottom: 8px;
+  background: white;
+  opacity: var(--shown);
+  transition: opacity 300ms ease-in-out 350ms;
+}
+/* A point taller than its picture, so no colour shows through where the two meet. */
+.gt-nav {
+  position: absolute;
+  inset: auto 0 0;
+  padding-top: 1px;
+  background: white;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gt-page,
+  .gt-row,
+  .gt-dots i,
+  .gt-status {
+    transition: none;
+  }
+}
+
+/* Two phones side by side at every width, so that they can be compared (Guess.tsx). */
+.gt-guess {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 18rem));
+  gap: clamp(1.5rem, 3vw, 2rem) clamp(1rem, 8vw, 6rem);
+  justify-content: center;
+}
+.gt-guess > * {
+  min-width: 0;
+}
+
+/* The way of an account as a motion graphic (Journey.tsx): the words, the three
+   steps and the phone, one under the other on a phone, the phone on the right
+   where there is room. Only transforms, opacity and one clip move. */
+.gt-journey {
+  --gt-green: #00c580;
+  --gt-red: #e5484d;
+}
+.gt-film {
+  display: grid;
+  gap: 1.25rem;
+  width: 100%;
+}
+.gt-words {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.75rem;
+  min-height: 8.75rem; /* room for the longest, so that nothing under it moves */
+}
+.gt-words > * {
+  grid-column: 1;
+}
+.gt-title {
+  grid-row: 1;
+  font-family: var(--font-tall);
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.gt-title span {
+  display: inline-block;
+  white-space: pre;
+}
+.gt-text {
+  grid-row: 2;
+  max-width: 28rem;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.gt-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.gt-step {
+  --line: 0;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.625rem;
+  color: var(--starlight-quiet);
+  font-family: var(--font-tall);
+  font-size: 1.125rem;
+  line-height: 1.15;
+  text-align: center;
+  transition: color 400ms ease-out;
+}
+.gt-step:not([data-state='ahead']) {
+  --line: 1;
+  color: var(--starlight);
+}
+.gt-step svg,
+.gt-busy {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+/* The way to a step from the one before it: what is left in grey, what is done over it. */
+.gt-step + .gt-step::before,
+.gt-step + .gt-step::after {
+  content: '';
+  position: absolute;
+  top: calc(1.375rem - 1.5px);
+  right: calc(50% + 1.75rem);
+  left: calc(-50% + 1.75rem);
+  height: 3px;
+  border-radius: 3px;
+  background: var(--glass-edge);
+}
+.gt-step + .gt-step::after {
+  background: var(--gt-green);
+  transform: scaleX(var(--line));
+  transform-origin: 0 50%;
+  transition: transform 700ms var(--ease-flight);
+}
+.gt-step[data-state='failed']::after {
+  background: var(--gt-red);
+}
+.gt-ring {
+  stroke: var(--glass-edge);
+  stroke-width: 3;
+  transition: stroke 400ms ease-out;
+}
+.gt-step[data-state='now'] .gt-ring {
+  stroke: var(--gt-green);
+}
+.gt-step[data-state='now']:has(.gt-busy) .gt-ring {
+  stroke: var(--glass-edge);
+}
+.gt-disc {
+  fill: var(--gt-green);
+  transform: scale(0);
+  transform-origin: 50% 50%;
+  transition: transform 500ms var(--ease-quint) 350ms;
+}
+.gt-step[data-state='done'] .gt-disc,
+.gt-step[data-state='failed'] .gt-disc {
+  transform: scale(1);
+}
+.gt-step[data-state='failed'] .gt-disc {
+  fill: var(--gt-red);
+}
+.gt-tick,
+.gt-no {
+  stroke: white;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 400ms ease-out 600ms,
+    opacity 1ms linear 600ms;
+}
+.gt-tick {
+  stroke: var(--space);
+}
+.gt-step[data-state='done'] .gt-tick,
+.gt-step[data-state='failed'] .gt-no {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+/* Going back, a tick is gone before its disc is. */
+.gt-step:not([data-state='done']) .gt-tick,
+.gt-step:not([data-state='failed']) .gt-no {
+  transition-delay: 0ms;
+  transition-duration: 1ms;
+}
+/* Someone is at work on this step: part of a ring going round. */
+.gt-busy {
+  position: absolute;
+  top: 0;
+  border: 3px solid transparent; /* taste-skill-ignore: the ring of a step, not a box */
+  border-top-color: var(--gt-green);
+  border-radius: 50%;
+  animation: gt-round 1.1s linear infinite;
+  animation-play-state: paused;
+}
+.gt-film[data-playing] .gt-busy {
+  animation-play-state: running;
+}
+@keyframes gt-round {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.gt-stage {
+  --lift: 1.6;
+  width: min(100%, 12.5rem);
+  margin-inline: auto;
+}
+.gt-shown {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 450ms ease-in-out;
+}
+.gt-shown[data-on] {
+  opacity: 1;
+}
+/* The header's line and its rocket, over a sky without either. */
+.gt-line {
+  position: absolute;
+  top: 136px;
+  left: 0;
+  overflow: hidden;
+  width: 375px;
+  height: 40px;
+}
+.gt-line > i,
+.gt-line b,
+.gt-rocket {
+  transition: transform 1000ms var(--ease-flight);
+}
+/* The line stands still and is uncovered as far as the rocket has come: its
+   window goes along with the rocket, and the line in it goes back as much. */
+.gt-line > i {
+  position: absolute;
+  top: 17px;
+  left: -420px;
+  overflow: hidden;
+  width: 420px;
+  height: 4px;
+  transform: translateX(var(--x));
+}
+.gt-line b {
+  position: absolute;
+  top: 0;
+  left: 420px;
+  width: 420px;
+  height: 4px;
+  /* prettier-ignore */
+  background: linear-gradient(90deg, #35d59f, white 177px); /* taste-skill-ignore: the line in his app's header */
+  transform: translateX(calc(var(--x) * -1));
+}
+.gt-rocket {
+  position: absolute;
+  top: 3.5px;
+  left: -14.5px;
+  transform: translateX(var(--x));
+}
+.gt-rocket img + img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 200ms ease-out 500ms;
+}
+.gt-rocket[data-no] img + img {
+  opacity: 1;
+}
+/* It turns green from where the rocket has flown off. */
+.gt-green {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: white;
+  clip-path: circle(0 at 375px 154px);
+  transition: clip-path 800ms var(--ease-flight);
+}
+.gt-green[data-on] {
+  clip-path: circle(780px at 375px 154px);
+  transition-delay: 350ms;
+}
+/* The screen steps back while its message is forward. */
+.gt-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--space);
+  opacity: 0;
+  transition: opacity 500ms ease-in-out;
+}
+.gt-veil[data-on] {
+  opacity: 0.62;
+  transition-delay: 450ms;
+}
+/* The messages, at their own place on the screen but outside its frame, so that
+   they can come forward past its edge. `--u` is one of the app's points. */
+.gt-notes {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  pointer-events: none;
+}
+.gt-notes img {
+  --u: calc(90.8cqw / 375);
+  position: absolute;
+  top: calc(4.6cqw + var(--y) * var(--u));
+  left: calc(4.6cqw + var(--x) * var(--u));
+  width: calc(335 * var(--u));
+  max-width: none;
+  height: auto;
+  opacity: 0;
+  transition:
+    transform 200ms ease-out,
+    opacity 200ms ease-out;
+}
+.gt-notes img[data-on] {
+  opacity: 1;
+  transform: scale(var(--lift));
+  transition:
+    transform 700ms var(--ease-quint) 700ms,
+    opacity 200ms ease-out 600ms;
+}
+@media (width >= 48rem) {
+  .gt-film {
+    grid-template: 'words phone' 1fr 'steps phone' 1fr / 1fr minmax(0, 20rem);
+    gap: 3rem clamp(3rem, 8vw, 6rem);
+  }
+  .gt-words {
+    grid-area: words;
+    align-self: end;
+    min-height: 13rem;
+  }
+  .gt-steps {
+    grid-area: steps;
+    align-self: start;
+  }
+  .gt-step {
+    justify-items: start;
+    text-align: left;
+  }
+  .gt-step + .gt-step::before,
+  .gt-step + .gt-step::after {
+    right: calc(100% + 0.5rem);
+    left: calc(-100% + 3.25rem);
+  }
+  .gt-journey .case-phone-pause {
+    position: absolute;
+    top: calc(50% + 9rem);
+    left: 0;
+  }
+  .gt-stage {
+    --lift: 1.3;
+    grid-area: phone;
+    width: 100%;
+  }
+}
+
+/* The same moments standing still, all at once (reduced motion). */
+.gt-stills {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 3.5rem 2.5rem;
+}
+.gt-stills li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.gt-stills li[data-wide] {
+  grid-column: 1 / -1;
+}
+.gt-stills strong {
+  font-family: var(--font-tall);
+  font-size: 1.875rem;
+  line-height: 1.1;
+}
+.gt-stills span {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.gt-stills .bb-device {
+  max-width: 18rem;
+  margin-top: auto;
+}
+.gt-pick[aria-pressed='true'] {
+  border-color: var(--starlight);
+}
+/* The way past the guess. */
+.gt-tell summary {
+  width: fit-content;
+  margin-inline: auto;
+  color: var(--starlight-quiet);
+  font-size: 1.0625rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+  list-style: none;
+}
+.gt-tell summary::-webkit-details-marker {
+  display: none;
+}
+.gt-tell summary:hover {
+  color: var(--starlight);
+}

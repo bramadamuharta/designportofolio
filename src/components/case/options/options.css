@@ -1,0 +1,424 @@
+/* Gotrade's options (OptionsPhone.tsx): Brama's screens as pictures in the site's
+   phone, and the sentence they are read into. Only transforms and opacity move. */
+.op-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--space);
+  opacity: 0;
+  transition: opacity 500ms ease-in-out;
+}
+.op-veil[data-on] {
+  opacity: 0.66;
+}
+/* The pieces, at their own place on the screen but outside its frame, so that
+   they can come forward past its edge. Each is the same picture, cut to size. */
+.op-pieces {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  pointer-events: none;
+}
+.op-piece {
+  --u: calc(90.8cqw / 375); /* one of the app's points */
+  position: absolute;
+  top: calc(4.6cqw + var(--y) * var(--u));
+  left: calc(4.6cqw + var(--x) * var(--u));
+  overflow: hidden;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  border-radius: calc(var(--round) * var(--u));
+  opacity: 0;
+  transition:
+    transform 500ms var(--ease-quint),
+    opacity 300ms ease-out;
+}
+.op-piece img {
+  position: absolute;
+  top: calc(var(--y) * var(--u) * -1);
+  left: calc(var(--x) * var(--u) * -1);
+  width: calc(375 * var(--u));
+  max-width: none;
+  height: auto;
+}
+.op-piece[data-lit] {
+  opacity: 1;
+}
+.op-piece[data-now] {
+  z-index: 1;
+  transform: scale(var(--lift));
+  transition:
+    transform 700ms var(--ease-quint) 250ms,
+    opacity 200ms ease-out 200ms;
+}
+
+.op-sentence {
+  font-family: var(--font-tall);
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.18;
+}
+.op-blank {
+  display: inline-grid;
+  border-bottom: 2px solid var(--starlight-quiet); /* taste-skill-ignore: a blank to be filled in */
+  line-height: 1.05;
+  white-space: nowrap;
+  transition:
+    color 400ms ease-out,
+    border-color 400ms ease-out;
+}
+.op-blank > * {
+  grid-area: 1 / 1;
+}
+.op-room {
+  visibility: hidden;
+}
+.op-said {
+  animation: op-in 600ms var(--ease-quint) 350ms both;
+}
+.op-blank[data-now] {
+  border-color: var(--sunlight);
+  color: var(--sunlight);
+}
+@keyframes op-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+}
+
+/* The sentence and what is being read beside the phone; on a phone, above it. */
+.op-read {
+  display: grid;
+  gap: 2rem;
+  width: 100%;
+}
+.op-read .op-phone {
+  width: min(100%, 14rem);
+  margin-inline: auto;
+}
+.op-note {
+  min-height: 8.5rem; /* room for the longest, so that nothing under it moves */
+  margin-top: 1.5rem;
+}
+.op-note > div {
+  animation: op-in 600ms var(--ease-quint) both;
+}
+.op-note strong,
+.op-steps strong {
+  display: block;
+  color: var(--sunlight);
+  font-family: var(--font-tall);
+  font-size: 1.625rem;
+  line-height: 1.1;
+}
+.op-note span,
+.op-steps span {
+  display: block;
+  max-width: 28rem;
+  margin-top: 0.5rem;
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+  line-height: 1.5;
+}
+.op-steps {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+@media (width >= 48rem) {
+  .op-read {
+    grid-template-columns: 1fr minmax(0, 20rem);
+    gap: clamp(3rem, 7vw, 6rem);
+    align-items: center;
+  }
+  .op-read .op-phone {
+    width: 100%;
+  }
+  .op-note {
+    margin-top: 2.5rem;
+  }
+  .op-playing .case-phone-pause {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+  }
+}
+
+/* Basic and Advanced, side by side at every width so that they can be compared. */
+.op-ways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem clamp(1rem, 6vw, 4.5rem);
+  width: 100%;
+}
+.op-ways .op-sentence {
+  grid-column: 1 / -1;
+  font-size: clamp(1.625rem, 1.2rem + 1.9vw, 2.75rem);
+}
+.op-way {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  gap: 0.5rem;
+}
+.op-way h3 {
+  font-family: var(--font-tall);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.op-way p {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+/* No taller than leaves the sentence on the screen with them. */
+.op-way .op-phone {
+  width: min(100%, 17rem, max(27svh, 13rem));
+  margin-top: 1rem;
+}
+
+/* The four words, a tile each; stacked, every tile says which column it is from. */
+.op-four {
+  display: grid;
+  gap: 2.5rem;
+}
+.op-four table,
+.op-four tbody,
+.op-four tr {
+  display: grid;
+  gap: 0.75rem;
+}
+.op-four thead {
+  display: none;
+}
+.op-four th {
+  color: var(--starlight);
+  font-family: var(--font-tall);
+  font-size: 1.625rem;
+  font-weight: 700;
+  text-align: left;
+}
+.op-four tbody tr + tr {
+  margin-top: 1.25rem;
+}
+.op-four tbody td {
+  display: block;
+  padding: 1rem 1.25rem;
+}
+.op-four td strong {
+  display: block;
+  font-family: var(--font-tall);
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+.op-four td span {
+  display: block;
+  margin-top: 0.375rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.op-four td .op-head {
+  margin: 0 0 0.25rem;
+  color: var(--sunlight);
+  font-size: 1rem;
+}
+.op-four .op-phone {
+  width: min(100%, 16rem);
+  margin-inline: auto;
+}
+@media (width >= 48rem) {
+  .op-four {
+    grid-template-columns: 1fr 15rem;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+  .op-four thead {
+    display: grid;
+  }
+  .op-four tr {
+    grid-template-columns: 3.25rem 1fr 1fr;
+  }
+  .op-four thead th {
+    align-self: end;
+    padding-left: 1.25rem;
+    color: var(--sunlight);
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+  .op-four tbody th {
+    align-self: center;
+  }
+  .op-four tbody tr + tr {
+    margin-top: 0;
+  }
+  .op-four td .op-head {
+    display: none;
+  }
+}
+
+/* The way through an order (OrderFlow.tsx): the steps beside the phone, the one
+   being shown lit. On a phone only that one is there, over the others' room. */
+.op-flow + .op-flow {
+  margin-top: clamp(2rem, 5vw, 4.5rem);
+}
+.op-flow-stage {
+  display: grid;
+  gap: 1.75rem;
+  width: 100%;
+}
+.op-flow-words h4 {
+  font-family: var(--font-tall);
+  font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.op-flow-words > p {
+  max-width: 30rem;
+  margin-top: 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+.op-aside,
+.op-flow-words > .op-aside {
+  max-width: 30rem;
+  margin-top: 1.5rem;
+  line-height: 1.55;
+  color: var(--starlight-quiet);
+  font-size: 1rem;
+}
+.op-flow-steps {
+  display: grid;
+  margin-top: 1.5rem;
+}
+.op-flow-steps li {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+}
+.op-flow-steps li[data-now] {
+  opacity: 1;
+}
+.op-flow-words strong {
+  display: block;
+  font-family: var(--font-tall);
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+.op-flow-words li span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.op-flow-steps li[data-now] strong {
+  color: var(--sunlight);
+}
+.op-flow .op-phone {
+  width: min(100%, 15rem);
+  margin-inline: auto;
+}
+.op-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: white;
+}
+.op-screen[data-way='push'] {
+  animation: op-push 420ms var(--ease-quint) both;
+}
+.op-screen[data-way='fade'] {
+  animation: op-fade 260ms ease-out both;
+}
+@keyframes op-push {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes op-fade {
+  from {
+    opacity: 0;
+  }
+}
+.op-scroller {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.op-scroller > div {
+  transition: transform 900ms ease-in-out;
+}
+.op-finger {
+  --bb-ease: ease-in-out;
+  --bb-ink: var(--space);
+}
+.op-still {
+  display: grid;
+  gap: 2.5rem clamp(1.5rem, 4vw, 3.5rem);
+  margin-top: 2rem;
+}
+.op-still li {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+@media (width >= 48rem) {
+  .op-flow-stage {
+    grid-template-columns: 1fr minmax(0, 18rem);
+    gap: 1.5rem clamp(3rem, 9vw, 8rem);
+    align-items: center;
+  }
+  /* The two ways face each other: Basic's phone on the left, Advanced's on the right. */
+  .op-flow[data-flow='basic'] .op-flow-stage {
+    grid-template-columns: minmax(0, 18rem) 1fr;
+  }
+  .op-flow[data-flow='basic'] .op-flow-words {
+    grid-area: 1 / 2;
+    align-self: end;
+  }
+  .op-flow[data-flow='basic'] .op-phone {
+    grid-area: 1 / 1 / span 2;
+  }
+  .op-flow .op-aside {
+    grid-area: 2 / 2;
+    align-self: start;
+    margin-top: 0;
+  }
+  .op-flow .op-phone {
+    width: 100%;
+  }
+  .op-flow-steps {
+    gap: 1.125rem;
+    margin-top: 2rem;
+  }
+  .op-flow-steps li {
+    grid-area: auto;
+    opacity: 1;
+  }
+  .op-flow-steps li:not([data-now]) {
+    color: var(--starlight-quiet);
+  }
+  .op-still {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .op-still li {
+    display: block;
+  }
+  .op-still li > div:last-child {
+    margin-top: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .op-veil,
+  .op-piece,
+  .op-piece[data-now],
+  .op-blank,
+  .op-scroller > div {
+    transition: none;
+  }
+  .op-said,
+  .op-note > div {
+    animation: none;
+  }
+}

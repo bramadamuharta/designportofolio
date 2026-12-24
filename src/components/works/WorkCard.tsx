@@ -1,6 +1,5 @@
 import type { CSSProperties, MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { Arrow } from '@/components/universe/Arrow';
 import { workTypes, worksPage, type WorkItem } from '@/content/site';
 import { useI18n } from '@/lib/i18n';
 
@@ -151,12 +150,6 @@ export function WorkCard({
             </div>
           ))}
         </div>
-        {item.to ? (
-          <span className="space-glass space-button work-open" aria-hidden="true">
-            {t(worksPage.open)}
-            <Arrow />
-          </span>
-        ) : null}
       </div>
     </article>
   );

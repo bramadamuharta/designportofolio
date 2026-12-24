@@ -12,6 +12,12 @@ import bigbirdSet from '@/assets/images/work-bigbird.png?w=512;768;1024&format=w
 import bigbirdSrc from '@/assets/images/work-bigbird.png?w=768&format=webp&quality=82&url';
 import goldenbirdSet from '@/assets/images/work-goldenbird.png?w=512;768;1024&format=webp&quality=82&as=srcset';
 import goldenbirdSrc from '@/assets/images/work-goldenbird.png?w=768&format=webp&quality=82&url';
+import gotradeSet from '@/assets/images/work-gotrade.png?w=512;768;1024&format=webp&quality=82&as=srcset';
+import gotradeSrc from '@/assets/images/work-gotrade.png?w=768&format=webp&quality=82&url';
+import gotradeOptionsSet from '@/assets/images/work-gotrade-options.png?w=512;768;1024&format=webp&quality=82&as=srcset';
+import gotradeOptionsSrc from '@/assets/images/work-gotrade-options.png?w=768&format=webp&quality=82&url';
+import gotradeReferralSet from '@/assets/images/work-gotrade-referral.png?w=512;768;1024&format=webp&quality=82&as=srcset';
+import gotradeReferralSrc from '@/assets/images/work-gotrade-referral.png?w=768&format=webp&quality=82&url';
 import logoHumblebeeSet from '@/assets/images/journey/journey-humblebee.png?w=320;552;1104&format=webp&quality=86&as=srcset';
 import logoHumblebeeSrc from '@/assets/images/journey/journey-humblebee.png?w=552&format=webp&quality=86&url';
 import logoBluebirdSet from '@/assets/images/journey/journey-bluebird.png?w=320;552;1104&format=webp&quality=86&as=srcset';
@@ -31,9 +37,18 @@ import goldenbirdGlow from '@/assets/works/goldenbird-glow.webp';
 import goldenbirdSpill from '@/assets/works/goldenbird-spill.webp';
 import goldenbirdTablet from '@/assets/works/goldenbird-tablet.webp';
 import goldenbirdPhone from '@/assets/works/goldenbird-phone.webp';
-import marsStill from '@/assets/space/works/mars.webp';
-import jupiterStill from '@/assets/space/works/jupiter.webp';
-import saturnStill from '@/assets/space/works/saturn.webp';
+import gotradePhone from '@/assets/works/gotrade-phone.webp';
+import gotradeArt from '@/assets/works/gotrade-art.webp';
+import gotradeGlow from '@/assets/works/gotrade-glow.webp';
+import gotradeSpill from '@/assets/works/gotrade-spill.webp';
+import gotradeOptionsPhone from '@/assets/works/gotrade-options-phone.webp';
+import gotradeOptionsArt from '@/assets/works/gotrade-options-art.webp';
+import gotradeOptionsGlow from '@/assets/works/gotrade-options-glow.webp';
+import gotradeOptionsSpill from '@/assets/works/gotrade-options-spill.webp';
+import gotradeReferralPhone from '@/assets/works/gotrade-referral-phone.webp';
+import gotradeReferralArt from '@/assets/works/gotrade-referral-art.webp';
+import gotradeReferralGlow from '@/assets/works/gotrade-referral-glow.webp';
+import gotradeReferralSpill from '@/assets/works/gotrade-referral-spill.webp';
 import neptuneStill from '@/assets/space/works/neptune.webp';
 import { shots } from './playground';
 
@@ -143,6 +158,39 @@ const goldenbird: Picture = {
   alt: {
     en: 'Goldenbird brand artwork: a gold executive van under the Goldenbird logo on a gold field.',
     id: 'Artwork brand Goldenbird: van eksekutif emas di bawah logo Goldenbird pada bidang emas.',
+  },
+};
+
+const gotrade: Picture = {
+  src: gotradeSrc,
+  srcSet: gotradeSet,
+  width: 1024,
+  height: 672,
+  alt: {
+    en: 'The Gotrade logo in white on a field that goes from the app’s blue to its green.',
+    id: 'Logo Gotrade berwarna putih pada bidang dari biru ke hijau aplikasinya.',
+  },
+};
+
+const gotradeOptions: Picture = {
+  src: gotradeOptionsSrc,
+  srcSet: gotradeOptionsSet,
+  width: 1024,
+  height: 672,
+  alt: {
+    en: 'The Gotrade logo in white on a field that goes from the app’s green into the dark.',
+    id: 'Logo Gotrade berwarna putih pada bidang dari hijau aplikasinya ke gelap.',
+  },
+};
+
+const gotradeReferral: Picture = {
+  src: gotradeReferralSrc,
+  srcSet: gotradeReferralSet,
+  width: 1024,
+  height: 672,
+  alt: {
+    en: 'The Gotrade logo in white on a field that goes from the app’s green to the purple of its gifts.',
+    id: 'Logo Gotrade berwarna putih pada bidang dari hijau aplikasinya ke ungu hadiahnya.',
   },
 };
 
@@ -448,31 +496,88 @@ export const work: {
       pane: { art: goldenbirdArt, glow: goldenbirdGlow, spill: goldenbirdSpill },
     },
     {
-      status: 'in-progress',
-      title: { en: 'Next case study', id: 'Studi kasus berikutnya' },
-      kind: { en: 'In progress', id: 'Sedang dikerjakan' },
-      note: { en: 'Being written up. Coming soon.', id: 'Sedang ditulis. Segera hadir.' },
-      planet: marsStill,
+      status: 'published',
+      title: 'Gotrade Account Approval',
+      kind: { en: 'Mobile app', id: 'Aplikasi mobile' },
+      year: 2025,
+      types: ['mobile'],
+      company: 'Gotrade',
+      devices: [
+        {
+          kind: 'phone',
+          src: gotradePhone,
+          width: 378,
+          height: 777,
+          alt: {
+            en: 'The home screen of an account waiting for approval: blue, with the three steps to get there.',
+            id: 'Beranda akun yang menunggu persetujuan: biru, dengan tiga langkah menuju akun yang siap.',
+          },
+        },
+      ],
+      impact: {
+        en: 'People waiting for approval saw an app that looked ready to trade. Now the waiting home is blue, and shows what is left to do.',
+        id: 'Dulu orang yang menunggu persetujuan melihat aplikasi yang tampak siap dipakai trading. Sekarang beranda tunggunya biru dan menunjukkan apa yang masih kurang.',
+      },
+      to: '/case/gotrade-account-approval',
+      cover: gotrade,
+      pane: { art: gotradeArt, glow: gotradeGlow, spill: gotradeSpill },
+    },
+    {
+      status: 'published',
+      title: 'Gotrade Options Trading',
+      kind: { en: 'Mobile app', id: 'Aplikasi mobile' },
+      year: 2025,
+      types: ['mobile'],
+      company: 'Gotrade',
+      devices: [
+        {
+          kind: 'phone',
+          src: gotradeOptionsPhone,
+          width: 378,
+          height: 777,
+          alt: {
+            en: 'The table of options in Gotrade’s Advanced mode: calls on the left, puts on the right, the strike between them.',
+            id: 'Tabel options di mode Advanced Gotrade: call di kiri, put di kanan, strike di tengah.',
+          },
+        },
+      ],
+      impact: {
+        en: 'Gotrade had never offered options, and I had to learn them first. One contract at a time for beginners, a full table for people used to trading.',
+        id: 'Gotrade belum pernah punya options, dan saya harus mempelajarinya dulu. Satu kontrak per langkah untuk pemula, satu tabel lengkap untuk yang terbiasa trading.',
+      },
+      to: '/case/gotrade-options-trading',
+      cover: gotradeOptions,
+      pane: { art: gotradeOptionsArt, glow: gotradeOptionsGlow, spill: gotradeOptionsSpill },
+    },
+    {
+      status: 'published',
+      title: 'Gotrade Referral',
+      kind: { en: 'Mobile app', id: 'Aplikasi mobile' },
+      year: 2025,
+      types: ['mobile'],
+      company: 'Gotrade',
+      devices: [
+        {
+          kind: 'phone',
+          src: gotradeReferralPhone,
+          width: 378,
+          height: 777,
+          alt: {
+            en: 'My rewards: three stocks already opened, and a closed card with a question mark.',
+            id: 'Daftar hadiah: tiga saham yang sudah dibuka, dan satu kartu tertutup dengan tanda tanya.',
+          },
+        },
+      ],
+      impact: {
+        en: 'A referral works the same everywhere. Here the reward is a closed card: a free stock, and you open it to see which one.',
+        id: 'Referral di mana-mana sama. Di sini hadiahnya kartu tertutup: saham gratis, dan kamu membukanya untuk tahu saham apa.',
+      },
+      to: '/case/gotrade-referral',
+      cover: gotradeReferral,
+      pane: { art: gotradeReferralArt, glow: gotradeReferralGlow, spill: gotradeReferralSpill },
     },
     // Placeholders until more case studies are written (Brama, 2026-12-03):
     // honest "in progress" notes, never invented projects. Replace one by one.
-    {
-      status: 'in-progress',
-      title: { en: 'Next case study', id: 'Studi kasus berikutnya' },
-      kind: { en: 'In progress', id: 'Sedang dikerjakan' },
-      note: { en: 'Still in the sketchbook.', id: 'Masih di buku sketsa.' },
-      planet: jupiterStill,
-    },
-    {
-      status: 'in-progress',
-      title: { en: 'Next case study', id: 'Studi kasus berikutnya' },
-      kind: { en: 'In progress', id: 'Sedang dikerjakan' },
-      note: {
-        en: 'Screens coming together.',
-        id: 'Layarnya sedang dirapikan.',
-      },
-      planet: saturnStill,
-    },
     {
       status: 'in-progress',
       title: { en: 'Next case study', id: 'Studi kasus berikutnya' },
@@ -497,7 +602,6 @@ export const worksPage = {
   grid: { en: 'Grid', id: 'Kisi' },
   company: { en: 'Company', id: 'Perusahaan' },
   year: { en: 'Year', id: 'Tahun' },
-  open: { en: 'Open case', id: 'Buka kasus' },
 } satisfies Record<string, Bilingual>;
 
 /**

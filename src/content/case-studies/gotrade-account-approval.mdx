@@ -1,0 +1,175 @@
+---
+title: 'Gotrade Account Approval'
+summary: 'People waiting for approval saw a home screen that looked ready to trade. I redesigned it so they can tell at a glance that it isn’t, and what comes next.'
+client: 'Gotrade'
+year: 2025
+role: 'Senior product designer'
+subject: 'A waiting account that looked ready to trade'
+duration: 'About 1 week'
+platform: 'iOS & Android'
+outcome: 'One look now tells people whether their account can trade yet.'
+tags: ['Mobile app']
+---
+
+{/* Told by comparison (Brama, 2026-12-23; the facts, his answers and what may not be claimed are in
+    docs/superpowers/specs/2026-12-23-gotrade-kyc-case-study-design.md): the same question, which of
+    these two can buy a stock, is asked with the old screens and again with his.
+
+    The phone shows pictures of his own screens (scripts/gotrade-pictures.mjs), because the app's
+    typeface can't be served from here. The version that was live first was not his work, and
+    already had the three steps, the "about 10 minutes", a message for delays and the re-upload:
+    never claim those. It was released, and he left before seeing the result: no number is claimed.
+
+    Plain words: "account approval", not KYC; "the US broker Gotrade works with"; "customer support". */}
+
+import { Guess } from '@/components/case/gotrade/Guess';
+import { Journey } from '@/components/case/gotrade/Journey';
+import screensSet from '@/assets/case-studies/gotrade-account-approval/screens.png?w=800;1200;1600;2400&format=webp&quality=82&as=srcset';
+import screensSrc from '@/assets/case-studies/gotrade-account-approval/screens.png?w=1200&format=webp&quality=82&url';
+
+<CaseFile
+  start
+  image={{
+    src: screensSrc,
+    srcSet: screensSet,
+    width: 2400,
+    height: 1200,
+    alt: 'Three Gotrade home screens side by side: the old one for an account waiting for approval, green with trading signals; the new one, blue with three steps; and the green home of an account that can trade.',
+  }}
+/>
+
+<CaseSection start id="problem" kicker="Problem" title="Which one can trade?" line="Two people open the same app. Only one of them can buy a stock.">
+
+Gotrade is an app for buying US stocks from Indonesia. After signing up, people wait while their account is checked. During that wait, the app they saw was green, full of stock prices, and easy to mistake for the app of someone who could already trade.
+
+<Guess
+  question="Which of these two can buy a stock?"
+  tell="Just tell me"
+  verdict={{ right: 'That’s the one.', wrong: 'Not that one, it’s still waiting.' }}
+  sides={[
+    {
+      screen: 'before',
+      label: 'The old home of an account waiting for approval: a green header, a small “Account pending” label, a card saying the account is being set up, three steps, then trading signals and a watchlist.',
+      pick: 'The left one',
+      name: 'Still waiting',
+      answer: 'A small label and a card say so. The green, the trading signals and the watchlist say something else.',
+    },
+    {
+      screen: 'ready',
+      label: 'The home of an account that can trade: a green header with a balance of 100 dollars, live US markets and ways to find stocks.',
+      pick: 'The right one',
+      name: 'Can trade',
+      answer: 'This account is approved and has money in it, so it can buy a stock.',
+      can: true,
+    },
+  ]}
+/>
+
+</CaseSection>
+
+<CaseSection start id="insight" kicker="Insight" title="They thought they were in" line="Customer support kept getting the same two questions.">
+
+<Methods
+  title="How we found out"
+  methods={[
+    { name: 'Reports from customer support', text: 'Questions customers kept sending in.', why: 'They show where people get stuck.' },
+  ]}
+/>
+
+<Findings
+  title="What we found"
+  findings={[
+    { name: 'When will my account be approved?', text: 'The first question support kept getting.' },
+    { name: 'Why can’t I open this?', text: 'The second. People tried features that were still locked.' },
+    { name: 'The answer was already there', text: 'The screen did say that it usually takes about 10 minutes. People still asked.' },
+    { name: 'They already know US stocks', text: 'Gotrade’s users don’t need to be taught what a stock is.' },
+  ]}
+/>
+
+So the screen wasn’t missing information. Everything around that information said the account was ready.
+
+</CaseSection>
+
+<CaseSection start id="strategy" kicker="Strategy" title="Take away what isn’t ready" line="A waiting account should look like it is waiting.">
+
+<Decisions
+  decisions={[
+    { given: 'Given that waiting accounts and active accounts were both green,', decided: 'I decided to make the waiting one blue. It turns green once the account can trade.' },
+    { given: 'Since people tried features they couldn’t use yet,', decided: 'I decided to take stock prices, trading signals and news off the home screen until they could.' },
+    { given: 'Because our users already knew US stocks, and the business needed a first deposit from them,', decided: 'I decided to use that space for Gotrade itself: what it costs to start, how money is kept safe, how to take it out.' },
+    { given: 'Seeing that approval alone doesn’t let anyone trade,', decided: 'I decided that the approved screen should ask for the one thing left: a deposit.' },
+  ]}
+/>
+
+With all that gone, the home screen people wait on became 45% shorter.
+
+</CaseSection>
+
+<CaseSection start id="obstacles" kicker="Obstacles" title="A wait we didn’t control" line="We could design the wait, but not make it shorter.">
+
+<Obstacle
+  title="The approval isn’t ours"
+  parts={[
+    { name: 'What got in the way', text: 'Gotrade doesn’t approve accounts by itself. That depends on the US broker it works with. It usually takes 10 minutes, but when something goes wrong there, Gotrade can’t speed it up.' },
+    { name: 'What I did', text: 'When it runs late, the home screen now apologises for the delay, instead of only asking for a bit more time.' },
+    { name: 'What stayed hard', text: 'We couldn’t promise a new time, because it wasn’t ours to promise.' },
+  ]}
+/>
+
+</CaseSection>
+
+<CaseSection start id="solution" kicker="Solution" title="Now ask again" line="Same question, same two people.">
+
+<Guess
+  told
+  question="Which of these two can buy a stock?"
+  sides={[
+    {
+      screen: 'waiting',
+      label: 'The new home of an account waiting for approval: a blue header, a card saying the account is being created in about 10 minutes, three steps, and a card about Gotrade.',
+      name: 'Still waiting',
+      answer: 'Blue, with no prices, signals or watchlist to press.',
+    },
+    {
+      screen: 'ready',
+      label: 'The home of an account that can trade: a green header with a balance of 100 dollars and live US markets.',
+      name: 'Can trade',
+      answer: 'Green, with money in the account and live markets.',
+      can: true,
+    },
+  ]}
+/>
+
+Between those two, the same home screen follows the account, one step at a time.
+
+<Journey
+  label="The way of an account, from signing up to trading"
+  steps={['Registration', 'Account opening', 'Deposit']}
+  words={{
+    signed: { title: 'You’ve signed up.', text: 'The first of three steps is done.' },
+    checked: { title: 'Now your account is checked.', text: 'It usually takes about 10 minutes, and the app stays blue.', label: 'The blue home, with a card that says the account is being created, estimated in 10 minutes, and three steps.' },
+    approved: { title: 'You’re approved.', text: 'One thing is left before you can trade: a deposit.', label: 'The blue home asking for a deposit to activate the account and start trading.' },
+    pending: { title: 'Your deposit is on its way.', text: 'You can see where it is until it arrives.', label: 'The blue home saying the deposit is being processed, with the pending deposit of 100 dollars under it.' },
+    ready: { title: 'You can trade.', text: 'The deposit is in, and the app turns green.', label: 'The green home of an account that can trade, with a balance of 100 dollars and live US markets.' },
+    question: { title: 'But what if the answer is no?', text: 'Not every account is approved.' },
+    rejected: { title: 'You’re told, and told why.', text: 'In the same place where you were waiting for the answer.', label: 'The blue home with a red message: your account is rejected, our service is not available in your country. Under it, a link to why some accounts get rejected.' },
+    refunding: { title: 'Already sent money? Don’t worry.', text: 'It goes back to your bank account.', label: 'A green notice under the rejection: we’re refunding your deposit to your bank account.' },
+    refunded: { title: 'Already sent money? Don’t worry.', text: 'And you’re told once it’s there.', label: 'The green notice now says the deposit has been refunded, and on which day.' },
+  }}
+/>
+
+While an account waits, the other tabs stay locked, and each one says why: it hasn’t been approved yet.
+
+</CaseSection>
+
+<CaseSection start id="result" kicker="Result" title="Released, not measured" line="It was released. My contract ended before I could see what changed.">
+
+<Ending
+  parts={[
+    { name: 'What I learned', text: 'I called it a “demo account”. To people who already trade, that means practice money, and there was none. Today I would name it after what it is: an account waiting for approval.' },
+    { name: 'What I can’t tell you', text: 'I have no numbers to show. I would start with two: how many people still ask support when they will be approved, and how many approved accounts make a first deposit.' },
+  ]}
+  conclusion={{ name: 'Conclusion', text: 'An account that can’t trade yet no longer looks like one that can.' }}
+/>
+
+</CaseSection>

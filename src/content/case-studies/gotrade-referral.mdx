@@ -1,0 +1,176 @@
+---
+title: 'Gotrade Referral'
+summary: 'A referral works the same everywhere: share a link, get a reward. I designed Gotrade’s to make people curious before they share, and to make the reward worth opening.'
+client: 'Gotrade'
+year: 2025
+role: 'Senior product designer'
+subject: 'A reward you want to open'
+duration: 'About 1 week'
+platform: 'iOS & Android'
+outcome: 'One link, two rewards: free stock for users, monthly cash for influencers.'
+tags: ['Mobile app']
+---
+
+{/* Told by curiosity (Brama, 2026-12-24; the facts, his answers and what may not be claimed are in
+    docs/superpowers/specs/2026-12-24-gotrade-referral-case-study-design.md): the same reward twice,
+    as a plain line and as a closed card, and the card opens only in the solution. What is in it is
+    named nowhere before that, in no alt text or label either.
+
+    Never claim: that anyone took the cash out (it was a risk seen before it was built), the random
+    stock as his idea (it was the request), how the stock is picked, why 5, 10 and 20, how an
+    influencer's share is worked out, an earlier design, any result. The wallet stood still in his
+    design: the page says its movement was made later. */}
+
+import { Bonus } from '@/components/case/referral/Bonus';
+import { SameReward } from '@/components/case/referral/SameReward';
+import { Show, TwoScreens } from '@/components/case/referral/Show';
+import screensSet from '@/assets/case-studies/gotrade-referral/screens.png?w=800;1200;1600;2400&format=webp&quality=82&as=srcset';
+import screensSrc from '@/assets/case-studies/gotrade-referral/screens.png?w=1200&format=webp&quality=82&url';
+
+<CaseFile
+  start
+  image={{
+    src: screensSrc,
+    srcSet: screensSet,
+    width: 2400,
+    height: 1200,
+    alt: 'A closed black card with a question mark and the words 1 stock to unlock. Behind it, two phones: the page where people invite friends for free stock, and the one where influencers do it for cash.',
+  }}
+/>
+
+<CaseSection start id="problem" kicker="Problem" title="Same reward, twice" line="Which one would you rather get?">
+
+Gotrade is an app for buying US stocks from Indonesia. It wanted people to invite their friends. The first plan was to reward them with cash, but before it was built, the product manager saw a risk: people could take the cash out instead of buying stock with it. So the reward became a free stock, picked at random. My job was to design how that feels.
+
+<SameReward
+  told={{ line: 'You received $20 in free stock.', caption: 'Told the usual way.' }}
+  shown={{
+    alt: 'A closed black card with a large question mark. On it: 1 stock to unlock.',
+    caption: 'Also $20 in free stock. But which one? It opens further down.',
+  }}
+/>
+
+</CaseSection>
+
+<CaseSection start id="insight" kicker="Insight" title="Everyone already knows how it works" line="You share a link, a friend joins, you get something.">
+
+<Methods
+  title="How I found out"
+  methods={[
+    { name: 'Other apps’ referral pages', text: 'How they arrange the information, how their pictures are made, and when they use one or leave it out.', why: 'To see what makes someone want to take part.' },
+  ]}
+/>
+
+<Findings
+  title="What I found"
+  findings={[
+    { name: 'The idea is the same everywhere', text: 'So explaining it better wouldn’t make this one interesting.' },
+    { name: 'Finance apps are serious', text: 'A referral shown the usual, formal way would work. It would also be flat.' },
+    { name: 'A picture has to earn its place', text: 'It helps at the moment something happens. Anywhere else, it gets in the way.' },
+  ]}
+/>
+
+</CaseSection>
+
+<CaseSection start id="strategy" kicker="Strategy" title="Make them wonder" line="Not “here is my link”, but “what would I get?”">
+
+<Decisions
+  decisions={[
+    { given: 'Since nobody knows which stock they will get,', decided: 'I decided to make the reward a closed card that people open themselves.' },
+    { given: 'Because people first want to know what is in it for them,', decided: 'I decided to put the reward at the top of the page, and the link right under it.' },
+    { given: 'Given that a friend has to verify their identity and make a deposit first,', decided: 'I decided to show how far each friend has come.' },
+    { given: 'Since influencers are paid every month, straight to their bank account,', decided: 'I decided that their page counts money by the month, and has no button to withdraw it.' },
+  ]}
+/>
+
+</CaseSection>
+
+<CaseSection start id="obstacles" kicker="Obstacles" title="Serious by habit" line="The hard part wasn’t the referral. It was the feeling.">
+
+<Obstacle
+  title="Correct, and flat"
+  parts={[
+    { name: 'What got in the way', text: 'An app about money is expected to be formal. I could have shown the referral that way too, and it would have been correct, and flat.' },
+    { name: 'What I did', text: 'I borrowed from games: something closed, a moment of waiting, and something to open.' },
+    { name: 'Where it ended up', text: 'The playful part stays in two places, when the page opens and when a reward arrives. Everything about the rules stays plain.' },
+  ]}
+/>
+
+</CaseSection>
+
+<CaseSection start id="solution" kicker="Solution" title="Now open it" line="The card from the start of this page.">
+
+<Show
+  large
+  film="rewards"
+  title="A new reward"
+  text="It shines first, and says how many there are. Then it waits in the list, closed, until you tap it."
+  label="A new reward shining, waiting in the list, and being opened"
+  alt="My rewards: a closed card shines above the words 1 new reward, then takes its place in the list. Tapped, it spins and opens: $20 in Nike shares, because a friend made a deposit."
+/>
+
+<Show
+  film="arrival"
+  side="left"
+  title="The page you share from"
+  text="One card first, then the others from behind it. Under them: what you get, your link, and what your friend has to do."
+  label="The cards at the top of the referral page coming out"
+  alt="The referral page: a green card with a question mark, and Netflix, Google, Amazon and Apple coming out from behind it. Under them: Invite friends, get up to $50 in free stock, $31 earned, 3 pending rewards, and a button to share the link."
+/>
+
+<Bonus
+  title="More friends, more stock"
+  text="At 5, 10 and 20 friends there is one more stock. It is locked until you get there."
+  states={[
+    { state: 'locked', name: 'Locked', alt: 'A line with gifts at 5, 10 and 20 invites, each with a lock under it: 1 more invite until your next free stock bonus.' },
+    { state: 'claim', name: 'Ready to claim', alt: 'The same line past 10 invites: the first gift is claimed, the second has a green Claim button, the third is still locked.' },
+    { state: 'claimed', name: 'All claimed', alt: 'The same line, full: all three gifts are claimed.' },
+  ]}
+/>
+
+<Show
+  screen="invites"
+  side="left"
+  title="Where are my friends?"
+  text="Each friend is listed with what is still missing: the identity check, or the deposit."
+  alt="Active invites: three friends, two of them waiting for their identity check and one for a deposit."
+/>
+
+<Show
+  film="wallet"
+  title="The same link, as income"
+  text="Influencers share their link in what they make. What they earn depends on how much each friend deposits, up to $5 a friend."
+  note="My design for this page stood still. The wallet’s movement was made later, for this case study."
+  label="The wallet at the top of the influencer’s page filling with money"
+  alt="The influencer’s page: a wallet with notes rising out of it and coins around it. Under it: Invite friends, get up to $5 for each in cash, 120 invited this month, and $540 in potential earnings."
+/>
+
+<TwoScreens
+  screens={[
+    {
+      screen: 'details',
+      title: 'Certain, or still possible',
+      text: 'Money from friends who made a deposit is kept apart from money that is still waiting for one.',
+      alt: 'Reward details: 90 friends with a deposit, $390. 30 still pending, $150. You’ll only earn rewards from funded accounts.',
+    },
+    {
+      screen: 'history',
+      title: 'Paid by the month',
+      text: 'Gotrade sends the money every month, so there is nothing to withdraw.',
+      alt: 'History for 2025: total earnings of $3,811.78 from 855 invited friends, then each month with its friends and its amount.',
+    },
+  ]}
+/>
+
+</CaseSection>
+
+<CaseSection start id="result" kicker="Result" title="Released, not measured" line="It was released. I have no numbers on how it did.">
+
+<Ending
+  parts={[
+    { name: 'What I learned', text: 'An app about money doesn’t have to feel formal everywhere. Showing the referral the usual way would have been easy. Making people wonder what they would get, and enjoy finding out, was the real work.' },
+  ]}
+  conclusion={{ name: 'Conclusion', text: 'It was $20 in free stock either way. I designed how it feels to get it.' }}
+/>
+
+</CaseSection>

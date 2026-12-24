@@ -1,0 +1,234 @@
+---
+title: 'Gotrade Options Trading'
+summary: 'Gotrade had never offered options, and I didn’t know how they worked. I learned them in about a week, and designed them for beginners and experienced traders.'
+client: 'Gotrade'
+year: 2025
+role: 'Senior product designer'
+subject: 'A table I couldn’t read, and had to design'
+duration: 'About 1 week'
+platform: 'iOS & Android'
+outcome: 'One new way to trade, in a simple view and a detailed one.'
+tags: ['Mobile app']
+---
+
+{/* Told by learning to read (Brama, 2026-12-24; the facts, his answers and what may not be claimed
+    are in docs/superpowers/specs/2026-12-24-gotrade-options-case-study-design.md): the options
+    table nobody can read at first is read a piece at a time, until one number is one sentence.
+    That sentence is one contract that stands in both modes: Booking, 5,385.00 Call, ask 95.90.
+
+    Never claim: the two modes as his idea (Gotrade had them), research with users, names of other
+    apps, a most of four contracts, any result (released, he left before). The last three screens
+    of Basic's order (named "New - …" in his Figma file) were added in December 2026; he asked for the
+    whole way to be shown, so the page says they were drawn later. Never tell what is on them as a
+    decision of his, and never show the other "New" screens.
+
+    Plain words: call, put and strike are on the screens, so they are explained where they first
+    come up; no ITM, OTM, premium, leg or covered call. */}
+
+import { FourWords } from '@/components/case/options/FourWords';
+import { OrderFlow } from '@/components/case/options/OrderFlow';
+import { ReadIt, Unread } from '@/components/case/options/ReadIt';
+import { TwoWays } from '@/components/case/options/TwoWays';
+import held from '@/assets/case-studies/gotrade-options-trading/app/held.webp';
+import screensSet from '@/assets/case-studies/gotrade-options-trading/screens.png?w=800;1200;1600;2400&format=webp&quality=82&as=srcset';
+import screensSrc from '@/assets/case-studies/gotrade-options-trading/screens.png?w=1200&format=webp&quality=82&url';
+
+export const sentence = [
+  'Pay ',
+  { at: 'price', says: '$95.90', then: '$9,590' },
+  ' today for the right to ',
+  { at: 'right', says: 'buy' },
+  ' ',
+  { at: 'shares', says: '100' },
+  ' Booking shares at ',
+  { at: 'strike', says: '$5,385' },
+  ' each, until ',
+  { at: 'date', says: '16 January 2026' },
+  '.',
+];
+
+<CaseFile
+  start
+  image={{
+    src: screensSrc,
+    srcSet: screensSet,
+    width: 2400,
+    height: 1200,
+    alt: 'Two Gotrade screens with the same options on Booking: in Basic mode, one card per contract; in Advanced mode, a table with calls on the left and puts on the right.',
+  }}
+/>
+
+<CaseSection start id="problem" kicker="Problem" title="Can you read this?" line="When I started, I couldn’t either.">
+
+Gotrade is an app for buying US stocks from Indonesia. The company wanted people to be able to do more than buy and sell a stock, so it decided to add options. This is what options look like to someone used to trading. I knew how to buy a stock, and nothing about this.
+
+<Unread
+  sentence={sentence}
+  unsaid="something"
+  label="The options screen for Booking in Gotrade’s Advanced mode: a table of twenty prices, with bid and ask for calls on the left, bid and ask for puts on the right, and a column called strike between them."
+/>
+
+</CaseSection>
+
+<CaseSection start id="insight" kicker="Insight" title="One number is one sentence" line="I had to learn options before I could design them.">
+
+<Methods
+  title="How I found out"
+  methods={[
+    { name: 'Learning from zero', text: 'Documents, articles and YouTube videos about options.', why: 'I couldn’t design something I didn’t understand.' },
+    { name: 'Gotrade’s other pages', text: 'How they already differ between Basic and Advanced mode.', why: 'Options had to feel like part of the same app.' },
+    { name: 'Other trading apps', text: 'How they show options.', why: 'People who trade already know those screens.' },
+  ]}
+/>
+
+<ReadIt
+  label="The options table being read, one piece at a time"
+  sentence={sentence}
+  before={{ title: 'Take one price in the table.', text: 'It stands for a whole sentence. Each part is somewhere on the screen.' }}
+  steps={{
+    right: { title: 'Call', text: 'A call is the right to buy a stock. A put is the right to sell it.' },
+    strike: { title: 'Strike', text: 'The price you would buy at, whatever the stock costs by then.' },
+    date: { title: 'Expiration date', text: 'After this day, the right is gone.' },
+    price: { title: 'Ask', text: 'What a buyer pays, for each share. Bid is what a seller gets.' },
+    shares: { title: 'One contract is 100 shares', text: 'So $95.90 a share is $9,590, before fees. The screen doesn’t say this.' },
+  }}
+  whole={{ title: 'That was one price.', text: 'The table shows twenty of them at once.' }}
+/>
+
+<Findings
+  title="What I found"
+  findings={[
+    { name: 'Every number hides a sentence', text: 'A price in the table only means something together with its strike, its date, and whether it’s a call or a put.' },
+    { name: 'The order words are harder than the prices', text: '“Buy to open”, “sell to close”: knowing when each one applies took me the longest.' },
+    { name: 'Gotrade already had two kinds of screens', text: 'Basic goes one step at a time. Advanced puts more on one screen. People choose between them in the settings.' },
+  ]}
+/>
+
+</CaseSection>
+
+<CaseSection start id="strategy" kicker="Strategy" title="One choice at a time, or all at once" line="The same contracts, for two kinds of people.">
+
+<Decisions
+  decisions={[
+    { given: 'Since beginners can get lost when everything is on one screen,', decided: 'I decided that Basic goes step by step: buy or sell, call or put, then a short list.' },
+    { given: 'Because people used to trading want to compare,', decided: 'I decided that Advanced puts calls and puts side by side, with the strike between them.' },
+    { given: 'Given that ordering several contracts at once is a lot to take in,', decided: 'I decided to keep that in Advanced. In Basic, one contract at a time is enough.' },
+    { given: 'Since people may already hold a contract at the price they are looking at,', decided: 'I decided to say so on the card itself, before they buy or sell again.' },
+  ]}
+/>
+
+</CaseSection>
+
+<CaseSection start id="obstacles" kicker="Obstacles" title="Four words for buy and sell" line="The hardest part wasn’t the numbers.">
+
+<Obstacle
+  title="Open or close?"
+  parts={[
+    { name: 'What got in the way', text: 'With a stock, you buy or you sell. With options there are four ways, and I kept mixing up when each one applies, and what should happen next in the app.' },
+    { name: 'What I did', text: 'I reworked the flow many times, and talked it through with the product manager and other designers.' },
+    { name: 'Where it ended up', text: 'The four words appear only when someone orders several contracts at once, in Advanced. Basic only asks: buy or sell?' },
+  ]}
+  under={
+    <FourWords
+      caption="The four ways to order an option"
+      heads={['Start something new', 'End what you have']}
+      rows={[
+        { name: 'Buy', words: [
+          { term: 'Buy to open', text: 'You buy a contract.' },
+          { term: 'Buy to close', text: 'You buy back one you sold.' },
+        ] },
+        { name: 'Sell', words: [
+          { term: 'Sell to open', text: 'You sell a contract you don’t have, and take on its promise.' },
+          { term: 'Sell to close', text: 'You sell one you bought.' },
+        ] },
+      ]}
+      screen="multi"
+      label="The screen for ordering four contracts at once. Each has its own menu, set to sell to close, sell to open, or buy to open."
+    />
+  }
+/>
+
+</CaseSection>
+
+<CaseSection start id="solution" kicker="Solution" title="Now read it again" line="Same contract, two ways in.">
+
+<TwoWays
+  label="Where each part of the sentence stands in Basic and in Advanced"
+  sentence={sentence}
+  ways={[
+    {
+      mode: 'basic',
+      name: 'Basic',
+      text: 'Buy or sell first, then calls or puts. Each contract gets a card with room to breathe.',
+      label: 'Basic mode: buttons for buy and sell, a switch for call and put, then a card for each contract with its price, bid and ask.',
+    },
+    {
+      mode: 'advanced',
+      name: 'Advanced',
+      text: 'Calls on the left, puts on the right. Every strike can be compared in one look.',
+      label: 'Advanced mode: a table with five strikes, and the bid and ask of the call and the put beside each.',
+    },
+  ]}
+/>
+
+<Beside
+  image={{
+    src: held,
+    width: 1077,
+    height: 1092,
+    alt: 'Two contract cards in Basic mode. Under the first, in green: You have +1 contract. Under the second, in red: You have -1 contract.',
+  }}
+>
+
+### You already have this one
+
+The card says how many contracts you hold: +1 if you bought one, -1 if you sold one. You see it before you buy or sell again, without going to look for it.
+
+</Beside>
+
+### All the way to an order
+
+<OrderFlow
+  flow="basic"
+  name="Basic"
+  text="One contract, one choice at a time."
+  label="Ordering one contract in Basic mode"
+  steps={[
+    { name: 'Open a stock', text: 'Options has its own tab, next to the price chart.' },
+    { name: 'Buy or sell', text: 'Then calls or puts.' },
+    { name: 'Pick a contract', text: 'Tap the price on its card.' },
+    { name: 'Set the order', text: 'One contract, and what it costs in all.' },
+    { name: 'Check it', text: 'The same numbers once more, then swipe up to buy.' },
+    { name: 'Sent', text: 'Gotrade has the order.' },
+  ]}
+  note="My design for Basic stopped at the list, because Gotrade already had order pages. The last three screens were drawn later, to show the whole way."
+/>
+
+<OrderFlow
+  flow="advanced"
+  name="Advanced"
+  text="Several contracts, sent as one order."
+  label="Ordering several contracts at once in Advanced mode"
+  steps={[
+    { name: 'Compare', text: 'Calls, puts and every strike, in one table.' },
+    { name: 'Pick', text: 'Each price tapped is added to the order.' },
+    { name: 'Open or close', text: 'Each contract says which of the four it is.' },
+    { name: 'Look it over', text: 'All the contracts, and what they cost together.' },
+    { name: 'Check it', text: 'One total, fees included. Swipe up to send.' },
+    { name: 'Sent', text: 'Gotrade has them all, as one order.' },
+  ]}
+/>
+
+</CaseSection>
+
+<CaseSection start id="result" kicker="Result" title="Released, not measured" line="It was released. I left before I could see how people used it.">
+
+<Ending
+  parts={[
+    { name: 'What I learned', text: 'An option isn’t a purchase that waits for a price. You pay today for the right to buy or sell at a price you choose, until a day you choose. Understanding that changed what I put on every screen.' },
+    { name: 'What I would do differently', text: 'I’d take time to watch how people really trade options: what they do first, and where they get confused. One week was enough to learn options, not to learn the people who use them.' },
+  ]}
+  conclusion={{ name: 'Conclusion', text: 'I started with a table I couldn’t read. Now it takes one sentence.' }}
+/>
+
+</CaseSection>

@@ -1269,42 +1269,6 @@ body {
       mask: var(--planet-edge);
     }
   }
-  .work-open {
-    position: absolute;
-    top: 0.75rem;
-    left: 0.75rem;
-    gap: 0;
-    width: 2.5rem;
-    min-height: 2.5rem;
-    padding: 0;
-    font-size: 0;
-    opacity: 0;
-    transition:
-      opacity 400ms var(--ease-quint),
-      background-color 300ms var(--ease-quint),
-      color 300ms var(--ease-quint);
-  }
-  .work-holder[data-front] .work-open {
-    opacity: 1;
-  }
-  .work-card:hover .work-open {
-    background: var(--starlight);
-    color: var(--space);
-  }
-  .work-card:hover .work-open .space-arrow {
-    transform: translateX(0.25rem);
-  }
-
-  /* In the deck there is room to say it; elsewhere the arrow alone. */
-  @media (width >= 48rem) {
-    .work-deck .work-open {
-      gap: 0.75rem;
-      width: auto;
-      min-height: 3rem;
-      padding-inline: 1.375rem 1.125rem;
-      font-size: 1.25rem;
-    }
-  }
 
   /* Over cards that slide by, the bars are plain dark panes: a live blur under
      them would be worked out again at every frame (Brama's laptop stuttered). */
@@ -3257,4 +3221,12 @@ body {
 }
 .case-prose > p + p {
   margin-top: 1.25rem;
+}
+.case-start > h3,
+.case-prose > h3 {
+  margin-bottom: 0;
+  text-align: left;
+}
+.case-prose > h3 {
+  margin: 0 0 1rem;
 }

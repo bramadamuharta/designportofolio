@@ -71,7 +71,7 @@ export function Methods({
   return (
     <div>
       <h3 className="font-tall text-[1.375rem] leading-tight text-sunlight">{title}</h3>
-      <ul className="mt-5 grid gap-5 lg:grid-cols-3">
+      <ul className={`mt-5 grid gap-5 ${methods.length > 1 ? 'lg:grid-cols-3' : ''}`}>
         {methods.map((method) => (
           <li key={method.name} className="glass-tile px-6 py-6">
             <h4 className="font-tall text-[1.625rem] leading-[1.1] font-bold">{method.name}</h4>
@@ -136,7 +136,8 @@ export function Decisions({
 /**
  * Something that got in the way while the solution was being worked out
  * (Brama, 2026-12-23): what it was, what he did about it and what that cost,
- * each named in the words of the case, and what shows it beside or under them.
+ * each named in the words of the case, and what shows it, if anything does,
+ * beside or under them.
  */
 export function Obstacle({
   title,
@@ -154,13 +155,13 @@ export function Obstacle({
 }) {
   return (
     <article
-      className={`glass-pane grid items-center gap-[clamp(2rem,5vw,4rem)] ${phone ? 'md:grid-cols-[1fr_17rem] lg:grid-cols-[1fr_20rem]' : under ? '' : 'md:grid-cols-2'}`}
+      className={`glass-pane grid items-center gap-[clamp(2rem,5vw,4rem)] ${phone ? 'md:grid-cols-[1fr_17rem] lg:grid-cols-[1fr_20rem]' : aside ? 'md:grid-cols-2' : ''}`}
     >
       <div className="md:pl-[clamp(0rem,2vw,1.5rem)]">
         <h3 className="font-tall text-[clamp(2rem,1.5rem+1.6vw,3rem)] leading-none font-bold text-balance uppercase">
           {title}
         </h3>
-        <dl className={`mt-7 grid gap-x-8 gap-y-6 ${under ? 'md:grid-cols-3' : ''}`}>
+        <dl className={`mt-7 grid gap-x-8 gap-y-6 ${phone || aside ? '' : 'md:grid-cols-3'}`}>
           {parts.map((part) => (
             <NamedPart key={part.name} {...part} />
           ))}

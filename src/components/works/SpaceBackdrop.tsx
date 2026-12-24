@@ -65,6 +65,9 @@ export function SpaceBackdrop({
       drift?.resize(Math.max(1, element.clientWidth), Math.max(1, element.clientHeight));
       travel();
     });
+    // The parts of the page may come in after the scene is ready (a case study's
+    // body is loaded on its own), so the stops are looked up again as it grows.
+    const growth = new ResizeObserver(travel);
     import('./drift')
       .then(({ createDrift }) =>
         gone
@@ -80,6 +83,7 @@ export function SpaceBackdrop({
         scene.current = made;
         if (shared) shared.current = made;
         observer.observe(element);
+        if (stopsAt) growth.observe(document.body);
         setRunning(true);
       })
       .catch(() => undefined);
@@ -87,6 +91,7 @@ export function SpaceBackdrop({
     return () => {
       gone = true;
       observer.disconnect();
+      growth.disconnect();
       window.removeEventListener('scroll', onScroll);
       if (shared) shared.current = null;
       scene.current = null;

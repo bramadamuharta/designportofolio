@@ -42,3 +42,7 @@ export const dialogFlight = {
   sheetOut: 0.55,
   veilOut: { duration: 0.4, delay: 0.1 },
 } as const;
+
+export type EaseName = keyof typeof ease;
+/** One of these curves as CSS writes it, for the Web Animations API. */
+export const cssEase = (name: EaseName) => `cubic-bezier(${ease[name].join(', ')})`;
