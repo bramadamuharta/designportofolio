@@ -178,7 +178,9 @@ short of the corners, where the sky shows past the curve (`globeRadius`), and zo
 goes below 1. The cards lie close together, 19 rows with a little room between them
 (Brama, 2026-12-18), the shots dealt so that copies keep apart (`dealSphere`). A throw glides
 on and runs down into the globe's own slow turn, the way it was thrown, never to a stop
-(`throwSpeed`, `coast`, `FRICTION` in `sphere.ts`). A card
+(`throwSpeed`, `coast`, `FRICTION` in `sphere.ts`). Two fingers on a trackpad do the same (Brama, 2026-12-24;
+it used to stand still after them): `swipe.ts` tells from the wheel events when the fingers
+were lifted, the globe is let go there, and fingers put down again stop it. A card
 under the pointer or lit for the keyboard pops: it grows, stands off the ball and is
 drawn by a copy of its own after all the others (`raise` in `globe.ts`), so no
 neighbour covers it. The copies are made once and kept, and no geometry shares its

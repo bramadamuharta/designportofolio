@@ -30,6 +30,7 @@ import {
 } from 'three';
 import { frameGap } from '@/components/universe/camera';
 import type { Box } from '@/lib/flip';
+import { wheelKind } from '@/components/universe/wheel';
 import { paintCard, CORNER } from './cardPicture';
 import {
   CELL,
@@ -47,6 +48,7 @@ import {
   type Move,
   type Turn,
 } from './sphere';
+import { createSwipe } from './swipe';
 
 export type GlobeShot = { src: string };
 
@@ -412,6 +414,9 @@ export async function createGlobe(
   let moves: Move[] = [];
   let glide: Turn | null = null;
   let quietUntil = 0;
+  /** Two fingers on a trackpad, and when they (or a wheel) last turned it. */
+  const swipe = createSwipe();
+  let wheeled = -Infinity;
   let waiting: readonly number[] | null = null;
   let leaving = 0;
   /** The card under the pointer, the one lit for the keyboard, the one taken off. */
@@ -460,11 +465,17 @@ export async function createGlobe(
   let wasHeld = false;
   const tick = (now: number) => {
     frame = requestAnimationFrame(tick);
+    // Fingers put down on the trackpad again stop it, as a hand on it does.
+    if (swipe.ended(now) === 'stopped') {
+      speed.yaw = speed.pitch = 0;
+      hold();
+    }
     // What the spin runs down to: its own slow turn, or nothing while it is held still.
     const target = !still && taken < 0 && lamp < 0 && now > quietUntil ? DRIFT * direction : 0;
     const coasting = Math.abs(speed.yaw - target) + Math.abs(speed.pitch) > 0.004;
     const busy =
       drag !== null ||
+      now - wheeled < 120 ||
       glide !== null ||
       waiting !== null ||
       lifts.size > 0 ||
@@ -573,6 +584,7 @@ export async function createGlobe(
   const onDown = (event: PointerEvent) => {
     if (event.button !== 0 || taken >= 0) return;
     fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    swipe.reset();
     speed.yaw = speed.pitch = 0;
     glide = null;
     hold();
@@ -622,6 +634,15 @@ export async function createGlobe(
     drag.y = event.clientY;
     drag.time = event.timeStamp;
   };
+  /** Thrown: it spins on at once, and runs down into its slow turn the same way round. */
+  const letGo = (thrown: Turn) => {
+    speed.yaw = Math.max(-THROW_MAX, Math.min(THROW_MAX, thrown.yaw));
+    speed.pitch = Math.max(-THROW_MAX, Math.min(THROW_MAX, thrown.pitch));
+    if (Math.abs(speed.yaw) > DRIFT) {
+      direction = Math.sign(speed.yaw);
+      quietUntil = 0;
+    }
+  };
   const onUp = (event: PointerEvent) => {
     if (!fingers.delete(event.pointerId)) return;
     pinch = 0;
@@ -635,15 +656,8 @@ export async function createGlobe(
       if (i >= 0) options.onOpen(dealt[cells[i]!.shot]!, i);
       return;
     }
-    // Thrown: it spins on at once, and runs down into its slow turn the same way round.
     // Rested before letting go, it was put down, not thrown (throwSpeed is then nothing).
-    const thrown = still ? { yaw: 0, pitch: 0 } : throwSpeed(moves, event.timeStamp);
-    speed.yaw = Math.max(-THROW_MAX, Math.min(THROW_MAX, thrown.yaw));
-    speed.pitch = Math.max(-THROW_MAX, Math.min(THROW_MAX, thrown.pitch));
-    if (Math.abs(speed.yaw) > DRIFT) {
-      direction = Math.sign(speed.yaw);
-      quietUntil = 0;
-    }
+    letGo(still ? { yaw: 0, pitch: 0 } : throwSpeed(moves, event.timeStamp));
   };
   const onLeave = () => {
     pointer.inside = false;
@@ -657,14 +671,23 @@ export async function createGlobe(
     if (taken >= 0) return;
     const unit = event.deltaMode === 1 ? 32 : 1;
     const [dx, dy] = [event.deltaX * unit, event.deltaY * unit];
+    // Two fingers lifted throw it as a drag does; the system's own momentum is then left alone.
+    const fingersOn = !still && wheelKind(event) === 'turn';
+    if (!fingersOn) swipe.reset();
+    const step = fingersOn ? swipe.add(event.timeStamp, dx, dy) : 'follow';
+    if (step === 'glide') return;
     speed.yaw = speed.pitch = 0;
     hold();
     if (event.ctrlKey) return zoomBy(Math.exp(-dy * 0.01));
+    wheeled = performance.now();
     // A plain wheel goes on round the globe once the axis is at its limit.
     const stuck = dx === 0 && Math.abs(turn.pitch) >= MAX_PITCH && dy * turn.pitch < 0;
     if (stuck) pull(-dy, 0);
     else pull(-dx, -dy);
     turn.pitch = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, turn.pitch));
+    moves = [...moves.slice(-3), { time: event.timeStamp, ...turn }];
+    // Over the last few moves only: it is slowing down already.
+    if (step === 'let go') letGo(throwSpeed(moves, event.timeStamp));
   };
   const onKey = (event: KeyboardEvent) => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
