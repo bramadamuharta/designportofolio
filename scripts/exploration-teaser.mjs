@@ -80,6 +80,27 @@ const films = {
     ],
     opening: 2.8,
   },
+  clevero: {
+    wipe: '#ffc72e',
+    scroll: [
+      [0, 0],
+      [0.7, 0],
+      [1.8, 1480],
+      [3.6, 1480],
+      [4.6, 2745],
+      [8, 2745],
+      [10.4, 4170],
+      [10.8, 4170],
+      [11.9, 6560],
+      [14.2, 6560],
+    ],
+    press: [
+      [2.5, '.clev-filters button:nth-child(3)'],
+      [5.3, '.clev-stages li:nth-child(2) button'],
+      [6.7, '.clev-stages li:nth-child(3) button'],
+    ],
+    opening: 3.4,
+  },
 };
 
 const slug = process.argv[2];

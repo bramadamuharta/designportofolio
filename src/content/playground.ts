@@ -6,7 +6,7 @@
  * re-encoded at build time. Every entry is validated when the module loads, so
  * a typo in a category or a missing title fails the build with the shot named.
  *
- * All but Afterheat, Kedai Minggu and Speed come from the Framer Playground
+ * All but Clevero, Afterheat, Kedai Minggu and Speed come from the Framer Playground
  * (myhumblebee.framer.website/Playground). Their categories were read from the
  * pictures themselves (a phone app or a website); the Framer page had none.
  */
@@ -38,6 +38,16 @@ type ShotEntry = {
 };
 
 const entries: ShotEntry[] = [
+  {
+    file: 'clevero.png',
+    title: 'Clevero',
+    category: 'web',
+    page: 'clevero',
+    alt: {
+      en: 'The landing page of an online school: "Learn a skill you can show." under turning stars, a pencil that draws a yellow line, and three students on pink, blue and yellow cards.',
+      id: 'Landing page kursus online: tulisan "Learn a skill you can show." di bawah bintang yang mengorbit, pensil yang menggambar garis kuning, dan tiga murid di kartu merah muda, biru, dan kuning.',
+    },
+  },
   {
     file: 'afterheat.png',
     title: 'Afterheat',

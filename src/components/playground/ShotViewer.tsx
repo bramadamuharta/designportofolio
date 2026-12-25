@@ -202,7 +202,7 @@ export function ShotViewer({
           />
           {showsFilm ? (
             <video
-              key={shot.id}
+              key={`film-${shot.id}`}
               ref={film}
               src={shot.page!.film}
               width={shot.width}

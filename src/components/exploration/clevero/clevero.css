@@ -1,0 +1,2322 @@
+/* Clevero (routes/exploration/Clevero.tsx): a design concept with colours and a face of
+   its own, so they live here and load only with its page. Everything is measured in the
+   units of its Figma frame: --u is one of 1440 across on a wide page, one of 390 on a tall
+   one. Lexend is under the SIL Open Font Licence 1.1 (file via @fontsource). */
+@font-face {
+  font-family: 'Lexend';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../../assets/fonts/lexend-latin-wght-normal.woff2') format('woff2');
+}
+
+html:has(.clev-page) {
+  --clev-navy: #0a1230;
+  --clev-deep: #18244f;
+  --clev-white: #ffffff;
+  --clev-pink: #ff9cc2;
+  --clev-sky: #8ccbff;
+  --clev-sun: #ffc72e;
+  --clev-pale: #eaf3ff;
+  --clev-blue: #2e6bff;
+  --clev-steel: #c9d1e6;
+  --clev-guide: #8793b5;
+  background-color: var(--clev-navy);
+  scrollbar-color: var(--clev-sun) var(--clev-navy);
+  scrollbar-gutter: auto;
+  scroll-behavior: smooth;
+}
+html:has(.clev-page) body {
+  background: none;
+}
+
+.clev-page {
+  container-type: inline-size;
+  overflow-x: clip;
+  background: var(--clev-white);
+  color: var(--clev-navy);
+  font-family: 'Lexend', system-ui, sans-serif;
+  font-weight: 400;
+}
+.clev-page ::selection {
+  background: var(--clev-sun);
+  color: var(--clev-navy);
+}
+.clev-page :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+:where(.clev-page) :where(ul, ol, dl, dd, figure) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:where(.clev-page) img {
+  max-width: none;
+  height: auto;
+}
+:where(.clev-page) b {
+  font-weight: 700;
+}
+
+.clev-sheet {
+  --u: calc(100cqw / 390);
+  --edge: calc(20 * var(--u));
+  --small: clamp(15px, calc(15 * var(--u)), 24px);
+  --text: clamp(16px, calc(17 * var(--u)), 28px);
+  position: relative;
+}
+.clev-sheet section {
+  position: relative;
+  overflow: clip;
+}
+
+/* ---- Type ---- */
+.clev-title {
+  font-size: calc(44 * var(--u));
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+}
+.clev-line {
+  display: block;
+}
+.clev-lead {
+  font-size: var(--text);
+  line-height: 1.48;
+}
+.clev-text {
+  font-size: var(--text);
+  line-height: 1.45;
+}
+.clev-name {
+  font-size: calc(30 * var(--u));
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+/* ---- Buttons: a leaf, two corners round ---- */
+.clev-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  min-height: clamp(48px, calc(54 * var(--u)), 84px);
+  padding: 0 clamp(20px, calc(24 * var(--u)), 42px);
+  border-radius: 0 calc(18 * var(--u)) 0 calc(18 * var(--u));
+  background: var(--clev-sun);
+  color: var(--clev-navy);
+  font-size: clamp(16px, calc(17 * var(--u)), 26px);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-radius 320ms var(--ease-quint);
+}
+.clev-button[data-tone='white'] {
+  background: var(--clev-white);
+}
+.clev-button[data-tone='navy'] {
+  background: var(--clev-navy);
+  color: var(--clev-white);
+}
+.clev-button:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  /* The leaf turns over. */
+  .clev-button:hover {
+    border-radius: calc(18 * var(--u)) 0 calc(18 * var(--u)) 0;
+  }
+}
+
+/* ---- The bar and the foot ---- */
+.clev-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(14 * var(--u)) var(--edge);
+  color: var(--clev-white);
+}
+.clev-logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: calc(26 * var(--u));
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+}
+.clev-nav {
+  display: none;
+}
+.clev-nav a,
+.clev-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--small);
+  font-weight: 500;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .clev-nav a:hover,
+  .clev-foot a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--clev-sun);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.35em;
+  }
+}
+.clev-bar .clev-button {
+  min-height: max(44px, calc(46 * var(--u)));
+  padding: 0 calc(18 * var(--u));
+  font-size: calc(16 * var(--u));
+}
+.clev-foot {
+  position: relative;
+  padding: calc(16 * var(--u)) var(--edge) calc(24 * var(--u));
+  background: var(--clev-navy);
+  color: var(--clev-white);
+  font-size: var(--small);
+}
+.clev-foot p span {
+  display: block;
+  line-height: 1.5;
+}
+.clev-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(22 * var(--u));
+  margin-top: calc(10 * var(--u));
+}
+
+/* ---- The sky: orbits, and what goes round them ---- */
+.clev-sky {
+  --o: calc(0.54 * var(--u));
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: var(--clev-navy);
+}
+.clev-sky[data-sky='hero'] {
+  --cy: calc(400 * var(--u));
+}
+.clev-sky[data-sky='close'] {
+  --cy: calc(430 * var(--u));
+}
+.clev-orbit {
+  position: absolute;
+  left: 50%;
+  top: var(--cy);
+  width: calc(2 * var(--r) * var(--o));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 1.25px solid color-mix(in srgb, var(--clev-sky) 32%, transparent); /* taste-skill-ignore: an orbit is a drawn circle */
+  border-radius: 50%;
+}
+.clev-orbit > span {
+  --side: max(9px, calc(var(--s) * var(--k, 0.62) * var(--u)));
+  position: absolute;
+  left: calc(50% - var(--side) / 2);
+  top: calc(50% - var(--side) / 2);
+  width: var(--side);
+  aspect-ratio: 1;
+  color: var(--clev-white);
+  transform: translate(calc(var(--x) * var(--o)), calc(var(--y) * var(--o)));
+}
+[data-motion] .clev-orbit > span {
+  will-change: transform;
+}
+.clev-orbit [data-colour='sun'] {
+  color: var(--clev-sun);
+}
+.clev-orbit [data-colour='pink'] {
+  color: var(--clev-pink);
+}
+.clev-orbit [data-colour='sky'] {
+  color: var(--clev-sky);
+}
+.clev-orbit [data-planet] {
+  border-radius: 50%;
+  background: currentColor;
+}
+.clev-star {
+  display: block;
+  width: 100%;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+/* ---- What the pencil draws ---- */
+.clev-line-drawn {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2;
+}
+.clev-scribble,
+.clev-way {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* ---- Hero ---- */
+.clev-hero {
+  --below: calc(200 * var(--u));
+  background: var(--clev-navy);
+  color: var(--clev-white);
+}
+.clev-hero > .clev-sky {
+  inset: 0 0 var(--below);
+}
+.clev-hero::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--below);
+  background: var(--clev-white);
+}
+.clev-scribble {
+  left: calc(-8 * var(--u));
+  top: calc(68 * var(--u));
+  width: calc(120 * var(--u));
+  color: var(--clev-sun);
+}
+/* Where the pencil has got to when nothing moves. */
+.clev-sheet:not([data-motion]) .clev-scribble .clev-pencil {
+  transform: translate(86px, 0);
+}
+.clev-cap {
+  position: absolute;
+}
+.clev-hero .clev-cap {
+  right: calc(16 * var(--u));
+  top: calc(98 * var(--u));
+  width: calc(104 * var(--u));
+}
+.clev-intro {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: calc(218 * var(--u)) var(--edge) 0;
+  text-align: center;
+}
+.clev-hero .clev-title {
+  font-size: calc(51 * var(--u));
+}
+.clev-hero .clev-lead {
+  margin-top: calc(16 * var(--u));
+  text-wrap: balance;
+}
+.clev-hero .clev-lead .clev-line {
+  display: inline;
+}
+.clev-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(10 * var(--u));
+  margin-top: calc(22 * var(--u));
+}
+.clev-actions .clev-button {
+  padding: 0 calc(18 * var(--u));
+  font-size: calc(16 * var(--u));
+}
+/* On a tall page the three are moved along with a finger. */
+.clev-fields {
+  position: relative;
+  display: flex;
+  gap: calc(20 * var(--u));
+  overflow-x: auto;
+  padding: calc(92 * var(--u)) var(--edge) calc(44 * var(--u));
+  scroll-padding: var(--edge);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  color: var(--clev-navy);
+}
+.clev-fields li {
+  flex: none;
+  width: calc(290 * var(--u));
+  scroll-snap-align: start;
+}
+.clev-fields a {
+  --c: calc(0.77 * var(--u));
+  display: block;
+  text-decoration: none;
+}
+.clev-card {
+  position: relative;
+  display: block;
+  height: calc(420 * var(--c));
+  margin-bottom: calc(18 * var(--u));
+  border-radius: 0 calc(72 * var(--c)) 0 calc(72 * var(--c));
+  background: var(--clev-pink);
+  transition: border-radius 420ms var(--ease-quint);
+}
+[data-field='code'] > .clev-card {
+  background: var(--clev-sky);
+}
+[data-field='business'] > .clev-card {
+  background: var(--clev-sun);
+}
+.clev-student {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(-60% -20% 0 -20%);
+}
+.clev-student img {
+  position: absolute;
+}
+.clev-student .clev-design {
+  left: calc(-13.5 * var(--c));
+  top: calc(-114 * var(--c));
+  width: calc(403 * var(--c));
+}
+.clev-student .clev-code {
+  left: calc(-25 * var(--c));
+  top: calc(-104 * var(--c));
+  width: calc(426 * var(--c));
+}
+.clev-student .clev-business {
+  left: calc(-9 * var(--c));
+  top: calc(-114 * var(--c));
+  width: calc(394 * var(--c));
+}
+.clev-now {
+  position: absolute;
+  left: calc(24 * var(--c));
+  right: calc(24 * var(--c));
+  bottom: calc(24 * var(--c));
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--c));
+  min-height: calc(84 * var(--c));
+  padding: calc(10 * var(--c)) calc(18 * var(--c));
+  border-radius: 0 calc(24 * var(--c)) 0 calc(24 * var(--c));
+  background: var(--clev-white);
+  font-size: max(14px, calc(15 * var(--c)));
+  line-height: 1.4;
+}
+.clev-now b {
+  display: block;
+  font-size: max(15px, calc(17 * var(--c)));
+  font-weight: 600;
+}
+.clev-state {
+  flex: none;
+  width: calc(48 * var(--c));
+  fill: var(--clev-sun);
+}
+.clev-state path {
+  fill: var(--clev-navy);
+}
+.clev-state[data-kind='done'] {
+  fill: var(--clev-navy);
+}
+.clev-state[data-kind='done'] path {
+  fill: none;
+  stroke: var(--clev-white);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.clev-state[data-kind='part'] {
+  fill: none;
+  stroke: var(--clev-steel);
+  stroke-width: 6;
+}
+.clev-state[data-kind='part'] circle + circle {
+  stroke: var(--clev-navy);
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+.clev-fields .clev-name,
+.clev-fields .clev-text {
+  display: block;
+}
+.clev-fields .clev-text {
+  margin-top: calc(4 * var(--u));
+}
+
+/* ---- Catalogue ---- */
+.clev-courses {
+  padding: calc(40 * var(--u)) var(--edge) calc(72 * var(--u));
+}
+.clev-filters {
+  display: flex;
+  gap: calc(6 * var(--u));
+  margin-top: calc(24 * var(--u));
+}
+.clev-filters button {
+  min-height: max(44px, calc(46 * var(--u)));
+  padding: 0 calc(13 * var(--u));
+  border: 0;
+  border-radius: 0 calc(16 * var(--u)) 0 calc(16 * var(--u));
+  background: var(--clev-pale);
+  color: inherit;
+  font: inherit;
+  font-size: calc(15 * var(--u));
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 200ms,
+    color 200ms,
+    border-radius 320ms var(--ease-quint);
+}
+.clev-filters button[aria-pressed='true'] {
+  background: var(--clev-navy);
+  color: var(--clev-white);
+}
+@media (hover: hover) {
+  .clev-filters button:hover {
+    border-radius: calc(16 * var(--u)) 0 calc(16 * var(--u)) 0;
+  }
+}
+.clev-shelf {
+  margin-top: calc(28 * var(--u));
+}
+.clev-front {
+  --c: calc(0.583 * var(--u));
+  position: relative;
+  overflow: clip;
+  overflow-clip-margin: calc(6 * var(--u));
+  padding: calc(300 * var(--u)) calc(22 * var(--u)) calc(30 * var(--u));
+  border-radius: 0 calc(72 * var(--u)) 0 calc(72 * var(--u));
+  background: var(--clev-pink);
+}
+.clev-front[data-field='code'] {
+  background: var(--clev-sky);
+}
+.clev-front[data-field='business'] {
+  background: var(--clev-sun);
+}
+.clev-shown {
+  position: absolute;
+  inset: 0;
+}
+.clev-shown .clev-jars {
+  position: absolute;
+  left: calc(36 * var(--c));
+  top: calc(66 * var(--c));
+  width: calc(528 * var(--c));
+}
+/* The phone hangs into the picture from above. */
+.clev-shown .clev-app {
+  --p: calc(0.84 * var(--c));
+  position: absolute;
+  left: calc(161 * var(--c));
+  top: calc(-104 * var(--c));
+}
+.clev-pots .clev-ceramics {
+  position: absolute;
+  left: calc(84 * var(--c));
+  top: calc(66 * var(--c));
+  width: calc(440 * var(--c));
+}
+.clev-pots span {
+  position: absolute;
+  padding: calc(8 * var(--c)) calc(16 * var(--c));
+  border-radius: 0 calc(16 * var(--c)) 0 calc(16 * var(--c));
+  background: var(--clev-navy);
+  color: var(--clev-white);
+  font-size: max(14px, calc(20 * var(--c)));
+  font-weight: 600;
+}
+.clev-pots span:nth-of-type(1) {
+  left: calc(40 * var(--c));
+  top: calc(196 * var(--c));
+}
+.clev-pots span:nth-of-type(2) {
+  left: calc(352 * var(--c));
+  top: calc(96 * var(--c));
+}
+.clev-pots span:nth-of-type(3) {
+  left: calc(420 * var(--c));
+  top: calc(250 * var(--c));
+}
+.clev-front :is(.clev-name, .clev-text, .clev-terms) {
+  position: relative;
+}
+.clev-front .clev-text {
+  margin-top: calc(10 * var(--u));
+}
+.clev-terms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(8 * var(--u)) calc(20 * var(--u));
+  margin-top: calc(18 * var(--u));
+  font-size: var(--small);
+  font-weight: 600;
+}
+.clev-terms b {
+  font-size: calc(24 * var(--u));
+  letter-spacing: -0.02em;
+}
+.clev-rows {
+  display: grid;
+  gap: calc(22 * var(--u));
+  margin-top: calc(28 * var(--u));
+}
+.clev-rows li {
+  display: grid;
+  grid-template: auto 1fr / calc(84 * var(--u)) 1fr;
+  column-gap: calc(16 * var(--u));
+  font-size: var(--small);
+  line-height: 1.45;
+}
+.clev-rows h3 {
+  font-size: calc(21 * var(--u));
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.clev-rows li > b {
+  grid-column: 2;
+  margin-top: calc(4 * var(--u));
+  font-size: calc(18 * var(--u));
+}
+.clev-tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  align-self: start;
+  border-radius: 0 25% 0 25%;
+  background: var(--clev-sun);
+}
+.clev-rows .clev-tile {
+  grid-row: 1 / 3;
+}
+.clev-rows li:nth-child(3n + 2) .clev-tile {
+  background: var(--clev-sky);
+}
+.clev-rows li:nth-child(3n) .clev-tile {
+  background: var(--clev-pink);
+}
+.clev-mark {
+  width: 52%;
+  fill: currentColor;
+}
+.clev-mark .clev-white {
+  fill: var(--clev-white);
+}
+.clev-mark .clev-stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.clev-mark .clev-stroke.clev-white {
+  stroke: var(--clev-white);
+}
+
+/* ---- The lesson ---- */
+.clev-lesson {
+  padding: calc(72 * var(--u)) var(--edge);
+  background: var(--clev-navy);
+  color: var(--clev-white);
+}
+.clev-lesson > .clev-lead {
+  margin-top: calc(18 * var(--u));
+}
+.clev-player {
+  overflow: hidden;
+  margin-top: calc(28 * var(--u));
+  border-radius: 0 calc(48 * var(--u)) 0 calc(48 * var(--u));
+  background: var(--clev-deep);
+}
+.clev-sheet-of-paper {
+  --c: calc(0.6 * var(--u));
+  position: relative;
+  overflow: hidden;
+  height: calc(348 * var(--u));
+  background: var(--clev-pale);
+  color: var(--clev-navy);
+}
+.clev-sheet-of-paper > .clev-cup {
+  position: absolute;
+  left: calc(-116 * var(--c));
+  bottom: 0;
+  width: calc(900 * var(--c));
+}
+.clev-cup {
+  display: block;
+  overflow: visible;
+}
+.clev-cup path,
+.clev-cup rect {
+  fill: none;
+}
+.clev-sketch {
+  stroke: var(--clev-steel);
+  stroke-width: 2.5;
+}
+.clev-sketch > path,
+.clev-ink path {
+  stroke-dasharray: 1 2;
+}
+.clev-dashes {
+  stroke: var(--clev-guide);
+  stroke-width: 5;
+  stroke-dasharray: 1 11;
+  stroke-linecap: round;
+}
+.clev-ink {
+  stroke: var(--clev-navy);
+  stroke-width: 13.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.clev-cup .clev-paper {
+  fill: var(--clev-white);
+}
+.clev-cup .clev-yellow {
+  fill: var(--clev-sun);
+}
+.clev-cup .clev-pink {
+  fill: var(--clev-pink);
+}
+.clev-cup .clev-anchors rect {
+  fill: var(--clev-white);
+  stroke: var(--clev-blue);
+  stroke-width: 2.5;
+}
+.clev-anchors {
+  transition: opacity 260ms;
+}
+.clev-unseen {
+  visibility: hidden;
+}
+.clev-guide {
+  visibility: hidden;
+  stroke: var(--clev-blue);
+  stroke-width: 5;
+  stroke-dasharray: 1 12;
+  stroke-linecap: round;
+}
+[data-turn] .clev-guide {
+  visibility: visible;
+}
+.clev-cup .clev-reach {
+  stroke: transparent;
+  stroke-width: 90;
+}
+.clev-hold {
+  pointer-events: none;
+}
+.clev-hold[data-turn] {
+  pointer-events: all;
+  touch-action: none;
+  cursor: grab;
+}
+.clev-hold[data-turn]:active {
+  cursor: grabbing;
+}
+.clev-say {
+  position: absolute;
+  left: calc(16 * var(--u));
+  top: calc(16 * var(--u));
+  font-size: calc(17 * var(--u));
+  font-weight: 600;
+  line-height: 1.3;
+}
+.clev-say > span {
+  display: block;
+  padding: calc(10 * var(--u)) calc(16 * var(--u));
+  border-radius: 0 calc(18 * var(--u)) 0 calc(18 * var(--u));
+  background: var(--clev-sun);
+}
+.clev-face {
+  position: absolute;
+  right: calc(14 * var(--u));
+  bottom: calc(12 * var(--u));
+  overflow: hidden;
+  width: calc(68 * var(--u));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--clev-pink);
+}
+.clev-face img {
+  position: absolute;
+  left: -17.5%;
+  top: 9%;
+  width: 136%;
+}
+.clev-controls {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  min-height: calc(64 * var(--u));
+  padding: calc(8 * var(--u)) calc(20 * var(--u)) calc(8 * var(--u)) calc(34 * var(--u));
+}
+.clev-controls button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: max(44px, calc(48 * var(--u)));
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.clev-controls svg {
+  width: 50%;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-turn] > .clev-controls button {
+  background: var(--clev-sun);
+  color: var(--clev-navy);
+}
+.clev-controls p {
+  flex: none;
+  min-width: 7.2em;
+  font-size: clamp(14px, calc(14 * var(--u)), 24px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.clev-controls input {
+  --at: 0;
+  --disc: max(20px, calc(20 * var(--u)));
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+.clev-controls input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  /* prettier-ignore */
+  background: linear-gradient(var(--clev-sun) 0 0) 0 / calc(var(--at) * 100%) 100% no-repeat color-mix(in srgb, var(--clev-white) 30%, transparent); /* taste-skill-ignore: a flat fill up to the disc */
+}
+.clev-controls input::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--clev-white) 30%, transparent);
+}
+.clev-controls input::-moz-range-progress {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--clev-sun);
+}
+.clev-controls input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--disc);
+  height: var(--disc);
+  margin-top: calc(3px - var(--disc) / 2);
+  border-radius: 50%;
+  background: var(--clev-sun);
+}
+.clev-controls input::-moz-range-thumb {
+  width: var(--disc);
+  height: var(--disc);
+  border: 0;
+  border-radius: 50%;
+  background: var(--clev-sun);
+}
+.clev-plan {
+  margin-top: calc(32 * var(--u));
+}
+.clev-plan h3 {
+  font-size: calc(24 * var(--u));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.clev-plan ol {
+  display: grid;
+  gap: calc(10 * var(--u));
+  margin-top: calc(14 * var(--u));
+}
+.clev-plan li {
+  position: relative;
+  padding: calc(13 * var(--u)) calc(56 * var(--u)) calc(13 * var(--u)) calc(20 * var(--u));
+  border-radius: 0 calc(20 * var(--u)) 0 calc(20 * var(--u));
+  background: var(--clev-deep);
+  font-size: var(--small);
+  line-height: 1.4;
+}
+.clev-plan li b {
+  display: block;
+  font-size: var(--text);
+  font-weight: 600;
+}
+.clev-plan svg {
+  position: absolute;
+  right: calc(24 * var(--u));
+  top: 50%;
+  width: calc(20 * var(--u));
+  translate: 0 -50%;
+  fill: none;
+  stroke: var(--clev-sun);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.clev-plan [aria-current] {
+  background: var(--clev-sun);
+  color: var(--clev-navy);
+}
+.clev-plan [aria-current] svg {
+  fill: var(--clev-navy);
+  stroke: var(--clev-navy);
+}
+.clev-stages {
+  display: grid;
+  gap: calc(16 * var(--u));
+  margin-top: calc(36 * var(--u));
+}
+.clev-stages button {
+  display: grid;
+  grid-template-columns: calc(110 * var(--u)) 1fr;
+  align-items: center;
+  gap: calc(16 * var(--u));
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--small);
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+}
+.clev-stages b {
+  display: block;
+  font-size: calc(20 * var(--u));
+  letter-spacing: -0.02em;
+}
+.clev-stages .clev-tile {
+  background: var(--clev-pale);
+  transition: border-radius 320ms var(--ease-quint);
+}
+.clev-stages li:nth-child(2) .clev-tile {
+  background: var(--clev-sky);
+}
+.clev-stages li:nth-child(3) .clev-tile {
+  background: var(--clev-white);
+}
+.clev-stages .clev-cup {
+  width: 79%;
+}
+.clev-stages button[aria-pressed='true'] b {
+  color: var(--clev-sun);
+}
+@media (hover: hover) {
+  .clev-stages button:hover .clev-tile {
+    border-radius: 25% 0 25% 0;
+  }
+}
+
+/* ---- The path ---- */
+.clev-path {
+  padding: calc(72 * var(--u)) var(--edge) calc(80 * var(--u));
+  background: var(--clev-sky);
+}
+.clev-path .clev-title {
+  font-size: calc(38 * var(--u));
+}
+.clev-way {
+  stroke-width: 5;
+}
+.clev-way[data-way='wide'] {
+  display: none;
+}
+.clev-way[data-way='tall'] {
+  left: 0;
+  top: calc(262 * var(--u));
+  width: calc(80 * var(--u));
+}
+.clev-sheet:not([data-motion]) .clev-way .clev-pencil {
+  transform: translate(749px, 410px);
+}
+.clev-sheet:not([data-motion]) .clev-way[data-way='tall'] .clev-pencil {
+  transform: translate(58px, 580px) scale(-1, 1);
+}
+.clev-months {
+  position: relative;
+  display: grid;
+  grid-auto-rows: calc(160 * var(--u));
+  margin-top: calc(94 * var(--u));
+  padding-left: calc(92 * var(--u));
+}
+.clev-months h3 {
+  font-size: calc(24 * var(--u));
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.clev-months p {
+  margin-top: calc(4 * var(--u));
+}
+.clev-portfolio {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(12 * var(--c));
+  --c: calc(0.84 * var(--u));
+  margin-top: calc(24 * var(--u));
+  padding: calc(28 * var(--c)) calc(32 * var(--c)) calc(32 * var(--c));
+  border-radius: 0 calc(56 * var(--c)) 0 calc(56 * var(--c));
+  background: var(--clev-white);
+}
+.clev-portfolio p {
+  grid-column: 1 / -1;
+  padding-bottom: calc(10 * var(--c));
+  font-size: max(15px, calc(16 * var(--c)));
+}
+.clev-portfolio b {
+  display: block;
+  font-size: calc(28 * var(--c));
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+.clev-portfolio > span {
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  overflow: hidden;
+  height: calc(170 * var(--c));
+  border-radius: 0 calc(28 * var(--c)) 0 calc(28 * var(--c));
+}
+.clev-portfolio [data-work='jars'] {
+  background: var(--clev-pink);
+}
+.clev-portfolio [data-work='jars'] img {
+  width: 92%;
+}
+.clev-portfolio [data-work='tote'] {
+  background: var(--clev-sun);
+}
+.clev-portfolio [data-work='tote'] img {
+  width: auto;
+  height: 83%;
+}
+.clev-portfolio [data-work='ceramics'] {
+  grid-column: 1 / -1;
+  height: calc(194 * var(--c));
+  background: var(--clev-pale);
+}
+.clev-portfolio [data-work='ceramics'] img {
+  width: auto;
+  height: 78%;
+}
+
+/* ---- Teachers ---- */
+.clev-teachers {
+  padding: calc(72 * var(--u)) 0 calc(64 * var(--u));
+}
+.clev-teachers .clev-title {
+  padding: 0 var(--edge);
+  font-size: calc(39 * var(--u));
+}
+.clev-teachers ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: calc(30 * var(--u));
+  margin-top: calc(28 * var(--u));
+}
+.clev-teachers li {
+  --c: calc(0.46 * var(--u));
+  position: relative;
+  height: calc(300 * var(--u));
+}
+/* The band they stand in front of, a piece behind each. */
+.clev-teachers li::before {
+  content: '';
+  position: absolute;
+  inset: 42% 0 calc(22 * var(--u));
+  background: var(--clev-sky);
+}
+.clev-teachers li:nth-child(n + 3)::before {
+  background: var(--clev-sun);
+}
+.clev-teachers li > span {
+  position: absolute;
+  inset: 0 0 calc(22 * var(--u));
+  clip-path: inset(-20% 0 0 0);
+}
+.clev-teachers img {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  transition: transform 420ms var(--ease-quint);
+}
+.clev-teachers [data-teacher='nadia'] img {
+  top: 10%;
+  width: calc(375 * var(--c));
+}
+.clev-teachers [data-teacher='bima'] img {
+  top: 2%;
+  width: calc(453 * var(--c));
+}
+.clev-teachers [data-teacher='ratna'] img {
+  top: 12%;
+  width: calc(426 * var(--c));
+}
+.clev-teachers [data-teacher='yoga'] img {
+  top: 4%;
+  width: calc(427 * var(--c));
+}
+.clev-teachers p {
+  position: absolute;
+  left: calc(14 * var(--u));
+  bottom: 0;
+  padding: calc(9 * var(--u)) calc(14 * var(--u));
+  border-radius: 0 calc(16 * var(--u)) 0 calc(16 * var(--u));
+  background: var(--clev-navy);
+  color: var(--clev-white);
+  font-size: clamp(14px, calc(14 * var(--u)), 24px);
+  line-height: 1.35;
+}
+.clev-teachers b {
+  display: block;
+  font-size: calc(17 * var(--u));
+}
+
+/* ---- Students' work ---- */
+.clev-work {
+  padding: calc(72 * var(--u)) var(--edge) calc(80 * var(--u));
+  background: var(--clev-pink);
+}
+.clev-work .clev-title {
+  font-size: calc(35 * var(--u));
+}
+.clev-pieces {
+  display: grid;
+  gap: calc(56 * var(--u));
+  margin-top: calc(40 * var(--u));
+}
+.clev-pieces figcaption {
+  margin-top: calc(18 * var(--u));
+  font-size: var(--text);
+  line-height: 1.45;
+}
+.clev-pieces figcaption b {
+  display: block;
+  font-size: calc(22 * var(--u));
+  letter-spacing: -0.02em;
+}
+.clev-tote {
+  display: block;
+  width: calc(256 * var(--u));
+  margin: 0 auto;
+}
+.clev-app {
+  --p: var(--u);
+  position: relative;
+  width: calc(330 * var(--p));
+  height: calc(660 * var(--p));
+  padding: calc(56 * var(--p)) calc(28 * var(--p)) 0;
+  border: calc(12 * var(--p)) solid var(--clev-navy);
+  border-radius: calc(46 * var(--p));
+  background: var(--clev-white);
+  font-size: max(var(--least, 0px), calc(16 * var(--p)));
+  line-height: 1.5;
+}
+.clev-pieces .clev-app {
+  --least: 15px;
+  margin: 0 auto;
+}
+.clev-app .clev-day {
+  font-size: calc(34 * var(--p));
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.clev-app ul {
+  display: grid;
+  gap: calc(12 * var(--p));
+  margin: calc(20 * var(--p)) calc(-12 * var(--p)) 0;
+}
+.clev-app li > * {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--p));
+  width: 100%;
+  height: calc(66 * var(--p));
+  padding: 0 calc(18 * var(--p));
+  border: 0;
+  border-radius: 0 calc(20 * var(--p)) 0 calc(20 * var(--p));
+  background: var(--clev-sun);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  transition: background-color 240ms;
+}
+.clev-app li > button {
+  cursor: pointer;
+}
+.clev-app li:nth-child(3n + 1) > * {
+  background: var(--clev-sky);
+}
+.clev-app li:nth-child(3n + 2) > * {
+  background: var(--clev-pink);
+}
+.clev-app li > :is([aria-pressed='true'], [data-done]) {
+  background: var(--clev-pale);
+  text-decoration: line-through;
+}
+.clev-app li svg {
+  flex: none;
+  width: calc(28 * var(--p));
+}
+.clev-app li circle {
+  fill: var(--clev-white);
+  transition: fill 200ms;
+}
+.clev-app li path {
+  fill: none;
+  stroke: var(--clev-white);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+}
+.clev-app :is([aria-pressed='true'], [data-done]) circle {
+  fill: var(--clev-navy);
+}
+.clev-app :is([aria-pressed='true'], [data-done]) path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 260ms 80ms;
+}
+.clev-add {
+  position: absolute;
+  right: calc(20 * var(--p));
+  bottom: calc(20 * var(--p));
+  display: grid;
+  place-items: center;
+  width: calc(60 * var(--p));
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--clev-navy);
+  color: var(--clev-white);
+  cursor: pointer;
+  transition: transform 260ms var(--ease-quint);
+}
+.clev-add:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.clev-add svg {
+  width: 37%;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+@media (hover: hover) {
+  .clev-add:hover:enabled {
+    transform: rotate(90deg);
+  }
+}
+.clev-laptop {
+  --l: calc(0.68 * var(--u));
+  position: relative;
+  width: calc(456 * var(--l));
+  margin: 0 auto;
+  padding-bottom: calc(20 * var(--l));
+  perspective: calc(1400 * var(--l));
+}
+.clev-laptop::after {
+  content: '';
+  position: absolute;
+  inset: auto calc(-30 * var(--l)) 0;
+  height: calc(20 * var(--l));
+  border-radius: 0 0 calc(20 * var(--l)) calc(20 * var(--l));
+  background: var(--clev-steel);
+}
+.clev-lid {
+  height: calc(300 * var(--l));
+  padding: calc(12 * var(--l));
+  border-radius: calc(18 * var(--l)) calc(18 * var(--l)) 0 0;
+  background: var(--clev-navy);
+  transform-origin: bottom;
+}
+.clev-site {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  border-radius: calc(8 * var(--l));
+  background: var(--clev-sky);
+}
+.clev-site p:first-child {
+  display: flex;
+  align-items: center;
+  gap: calc(20 * var(--l));
+  height: calc(54 * var(--l));
+  padding: 0 calc(20 * var(--l));
+  background: var(--clev-white);
+  font-size: calc(14 * var(--l));
+  font-weight: 500;
+}
+.clev-site p:first-child b {
+  margin-right: auto;
+  font-size: calc(20 * var(--l));
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.clev-site img {
+  position: absolute;
+  left: calc(196 * var(--l));
+  top: calc(72 * var(--l));
+  width: calc(227 * var(--l));
+}
+.clev-bowls {
+  position: absolute;
+  left: calc(18 * var(--l));
+  top: calc(84 * var(--l));
+  font-size: calc(27 * var(--l));
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+.clev-see {
+  position: absolute;
+  left: calc(18 * var(--l));
+  top: calc(194 * var(--l));
+  padding: calc(8 * var(--l)) calc(18 * var(--l));
+  border-radius: 0 calc(12 * var(--l)) 0 calc(12 * var(--l));
+  background: var(--clev-sun);
+  font-size: calc(14 * var(--l));
+  font-weight: 600;
+}
+.clev-family {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(180 * var(--u));
+  padding: 0 calc(20 * var(--u));
+  border-radius: 0 calc(44 * var(--u)) 0 calc(44 * var(--u));
+  background: var(--clev-white);
+}
+.clev-family svg {
+  width: 17.5%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--clev-navy);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.clev-family [data-fill='sun'] {
+  fill: var(--clev-sun);
+}
+.clev-family [data-fill='pink'] {
+  fill: var(--clev-pink);
+}
+.clev-family [data-fill='sky'] {
+  fill: var(--clev-sky);
+}
+.clev-family [data-fill='white'] {
+  fill: var(--clev-white);
+}
+
+/* ---- Prices ---- */
+.clev-pricing {
+  display: grid;
+  gap: calc(18 * var(--u));
+  padding: calc(72 * var(--u)) var(--edge);
+}
+.clev-pricing .clev-title {
+  font-size: calc(41 * var(--u));
+  margin-bottom: calc(16 * var(--u));
+}
+.clev-pricing article {
+  position: relative;
+  padding: calc(30 * var(--u)) calc(26 * var(--u)) calc(32 * var(--u));
+  border-radius: 0 calc(60 * var(--u)) 0 calc(60 * var(--u));
+  background: var(--clev-pale);
+}
+.clev-pricing .clev-every {
+  background: var(--clev-sun);
+}
+.clev-price {
+  margin-top: calc(8 * var(--u));
+  font-size: calc(34 * var(--u));
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.clev-every .clev-price {
+  font-size: calc(50 * var(--u));
+  white-space: nowrap;
+}
+.clev-per {
+  font-size: calc(18 * var(--u));
+  font-weight: 600;
+}
+.clev-pricing ul {
+  margin-top: calc(18 * var(--u));
+  line-height: 1.6;
+}
+.clev-pricing li {
+  text-wrap: pretty;
+}
+.clev-pricing .clev-button {
+  margin-top: calc(26 * var(--u));
+}
+.clev-every .clev-button {
+  padding: 0 calc(16 * var(--u));
+}
+.clev-every .clev-cap {
+  right: calc(-8 * var(--u));
+  top: calc(-44 * var(--u));
+  width: calc(122 * var(--u));
+}
+
+/* ---- Questions ---- */
+.clev-questions {
+  padding: calc(72 * var(--u)) var(--edge);
+  background: var(--clev-pale);
+}
+.clev-questions dl {
+  display: grid;
+  gap: calc(28 * var(--u));
+  margin-top: calc(32 * var(--u));
+}
+.clev-questions dt {
+  font-size: calc(22 * var(--u));
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.03em;
+}
+.clev-questions dd {
+  margin-top: calc(8 * var(--u));
+}
+
+/* ---- The end ---- */
+.clev-close {
+  display: grid;
+  justify-items: center;
+  padding-top: calc(84 * var(--u));
+  background: var(--clev-navy);
+  color: var(--clev-white);
+  text-align: center;
+}
+.clev-close .clev-title {
+  position: relative;
+  font-size: calc(43 * var(--u));
+}
+.clev-close > .clev-button {
+  position: relative;
+  margin-top: calc(24 * var(--u));
+}
+.clev-class {
+  --c: calc(0.2708 * var(--u));
+  position: relative;
+  overflow: clip;
+  overflow-clip-margin: 0;
+  width: calc(1440 * var(--c));
+  height: calc(640 * var(--c));
+  margin-top: calc(40 * var(--u));
+}
+.clev-class img {
+  position: absolute;
+}
+.clev-class .clev-design {
+  left: calc(250 * var(--c));
+  top: calc(20 * var(--c));
+  width: calc(375 * var(--c));
+}
+.clev-class .clev-business {
+  left: calc(826 * var(--c));
+  top: calc(20 * var(--c));
+  width: calc(367 * var(--c));
+}
+.clev-class .clev-code {
+  left: calc(500 * var(--c));
+  top: 0;
+  width: calc(424 * var(--c));
+}
+.clev-class p {
+  position: absolute;
+  inset: calc(222 * var(--c)) -10% auto;
+  color: var(--clev-sun);
+  font-size: calc(392 * var(--c));
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 1;
+  text-indent: -0.065em;
+  white-space: nowrap;
+}
+.clev-class p span {
+  display: inline-block;
+}
+
+/* ==== A wide page: the Figma frame ==== */
+@media (min-width: 64rem) {
+  .clev-sheet {
+    --u: calc(100cqw / 1440);
+    --edge: calc(64 * var(--u));
+    --small: clamp(14px, calc(17 * var(--u)), 28px);
+    --text: clamp(15px, calc(18 * var(--u)), 30px);
+  }
+  .clev-title {
+    font-size: calc(112 * var(--u)) !important;
+  }
+  .clev-lead {
+    font-size: clamp(16px, calc(21 * var(--u)), 34px);
+  }
+  .clev-button,
+  .clev-actions .clev-button,
+  .clev-bar .clev-button {
+    min-height: max(44px, calc(60 * var(--u)));
+    padding: 0 calc(30 * var(--u));
+    font-size: clamp(15px, calc(18 * var(--u)), 30px);
+  }
+
+  .clev-bar {
+    height: calc(88 * var(--u));
+    padding: 0 var(--edge);
+  }
+  .clev-logo {
+    font-size: calc(32 * var(--u));
+  }
+  .clev-nav {
+    position: absolute;
+    left: calc(430 * var(--u));
+    display: flex;
+    gap: calc(60 * var(--u));
+  }
+  .clev-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: calc(118 * var(--u));
+    padding: 0 var(--edge);
+  }
+  .clev-foot nav {
+    column-gap: calc(38 * var(--u));
+    margin: 0;
+  }
+
+  .clev-sky {
+    --o: var(--u);
+  }
+  .clev-orbit > span {
+    --k: 1;
+  }
+  .clev-sky[data-sky='hero'] {
+    --cy: calc(640 * var(--u));
+  }
+  .clev-sky[data-sky='close'] {
+    --cy: calc(760 * var(--u));
+  }
+
+  .clev-hero {
+    --below: calc(424 * var(--u));
+    height: calc(1280 * var(--u));
+  }
+  .clev-scribble {
+    left: calc(-20 * var(--u));
+    top: calc(266 * var(--u));
+    width: calc(320 * var(--u));
+  }
+  .clev-hero .clev-cap {
+    right: auto;
+    left: calc(1172 * var(--u));
+    top: calc(244 * var(--u));
+    width: calc(212 * var(--u));
+  }
+  .clev-intro {
+    padding-top: calc(120 * var(--u));
+  }
+  .clev-hero .clev-title,
+  .clev-close .clev-title {
+    font-size: calc(128 * var(--u)) !important;
+  }
+  .clev-hero .clev-lead {
+    margin-top: calc(26 * var(--u));
+  }
+  .clev-hero .clev-lead .clev-line {
+    display: block;
+  }
+  .clev-actions {
+    gap: calc(14 * var(--u));
+    margin-top: calc(32 * var(--u));
+  }
+  .clev-fields {
+    position: absolute;
+    inset: calc(690 * var(--u)) calc(96 * var(--u)) auto;
+    justify-content: space-between;
+    gap: 0;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+  .clev-fields li {
+    width: calc(376 * var(--u));
+  }
+  .clev-fields a {
+    --c: var(--u);
+  }
+  .clev-card {
+    margin-bottom: calc(22 * var(--u));
+  }
+  .clev-name {
+    font-size: calc(32 * var(--u));
+  }
+  .clev-now {
+    font-size: clamp(13px, calc(15 * var(--u)), 26px);
+  }
+  .clev-now b {
+    font-size: clamp(14px, calc(17 * var(--u)), 28px);
+  }
+
+  .clev-courses {
+    height: calc(1180 * var(--u));
+    padding: calc(70 * var(--u)) var(--edge) 0;
+  }
+  .clev-filters {
+    position: absolute;
+    right: var(--edge);
+    top: calc(226 * var(--u));
+    margin: 0;
+    gap: calc(10 * var(--u));
+  }
+  .clev-filters button {
+    min-height: max(44px, calc(52 * var(--u)));
+    padding: 0 calc(24 * var(--u));
+    font-size: clamp(15px, calc(18 * var(--u)), 30px);
+  }
+  .clev-shelf {
+    position: absolute;
+    inset: calc(360 * var(--u)) var(--edge) auto;
+    display: flex;
+    justify-content: space-between;
+    height: calc(740 * var(--u));
+    margin: 0;
+  }
+  .clev-front {
+    --c: var(--u);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: calc(600 * var(--u));
+    padding: 0 calc(40 * var(--u)) calc(48 * var(--u));
+    border-radius: 0 calc(110 * var(--u)) 0 calc(110 * var(--u));
+  }
+  .clev-front .clev-name {
+    font-size: calc(44 * var(--u));
+  }
+  .clev-front .clev-text {
+    min-height: 2.9em;
+    font-size: clamp(15px, calc(19 * var(--u)), 31px);
+  }
+  .clev-terms {
+    flex-wrap: nowrap;
+    margin-top: calc(28 * var(--u));
+    font-size: var(--text);
+  }
+  .clev-terms b {
+    flex: none;
+    font-size: calc(26 * var(--u));
+  }
+  .clev-rows {
+    align-content: space-between;
+    gap: 0;
+    width: calc(648 * var(--u));
+    margin: 0;
+  }
+  .clev-rows li {
+    grid-template: auto / calc(124 * var(--u)) 1fr auto;
+    align-items: center;
+    column-gap: calc(28 * var(--u));
+    font-size: var(--text);
+  }
+  .clev-rows .clev-tile {
+    grid-row: auto;
+  }
+  .clev-rows h3 {
+    margin-bottom: calc(6 * var(--u));
+    font-size: calc(27 * var(--u));
+  }
+  .clev-rows li > b {
+    grid-column: auto;
+    align-self: start;
+    margin-top: calc(12 * var(--u));
+    font-size: calc(22 * var(--u));
+  }
+  /* Three on a shelf are shown larger, with what is made in them. */
+  .clev-rows[data-few] li {
+    grid-template: auto auto / calc(220 * var(--u)) 1fr;
+  }
+  .clev-rows[data-few] h3 {
+    font-size: calc(34 * var(--u));
+  }
+  .clev-rows[data-few] li > b {
+    grid-column: 2;
+    grid-row: 2;
+    margin: calc(10 * var(--u)) 0 0;
+  }
+  .clev-rows[data-few] .clev-tile {
+    grid-row: 1 / 3;
+  }
+  .clev-rows[data-few] div {
+    align-self: end;
+  }
+
+  .clev-lesson {
+    height: calc(1330 * var(--u));
+    padding: calc(90 * var(--u)) var(--edge) 0;
+  }
+  .clev-lesson > .clev-lead {
+    position: absolute;
+    left: calc(860 * var(--u));
+    top: calc(214 * var(--u));
+    width: calc(500 * var(--u));
+    margin: 0;
+  }
+  .clev-player {
+    position: absolute;
+    left: var(--edge);
+    top: calc(370 * var(--u));
+    width: calc(900 * var(--u));
+    height: calc(560 * var(--u));
+    margin: 0;
+    border-radius: 0 calc(72 * var(--u)) 0 calc(72 * var(--u));
+  }
+  .clev-sheet-of-paper {
+    --c: var(--u);
+    height: calc(480 * var(--u));
+  }
+  .clev-sheet-of-paper > .clev-cup {
+    left: 0;
+  }
+  .clev-say {
+    left: calc(32 * var(--u));
+    top: calc(32 * var(--u));
+    font-size: clamp(15px, calc(21 * var(--u)), 34px);
+  }
+  .clev-say > span {
+    padding: calc(16 * var(--u)) calc(24 * var(--u));
+    border-radius: 0 calc(24 * var(--u)) 0 calc(24 * var(--u));
+  }
+  .clev-face {
+    right: calc(32 * var(--u));
+    bottom: calc(32 * var(--u));
+    width: calc(132 * var(--u));
+  }
+  .clev-controls {
+    height: calc(80 * var(--u));
+    min-height: 0;
+    gap: calc(14 * var(--u));
+    padding: 0 calc(56 * var(--u)) 0 calc(48 * var(--u));
+  }
+  .clev-controls p {
+    font-size: var(--small);
+  }
+  .clev-plan {
+    position: absolute;
+    left: calc(1004 * var(--u));
+    top: calc(370 * var(--u));
+    width: calc(372 * var(--u));
+    margin: 0;
+  }
+  .clev-plan h3 {
+    font-size: calc(28 * var(--u));
+    line-height: calc(35 * var(--u));
+  }
+  .clev-plan ol {
+    gap: calc(14 * var(--u));
+    margin-top: calc(27 * var(--u));
+  }
+  .clev-plan li {
+    display: grid;
+    align-content: center;
+    height: calc(88 * var(--u));
+    padding: 0 calc(60 * var(--u)) 0 calc(24 * var(--u));
+    border-radius: 0 calc(24 * var(--u)) 0 calc(24 * var(--u));
+  }
+  .clev-plan svg {
+    right: calc(28 * var(--u));
+    width: calc(22 * var(--u));
+  }
+  .clev-stages {
+    position: absolute;
+    inset: calc(990 * var(--u)) var(--edge) auto;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(32 * var(--u));
+    margin: 0;
+  }
+  .clev-stages button {
+    grid-template-columns: calc(190 * var(--u)) 1fr;
+    gap: calc(22 * var(--u));
+    font-size: var(--small);
+  }
+  .clev-stages b {
+    margin-bottom: calc(6 * var(--u));
+    font-size: calc(22 * var(--u));
+  }
+
+  .clev-path {
+    height: calc(1240 * var(--u));
+    padding: calc(100 * var(--u)) var(--edge) 0;
+  }
+  .clev-way[data-way='tall'] {
+    display: none;
+  }
+  .clev-way[data-way='wide'] {
+    display: block;
+    left: calc(-10 * var(--u));
+    top: calc(440 * var(--u));
+    width: calc(760 * var(--u));
+  }
+  .clev-months {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+  .clev-months li {
+    position: absolute;
+    width: calc(284 * var(--u));
+  }
+  .clev-months li:nth-child(1) {
+    left: 0;
+    top: calc((650 - 316) * var(--u));
+  }
+  .clev-months li:nth-child(2) {
+    left: calc((250 - 64) * var(--u));
+    top: calc((850 - 316) * var(--u));
+  }
+  .clev-months li:nth-child(3) {
+    left: calc((560 - 64) * var(--u));
+    top: calc((1000 - 316) * var(--u));
+  }
+  .clev-months li:nth-child(4) {
+    left: calc((960 - 64) * var(--u));
+    top: calc((930 - 316) * var(--u));
+    width: calc(330 * var(--u));
+  }
+  .clev-months h3 {
+    font-size: calc(30 * var(--u));
+  }
+  .clev-portfolio {
+    --c: var(--u);
+    position: absolute;
+    left: calc(960 * var(--u));
+    top: calc(376 * var(--u));
+    width: calc(416 * var(--u));
+    margin: 0;
+  }
+
+  .clev-teachers {
+    height: calc(1180 * var(--u));
+    padding: calc(110 * var(--u)) 0 0;
+  }
+  .clev-teachers ul {
+    position: absolute;
+    inset: calc(360 * var(--u)) 0 auto;
+    display: block;
+    height: calc(724 * var(--u));
+    margin: 0;
+    clip-path: inset(-10% 0 0);
+  }
+  .clev-teachers ul::before {
+    content: '';
+    position: absolute;
+    inset: calc(260 * var(--u)) 0 calc(34 * var(--u));
+    background: var(--clev-sky);
+  }
+  .clev-teachers li {
+    --c: var(--u);
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: 0;
+    width: calc(var(--w) * var(--u));
+    height: 100%;
+    pointer-events: none;
+  }
+  .clev-teachers li::before {
+    display: none;
+  }
+  .clev-teachers li > span {
+    inset: 0 0 calc(34 * var(--u));
+    clip-path: inset(-20% -10% 0);
+  }
+  .clev-teachers :is(img, p) {
+    pointer-events: auto;
+  }
+  .clev-teachers [data-teacher='nadia'] {
+    --x: 30;
+    --w: 375;
+  }
+  .clev-teachers [data-teacher='bima'] {
+    --x: 336;
+    --w: 453;
+  }
+  .clev-teachers [data-teacher='ratna'] {
+    --x: 688;
+    --w: 426;
+  }
+  .clev-teachers [data-teacher='yoga'] {
+    --x: 984;
+    --w: 427;
+  }
+  .clev-teachers [data-teacher='nadia'] img {
+    top: calc(60 * var(--u));
+  }
+  .clev-teachers [data-teacher='bima'] img {
+    top: calc(16 * var(--u));
+  }
+  .clev-teachers [data-teacher='ratna'] img {
+    top: calc(100 * var(--u));
+  }
+  .clev-teachers [data-teacher='yoga'] img {
+    top: calc(30 * var(--u));
+  }
+  .clev-teachers p {
+    left: calc(64 * var(--u));
+    padding: calc(14 * var(--u)) calc(22 * var(--u));
+    border-radius: 0 calc(24 * var(--u)) 0 calc(24 * var(--u));
+    font-size: var(--small);
+    white-space: nowrap;
+  }
+  .clev-teachers [data-teacher='yoga'] p {
+    left: calc(112 * var(--u));
+  }
+  .clev-teachers b {
+    font-size: calc(20 * var(--u));
+  }
+
+  .clev-work {
+    height: calc(1330 * var(--u));
+    padding: calc(100 * var(--u)) var(--edge) 0;
+  }
+  .clev-pieces {
+    display: block;
+    margin: 0;
+  }
+  .clev-pieces > li {
+    position: absolute;
+  }
+  .clev-pieces figcaption {
+    margin-top: calc(30 * var(--u));
+    white-space: nowrap;
+  }
+  .clev-pieces figcaption b {
+    font-size: calc(24 * var(--u));
+  }
+  .clev-pieces [data-piece='bag'] {
+    left: var(--edge);
+    top: calc(400 * var(--u));
+  }
+  .clev-tote {
+    width: calc(365 * var(--u));
+    margin: 0;
+  }
+  .clev-pieces [data-piece='app'] {
+    left: calc(520 * var(--u));
+    top: calc(470 * var(--u));
+  }
+  .clev-pieces .clev-app {
+    --least: 12px;
+    margin: 0;
+  }
+  .clev-pieces [data-piece='shop'] {
+    left: calc(920 * var(--u));
+    top: calc(430 * var(--u));
+  }
+  .clev-laptop {
+    --l: var(--u);
+    margin: 0;
+  }
+  .clev-pieces [data-piece='icons'] {
+    left: calc(920 * var(--u));
+    top: calc(900 * var(--u));
+  }
+  .clev-family {
+    width: calc(456 * var(--u));
+    height: calc(240 * var(--u));
+    padding: 0 calc(26 * var(--u));
+    border-radius: 0 calc(56 * var(--u)) 0 calc(56 * var(--u));
+  }
+  .clev-family svg {
+    width: calc(66 * var(--u));
+  }
+  .clev-pieces :is([data-piece='app'], [data-piece='icons'], [data-piece='shop']) figcaption {
+    margin-top: calc(26 * var(--u));
+  }
+
+  .clev-pricing {
+    display: block;
+    height: calc(1090 * var(--u));
+    padding: calc(110 * var(--u)) var(--edge) 0;
+  }
+  .clev-pricing article {
+    position: absolute;
+    left: var(--edge);
+    top: calc(430 * var(--u));
+    width: calc(500 * var(--u));
+    height: calc(540 * var(--u));
+    padding: calc(40 * var(--u));
+    border-radius: 0 calc(96 * var(--u)) 0 calc(96 * var(--u));
+  }
+  .clev-pricing .clev-every {
+    left: calc(604 * var(--u));
+    width: calc(772 * var(--u));
+    padding-inline: calc(48 * var(--u));
+  }
+  .clev-pricing .clev-name {
+    font-size: calc(30 * var(--u));
+  }
+  .clev-price {
+    margin-top: calc(18 * var(--u));
+    font-size: calc(44 * var(--u));
+  }
+  .clev-every .clev-price {
+    margin-top: calc(10 * var(--u));
+    font-size: calc(104 * var(--u));
+  }
+  .clev-per {
+    margin-top: calc(12 * var(--u));
+    font-size: calc(26 * var(--u));
+  }
+  .clev-pricing ul {
+    margin-top: calc(26 * var(--u));
+    font-size: clamp(15px, calc(19 * var(--u)), 31px);
+    line-height: 1.65;
+  }
+  .clev-pricing .clev-button {
+    position: absolute;
+    bottom: calc(50 * var(--u));
+    margin: 0;
+    padding: 0 calc(30 * var(--u));
+  }
+  .clev-every .clev-cap {
+    right: auto;
+    left: calc((1104 - 604) * var(--u));
+    top: calc((680 - 430) * var(--u));
+    width: calc(281 * var(--u));
+  }
+
+  .clev-questions {
+    display: flex;
+    justify-content: space-between;
+    min-height: calc(800 * var(--u));
+    padding: calc(120 * var(--u)) var(--edge);
+  }
+  .clev-questions dl {
+    align-content: start;
+    gap: calc(46 * var(--u));
+    width: calc(676 * var(--u));
+    margin: calc(6 * var(--u)) 0 0;
+  }
+  .clev-questions dt {
+    font-size: calc(30 * var(--u));
+  }
+  .clev-questions dd {
+    max-width: calc(610 * var(--u));
+    margin-top: calc(9 * var(--u));
+    font-size: clamp(15px, calc(19 * var(--u)), 31px);
+  }
+
+  .clev-close {
+    height: calc(1112 * var(--u));
+    padding-top: calc(110 * var(--u));
+    align-content: start;
+  }
+  .clev-close > .clev-button {
+    margin-top: calc(34 * var(--u));
+  }
+  .clev-class {
+    --c: var(--u);
+    position: absolute;
+    left: 0;
+    top: calc(500 * var(--u));
+    height: calc(612 * var(--u));
+    margin: 0;
+  }
+}
+
+/* ==== What moves ==== */
+@keyframes clev-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--from, 34px));
+  }
+}
+@keyframes clev-stand {
+  from {
+    transform: translateY(104%);
+  }
+}
+@keyframes clev-pop {
+  0% {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+}
+
+/* The opening: held still until the pictures are in. */
+[data-motion] .clev-hero .clev-title .clev-line {
+  animation: clev-up 800ms calc(var(--i) * 110ms) var(--ease-quint) both;
+}
+[data-motion] .clev-hero :is(.clev-lead, .clev-actions) {
+  animation: clev-up 700ms 330ms var(--ease-quint) both;
+}
+[data-motion] .clev-hero .clev-actions {
+  animation-delay: 420ms;
+}
+[data-motion] .clev-fields li {
+  --from: 90px;
+  animation: clev-up 800ms calc(300ms + var(--i) * 110ms) var(--ease-quint) both;
+}
+[data-motion] .clev-student img {
+  animation: clev-stand 1000ms calc(620ms + var(--i) * 140ms) var(--ease-quint) both;
+}
+[data-motion] .clev-now {
+  animation: clev-pop 520ms calc(1350ms + var(--i) * 140ms) var(--ease-quint) both;
+  transform-origin: 0 100%;
+}
+[data-motion] .clev-hero .clev-cap {
+  animation: clev-toss 1700ms 300ms both;
+}
+@keyframes clev-toss {
+  0% {
+    opacity: 0;
+    transform: translate(-60%, 330%) rotate(-250deg);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  20% {
+    opacity: 1;
+  }
+  62% {
+    transform: translate(4%, -26%) rotate(14deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.4, 1);
+  }
+  84% {
+    transform: translate(0, 5%) rotate(-4deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+[data-motion]:not([data-ready]) .clev-hero * {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .clev-fields a:hover .clev-card {
+    border-radius: calc(72 * var(--c)) 0 calc(72 * var(--c)) 0;
+  }
+  [data-motion] .clev-student {
+    transition: transform 420ms var(--ease-quint);
+  }
+  [data-motion] .clev-fields a:hover .clev-student {
+    transform: translateY(-2.5%);
+    clip-path: inset(-60% -20% 2.5% -20%);
+  }
+}
+
+/* Titles, and what comes up with them. */
+[data-motion] [data-enter='title']:not([data-in]) .clev-line,
+[data-motion] [data-enter='rise']:not([data-in]) {
+  opacity: 0;
+}
+[data-motion] [data-enter='title'][data-in] .clev-line {
+  animation: clev-up 800ms calc(var(--i) * 110ms) var(--ease-quint) both;
+}
+[data-motion] [data-enter='rise'][data-in] {
+  animation: clev-up 700ms calc(var(--i, 0) * 100ms) var(--ease-quint) both;
+}
+
+/* The catalogue: put out again with every change of field. */
+[data-motion] [data-enter='shelf']:not([data-in]) > * {
+  opacity: 0;
+}
+[data-motion] [data-in] > .clev-front {
+  animation: clev-up 520ms var(--ease-quint) both;
+}
+[data-motion] [data-in] > .clev-front .clev-shown {
+  animation: clev-land 760ms 90ms var(--ease-quint) both;
+}
+@keyframes clev-land {
+  from {
+    opacity: 0;
+    transform: translateY(16%) rotate(-5deg) scale(0.92);
+  }
+}
+[data-motion] [data-in] > .clev-rows li {
+  --from: 24px;
+  animation: clev-up 480ms calc(80ms + var(--i) * 60ms) var(--ease-quint) both;
+}
+[data-motion] [data-in] > .clev-rows .clev-mark {
+  animation: clev-pop 520ms calc(200ms + var(--i) * 60ms) var(--ease-quint) both;
+}
+
+/* The visitor's turn: the pencil asks to be taken, three times. */
+[data-motion] .clev-hold[data-turn] image {
+  animation: clev-ask 900ms 300ms ease-in-out 3;
+}
+@keyframes clev-ask {
+  30% {
+    transform: translate(16px, -10px) rotate(4deg);
+  }
+  60% {
+    transform: none;
+  }
+}
+[data-motion] .clev-hold[data-turn]:active image {
+  animation: none;
+}
+[data-motion] .clev-say > span {
+  animation: clev-pop 460ms var(--ease-quint) both;
+  transform-origin: 0 0;
+}
+
+/* The months, as the pencil gets to them. */
+[data-motion] [data-month]:not([data-in]) {
+  opacity: 0;
+}
+[data-motion] [data-month][data-in] {
+  animation: clev-up 600ms var(--ease-quint) both;
+}
+[data-motion] [data-enter='works']:not([data-in]) {
+  opacity: 0;
+}
+[data-motion] [data-enter='works'][data-in] {
+  animation: clev-up 700ms var(--ease-quint) both;
+}
+[data-motion] [data-enter='works'][data-in] img {
+  animation: clev-pop 620ms calc(350ms + var(--i) * 170ms) var(--ease-quint) both;
+}
+
+/* Teachers step up from behind the band. */
+[data-motion] [data-enter='stand']:not([data-in]) :is(img, p) {
+  visibility: hidden;
+}
+[data-motion] [data-enter='stand'][data-in] img {
+  animation: clev-stand 900ms calc(var(--i) * 130ms) var(--ease-quint) backwards;
+}
+[data-motion] [data-enter='stand'][data-in] p {
+  animation: clev-pop 460ms calc(640ms + var(--i) * 130ms) var(--ease-quint) backwards;
+  transform-origin: 0 100%;
+}
+@media (hover: hover) {
+  [data-motion] .clev-teachers li:hover {
+    z-index: 1;
+  }
+  [data-motion] .clev-teachers li:hover img {
+    transform: scale(1.035);
+    transform-origin: bottom;
+  }
+}
+
+/* The students' work. */
+[data-motion] [data-piece]:not([data-in]) {
+  opacity: 0;
+}
+[data-motion] [data-piece]:is([data-enter='app'], [data-enter='icons'])[data-in] {
+  animation: clev-up 700ms var(--ease-quint) both;
+}
+[data-motion] [data-piece='bag'][data-in] img {
+  transform-origin: 50% 0;
+  animation: clev-swing 2400ms ease-in-out both;
+}
+@keyframes clev-swing {
+  0% {
+    opacity: 0;
+    transform: rotate(13deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  26% {
+    transform: rotate(-8deg);
+  }
+  48% {
+    transform: rotate(5deg);
+  }
+  68% {
+    transform: rotate(-2.6deg);
+  }
+  85% {
+    transform: rotate(1deg);
+  }
+}
+[data-motion] [data-piece='shop'][data-in] .clev-lid {
+  animation: clev-open 1100ms var(--ease-quint) both;
+}
+@keyframes clev-open {
+  from {
+    transform: rotateX(-88deg);
+  }
+}
+[data-motion] [data-piece='icons'] svg * {
+  stroke-dasharray: 1 2;
+}
+[data-motion] [data-piece='icons'][data-in] svg * {
+  animation: clev-draw 1100ms calc(250ms + var(--i) * 170ms) ease-in-out both;
+}
+@keyframes clev-draw {
+  0% {
+    stroke-dashoffset: 1;
+    fill-opacity: 0;
+  }
+  70% {
+    fill-opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
+}
+
+/* The cap is thrown. */
+[data-motion] [data-enter='toss']:not([data-in]) {
+  opacity: 0;
+}
+[data-motion] [data-enter='toss'][data-in] {
+  animation: clev-up 700ms 100ms var(--ease-quint) both;
+}
+[data-motion] [data-enter='toss'][data-in] .clev-cap {
+  animation: clev-toss 1500ms 350ms both;
+}
+
+/* The class stands up behind the name. */
+[data-motion] [data-enter='class']:not([data-in]) :is(img, span) {
+  visibility: hidden;
+}
+[data-motion] [data-enter='class'][data-in] img {
+  animation: clev-stand 1000ms 450ms var(--ease-quint) backwards;
+}
+[data-motion] [data-enter='class'][data-in] .clev-code {
+  animation-delay: 700ms;
+}
+[data-motion] [data-enter='class'][data-in] .clev-business {
+  animation-delay: 580ms;
+}
+[data-motion] [data-enter='class'][data-in] span {
+  animation: clev-stand 800ms calc(var(--i) * 60ms) var(--ease-quint) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clev-page *,
+  html:has(.clev-page) {
+    scroll-behavior: auto;
+    transition: none !important;
+  }
+}

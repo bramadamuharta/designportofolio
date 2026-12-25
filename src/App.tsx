@@ -21,6 +21,9 @@ const Minggu = lazy(() =>
 const Afterheat = lazy(() =>
   import('./routes/exploration/Afterheat').then((m) => ({ default: m.Afterheat })),
 );
+const Clevero = lazy(() =>
+  import('./routes/exploration/Clevero').then((m) => ({ default: m.Clevero })),
+);
 const Kit = lazy(() => import('./routes/Kit').then((m) => ({ default: m.Kit })));
 // Works and the case studies (with every case-file block) load on their own
 // too, so the home page does not carry them; the flights fetch them on take-off.
@@ -111,6 +114,14 @@ export function App() {
           element={
             <Suspense fallback={null}>
               <Afterheat />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/exploration/clevero"
+          element={
+            <Suspense fallback={null}>
+              <Clevero />
             </Suspense>
           }
         />

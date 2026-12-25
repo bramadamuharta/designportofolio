@@ -274,6 +274,22 @@ On its page the inspector's `few-pictures`, `lopsided` and `blank-gap` (the pict
 `gradient-text` (the letters filled with the same heat), `eyebrow` (a date printed on a poster), `covered-text` (checked by
 hand: nothing covers it), `palette-cream` (the hottest colour), `size-count` and `no-footage` are accepted.
 
+**Clevero** (`routes/exploration/Clevero.tsx`, `components/exploration/clevero/`; Figma "Web Design", node 43:705): a school
+for online courses, in navy, pink, sky and yellow, its people all in one near-photo style (Brama turned animals down: it
+has to look like education at a glance). Placed in units of the Figma frame like the others (`--u`). **One pencil goes
+through the page**: it draws the line in the first screen (`Hero.tsx`), the lesson, and the way from month to month as the
+page is scrolled (`Path.tsx`, `scrolled.ts`). **The lesson is real** (`Lesson.tsx`): it draws a cup, stops at 4.12 and waits
+until the visitor has dragged the pencil round the handle, or presses play; the bar and the three stages go to any second,
+and everything on the sheet follows from that second (`drawing.ts`, `board.ts`). The filters show twelve courses in all
+(`shelf.ts`), the to-do app in the students' work can be used (`tasks.ts`). The pencil's place is its SVG `transform`
+attribute: a CSS `transform` on it wins and holds it still. Measured at 2x pixels: 29 ms/s of GPU and 30 frames a second beside the
+turning stars, nothing drawn beside the courses, 112 ms/s and 60 frames while scrolling, 86 while the lesson plays (at a
+film's 30 frames; a hand gets every frame).
+On its page the inspector's `eyebrow` (what the student is doing, on the card above its name), `outlined-box` (the orbits),
+`blank-gap` (it films twelve screens and the page is longer below 64rem), `edge-text`, `side-scroll`, `off-centre` and
+`empty-middle` (the three cards are moved along with a finger there), `covered-text` (the cap flying past the price),
+`size-count` and `no-footage` are accepted.
+
 Content that is still missing is listed at the top of `src/content/site.ts` (team photos).
 Never fill a gap with a placeholder colour block or invented work. The works list holds six items (Brama, 2026-12-03): five case studies and one "in progress" note (`status: 'in-progress'` in `site.ts`), an honest placeholder, not an invented project, for the next one to replace.
 
