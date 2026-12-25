@@ -23,6 +23,8 @@ export const ease = {
   sine: [0.4, 0, 0.6, 1],
   /** The flights between pages: a print or a card zooming into its case. */
   flight: [0.7, 0, 0.2, 1],
+  /** A car pulling away and rolling to a stand. */
+  roll: [0.28, 0.12, 0.12, 1],
   /** Falling and landing: a stamp. */
   accelerate: [0.5, 0, 0.75, 0],
 } as const satisfies Record<string, Curve>;

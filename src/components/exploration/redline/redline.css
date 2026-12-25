@@ -1,0 +1,639 @@
+/* Redline (routes/exploration/Redline.tsx): a design concept with colours and a face of its
+   own, so they live here and load only with its page. One screen, measured in the units of
+   its Figma frame: --u is one of 1440 by 900 on a wide screen, one of 390 on a tall one.
+   Everything stands on the floor: --base is where the wheels touch it, --wall where it meets
+   the boards, --feet where the letters stand. Encode Sans Expanded is under the SIL Open
+   Font Licence 1.1 (files via @fontsource). */
+@font-face {
+  font-family: 'Encode Sans Expanded';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../assets/fonts/encode-sans-expanded-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Encode Sans Expanded';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../../../assets/fonts/encode-sans-expanded-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Encode Sans Expanded';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../../../assets/fonts/encode-sans-expanded-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Encode Sans Expanded';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../../assets/fonts/encode-sans-expanded-latin-700-normal.woff2') format('woff2');
+}
+
+html:has(.red-page) {
+  --red-black: #040508;
+  --red-ink: #0d0d0f;
+  --red-gate: #121214;
+  --red-navy: #080d1f;
+  --red-white: #ffffff;
+  --red-soft: rgb(255 255 255 / 0.85);
+  --red-beam: #d9edff;
+  --red-lamp-mazda3: #3f9dff;
+  --red-lamp-rs5: #ff4560;
+  --red-lamp-urus: #ffcf2e;
+  --red-lamp-gt3rs: #35e07f;
+  --red-lamp-supra: #ff6a2e;
+  background-color: var(--red-black);
+  scrollbar-gutter: auto;
+  overscroll-behavior: none;
+}
+html:has(.red-page) body {
+  background: none;
+}
+
+.red-page {
+  container-type: inline-size;
+  overflow: clip;
+  background: var(--red-black);
+  color: var(--red-white);
+  font-family: 'Encode Sans Expanded', system-ui, sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
+}
+.red-page ::selection {
+  background: var(--red-white);
+  color: var(--red-ink);
+}
+:where(.red-page) :where(h1, p, dl, dd) {
+  margin: 0;
+}
+:where(.red-page) :where(img) {
+  max-width: none;
+}
+
+.red-stage {
+  --u: min(calc(100cqw / 390), calc(100svh / 660));
+  --s: calc(0.4349 * var(--u));
+  --n: calc(0.31 * var(--u));
+  --sign-u: calc(0.8 * var(--u));
+  --g: max(1px, var(--u));
+  --edge: calc(20 * var(--u));
+  --base: calc(100svh - clamp(280 * var(--u), 38.4svh, 330 * var(--u)));
+  --wall: calc(var(--base) - 183.4 * var(--u));
+  --feet: calc(var(--wall) + 15.4 * var(--u));
+  --boards: 1.6;
+  position: relative;
+  height: 100svh;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+.red-stage[data-held] {
+  cursor: grabbing;
+}
+.red-stage :focus-visible {
+  outline: 2px solid var(--red-white);
+  outline-offset: 3px;
+}
+
+/* ---- The rooms ---- */
+.red-rooms,
+.red-cars,
+.red-slot,
+.red-room {
+  position: absolute;
+  inset: 0;
+}
+.red-cars {
+  pointer-events: none;
+}
+.red-slot {
+  will-change: transform;
+}
+/* A window as large as its part of the room. What stands in it is moved back as far as the
+   window is moved on, so the picture never slides: only its edge does (Showroom.tsx). */
+.red-wall,
+.red-ground {
+  position: absolute;
+  overflow: clip;
+  background: var(--red-black);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.red-wall {
+  inset: 0 0 auto;
+  height: var(--wall);
+}
+.red-ground {
+  inset: var(--wall) 0 0 -200%;
+}
+.red-still {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.red-ground .red-still {
+  left: calc(200% / 3);
+}
+.red-boards {
+  --high: calc(var(--wall) / 0.53333);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(100cqw, var(--boards) * var(--high));
+  height: var(--high);
+  translate: -50% 0;
+}
+/* On a tall screen the floor of the picture would end before the wheels: drawn larger there. */
+.red-ground .red-boards {
+  --high: max(var(--wall) / 0.53333, 640 * var(--u));
+  top: calc(-0.53333 * var(--high));
+}
+
+/* The light on the edge of the next room, in its own colour: upright on the wall, along the
+   floor to the foot of the screen. */
+.red-seam {
+  --lamp: var(--red-white);
+  position: absolute;
+  top: 0;
+  left: calc(-60 * var(--g));
+  width: calc(120 * var(--g));
+  height: var(--wall);
+  transform-origin: calc(60 * var(--g)) 0;
+  will-change: transform;
+  /* prettier-ignore */
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--lamp) 45%, transparent) 46%, var(--red-white) 49%, var(--red-white) 51%, color-mix(in srgb, var(--lamp) 45%, transparent) 54%, transparent); /* taste-skill-ignore: a strip of light and what it lights, the page's own subject */
+}
+.red-seam[data-on='floor'] {
+  top: var(--wall);
+  height: calc(100svh - var(--wall));
+  opacity: 0.55;
+}
+.red-seam[data-car='mazda3'] {
+  --lamp: var(--red-lamp-mazda3);
+}
+.red-seam[data-car='rs5'] {
+  --lamp: var(--red-lamp-rs5);
+}
+.red-seam[data-car='urus'] {
+  --lamp: var(--red-lamp-urus);
+}
+.red-seam[data-car='gt3rs'] {
+  --lamp: var(--red-lamp-gt3rs);
+}
+.red-seam[data-car='supra'] {
+  --lamp: var(--red-lamp-supra);
+}
+
+/* ---- The names: each letter in a slot in the floor, and again below it ---- */
+.red-word {
+  position: absolute;
+  top: calc(var(--feet) - var(--tall) * var(--n));
+  left: 50%;
+  width: calc(var(--wide) * var(--n));
+  height: calc(var(--tall) * var(--n));
+  translate: -50% 0;
+}
+.red-above,
+.red-below {
+  position: absolute;
+  inset: 0;
+}
+.red-above {
+  clip-path: inset(-100svh -100vw 0);
+}
+.red-below {
+  top: 100%;
+  bottom: -100%;
+  clip-path: inset(0 -100vw -100svh);
+}
+.red-word i {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background-repeat: no-repeat;
+}
+.red-sign {
+  position: absolute;
+  bottom: calc(100% + var(--gap) * var(--sign-u) * 0.56);
+  left: 50%;
+  width: calc(var(--sign-w) * var(--sign-u));
+  height: calc(var(--sign-h) * var(--sign-u));
+  margin-left: calc(var(--sign-w) * var(--sign-u) * -0.5);
+  transform-style: preserve-3d;
+}
+.red-sign img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: translateZ(calc(var(--deep) * -2.5 * var(--sign-u)));
+}
+.red-sign img:not(:last-child) {
+  opacity: 0.5;
+}
+.red-header {
+  inset: calc(34 * var(--u)) 0 auto;
+  display: flex;
+  padding: 0 var(--edge);
+  align-items: baseline;
+  justify-content: space-between;
+}
+.red-header span:first-child {
+  font-size: clamp(17px, calc(18 * var(--u)), 28px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.red-header span:last-child {
+  font-size: clamp(13px, calc(13 * var(--u)), 20px);
+  font-weight: 500;
+  opacity: 0.85;
+}
+[data-car='urus'] .red-header {
+  color: var(--red-navy);
+}
+[data-car='urus'] .red-header span:last-child {
+  opacity: 1;
+}
+.red-scrim {
+  position: absolute;
+  inset: calc(var(--base) - 80 * var(--u)) 0 0;
+  pointer-events: none;
+  /* prettier-ignore */
+  background: linear-gradient(transparent, var(--red-black) 45%); /* taste-skill-ignore: a scrim under words on a photograph */
+}
+
+/* ---- The cars ---- */
+.red-car {
+  position: absolute;
+  top: var(--base);
+  left: 50%;
+  width: calc(860 * var(--s));
+  translate: -50% -100%;
+}
+.red-shade {
+  position: absolute;
+  bottom: calc(-67 * var(--s));
+  left: calc(-43 * var(--s));
+  width: calc(954 * var(--s));
+  height: auto;
+}
+/* The tail lights on the floor behind a car that brakes or pulls away. */
+.red-tail {
+  position: absolute;
+  bottom: calc(-26 * var(--s));
+  left: calc(-190 * var(--s));
+  width: calc(420 * var(--s));
+  height: calc(110 * var(--s));
+  opacity: 0;
+  /* prettier-ignore */
+  background: radial-gradient(closest-side, rgb(255 40 28 / 0.5), rgb(255 30 20 / 0.18) 50%, transparent); /* taste-skill-ignore: tail lights on a wet floor */
+}
+.red-body {
+  position: relative;
+  transform-origin: 50% 92%;
+}
+.red-body > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.red-rim {
+  position: absolute;
+  aspect-ratio: 1;
+  opacity: 0;
+}
+.red-rim i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-size: 200% 200%;
+}
+.red-light {
+  position: absolute;
+  width: calc(104 * var(--s));
+  height: calc(73 * var(--s));
+  translate: -50% -50%;
+  /* prettier-ignore */
+  background: radial-gradient(closest-side, var(--red-white), rgb(242 250 255 / 0.6) 22%, rgb(217 237 255 / 0.14) 55%, transparent); /* taste-skill-ignore: a headlight that is on */
+}
+.red-light::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(300 * var(--s));
+  height: max(2px, calc(3 * var(--s)));
+  translate: -50% -50%;
+  /* prettier-ignore */
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.9), transparent); /* taste-skill-ignore: the flare of a headlight */
+}
+.red-light:last-child {
+  scale: 0.61;
+}
+
+/* ---- The words: each line comes up in a slot of its own ---- */
+.red-name :is(h1, p),
+.red-facts :is(dt, dd) {
+  overflow: clip;
+  overflow-clip-margin: 2px;
+}
+.red-stage [data-said] {
+  display: block;
+}
+.red-name {
+  position: absolute;
+  top: calc(var(--base) + 34 * var(--u));
+  right: var(--edge);
+  left: var(--edge);
+  text-align: center;
+}
+.red-name h1 {
+  font-size: calc(22 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.red-name p {
+  margin-top: calc(4 * var(--u));
+  color: var(--red-soft);
+  font-size: max(14px, calc(15 * var(--u)));
+  line-height: 1.2;
+}
+.red-facts {
+  position: absolute;
+  top: calc(var(--base) + 34 * var(--u) + (100svh - var(--base) - 54 * var(--u)) * 0.31);
+  left: 50%;
+  display: grid;
+  width: calc(368 * var(--u));
+  grid-template-columns: repeat(3, 1fr);
+  translate: -50% 0;
+  text-align: center;
+}
+.red-facts > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.red-facts dt {
+  margin-top: calc(2 * var(--u));
+  color: var(--red-soft);
+  font-size: max(13px, calc(13 * var(--u)));
+  line-height: 1.25;
+}
+.red-facts dd {
+  font-size: calc(20 * var(--u));
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- What can be pressed ---- */
+/* Lies over the header's own words, which are drawn in every room (parts.tsx). */
+.red-back {
+  position: absolute;
+  top: calc(24 * var(--u));
+  right: calc(var(--edge) - 8px);
+  width: calc(max(108px, 112 * var(--u)) + 8px);
+  height: max(36px, calc(36 * var(--u)));
+}
+.red-arrow {
+  position: absolute;
+  top: calc(var(--wall) - 32 * var(--u));
+  right: 0;
+  display: none;
+  place-items: center;
+  width: calc(64 * var(--g));
+  height: calc(80 * var(--g));
+  translate: 0 -50%;
+  cursor: pointer;
+}
+.red-arrow[data-way='-1'] {
+  right: auto;
+  left: 0;
+}
+.red-arrow svg {
+  width: calc(14 * var(--g));
+  height: calc(36 * var(--g));
+  overflow: visible;
+  fill: none;
+  stroke: var(--red-white);
+  stroke-width: 2.5;
+  transition: translate 300ms var(--ease-quint);
+}
+.red-gears {
+  position: absolute;
+  bottom: calc(20 * var(--u));
+  left: 50%;
+  width: calc(140 * var(--g));
+  height: calc(96 * var(--g));
+  translate: -50% 0;
+}
+.red-gears svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: rgb(255 255 255 / 0.55);
+  stroke-width: 2;
+}
+.red-gears button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: calc(46 * var(--g));
+  height: calc(46 * var(--g));
+  translate: -50% -50%;
+  color: var(--red-white);
+  font: inherit;
+  font-size: calc(15 * var(--g));
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 160ms linear 120ms;
+}
+.red-gears button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(10 * var(--g));
+  border-radius: 50%;
+  background: var(--red-gate);
+  transition:
+    background-color 200ms linear,
+    opacity 160ms linear;
+}
+.red-gears button[aria-current]::before {
+  opacity: 0;
+}
+.red-gears button[aria-current] {
+  color: var(--red-ink);
+}
+.red-gears button:focus-visible {
+  border-radius: 50%;
+  outline-offset: -3px;
+}
+.red-lever {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(34 * var(--g));
+  height: calc(34 * var(--g));
+  margin: calc(-17 * var(--g));
+  border-radius: 50%;
+  background: var(--red-white);
+}
+@media (hover: hover) {
+  .red-arrow:hover svg {
+    translate: calc(5 * var(--g)) 0;
+  }
+  .red-arrow[data-way='-1']:hover svg {
+    translate: calc(-5 * var(--g)) 0;
+  }
+  .red-gears button:not([aria-current]):hover::before {
+    background: color-mix(in srgb, var(--red-gate), var(--red-white) 26%);
+  }
+}
+
+/* ---- The opening: a strip of light, then the room, then the car (Showroom.tsx) ---- */
+.red-dark,
+.red-strip {
+  position: absolute;
+  pointer-events: none;
+}
+.red-dark {
+  inset: 0;
+  background: var(--red-black);
+}
+.red-strip {
+  top: calc(var(--wall) * 0.0255);
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: var(--red-white);
+  opacity: 0;
+}
+.red-stage[data-ready] .red-dark {
+  opacity: 0;
+}
+.red-stage[data-motion][data-ready] .red-dark {
+  animation: red-lit 1.1s linear both;
+}
+.red-stage[data-motion][data-ready] .red-strip {
+  animation: red-strip 1.1s var(--ease-expo) both;
+}
+@keyframes red-lit {
+  0%,
+  34% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes red-strip {
+  0% {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+  45% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+/* Locked: the lights of a car that has just stopped blink twice. */
+.red-stage[data-motion][data-parked] .red-light {
+  animation: red-blink 640ms ease-out;
+}
+@keyframes red-blink {
+  0%,
+  45%,
+  100% {
+    transform: none;
+  }
+  18%,
+  64% {
+    transform: scale(1.7);
+  }
+}
+
+@media (min-aspect-ratio: 6/5) {
+  .red-stage {
+    --u: min(calc(100cqw / 1440), calc(100svh / 900));
+    --s: var(--u);
+    --n: var(--u);
+    --sign-u: var(--u);
+    --edge: max(20px, calc(40 * var(--u)));
+    --base: calc(100svh - 148 * var(--u));
+    --wall: calc(var(--base) - 272 * var(--u));
+    --feet: calc(var(--wall) + 20 * var(--u));
+    --boards: 1.36;
+  }
+  .red-header {
+    top: calc(38 * var(--u));
+  }
+  .red-header span:first-child {
+    font-size: max(17px, calc(22 * var(--u)));
+  }
+  .red-header span:last-child {
+    font-size: max(13px, calc(15 * var(--u)));
+  }
+  .red-scrim {
+    inset: auto 0 0;
+    height: calc(260 * var(--u));
+    /* prettier-ignore */
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.8)); /* taste-skill-ignore: a scrim under words on a photograph */
+  }
+  .red-name {
+    top: calc(var(--base) + 48 * var(--u));
+    right: auto;
+    text-align: start;
+  }
+  .red-name h1 {
+    font-size: max(17px, calc(24 * var(--u)));
+  }
+  .red-name p {
+    font-size: max(13px, calc(16 * var(--u)));
+  }
+  .red-facts {
+    top: calc(var(--base) + 45 * var(--u));
+    width: max(330px, calc(540 * var(--u)));
+  }
+  .red-facts :is(dt, dd) {
+    white-space: nowrap;
+  }
+  .red-facts dt {
+    font-size: max(13px, calc(15 * var(--u)));
+  }
+  .red-facts dd {
+    font-size: max(18px, calc(28 * var(--u)));
+  }
+  .red-back {
+    width: calc(max(108px, 128 * var(--u)) + 8px);
+  }
+  .red-arrow {
+    top: calc(var(--feet) - 52 * var(--u));
+    right: calc(var(--edge) - 27 * var(--g));
+    display: grid;
+  }
+  .red-arrow[data-way='-1'] {
+    left: calc(var(--edge) - 27 * var(--g));
+  }
+  .red-gears {
+    right: calc(var(--edge) - 4 * var(--g));
+    bottom: calc(28 * var(--u));
+    left: auto;
+    translate: none;
+  }
+}

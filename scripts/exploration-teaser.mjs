@@ -125,6 +125,20 @@ const films = {
     ],
     opening: 3.4,
   },
+  redline: {
+    wipe: '#d8170e',
+    scroll: [
+      [0, 0],
+      [11.4, 0],
+    ],
+    press: [
+      [0.6, '.red-arrow[data-way="1"]'],
+      [3.3, '.red-arrow[data-way="1"]'],
+      [6, '.red-arrow[data-way="1"]'],
+      [8.7, '.red-arrow[data-way="1"]'],
+    ],
+    opening: 3.4,
+  },
   nefton: {
     wipe: '#ff9f0a',
     scroll: [

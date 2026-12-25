@@ -28,6 +28,9 @@ const Nefton = lazy(() =>
   import('./routes/exploration/Nefton').then((m) => ({ default: m.Nefton })),
 );
 const Lumen = lazy(() => import('./routes/exploration/Lumen').then((m) => ({ default: m.Lumen })));
+const Redline = lazy(() =>
+  import('./routes/exploration/Redline').then((m) => ({ default: m.Redline })),
+);
 const Kit = lazy(() => import('./routes/Kit').then((m) => ({ default: m.Kit })));
 // Works and the case studies (with every case-file block) load on their own
 // too, so the home page does not carry them; the flights fetch them on take-off.
@@ -142,6 +145,14 @@ export function App() {
           element={
             <Suspense fallback={null}>
               <Nefton />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/exploration/redline"
+          element={
+            <Suspense fallback={null}>
+              <Redline />
             </Suspense>
           }
         />

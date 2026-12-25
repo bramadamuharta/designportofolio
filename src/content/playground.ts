@@ -6,7 +6,7 @@
  * re-encoded at build time. Every entry is validated when the module loads, so
  * a typo in a category or a missing title fails the build with the shot named.
  *
- * All but Nefton, Lumen, Clevero, Afterheat, Kedai Minggu and Speed come from the Framer
+ * All but Redline, Nefton, Lumen, Clevero, Afterheat, Kedai Minggu and Speed come from the Framer
  * Playground (myhumblebee.framer.website/Playground). Their categories were read from the
  * pictures themselves (a phone app or a website); the Framer page had none.
  */
@@ -38,6 +38,16 @@ type ShotEntry = {
 };
 
 const entries: ShotEntry[] = [
+  {
+    file: 'redline.png',
+    title: 'Redline',
+    category: 'web',
+    page: 'redline',
+    alt: {
+      en: 'A car showroom on one screen: a Soul Red Mazda3 on a dark, glossy floor before blue-black wooden boards, its name behind it in red letters as tall as the car.',
+      id: 'Showroom mobil dalam satu layar: Mazda3 Soul Red di lantai gelap mengilap di depan papan kayu biru kehitaman, dengan namanya di belakang dalam huruf merah setinggi mobilnya.',
+    },
+  },
   {
     file: 'nefton.png',
     title: 'Nefton',

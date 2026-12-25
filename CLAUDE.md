@@ -325,6 +325,24 @@ On its page the inspector's `headline-lines` below 64rem (the chain's title), `s
 words there for screen readers), `edge-text`, `side-scroll`, `off-centre` and `empty-middle` (the shelf is moved along with a
 finger there), `first-action` at 768 (the title fills the first screen), `size-count` and `no-footage` are accepted.
 
+**Redline** (`routes/exploration/Redline.tsx`, `components/exploration/redline/`; Figma "Web Design", node 61:2101): a car
+showroom, **one section on one screen, not a landing page** (Brama, 2026-12-25), with five cars, each in a room of its own
+colour. Placed in units of the Figma frame like the others (`--u`; from an aspect of 6:5 the wide frame, under it the tall
+one). **Its motion follows the film Brama gave, watched frame by frame** (he sent back a first version in which the rooms
+slid past): the rooms stand still and the next one **wipes** over the last, its edge upright on the wall and at a slant on the
+floor, lit in its own colour; the car drives in behind that edge and rolls to a stand; only then do its room light up and the
+letters of its name come **up out of the floor one after another**, the maker's sign turning to the front as it rises behind
+them, and the facts line by line. Leaving, all of it sinks back. No turning round of the cars, as he asked. One number, `pos`,
+the place on the road, moves everything (`Showroom.tsx`), so a finger, the wheel, the arrows and the gear lever all play the
+same thing; `road.ts` (which car is where), `show.ts` (edge, letters, sign, lights) and `swipe.ts` are tested. The wipe is two
+windows moved by transforms with the picture in them moved back as far: never a changing `clip-path` or mask. The letters are
+sheets cut by `scripts/redline-letters.mjs` from `source/name-<car>.webp`, the turning wheels by `scripts/redline-wheels.mjs`.
+Attributes the site's CSS uses (`data-line`) must not be used here. Prices are US list prices taken as examples.
+Measured at 2x pixels: 0 ms/s of GPU at rest (Home: 74), 109 and 60 frames a second while changing cars without a stop.
+On its page the inspector's `first-action` (the arrows and the gears are the action), `small-title` and `name-only-title` (the
+h1 is the car's name, which also stands behind it in letters as pictures), `all-centred` on a tall screen and `no-footage` are
+accepted.
+
 Content that is still missing is listed at the top of `src/content/site.ts` (team photos).
 Never fill a gap with a placeholder colour block or invented work. The works list holds six items (Brama, 2026-12-03): five case studies and one "in progress" note (`status: 'in-progress'` in `site.ts`), an honest placeholder, not an invented project, for the next one to replace.
 
