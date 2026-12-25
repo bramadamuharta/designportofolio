@@ -136,15 +136,6 @@ const entries: ShotEntry[] = [
     },
   },
   {
-    file: 'ternak-uang.png',
-    title: 'Ternak Uang',
-    category: 'web',
-    alt: {
-      en: 'Ternak Uang website hero, "The best app to learn investment", with the app on two phones and press logos.',
-      id: 'Hero situs Ternak Uang, "The best app to learn investment", dengan aplikasinya di dua ponsel dan logo media.',
-    },
-  },
-  {
     file: 'gotrade-demo.png',
     title: 'Gotrade Demo',
     category: 'mobile',
