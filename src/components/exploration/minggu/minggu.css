@@ -1,0 +1,1758 @@
+/* Kedai Minggu (routes/exploration/Minggu.tsx): a design concept with colours and faces
+   of its own, so they live here and load only with its page. Everything is measured in the
+   units of its Figma frame: --u is one of 1440 across on a wide page, one of 390 on a tall
+   one. All three faces are under the SIL Open Font Licence 1.1 (files via @fontsource). */
+@font-face {
+  font-family: 'Sansita Swashed';
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('../../../assets/fonts/sansita-swashed-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Jost';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../../../assets/fonts/jost-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Reenie Beanie';
+  font-display: swap;
+  src: url('../../../assets/fonts/reenie-beanie-latin-400-normal.woff2') format('woff2');
+}
+
+html:has(.minggu-page) {
+  --minggu-cherry: #b0413a;
+  --minggu-cocoa: #3b2722;
+  --minggu-milk: #fff6e2;
+  --minggu-paper: #fffaec;
+  --minggu-custard: #f0d993;
+  --minggu-powder: #b5c9cf;
+  --minggu-blush: #e9bdb4;
+  --minggu-rose: #e3afad;
+  background-color: var(--minggu-custard);
+  scrollbar-color: var(--minggu-cherry) var(--minggu-milk);
+  scrollbar-gutter: auto;
+  scroll-behavior: smooth;
+}
+html:has(.minggu-page) body {
+  background: none;
+}
+
+.minggu-page {
+  container-type: inline-size;
+  overflow-x: clip;
+  background: var(--minggu-milk);
+  color: var(--minggu-cocoa);
+  font-family: 'Jost', system-ui, sans-serif;
+  font-weight: 400;
+}
+.minggu-page ::selection {
+  background: var(--minggu-cherry);
+  color: var(--minggu-milk);
+}
+.minggu-page :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+.minggu-page ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.minggu-page s {
+  position: relative;
+  text-decoration: none;
+}
+
+.minggu-sheet {
+  --u: calc(100cqw / 390);
+  --edge: calc(24 * var(--u));
+  position: relative;
+}
+.minggu-sheet section {
+  position: relative;
+  overflow: clip;
+}
+
+/* ---- Type ---- */
+.minggu-title,
+.minggu-name,
+.minggu-logo,
+.minggu-date {
+  font-family: 'Sansita Swashed', Georgia, serif;
+  font-weight: 900;
+}
+.minggu-title {
+  font-size: calc(46 * var(--u));
+  line-height: 0.98;
+}
+.minggu-name {
+  font-size: calc(28 * var(--u));
+  font-weight: 700;
+  line-height: 1.2;
+}
+.minggu-line {
+  display: block;
+}
+.minggu-lead {
+  font-size: clamp(16px, calc(18 * var(--u)), 28px);
+  font-weight: 500;
+  line-height: 1.38;
+}
+.minggu-text {
+  font-size: clamp(16px, calc(18 * var(--u)), 28px);
+  line-height: 1.45;
+}
+.minggu-hand {
+  font-family: 'Reenie Beanie', cursive;
+  font-size: calc(36 * var(--u));
+  font-weight: 400;
+  line-height: 0.8;
+  -webkit-text-stroke: calc(0.7 * var(--u)) currentColor;
+}
+.minggu-written {
+  display: block;
+  /* Room for the pen: ascenders and tails stand outside the line. */
+  margin: -0.4em -0.2em;
+  padding: 0.4em 0.2em;
+}
+.minggu-strike {
+  position: absolute;
+  left: -4%;
+  top: 34%;
+  width: 108%;
+  height: 0.42em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--minggu-cherry);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+
+/* ---- Buttons ---- */
+.minggu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: max-content;
+  min-height: clamp(48px, calc(52 * var(--u)), 76px);
+  padding: 0 clamp(24px, calc(26 * var(--u)), 38px);
+  border: 0;
+  border-radius: 999px;
+  background: var(--minggu-cherry);
+  color: var(--minggu-milk);
+  font: inherit;
+  font-size: clamp(16px, calc(18 * var(--u)), 26px);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 260ms var(--ease-quint);
+}
+.minggu-button[data-tone='cocoa'] {
+  background: var(--minggu-cocoa);
+}
+.minggu-button[data-tone='milk'] {
+  background: var(--minggu-milk);
+  color: var(--minggu-cocoa);
+}
+.minggu-arrow {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 260ms var(--ease-quint);
+}
+@media (hover: hover) {
+  .minggu-button:hover {
+    transform: rotate(-1.6deg) scale(1.04);
+  }
+  .minggu-button:hover .minggu-arrow {
+    transform: translateX(5px);
+  }
+}
+.minggu-button:active {
+  transform: scale(0.97);
+}
+.minggu-pet {
+  position: absolute;
+  border: 0;
+  border-radius: 45% 45% 20% 20%;
+  background: none;
+  color: var(--minggu-milk);
+  cursor: grab;
+}
+.minggu-pet:active {
+  cursor: grabbing;
+}
+
+/* ---- The bar and the foot ---- */
+.minggu-bar {
+  position: absolute;
+  inset: calc(16 * var(--u)) var(--edge) auto;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.minggu-logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: calc(25 * var(--u));
+  font-weight: 700;
+  text-decoration: none;
+}
+.minggu-logo,
+.minggu-button {
+  white-space: nowrap;
+}
+.minggu-nav {
+  display: none;
+}
+.minggu-nav a,
+.minggu-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(15px, calc(16 * var(--u)), 26px);
+  font-weight: 500;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .minggu-nav a:hover,
+  .minggu-foot a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+}
+.minggu-foot {
+  padding: calc(4 * var(--u)) var(--edge) calc(20 * var(--u));
+  background: var(--minggu-cherry);
+  color: var(--minggu-milk);
+}
+.minggu-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(18 * var(--u));
+}
+.minggu-foot a[href='/exploration'] {
+  font-weight: 400;
+}
+
+.minggu-bar .minggu-button {
+  min-height: max(44px, calc(42 * var(--u)));
+  padding: 0 calc(18 * var(--u));
+  font-size: calc(16 * var(--u));
+}
+
+/* ---- Hero: one photograph, taken apart (its pixels are placed by --p) ---- */
+.minggu-hero {
+  --p: calc(0.6 * var(--u));
+  --x0: calc(-255 * var(--u));
+  --y0: calc(-14 * var(--u));
+  padding: calc(566 * var(--u)) var(--edge) calc(40 * var(--u));
+}
+.minggu-scene {
+  position: absolute;
+  left: var(--x0);
+  top: var(--y0);
+  width: calc(1536 * var(--p));
+  height: calc(924 * var(--p));
+  pointer-events: none;
+}
+.minggu-scene > *,
+.minggu-lids,
+.minggu-word,
+.minggu-swash,
+.minggu-dusk {
+  position: absolute;
+}
+.minggu-scene img {
+  max-width: none;
+  height: auto;
+}
+.minggu-room {
+  inset: 0;
+  width: 100%;
+}
+.minggu-booth {
+  left: calc(460 * var(--p));
+  top: calc(290 * var(--p));
+  width: calc(600 * var(--p));
+  visibility: hidden;
+}
+.minggu-dusk {
+  display: none;
+}
+.minggu-word {
+  left: calc(15 * var(--u));
+  top: calc(82 * var(--u));
+  width: calc(360 * var(--u));
+  height: auto;
+  overflow: visible;
+  fill: var(--minggu-cherry);
+}
+.minggu-swash {
+  left: calc(24 * var(--u));
+  top: calc(196 * var(--u));
+  width: calc(340 * var(--u));
+  height: calc(40 * var(--u));
+  fill: var(--minggu-milk);
+}
+.minggu-well {
+  left: calc(480 * var(--p));
+  top: calc(310 * var(--p));
+  width: calc(552 * var(--p));
+  height: calc(482 * var(--p));
+}
+.minggu-oyen {
+  width: 100%;
+}
+.minggu-lids {
+  left: calc(196 * var(--p));
+  top: calc(102 * var(--p));
+  width: calc(156 * var(--p));
+  height: calc(48 * var(--p));
+  overflow: hidden;
+}
+/* Nine positions of his eyelids, side by side. */
+.minggu-lids > div {
+  width: 900%;
+  opacity: 0;
+}
+.minggu-lids img {
+  width: 100%;
+}
+.minggu-mug {
+  left: calc(684 * var(--p));
+  top: calc(686 * var(--p));
+  width: calc(222 * var(--p));
+}
+.minggu-steam {
+  left: calc(730 * var(--p));
+  top: calc(560 * var(--p));
+  width: calc(96 * var(--p));
+  opacity: 0;
+}
+.minggu-hero .minggu-pet {
+  left: calc(510 * var(--p));
+  top: calc(320 * var(--p));
+  width: calc(490 * var(--p));
+  height: calc(370 * var(--p));
+  pointer-events: auto;
+}
+.minggu-copy > * + * {
+  margin-top: calc(12 * var(--u));
+}
+.minggu-hero .minggu-copy {
+  position: relative;
+}
+.minggu-hero .minggu-title {
+  color: var(--minggu-cherry);
+}
+.minggu-hero .minggu-button {
+  margin-top: calc(18 * var(--u));
+}
+.minggu-note {
+  position: absolute;
+  right: calc(17 * var(--u));
+  bottom: calc(48 * var(--u));
+  color: var(--minggu-cocoa);
+  font-size: calc(22 * var(--u));
+  transform: rotate(-4deg);
+}
+
+/* ---- The calendar (--c is a unit of the wall it hangs on) ---- */
+.minggu-calendar {
+  padding: calc(56 * var(--u)) var(--edge) calc(56 * var(--u));
+  background: var(--minggu-powder);
+}
+.minggu-wall {
+  --c: calc(0.5 * var(--u));
+  position: relative;
+  height: calc(850 * var(--c));
+  margin-top: calc(28 * var(--u));
+}
+.minggu-wall > * {
+  position: absolute;
+}
+.minggu-leaf,
+.minggu-under {
+  left: calc(20 * var(--c));
+  top: calc(22 * var(--c));
+  width: calc(580 * var(--c));
+  height: calc(780 * var(--c));
+}
+.minggu-under {
+  background: #eadfc6;
+  transform: rotate(1.6deg);
+}
+.minggu-under + .minggu-under {
+  background: #f4ead3;
+  transform: rotate(-0.9deg);
+}
+.minggu-leaf {
+  z-index: 2;
+  transform-origin: 0 0;
+  transition: transform 950ms cubic-bezier(0.45, -0.12, 0.3, 1);
+}
+.minggu-leaf[data-place='next'] {
+  z-index: 1;
+}
+.minggu-leaf[data-place='top'] {
+  cursor: grab;
+}
+.minggu-leaf[data-held] {
+  cursor: grabbing;
+  transition: none;
+}
+.minggu-leaf[data-place='torn'] {
+  z-index: 4;
+  transform: translate(calc(-700 * var(--c)), calc(760 * var(--c))) rotate(-38deg) scale(0.8);
+  /* No room on a phone for yesterday: it falls all the way. */
+  visibility: hidden;
+  transition:
+    transform 950ms cubic-bezier(0.45, -0.12, 0.3, 1),
+    visibility 0s 950ms;
+}
+.minggu-leaf[data-place='gone'] {
+  z-index: 3;
+  transform: translate(calc(-420 * var(--c)), calc(1500 * var(--c))) rotate(-50deg) scale(0.6);
+  visibility: hidden;
+  transition:
+    transform 700ms ease-in,
+    visibility 0s 700ms;
+}
+@media (hover: hover) {
+  .minggu-leaf[data-place='top']:not([data-held]):hover {
+    transform: rotate(-0.8deg) translateY(calc(5 * var(--c)));
+    transition-duration: 300ms;
+  }
+}
+.minggu-paper {
+  position: relative;
+  height: 100%;
+  background: var(--minggu-paper);
+  user-select: none;
+}
+.minggu-leaf[data-place='top'] .minggu-paper {
+  /* prettier-ignore */
+  box-shadow: 0 calc(14 * var(--c)) calc(34 * var(--c)) rgb(59 38 33 / 0.2); /* taste-skill-ignore: a sheet of paper hanging off a wall */
+}
+.minggu-leaf:is([data-place='torn'], [data-place='gone']) .minggu-paper {
+  clip-path: polygon(
+    0% 1.3%,
+    3.33% 0.22%,
+    6.67% 1.96%,
+    10% 0.65%,
+    13.33% 2.61%,
+    16.67% 0.87%,
+    20% 1.52%,
+    23.33% 0%,
+    26.67% 2.17%,
+    30% 1.09%,
+    33.33% 0.43%,
+    36.67% 2.39%,
+    40% 0.65%,
+    43.33% 1.74%,
+    46.67% 0.22%,
+    50% 1.52%,
+    53.33% 2.61%,
+    56.67% 0.87%,
+    60% 1.96%,
+    63.33% 0.43%,
+    66.67% 1.3%,
+    70% 2.39%,
+    73.33% 0.65%,
+    76.67% 1.52%,
+    80% 0%,
+    83.33% 2.17%,
+    86.67% 0.87%,
+    90% 1.74%,
+    93.33% 0.43%,
+    96.67% 1.3%,
+    100% 1.96%,
+    100% 100%,
+    0 100%
+  );
+}
+.minggu-paper > * {
+  position: absolute;
+  white-space: nowrap;
+}
+.minggu-month {
+  inset: calc(48 * var(--c)) calc(36 * var(--c)) auto;
+  display: flex;
+  justify-content: space-between;
+  font-size: calc(32 * var(--c));
+  font-weight: 500;
+}
+.minggu-date {
+  left: 0;
+  top: calc(40 * var(--c));
+  width: 100%;
+  color: var(--minggu-cherry);
+  font-size: calc(400 * var(--c));
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-align: center;
+}
+.minggu-day {
+  left: calc(48 * var(--c));
+  top: calc(516 * var(--c));
+  font-size: calc(48 * var(--c));
+  font-weight: 500;
+}
+.minggu-day .minggu-hand {
+  position: absolute;
+  left: 0;
+  top: calc(66 * var(--c));
+  color: var(--minggu-cherry);
+  font-size: calc(108 * var(--c));
+  -webkit-text-stroke-width: calc(2 * var(--c));
+  transform: rotate(-5deg);
+}
+.minggu-today {
+  left: calc(40 * var(--c));
+  top: calc(668 * var(--c));
+  display: grid;
+  font-size: calc(31 * var(--c));
+  line-height: 1.3;
+}
+.minggu-today strong {
+  width: calc(370 * var(--c));
+  font-weight: 600;
+  white-space: normal;
+}
+.minggu-binding {
+  z-index: 5;
+  left: 0;
+  top: 0;
+  width: calc(620 * var(--c));
+  height: calc(46 * var(--c));
+  border-radius: calc(8 * var(--c));
+  background: var(--minggu-cherry);
+}
+.minggu-binding::before,
+.minggu-binding::after {
+  content: '';
+  position: absolute;
+  left: calc(60 * var(--c));
+  top: calc(16 * var(--c));
+  width: calc(14 * var(--c));
+  height: calc(14 * var(--c));
+  border-radius: 50%;
+  background: var(--minggu-custard);
+}
+.minggu-binding::after {
+  left: calc(550 * var(--c));
+}
+.minggu-dish {
+  z-index: 4;
+  left: calc(376 * var(--c));
+  top: calc(540 * var(--c));
+  width: calc(310 * var(--c));
+  visibility: hidden;
+  pointer-events: none;
+}
+.minggu-dish img {
+  width: 100%;
+  height: auto;
+}
+/* A glass stands taller than a plate. */
+.minggu-dish:is([data-dish='iced'], [data-dish='cendol']) {
+  left: calc(330 * var(--c));
+  top: calc(470 * var(--c));
+  width: calc(400 * var(--c));
+}
+.minggu-dish[data-shown] {
+  visibility: visible;
+}
+[data-motion] .minggu-dish[data-shown] {
+  animation: minggu-set 620ms 180ms var(--ease-quint) both;
+}
+@keyframes minggu-set {
+  from {
+    opacity: 0;
+    transform: translateY(-14%) rotate(-5deg);
+  }
+}
+.minggu-tear {
+  position: relative;
+  z-index: 6;
+  margin-top: calc(22 * var(--u));
+}
+.minggu-days {
+  display: grid;
+  gap: calc(16 * var(--u));
+  margin-top: calc(36 * var(--u)) !important;
+}
+.minggu-days .minggu-hand {
+  position: absolute;
+  margin-left: calc(14 * var(--u));
+  color: var(--minggu-cherry);
+  font-size: calc(33 * var(--u));
+  line-height: 1;
+  transform: rotate(-4deg);
+}
+.minggu-what {
+  display: block;
+  font-size: clamp(16px, calc(17 * var(--u)), 26px);
+  line-height: 1.4;
+}
+.minggu-days [aria-current] .minggu-name {
+  color: var(--minggu-cherry);
+}
+.minggu-days [aria-current] .minggu-strike {
+  stroke: var(--minggu-cocoa);
+}
+.minggu-days [aria-current] .minggu-what {
+  font-weight: 600;
+}
+
+/* ---- The table (--q is a unit of a picture 1600 across) ---- */
+.minggu-spread {
+  --q: calc(0.68 * var(--u));
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.minggu-spread:focus-visible {
+  outline-offset: -6px;
+}
+.minggu-cloth {
+  position: relative;
+  width: calc(1600 * var(--q));
+  height: calc(900 * var(--q));
+}
+.minggu-table {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+.minggu-cloth ul {
+  position: absolute;
+  inset: 0;
+}
+.minggu-cloth li {
+  position: absolute;
+  left: calc((var(--x) + 80) * var(--q));
+  top: calc(var(--y) * var(--q));
+  color: var(--minggu-milk);
+  font-size: calc(44 * var(--q));
+  line-height: 0.78;
+  -webkit-text-stroke-width: calc(1.7 * var(--q));
+  transform: rotate(var(--turn));
+  white-space: nowrap;
+}
+[data-label='lapis'] {
+  --x: 56;
+  --y: 640;
+  --turn: -3deg;
+}
+[data-label='bananas'] {
+  --x: 420;
+  --y: 318;
+  --turn: 3deg;
+}
+[data-label='toast'] {
+  --x: 846;
+  --y: 206;
+  --turn: 4deg;
+}
+[data-label='eggs'] {
+  --x: 516;
+  --y: 776;
+  --turn: 2deg;
+}
+[data-label='tubruk'] {
+  --x: 890;
+  --y: 474;
+  --turn: 3deg;
+}
+[data-label='pandan'] {
+  --x: 1150;
+  --y: 446;
+  --turn: -3deg;
+}
+[data-label='iced'] {
+  --x: 640;
+  --y: 664;
+  --turn: -3deg;
+}
+[data-label='pandan'] .minggu-line,
+[data-label='iced'] .minggu-line:nth-child(2) {
+  display: inline;
+}
+
+/* ---- The menu ---- */
+.minggu-menu {
+  padding: calc(56 * var(--u)) var(--edge) calc(150 * var(--u));
+}
+.minggu-menu .minggu-title {
+  font-size: calc(41 * var(--u));
+}
+.minggu-menu .minggu-button {
+  margin-top: calc(20 * var(--u));
+}
+.minggu-groups {
+  display: grid;
+  gap: calc(30 * var(--u));
+  margin-top: calc(40 * var(--u));
+}
+.minggu-groups fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.minggu-groups legend {
+  margin-bottom: calc(4 * var(--u));
+  padding: 0;
+  color: var(--minggu-cherry);
+}
+.minggu-groups label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: max(44px, calc(38 * var(--u)));
+  font-size: clamp(17px, calc(19 * var(--u)), 29px);
+  cursor: pointer;
+}
+.minggu-groups label:has(:focus-visible) {
+  outline: 3px solid var(--minggu-cherry);
+  outline-offset: 2px;
+}
+.minggu-groups label > span:first-of-type {
+  transition: transform 300ms var(--ease-quint);
+}
+.minggu-price {
+  position: relative;
+  font-weight: 600;
+}
+.minggu-price svg {
+  position: absolute;
+  inset: -24% -34% -24% -30%;
+  width: 164%;
+  height: 148%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--minggu-cherry);
+  stroke-width: 3.8;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: stroke-dashoffset 420ms var(--ease-quint);
+}
+.minggu-groups :checked ~ .minggu-price svg {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+@media (hover: hover) {
+  .minggu-groups label:hover > span:first-of-type {
+    transform: translateX(calc(6 * var(--u)));
+  }
+}
+.minggu-bowl {
+  position: absolute;
+  right: calc(-10 * var(--u));
+  bottom: calc(-62 * var(--u));
+  width: calc(210 * var(--u));
+}
+.minggu-bowl img {
+  width: 100%;
+  height: auto;
+}
+
+/* ---- The room ---- */
+.minggu-room-section {
+  background: var(--minggu-custard);
+}
+.minggu-room-section .minggu-copy {
+  padding: calc(52 * var(--u)) var(--edge) calc(30 * var(--u));
+}
+.minggu-hours {
+  --view: calc(390 * var(--u));
+  --q: calc(390 / 675 * var(--u));
+  --room-ease: 1100ms cubic-bezier(0.6, 0, 0.15, 1);
+  position: relative;
+}
+.minggu-light {
+  --at: var(--tall);
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(900 * var(--q));
+  overflow: clip;
+  transform: translateX(calc(var(--at) * var(--view)));
+  transition: transform var(--room-ease);
+}
+.minggu-light:first-child {
+  position: relative;
+}
+.minggu-view {
+  position: relative;
+  width: calc(1600 * var(--q));
+  height: 100%;
+  transform: translateX(calc(var(--at) * -1 * var(--view) - var(--pan) * var(--q)));
+  transition: transform var(--room-ease);
+}
+.minggu-view img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+.minggu-view .minggu-lamp {
+  inset: calc(245.8 * var(--q)) auto auto calc(1094.8 * var(--q));
+  width: calc(505.2 * var(--q));
+  height: auto;
+}
+.minggu-clock {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(10 * var(--u));
+  padding: calc(16 * var(--u)) var(--edge) calc(44 * var(--u));
+}
+.minggu-clock button {
+  display: flex;
+  flex-direction: column;
+  padding: calc(8 * var(--u)) calc(14 * var(--u)) calc(10 * var(--u));
+  border: 0;
+  border-radius: calc(12 * var(--u));
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 300ms,
+    color 300ms;
+}
+.minggu-clock .minggu-title {
+  display: block;
+  font-size: calc(40 * var(--u));
+  line-height: 1.1;
+}
+.minggu-clock .minggu-line {
+  display: inline;
+}
+.minggu-clock [aria-pressed='true'],
+[data-hour='none'] .minggu-clock button:first-child {
+  background: var(--minggu-cocoa);
+  color: var(--minggu-milk);
+}
+
+/* ---- Oyen (--o is a unit of his bed, drawn 1440 across) ---- */
+.minggu-manager {
+  padding: calc(52 * var(--u)) var(--edge) 0;
+  background: var(--minggu-blush);
+}
+.minggu-terms {
+  margin-top: calc(26 * var(--u));
+  font-size: calc(34 * var(--u));
+  transform: rotate(-4deg);
+}
+.minggu-bed {
+  /* High enough to be out of the section before he falls. */
+  --above: -340%;
+  --o: calc(0.288 * var(--u));
+  position: relative;
+  height: calc(720 * var(--o));
+  margin: calc(20 * var(--u)) calc(-1 * var(--edge)) 0;
+}
+.minggu-bed > * {
+  position: absolute;
+}
+.minggu-bed > .minggu-title {
+  left: calc((108 - 40) * var(--o));
+  top: 0;
+  color: var(--minggu-cherry);
+  font-size: calc(520 * var(--o));
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  transform-origin: 50% 86%;
+}
+.minggu-fall {
+  left: calc((468.9 - 40) * var(--o));
+  top: calc(24.1 * var(--o));
+  width: calc(923.75 * var(--o));
+}
+.minggu-breath {
+  transform-origin: 50% 52%;
+}
+.minggu-nap {
+  width: 100%;
+  height: auto;
+}
+.minggu-bed .minggu-pet {
+  left: calc((480 - 40) * var(--o));
+  top: calc(30 * var(--o));
+  width: calc(850 * var(--o));
+  height: calc(230 * var(--o));
+}
+.minggu-purr {
+  left: calc(300 * var(--o));
+  top: calc(10 * var(--o));
+  font-size: calc(90 * var(--o));
+  transform: rotate(-8deg);
+}
+
+/* ---- The tins ---- */
+.minggu-tins-section {
+  padding: 0 var(--edge) calc(52 * var(--u));
+  background: var(--minggu-rose);
+}
+.minggu-tins-section .minggu-copy {
+  position: relative;
+}
+.minggu-tins {
+  width: calc(576 * var(--u));
+  max-width: none;
+  height: auto;
+  margin: 0 0 calc(24 * var(--u)) calc(-116 * var(--u));
+}
+.minggu-beans {
+  display: grid;
+  gap: calc(16 * var(--u));
+  margin-top: calc(26 * var(--u)) !important;
+}
+.minggu-beans p {
+  font-size: clamp(16px, calc(18 * var(--u)), 28px);
+  font-weight: 500;
+}
+.minggu-beans p span {
+  margin-left: 0.4em;
+}
+
+/* ---- The house (a picture 1600 across, --q again) ---- */
+.minggu-visit {
+  background: var(--minggu-custard);
+}
+.minggu-house {
+  --q: calc(0.462 * var(--u));
+  position: relative;
+  left: calc(-600 * var(--q));
+  width: calc(1600 * var(--q));
+  height: calc(900 * var(--q));
+}
+.minggu-house > * {
+  position: absolute;
+  max-width: none;
+}
+.minggu-front {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.minggu-front-dark {
+  left: calc(550 * var(--q));
+  top: calc(365.6 * var(--q));
+  width: calc(875 * var(--q));
+  height: auto;
+  opacity: 0;
+}
+.minggu-house .minggu-title {
+  left: calc(640.5 * var(--q));
+  top: calc(112 * var(--q));
+  color: #8d2f25;
+  font-size: calc(112 * var(--q));
+  line-height: 1.2;
+  opacity: 0.94;
+  white-space: nowrap;
+}
+
+/* ---- The close ---- */
+.minggu-close {
+  padding: calc(50 * var(--u)) var(--edge) calc(26 * var(--u));
+  background: var(--minggu-cherry);
+  color: var(--minggu-milk);
+}
+.minggu-close .minggu-title {
+  font-size: calc(45 * var(--u));
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.minggu-close .minggu-hand {
+  width: max-content;
+  margin: calc(4 * var(--u)) 0 0 auto;
+  color: var(--minggu-custard);
+  font-size: calc(40 * var(--u));
+  transform: rotate(-5deg);
+}
+.minggu-close address {
+  display: grid;
+  gap: calc(16 * var(--u));
+  margin: calc(26 * var(--u)) 0 calc(26 * var(--u));
+  font-size: clamp(16px, calc(18 * var(--u)), 28px);
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* ==== The wide page: the Figma frame ==== */
+@media (min-width: 64rem) {
+  .minggu-sheet {
+    --u: calc(100cqw / 1440);
+    --edge: calc(48 * var(--u));
+  }
+  .minggu-lead,
+  .minggu-text {
+    font-size: clamp(16px, calc(21 * var(--u)), 30px);
+  }
+  .minggu-name {
+    font-size: calc(34 * var(--u));
+  }
+  .minggu-what,
+  .minggu-nav a,
+  .minggu-foot a {
+    font-size: clamp(15px, calc(18 * var(--u)), 26px);
+  }
+  .minggu-button {
+    min-height: clamp(44px, calc(52 * var(--u)), 76px);
+    font-size: clamp(16px, calc(18 * var(--u)), 26px);
+  }
+  .minggu-copy,
+  .minggu-note,
+  .minggu-tear,
+  .minggu-days,
+  .minggu-terms {
+    position: absolute;
+  }
+  .minggu-sheet .minggu-copy {
+    position: absolute;
+    left: var(--edge);
+    padding: 0;
+  }
+
+  .minggu-bar {
+    inset: calc(22 * var(--u)) var(--edge) auto;
+  }
+  .minggu-bar .minggu-button {
+    min-height: clamp(44px, calc(52 * var(--u)), 76px);
+    padding: 0 calc(26 * var(--u));
+    font-size: clamp(16px, calc(18 * var(--u)), 26px);
+  }
+  .minggu-logo {
+    font-size: calc(28 * var(--u));
+  }
+  .minggu-nav {
+    position: absolute;
+    left: calc((520 - 48) * var(--u));
+    display: flex;
+    gap: calc(36 * var(--u));
+  }
+  .minggu-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--edge) calc(28 * var(--u));
+  }
+  .minggu-foot nav {
+    column-gap: calc(32 * var(--u));
+  }
+
+  .minggu-hero {
+    --p: calc(1600 / 1536 * var(--u));
+    --x0: calc(-62 * var(--u));
+    --y0: 0px;
+    /* The photograph goes on a little below the frame, for a taller window. */
+    height: clamp(900 * var(--u), 100svh, 960 * var(--u));
+    padding: 0;
+  }
+  .minggu-dusk {
+    display: block;
+    left: calc(-240 * var(--u));
+    top: calc(500 * var(--u));
+    width: calc(840 * var(--u));
+    height: calc(380 * var(--u));
+    /* prettier-ignore */
+    background: radial-gradient(closest-side, rgb(46 59 82 / 0.62), rgb(46 59 82 / 0.42) 55%, rgb(46 59 82 / 0)); /* taste-skill-ignore: a scrim under words on a photograph */
+  }
+  .minggu-word {
+    left: calc(70 * var(--u));
+    top: calc(96 * var(--u));
+    width: calc(1300 * var(--u));
+  }
+  .minggu-swash {
+    left: calc(92 * var(--u));
+    top: calc(441 * var(--u));
+    width: calc(1231.5 * var(--u));
+    height: calc(117.7 * var(--u));
+  }
+  .minggu-hero .minggu-copy {
+    top: calc(574 * var(--u));
+    width: calc(345 * var(--u));
+    color: var(--minggu-milk);
+  }
+  .minggu-hero .minggu-title {
+    color: inherit;
+    line-height: 1;
+  }
+  .minggu-hero .minggu-lead {
+    font-size: clamp(15px, calc(19 * var(--u)), 28px);
+  }
+  .minggu-hero .minggu-button {
+    margin-top: calc(14 * var(--u));
+  }
+  .minggu-note {
+    left: calc(1000 * var(--u));
+    right: auto;
+    top: calc(604 * var(--u));
+    bottom: auto;
+    color: var(--minggu-milk);
+    font-size: calc(40 * var(--u));
+  }
+
+  .minggu-calendar {
+    height: calc(1120 * var(--u));
+    padding: 0;
+  }
+  .minggu-calendar .minggu-title {
+    font-size: calc(51 * var(--u));
+  }
+  .minggu-calendar .minggu-copy {
+    top: calc(118 * var(--u));
+    width: calc(334 * var(--u));
+  }
+  .minggu-calendar .minggu-copy .minggu-text {
+    margin-top: calc(24 * var(--u));
+  }
+  .minggu-wall {
+    --c: var(--u);
+    position: absolute;
+    left: calc(410 * var(--u));
+    top: calc(128 * var(--u));
+    height: auto;
+    margin: 0;
+  }
+  .minggu-leaf[data-place='torn'] {
+    transform: translate(calc(-440 * var(--c)), calc(536 * var(--c))) rotate(-14deg) scale(0.62);
+    visibility: visible;
+  }
+  .minggu-leaf[data-place='gone'] {
+    transform: translate(calc(-700 * var(--c)), calc(1300 * var(--c))) rotate(-46deg) scale(0.62);
+  }
+  .minggu-month {
+    font-size: calc(24 * var(--c));
+  }
+  .minggu-day {
+    left: calc(62 * var(--c));
+    top: calc(520 * var(--c));
+    font-size: calc(46 * var(--c));
+  }
+  .minggu-today {
+    top: calc(678 * var(--c));
+    font-size: calc(22 * var(--c));
+  }
+  .minggu-dish {
+    left: calc(352 * var(--c));
+    top: calc(560 * var(--c));
+    width: calc(320 * var(--c));
+  }
+  .minggu-dish:is([data-dish='iced'], [data-dish='cendol']) {
+    left: calc(280 * var(--c));
+    top: calc(432 * var(--c));
+    width: calc(500 * var(--c));
+  }
+  .minggu-tear {
+    left: calc(1104 * var(--u));
+    top: calc(830 * var(--u));
+    margin: 0;
+  }
+  .minggu-days {
+    left: calc(1104 * var(--u));
+    top: calc(150 * var(--u));
+    gap: calc(22 * var(--u));
+    margin: 0 !important;
+  }
+  .minggu-days .minggu-hand {
+    margin-left: calc(10 * var(--u));
+    font-size: calc(38 * var(--u));
+    margin-top: calc(-4 * var(--u));
+  }
+  .minggu-days .minggu-what {
+    margin-top: calc(-1 * var(--u));
+  }
+
+  .minggu-spread {
+    --q: var(--u);
+    height: calc(900 * var(--u));
+    overflow: clip;
+  }
+  .minggu-cloth {
+    left: calc(-80 * var(--u));
+  }
+
+  .minggu-menu {
+    height: calc(760 * var(--u));
+    padding: 0;
+  }
+  .minggu-menu .minggu-copy {
+    top: calc(110 * var(--u));
+    width: calc(530 * var(--u));
+  }
+  .minggu-menu .minggu-title {
+    font-size: calc(62 * var(--u));
+  }
+  .minggu-menu .minggu-text {
+    width: calc(440 * var(--u));
+    margin-top: calc(26 * var(--u));
+  }
+  .minggu-menu .minggu-button {
+    margin-top: calc(40 * var(--u));
+  }
+  .minggu-groups {
+    position: absolute;
+    left: calc(620 * var(--u));
+    top: calc(110 * var(--u));
+    grid-template-columns: repeat(2, calc(350 * var(--u)));
+    gap: calc(92 * var(--u)) calc(50 * var(--u));
+    margin: 0;
+  }
+  .minggu-groups legend {
+    margin-bottom: calc(12 * var(--u));
+  }
+  .minggu-groups label {
+    min-height: max(32px, calc(38 * var(--u)));
+    font-size: clamp(16px, calc(20 * var(--u)), 29px);
+  }
+  .minggu-bowl {
+    left: calc(150 * var(--u));
+    right: auto;
+    top: calc(420 * var(--u));
+    bottom: auto;
+    width: calc(430 * var(--u));
+  }
+
+  .minggu-room-section {
+    height: calc(1140 * var(--u));
+  }
+  .minggu-sheet .minggu-room-section .minggu-copy {
+    top: calc(56 * var(--u));
+    right: var(--edge);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .minggu-room-section .minggu-copy .minggu-title,
+  .minggu-manager .minggu-copy .minggu-title {
+    font-size: calc(76 * var(--u));
+  }
+  .minggu-room-section .minggu-text {
+    width: calc(382 * var(--u));
+    margin-top: calc(26 * var(--u));
+  }
+  .minggu-hours {
+    --view: calc(1440 * var(--u));
+    --q: var(--u);
+    position: absolute;
+    inset: calc(240 * var(--u)) 0 auto;
+    height: calc(900 * var(--u));
+  }
+  .minggu-light,
+  .minggu-light:first-child {
+    --at: var(--wide);
+    position: absolute;
+  }
+  .minggu-view {
+    transform: translateX(calc(var(--at) * -1 * var(--view) - 80 * var(--q)));
+  }
+  .minggu-clock {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 0;
+  }
+  .minggu-clock button,
+  .minggu-sheet .minggu-clock button:first-child,
+  .minggu-sheet .minggu-clock [aria-pressed='true'] {
+    position: absolute;
+    inset: 0 auto 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: calc(var(--share) * var(--view));
+    padding: calc(28 * var(--u)) calc(30 * var(--u));
+    border-radius: 0;
+    background: none;
+    color: var(--minggu-milk);
+    transform: translateX(calc(var(--wide) * var(--view)));
+    transition: transform var(--room-ease);
+  }
+  .minggu-clock button:focus-visible {
+    outline-offset: -8px;
+  }
+  .minggu-clock .minggu-title {
+    font-size: calc(88 * var(--u));
+    line-height: 1.2;
+    transform-origin: 0 100%;
+    transition: transform var(--room-ease);
+  }
+  .minggu-clock [data-narrow] .minggu-title {
+    transform: scale(0.56);
+  }
+  .minggu-clock .minggu-what {
+    font-size: clamp(16px, calc(21 * var(--u)), 30px);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .minggu-clock .minggu-line {
+    display: block;
+  }
+
+  .minggu-manager {
+    height: calc(1000 * var(--u));
+    padding: 0;
+  }
+  .minggu-manager .minggu-copy {
+    top: calc(78 * var(--u));
+  }
+  .minggu-manager .minggu-text {
+    width: calc(400 * var(--u));
+    margin-top: calc(18 * var(--u));
+  }
+  .minggu-terms {
+    left: calc(1036 * var(--u));
+    top: calc(96 * var(--u));
+    margin: 0;
+    font-size: calc(50 * var(--u));
+    -webkit-text-stroke-width: var(--u);
+  }
+  .minggu-bed {
+    --above: -200%;
+    --o: var(--u);
+    position: absolute;
+    inset: calc(300 * var(--u)) 0 auto calc(40 * var(--u));
+    margin: 0;
+  }
+  .minggu-purr {
+    font-size: calc(64 * var(--o));
+  }
+
+  .minggu-tins-section {
+    height: calc(900 * var(--u));
+    padding: 0;
+  }
+  .minggu-tins {
+    position: absolute;
+    left: calc(-80 * var(--u));
+    top: 0;
+    width: calc(1600 * var(--u));
+    margin: 0;
+  }
+  .minggu-sheet .minggu-tins-section .minggu-copy {
+    top: calc(70 * var(--u));
+    right: var(--edge);
+    text-align: center;
+  }
+  .minggu-tins-section .minggu-title {
+    font-size: calc(96 * var(--u));
+    line-height: 1.2;
+  }
+  .minggu-tins-section .minggu-lead {
+    margin-top: calc(20 * var(--u));
+  }
+  .minggu-beans {
+    position: absolute;
+    left: calc(157 * var(--u));
+    top: calc(784 * var(--u));
+    display: flex;
+    gap: 0;
+    margin: 0 !important;
+    text-align: center;
+  }
+  .minggu-beans li {
+    width: calc(373.5 * var(--u));
+  }
+  .minggu-beans .minggu-name {
+    font-size: calc(32 * var(--u));
+  }
+  .minggu-beans p {
+    margin-top: calc(4 * var(--u));
+    font-size: clamp(15px, calc(19 * var(--u)), 28px);
+  }
+
+  .minggu-house {
+    --q: var(--u);
+    left: calc(-80 * var(--u));
+  }
+
+  .minggu-close {
+    height: calc(422 * var(--u));
+    padding: 0;
+  }
+  .minggu-close > * {
+    position: absolute;
+  }
+  .minggu-close .minggu-title {
+    left: calc(48 * var(--u));
+    top: calc(56 * var(--u));
+    font-size: calc(142 * var(--u));
+    letter-spacing: -0.01em;
+  }
+  .minggu-close .minggu-hand {
+    left: calc(1079 * var(--u));
+    top: calc(166 * var(--u));
+    margin: 0;
+    font-size: calc(60 * var(--u));
+    -webkit-text-stroke-width: calc(1.2 * var(--u));
+  }
+  .minggu-close address {
+    left: var(--edge);
+    top: calc(290 * var(--u));
+    display: flex;
+    gap: calc(94 * var(--u));
+    margin: 0;
+    font-size: clamp(16px, calc(21 * var(--u)), 30px);
+  }
+  .minggu-close .minggu-button {
+    right: var(--edge);
+    top: calc(296 * var(--u));
+  }
+}
+
+/* ==== What moves ==== */
+
+/* The opening: the letters drop in, he comes up, the stroke is drawn. */
+[data-motion] .minggu-booth {
+  visibility: visible;
+  animation: minggu-off 160ms 2080ms linear both;
+}
+[data-motion] .minggu-word path {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: minggu-drop 860ms calc(80ms + 75ms * var(--i)) both;
+}
+[data-motion] .minggu-swash {
+  animation: minggu-draw 700ms 1500ms var(--ease-quint) both;
+}
+[data-motion] .minggu-well {
+  animation: minggu-paws 140ms 2050ms linear both;
+}
+[data-motion] .minggu-cat {
+  animation: minggu-peek 1450ms 700ms both;
+}
+[data-motion] .minggu-hero .minggu-copy > * {
+  animation: minggu-rise 600ms 500ms var(--ease-quint) both;
+}
+[data-motion] .minggu-hero .minggu-copy > :nth-child(2) {
+  animation-delay: 580ms;
+}
+[data-motion] .minggu-hero .minggu-copy > :nth-child(3) {
+  animation-delay: 660ms;
+}
+[data-motion] .minggu-note .minggu-written {
+  animation: minggu-draw 700ms 2100ms ease-in-out both;
+}
+[data-motion] .minggu-note .minggu-written:not(:first-child) {
+  animation-delay: 0ms;
+}
+[data-motion] .minggu-steam {
+  animation: minggu-steam 2800ms 2300ms linear 3 both;
+}
+[data-motion]:not([data-ready]) .minggu-hero * {
+  animation-play-state: paused;
+}
+@keyframes minggu-off {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes minggu-drop {
+  0% {
+    transform: translateY(-190%) rotate(-9deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  52% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  60% {
+    transform: scale(1.05, 0.9);
+    animation-timing-function: ease-in-out;
+  }
+  78% {
+    transform: translateY(-4%) scale(0.98, 1.03);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes minggu-peek {
+  0% {
+    transform: translateY(100%);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  26% {
+    transform: translateY(46%);
+  }
+  58% {
+    transform: translateY(46%);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes minggu-paws {
+  from {
+    clip-path: inset(-10% -10% 4.6% -10%);
+  }
+  to {
+    clip-path: inset(-10% -10% -2% -10%);
+  }
+}
+@keyframes minggu-draw {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  to {
+    clip-path: inset(-10% -4% -10% 0);
+  }
+}
+@keyframes minggu-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+@keyframes minggu-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(14%) scale(0.9, 0.8);
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22%) scale(1.16, 1.1);
+  }
+}
+
+/* As a part comes into view. */
+[data-motion] [data-enter='rise']:not([data-in]) {
+  opacity: 0;
+  transform: translateY(32px);
+}
+[data-motion] [data-enter='rise'] {
+  transition:
+    opacity 700ms calc(90ms * var(--i, 0)) var(--ease-quint),
+    transform 800ms calc(90ms * var(--i, 0)) var(--ease-quint);
+}
+[data-motion] [data-enter='set']:not([data-in]) {
+  opacity: 0;
+  transform: translate(-30%, 16%) rotate(-16deg);
+}
+[data-motion] [data-enter='set'] {
+  transition:
+    opacity 300ms,
+    transform 1000ms var(--ease-quint);
+}
+[data-motion] [data-enter='write']:not([data-in]) .minggu-written,
+[data-motion] [data-enter='labels']:not([data-in]) .minggu-written,
+[data-motion] [data-enter='days']:not([data-in]) .minggu-written {
+  visibility: hidden;
+}
+[data-motion] [data-enter='write'][data-in] .minggu-written {
+  animation: minggu-draw 900ms 350ms ease-in-out both;
+}
+[data-motion] [data-enter='labels'][data-in] .minggu-written {
+  animation: minggu-draw 520ms calc(150ms + 130ms * var(--i)) ease-in-out both;
+}
+[data-motion] .minggu-purr .minggu-written {
+  animation: minggu-draw 420ms ease-in-out both;
+}
+[data-motion] [data-enter='days']:not([data-in]) .minggu-strike {
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+[data-motion] [data-enter='days'][data-in] .minggu-strike {
+  animation: minggu-stroke 300ms calc(300ms + 170ms * var(--n)) ease-in-out both;
+}
+[data-motion] [data-enter='days'][data-in] .minggu-written {
+  animation: minggu-draw 340ms calc(480ms + 170ms * var(--n)) ease-in-out both;
+}
+@keyframes minggu-stroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.minggu-days li:nth-child(1) {
+  --n: 0;
+}
+.minggu-days li:nth-child(2) {
+  --n: 1;
+}
+.minggu-days li:nth-child(3) {
+  --n: 2;
+}
+.minggu-days li:nth-child(4) {
+  --n: 3;
+}
+.minggu-days li:nth-child(5) {
+  --n: 4;
+}
+.minggu-days li:nth-child(6) {
+  --n: 5;
+}
+.minggu-days li:nth-child(7) {
+  --n: 6;
+}
+
+/* The day comes in from the right, an hour at a time; then the lamp. */
+[data-motion] [data-enter='day']:not([data-in]) .minggu-light:not(:first-child) {
+  --at: 1;
+}
+[data-motion] [data-enter='day']:not([data-in]) .minggu-clock button {
+  opacity: 0;
+}
+[data-motion] [data-enter='day'][data-in] .minggu-clock button {
+  animation: minggu-off 500ms calc(400ms + 160ms * var(--i)) linear reverse backwards;
+}
+[data-motion] [data-enter='day']:not([data-in]) .minggu-lamp {
+  opacity: 0;
+}
+[data-motion] [data-enter='day'][data-in] .minggu-lamp {
+  animation: minggu-lamp 900ms 1300ms linear backwards;
+}
+@keyframes minggu-lamp {
+  0%,
+  12%,
+  26%,
+  44% {
+    opacity: 0;
+  }
+  14%,
+  24% {
+    opacity: 0.55;
+  }
+  46%,
+  58% {
+    opacity: 0.8;
+  }
+  62% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* He lands on his name; it gives, and he sleeps on. */
+[data-motion] [data-enter='bed']:not([data-in]) .minggu-fall {
+  transform: translateY(var(--above));
+}
+[data-motion] [data-enter='bed'][data-in] .minggu-fall {
+  animation: minggu-land 1300ms 250ms both;
+}
+[data-motion] [data-enter='bed'][data-in] > .minggu-title {
+  animation: minggu-give 1300ms 250ms both;
+}
+[data-motion] [data-enter='bed'][data-in] .minggu-breath {
+  animation: minggu-breathe 2400ms 1700ms steps(12) infinite alternate;
+}
+@keyframes minggu-land {
+  0% {
+    transform: translateY(var(--above)) rotate(-7deg);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.7);
+  }
+  42% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  52% {
+    transform: translateY(9%) scale(1.03, 0.93);
+    animation-timing-function: ease-in-out;
+  }
+  72% {
+    transform: translateY(-2.6%) scale(0.99, 1.02);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes minggu-give {
+  0%,
+  42% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  52% {
+    transform: scale(1.02, 0.88);
+    animation-timing-function: ease-in-out;
+  }
+  72% {
+    transform: scale(0.995, 1.03);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: none;
+  }
+}
+/* A quarter at a time, in small steps: a breath is too slow to need every frame. */
+@keyframes minggu-breathe {
+  0% {
+    transform: scale(1, 1);
+  }
+  25% {
+    transform: scale(1.0006, 1.0032);
+  }
+  50% {
+    transform: scale(1.002, 1.011);
+  }
+  75% {
+    transform: scale(1.0034, 1.0188);
+  }
+  100% {
+    transform: scale(1.004, 1.022);
+  }
+}
+
+/* The house: its windows light up, the sign is painted. */
+[data-motion] [data-enter='dusk'] .minggu-front-dark {
+  opacity: 1;
+}
+[data-motion] [data-enter='dusk'][data-in] .minggu-front-dark {
+  animation: minggu-lamp 1100ms 500ms linear reverse both;
+}
+[data-motion] [data-enter='dusk']:not([data-in]) .minggu-title {
+  visibility: hidden;
+}
+[data-motion] [data-enter='dusk'][data-in] .minggu-title {
+  animation: minggu-draw 1700ms 900ms cubic-bezier(0.5, 0.1, 0.4, 0.95) both;
+}
+
+/* The table is seen from a little closer until it is all in view. */
+@media (min-width: 64rem) {
+  @supports (animation-timeline: view()) {
+    [data-motion] .minggu-cloth {
+      animation: minggu-back linear both;
+      animation-timeline: view();
+      animation-range: entry 0% contain 60%;
+    }
+    @keyframes minggu-back {
+      from {
+        transform: scale(1.12);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .minggu-page *,
+  html:has(.minggu-page) {
+    scroll-behavior: auto;
+    transition: none !important;
+  }
+}

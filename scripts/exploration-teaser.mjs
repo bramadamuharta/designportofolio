@@ -21,7 +21,10 @@ const VIEW = { width: 1440, height: 960 };
 /** The film's size: sharp in the popup, and still light. */
 const FILM = { width: 1200, height: 800 };
 
-/** What is filmed: seconds, and where the page is scrolled to by then (its own px). */
+/**
+ * What is filmed: seconds, and where the page is scrolled to by then (its own px); `press`
+ * is what is clicked on the way.
+ */
 const films = {
   speed: {
     wipe: '#ff4b1f',
@@ -36,6 +39,46 @@ const films = {
       [7.1, 2790],
     ],
     opening: 2.9,
+  },
+  minggu: {
+    wipe: '#b0413a',
+    scroll: [
+      [0, 0],
+      [0.7, 0],
+      [1.8, 1050],
+      [3.6, 1050],
+      [4.6, 2050],
+      [5.4, 2050],
+      [6.6, 3950],
+      [9, 3950],
+      [9.9, 4900],
+      [11.4, 4900],
+    ],
+    press: [
+      [2.2, '.minggu-tear'],
+      [7.6, '.minggu-clock button:nth-child(4)'],
+    ],
+    opening: 3.2,
+  },
+  afterheat: {
+    wipe: '#ff4f1f',
+    scroll: [
+      [0, 0],
+      [0.7, 0],
+      [1.7, 870],
+      [5.2, 870],
+      [6.2, 2800],
+      [7.4, 2800],
+      [8.6, 6810],
+      [10.4, 6810],
+      [11.6, 10420],
+      [14.9, 10420],
+    ],
+    press: [
+      [8.8, '.heat-services li:nth-child(3) button'],
+      [11.7, '.heat-hold'],
+    ],
+    opening: 2.8,
   },
 };
 
@@ -120,10 +163,14 @@ async function record(part) {
     performance.now = () => now;
     window.requestAnimationFrame = (f) => (queue.set(++id, f), id);
     window.cancelAnimationFrame = (n) => queue.delete(n);
+    // Nothing of the page's own accord: it would come by the real clock.
+    window.setInterval = () => 0;
     const settle = () => new Promise((done) => real(() => real(done)));
     const born = new Map();
     const css = () => {
       for (const a of document.getAnimations()) {
+        // What follows the scroll keeps its own time.
+        if (a.timeline !== document.timeline) continue;
         if (!born.has(a)) { born.set(a, now); a.pause(); }
         const at = now - born.get(a);
         if (at >= a.effect.getComputedTiming().endTime) a.finish(); else a.currentTime = at;
@@ -177,8 +224,9 @@ async function record(part) {
     await run('__film.loaded()');
   };
   const cover = (from, to) => run(`__film.wipe(${JSON.stringify(film.wipe)}, ${from}, ${to})`);
+  const press = (selector) => run(`document.querySelector(${JSON.stringify(selector)}).click()`);
   await open();
-  await part({ step, shoot, cover, send });
+  await part({ step, shoot, cover, press, send });
   browser.kill('SIGKILL');
   return frames;
 }
@@ -189,7 +237,7 @@ const WIPE = 0.4;
 const smooth = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 let poster;
 
-const tour = async ({ step, shoot, cover, send }) => {
+const tour = async ({ step, shoot, cover, press, send }) => {
   for (let i = 0; i < film.opening * FPS; i++) await step();
   await shoot();
   poster = await send('Page.captureScreenshot', { format: 'png' });
@@ -197,6 +245,8 @@ const tour = async ({ step, shoot, cover, send }) => {
   for (let i = 1; i <= end * FPS; i++) {
     const t = i / FPS;
     const next = film.scroll.findIndex(([at]) => at >= t);
+    const pressed = film.press?.find(([at]) => at > t - 1 / FPS && at <= t);
+    if (pressed) await press(pressed[1]);
     const [[t0, y0], [t1, y1]] = [film.scroll[next - 1], film.scroll[next]];
     await step(y0 + (y1 - y0) * smooth((t - t0) / (t1 - t0)));
     if (t > end - WIPE) await cover(0, smooth((t - end + WIPE) / WIPE));

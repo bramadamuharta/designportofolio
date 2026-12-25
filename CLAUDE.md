@@ -242,6 +242,38 @@ same in every picture (the white mesh shoe with the forked green panel, Brama's 
 On its page the inspector's `first-action` (the button's fill is drawn by `::before`), `no-footage`, `off-centre` (the player's
 hand reaches the edge) and `untitled-section` (the racket's heading is far down its section) are accepted.
 
+**Kedai Minggu** (`routes/exploration/Minggu.tsx`, `components/exploration/minggu/`; Figma "Web Design", node 27:30): a
+coffee house where every day is Sunday, in soft vintage colours, with Oyen, the cat who runs it. Placed in units of the
+Figma frame like SPEED (`--u`). **Its photographs are taken apart, so that things in them can move**: the first screen is one
+picture (`room`) with an empty booth laid over the cat, the cat cut out, his cup in front of him (`mug`) and nine positions
+of his eyelids side by side (`lids`, `lids.ts`). The lids follow the curve of the eye with the lash line on their edge; a
+closed-eyes picture wiped in from above looked wrong (Brama, 2026-12-25). The four lights of the room, the lit lamp and
+the unlit front of the house are baked into pictures too, so nothing is blended or blurred while the page runs. The
+calendar (`sheets.ts`) tears by its button, a click or a pull with the mouse; a finger scrolls the page and tears with a tap.
+The hours (`light.ts`) are windows as wide as the room, moved by transforms only. Measured: 0 ms/s of GPU at rest, 47 ms/s
+and 60 frames a second while scrolling. When filming a new page, its `teaser.mp4` must exist before its entry in
+`content/playground.ts` does, or the build is refused; `press` in the film script clicks things on the way.
+On its page the inspector's `headline-lines` (the handwritten notes and labels), `covered-text` (sheets of the calendar lie
+on one another), `late-title` (the h1 comes in with the opening), `no-title` at 768 (the word fills the first screen, the h1 is
+under the picture), `edge-text` and `side-scroll` (on a phone the table is moved along with a finger),
+`mixed-font-headline`, `size-count`, `no-footage` and `off-centre` are accepted.
+
+**Afterheat** (`routes/exploration/Afterheat.tsx`, `components/exploration/afterheat/`; Figma "Web Design", node 35:295): a
+design studio seen through a heat camera, in the navy, cyan and orange of Brama's reference (he turned the name DEMAM down;
+names he likes are short, strong English ones). Placed in units of the Figma frame like the others (`--u`). **Its pictures
+are heat, not colour**: `assets/explorations/afterheat/heat/` holds grey files whose value is how warm a point is, and
+`ramp.ts` (tested) is the one set of colours they are painted with, so a touch really warms a picture and it cools again.
+`stove.ts` is a single WebGL2 canvas off the page that paints every glass and is copied onto it; `warm-glass.ts` decides when
+(never at rest); `field.ts` (tested) is the warmth a hand leaves, `steps.ts` the footprints that come one by one, `hold.ts` the
+button at the end that warms the hand while it is held (a tap or a key does it too). To change a picture, change its grey
+file **and** the coloured still of the same name beside it: the stills are what reduced motion and a browser without WebGL
+get. A line of `.heat-type` (Anton) is exactly as high as its capitals, so Figma's own tops can be used as they are.
+Measured: 0 ms/s of GPU at rest, 13 beside the sleeper who breathes (8 frames a second), 58 and 60 frames a second while
+scrolling, 91 while a picture is being touched; capped at 1.3 million pixels a glass and 60 frames, on a 120 Hz screen too.
+On its page the inspector's `few-pictures`, `lopsided` and `blank-gap` (the pictures are canvases, which it does not count),
+`gradient-text` (the letters filled with the same heat), `eyebrow` (a date printed on a poster), `covered-text` (checked by
+hand: nothing covers it), `palette-cream` (the hottest colour), `size-count` and `no-footage` are accepted.
+
 Content that is still missing is listed at the top of `src/content/site.ts` (team photos).
 Never fill a gap with a placeholder colour block or invented work. The works list holds six items (Brama, 2026-12-03): five case studies and one "in progress" note (`status: 'in-progress'` in `site.ts`), an honest placeholder, not an invented project, for the next one to replace.
 

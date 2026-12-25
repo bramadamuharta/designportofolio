@@ -9,7 +9,7 @@ import {
 } from 'react';
 import { Link } from 'react-router-dom';
 import { useReducedMotion } from 'motion/react';
-import { watchEntrances } from '@/components/exploration/speed/entrances';
+import { watchEntrances } from '@/components/exploration/entrances';
 import { createFlight, type SpeedFlight } from '@/components/exploration/speed/flight';
 import { layouts, type Layout } from '@/components/exploration/speed/layouts';
 import { numerals, wordmark, type Outline } from '@/components/exploration/speed/letters';

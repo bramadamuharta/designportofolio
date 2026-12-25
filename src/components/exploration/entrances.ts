@@ -1,4 +1,4 @@
-/** Marks every `[data-enter]` in `root` as it first comes into view; `speed.css` moves it. */
+/** Marks every `[data-enter]` in `root` as it first comes into view; the page's own CSS moves it. */
 export function watchEntrances(root: HTMLElement): () => void {
   const seen = new IntersectionObserver(
     (entries) => {

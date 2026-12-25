@@ -6,7 +6,7 @@
  * re-encoded at build time. Every entry is validated when the module loads, so
  * a typo in a category or a missing title fails the build with the shot named.
  *
- * All but Speed come from the Framer Playground
+ * All but Afterheat, Kedai Minggu and Speed come from the Framer Playground
  * (myhumblebee.framer.website/Playground). Their categories were read from the
  * pictures themselves (a phone app or a website); the Framer page had none.
  */
@@ -38,6 +38,26 @@ type ShotEntry = {
 };
 
 const entries: ShotEntry[] = [
+  {
+    file: 'afterheat.png',
+    title: 'Afterheat',
+    category: 'web',
+    page: 'afterheat',
+    alt: {
+      en: 'The landing page of a design studio seen through a heat camera: "Still warm." in letters that go from blue to orange, beside a glowing handprint on cold glass.',
+      id: 'Landing page studio desain lewat kamera panas: tulisan "Still warm." yang berubah dari biru ke oranye, di samping cap tangan menyala di kaca dingin.',
+    },
+  },
+  {
+    file: 'minggu.png',
+    title: 'Kedai Minggu',
+    category: 'web',
+    page: 'minggu',
+    alt: {
+      en: 'The landing page of a coffee house: the word Minggu in large red letters on yellow tiles, and a stern orange cat in a pink scarf behind a cup.',
+      id: 'Landing page kedai kopi: tulisan Minggu besar berwarna merah di dinding ubin kuning, dan kucing oranye berwajah galak bersyal merah muda di belakang cangkir.',
+    },
+  },
   {
     file: 'speed.png',
     title: 'Speed',
@@ -112,30 +132,12 @@ const entries: ShotEntry[] = [
     },
   },
   {
-    file: 'swish.png',
-    title: 'Swish',
-    category: 'web',
-    alt: {
-      en: 'Swish solar company website hero, "The Future of Solar Efficiency Starts Here", over a photo of a solar farm.',
-      id: 'Hero situs perusahaan surya Swish, "The Future of Solar Efficiency Starts Here", di atas foto ladang panel surya.',
-    },
-  },
-  {
     file: 'gotrade-referral.png',
     title: 'Gotrade Referral',
     category: 'mobile',
     alt: {
       en: 'Two phones showing the Gotrade referral flow: invite friends for free stock, and a reward card reveal.',
       id: 'Dua ponsel menampilkan alur referral Gotrade: undang teman untuk saham gratis, dan kartu hadiah yang terbuka.',
-    },
-  },
-  {
-    file: 'gomoon-ai.png',
-    title: 'GoMoon.ai',
-    category: 'web',
-    alt: {
-      en: 'GoMoon.ai landing page, "The AI-Powered Economic Calendar for Smarter Trading", on a dark blue horizon.',
-      id: 'Landing page GoMoon.ai, "The AI-Powered Economic Calendar for Smarter Trading", di atas cakrawala biru gelap.',
     },
   },
   {

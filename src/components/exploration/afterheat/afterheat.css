@@ -1,0 +1,1118 @@
+/* Afterheat (routes/exploration/Afterheat.tsx): a design concept with colours and faces of
+   its own, so they live here and load only with its page. Everything is measured in the
+   units of its Figma frame: --u is one of 1440 across on a wide page, one of 390 on a tall
+   one. Both faces are under the SIL Open Font Licence 1.1 (files via @fontsource). */
+@font-face {
+  font-family: 'Anton';
+  font-display: swap;
+  src: url('../../../assets/fonts/anton-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Host Grotesk';
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('../../../assets/fonts/host-grotesk-latin-wght-normal.woff2') format('woff2');
+}
+
+html:has(.heat-page) {
+  --heat-ground: #020416;
+  --heat-blue: #2fb0ee;
+  --heat-cold: #1b78b8;
+  --heat-colder: #17689f;
+  --heat-orange: #ff4f1f;
+  --heat-pale: #ffe3c8;
+  --heat-text: #eef4fa;
+  --heat-muted: #9fc3dc;
+  background-color: var(--heat-ground);
+  scrollbar-color: var(--heat-cold) var(--heat-ground);
+  scrollbar-gutter: auto;
+  scroll-behavior: smooth;
+}
+html:has(.heat-page) body {
+  background: none;
+}
+
+.heat-page {
+  container-type: inline-size;
+  overflow-x: clip;
+  background: var(--heat-ground);
+  color: var(--heat-text);
+  font-family: 'Host Grotesk', system-ui, sans-serif;
+  font-weight: 400;
+}
+.heat-page ::selection {
+  background: var(--heat-orange);
+  color: var(--heat-ground);
+}
+.heat-page :focus-visible {
+  outline: 3px solid var(--heat-pale);
+  outline-offset: 4px;
+}
+:where(.heat-page) :where(ul, ol, dl, dd) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.heat-sheet {
+  --u: calc(100cqw / 390);
+  --edge: calc(20 * var(--u));
+  --body: clamp(16px, calc(17 * var(--u)), 27px);
+  position: relative;
+}
+.heat-sheet section {
+  position: relative;
+}
+
+/* ---- Type ---- */
+/* A line of these is exactly as high as its capitals: its box begins at their top. */
+.heat-type {
+  font-family: 'Anton', Impact, sans-serif;
+  font-weight: 400;
+  line-height: 0.905;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.heat-line {
+  display: block;
+}
+.heat-lead {
+  font-size: clamp(17px, calc(18 * var(--u)), 30px);
+  line-height: 1.45;
+}
+.heat-muted {
+  color: var(--heat-muted);
+}
+.heat-name {
+  font-size: clamp(18px, calc(20 * var(--u)), 32px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Letters with warmth in them, in three coats: cold, warm, and where the pointer is. */
+.heat-letters {
+  position: relative;
+  display: block;
+  color: var(--heat-blue);
+}
+.heat-letters > * {
+  display: flow-root;
+}
+.heat-letters .heat-line {
+  /* Letters stand a little outside their line, and are painted only inside it. */
+  margin: -0.03em -0.06em;
+  padding: 0.03em 0.06em;
+}
+.heat-warmth,
+.heat-spot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.heat-warmth .heat-line,
+.heat-spot {
+  background-clip: text; /* taste-skill-ignore: letters filled with the same heat as the pictures */
+  color: transparent;
+}
+.heat-warmth .heat-line {
+  background-size: 100% 200%;
+  background-position: 0 calc(var(--i) * 100%);
+}
+.heat-hero-letters .heat-warmth .heat-line {
+  background-image: url('../../../assets/explorations/afterheat/letters-hero.webp');
+}
+.heat-foot-letters .heat-warmth .heat-line {
+  background-image: url('../../../assets/explorations/afterheat/letters-name.webp');
+  background-size: 100% 100%;
+}
+.heat-spot {
+  /* prettier-ignore */
+  background-image: radial-gradient(circle calc(190 * var(--v, var(--u))) at var(--x, 50%) var(--y, 50%), var(--heat-pale), var(--heat-orange) 45%, transparent); /* taste-skill-ignore: the warmth a hand leaves on the letters */
+  opacity: 0;
+  transition: opacity 1500ms linear;
+}
+.heat-sheet[data-motion] .heat-spot[data-on] {
+  opacity: 1;
+  transition-duration: 200ms;
+}
+
+/* ---- Buttons: hot at once, cooling slowly ---- */
+.heat-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: max-content;
+  min-height: clamp(48px, calc(54 * var(--u)), 88px);
+  padding: 0 clamp(20px, calc(22 * var(--u)), 36px);
+  border: 0;
+  background: var(--heat-orange);
+  color: var(--heat-ground);
+  font: inherit;
+  font-size: clamp(16px, calc(17 * var(--u)), 27px);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 1400ms linear,
+    color 900ms linear;
+}
+.heat-button[data-tone='navy'] {
+  background: var(--heat-ground);
+  color: var(--heat-pale);
+}
+.heat-button[data-tone='outline'] {
+  background: var(--heat-ground);
+  color: var(--heat-text);
+  outline: 2px solid var(--heat-blue);
+  outline-offset: -2px;
+}
+.heat-button[data-tone='outline']:focus-visible {
+  outline: 3px solid var(--heat-pale);
+  outline-offset: 4px;
+}
+.heat-arrow {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  transition: transform 260ms var(--ease-quint);
+}
+.heat-button[aria-expanded='true'] .heat-arrow {
+  rotate: 180deg;
+}
+.heat-button:active {
+  transform: scale(0.98);
+}
+.heat-page a:not(.heat-button, .heat-logo) {
+  color: inherit;
+  text-decoration: none;
+  transition: color 1200ms linear;
+}
+@media (hover: hover) {
+  .heat-button:not(.heat-hold):hover {
+    background: var(--heat-pale);
+    color: var(--heat-ground);
+    transition-duration: 120ms;
+  }
+  .heat-button:hover .heat-arrow {
+    transform: translate(3px, -3px);
+  }
+  .heat-page a:not(.heat-button, .heat-logo):hover {
+    color: var(--heat-orange);
+    transition-duration: 80ms;
+  }
+}
+
+/* Its fill is how warm the hand is; it rises, so that it passes the words all at once. */
+.heat-hold {
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.heat-hold::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--heat-orange);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 3200ms linear;
+}
+.heat-hold:is([data-phase='warming'], [data-phase='warm'])::before {
+  transform: none;
+  transition-duration: 2000ms;
+}
+.heat-hold > span {
+  position: relative;
+}
+.heat-hold:is([data-phase='warming'], [data-phase='warm']) {
+  color: var(--heat-ground);
+  transition: color 160ms 920ms linear;
+}
+.heat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(12 * var(--u));
+}
+
+/* ---- A picture: what holds it, and the glass it is painted on ---- */
+.heat-glass {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.heat-glass canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.heat-slot {
+  position: absolute;
+  inset: 0;
+}
+.heat-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+:where(.heat-sheet section > :not(.heat-glass)) {
+  position: relative;
+}
+
+/* ---- The bar ---- */
+.heat-bar {
+  position: absolute;
+  inset: calc(16 * var(--u)) var(--edge) auto;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.heat-bar .heat-button {
+  min-height: clamp(44px, calc(44 * var(--u)), 72px);
+  padding: 0 clamp(14px, calc(16 * var(--u)), 28px);
+}
+.heat-logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-size: calc(26 * var(--u));
+  text-decoration: none;
+}
+.heat-nav {
+  display: none;
+}
+
+/* ---- The first screen ---- */
+.heat-hero {
+  height: calc(960 * var(--u));
+  padding: calc(88 * var(--u)) var(--edge) 0;
+}
+.heat-hero .heat-slot {
+  inset: calc(520 * var(--u)) auto auto calc(-24 * var(--u));
+  width: calc(440 * var(--u));
+  height: calc(440 * var(--u));
+}
+.heat-hero h1 {
+  letter-spacing: -0.018em;
+  font-size: calc(193.6 * var(--u));
+}
+.heat-hero .heat-line + .heat-line {
+  margin-top: calc(3 * var(--u));
+  font-size: 0.7076em;
+  letter-spacing: -0.018em;
+}
+.heat-hero .heat-lead {
+  margin-top: calc(22 * var(--u));
+}
+.heat-hero > .heat-button {
+  margin-top: calc(20 * var(--u));
+}
+
+/* ---- The studio ---- */
+.heat-studio {
+  padding: calc(400 * var(--u)) var(--edge) 0;
+}
+.heat-studio .heat-glass {
+  height: calc(360 * var(--u));
+}
+.heat-studio > .heat-type {
+  font-size: calc(73 * var(--u));
+}
+.heat-studio .heat-line + .heat-line {
+  margin-top: calc(8 * var(--u));
+}
+.heat-studio .heat-lead {
+  display: grid;
+  gap: calc(16 * var(--u));
+  margin-top: calc(24 * var(--u));
+}
+
+/* ---- The work ---- */
+.heat-work {
+  display: grid;
+  padding: calc(120 * var(--u)) var(--edge) 0;
+}
+.heat-work > .heat-type {
+  color: var(--heat-blue);
+  font-size: calc(81 * var(--u));
+}
+.heat-work > .heat-type .heat-line + .heat-line {
+  margin-top: calc(8 * var(--u));
+  color: var(--heat-orange);
+}
+.heat-work > .heat-lead {
+  margin-top: calc(24 * var(--u));
+}
+.heat-pieces {
+  display: grid;
+  gap: calc(56 * var(--u));
+  margin-top: calc(48 * var(--u));
+}
+/* The words on a poster keep their size to it. */
+.heat-poster {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 520 / 780;
+}
+:is([data-piece='red-hour'], [data-piece='low-end']) .heat-poster {
+  aspect-ratio: 800 / 920;
+}
+[data-piece='last-lap'] .heat-poster {
+  aspect-ratio: 350 / 400;
+}
+[data-piece='dead-air'] .heat-poster {
+  aspect-ratio: 520 / 600;
+}
+[data-piece='night-tiger'] .heat-slot {
+  inset: 0 -3.76% -7.5%;
+}
+.heat-poster-words {
+  position: absolute;
+  inset: auto 5.4cqw 5.4cqw;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2.8cqw;
+  pointer-events: none;
+}
+.heat-notes {
+  color: var(--heat-pale);
+  font-size: max(16px, 3.8cqw);
+  font-weight: 500;
+  line-height: 1.45;
+}
+[data-piece='red-hour'] .heat-poster-words {
+  inset: 13cqw auto auto 16.5cqw;
+  flex-direction: column;
+  gap: 4cqw;
+  width: 67cqw;
+  padding: 5.4cqw 4.5cqw 4.5cqw;
+  background: var(--heat-ground);
+  color: var(--heat-orange);
+}
+[data-piece='red-hour'] .heat-type .heat-line {
+  font-size: 44.5cqw;
+}
+[data-piece='red-hour'] .heat-type .heat-line + .heat-line {
+  margin-top: 2cqw;
+  font-size: 31.1cqw;
+}
+[data-piece='red-hour'] .heat-notes {
+  font-size: max(15px, 4.2cqw);
+}
+[data-piece='red-hour'] .heat-notes .heat-line + .heat-line {
+  color: var(--heat-muted);
+  font-weight: 400;
+}
+[data-piece='night-tiger'] .heat-type {
+  color: var(--heat-pale);
+  font-size: 21.3cqw;
+}
+[data-piece='first-call'] .heat-type {
+  color: var(--heat-blue);
+  font-size: 23.4cqw;
+}
+[data-piece='low-end'] .heat-poster-words {
+  inset: 3.5cqw 4.5cqw 4.5cqw;
+  justify-content: space-between;
+}
+[data-piece='low-end'] .heat-type {
+  color: var(--heat-pale);
+  font-size: 29.3cqw;
+}
+[data-piece='last-lap'] .heat-poster-words {
+  inset: 5.4cqw;
+  justify-content: space-between;
+}
+[data-piece='last-lap'] .heat-type {
+  font-size: 27.6cqw;
+}
+[data-piece='last-lap'] .heat-notes {
+  align-self: flex-end;
+  color: var(--heat-text);
+}
+[data-piece='dead-air'] .heat-type {
+  color: var(--heat-blue);
+  font-size: 28cqw;
+}
+.heat-caption {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: calc(3 * var(--u)) 1em;
+  margin-top: calc(18 * var(--u));
+}
+.heat-caption p {
+  color: var(--heat-muted);
+}
+.heat-caption .heat-name + .heat-name {
+  font-weight: 500;
+}
+.heat-caption p:last-child {
+  grid-column: 1 / -1;
+  font-size: clamp(16px, calc(16 * var(--u)), 26px);
+  line-height: 1.45;
+}
+
+.heat-archive {
+  margin-top: calc(96 * var(--u));
+}
+.heat-archive > .heat-type {
+  color: var(--heat-cold);
+  font-size: calc(77 * var(--u));
+}
+.heat-archive > .heat-type .heat-line + .heat-line {
+  margin-top: calc(9 * var(--u));
+  font-size: calc(51.5 * var(--u));
+}
+.heat-archive > .heat-lead {
+  max-width: 21em;
+  margin: calc(18 * var(--u)) 0 calc(24 * var(--u));
+  color: var(--heat-muted);
+}
+.heat-years {
+  display: grid;
+  gap: calc(28 * var(--u));
+  margin-top: calc(40 * var(--u));
+}
+.heat-years[hidden] {
+  display: none;
+}
+.heat-years dt {
+  color: var(--heat-muted);
+  font-size: var(--body);
+}
+.heat-years dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em 0.7em;
+  margin-top: calc(8 * var(--u));
+  color: var(--heat-blue);
+  font-size: calc(30 * var(--u));
+}
+.heat-years > :nth-child(2) dd {
+  color: color-mix(in srgb, var(--heat-blue), var(--heat-cold));
+}
+.heat-years > :nth-child(3) dd {
+  color: var(--heat-cold);
+}
+.heat-years > :nth-child(4) dd {
+  color: var(--heat-colder);
+}
+
+/* ---- What the studio does ---- */
+/* On a tall page the picture stands over the list, so that a choice is seen at once. */
+.heat-services {
+  display: flex;
+  flex-direction: column;
+  padding: calc(120 * var(--u)) var(--edge) 0;
+  /* A link here shows the whole list, not the room above it. */
+  scroll-margin-top: calc(-96 * var(--u));
+}
+.heat-small-title {
+  font-size: clamp(20px, calc(22 * var(--u)), 38px);
+  font-weight: 600;
+}
+.heat-services ul {
+  display: grid;
+  order: 2;
+  gap: calc(11 * var(--u));
+  justify-items: start;
+  margin-top: calc(20 * var(--u));
+}
+.heat-services .heat-type {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--heat-cold);
+  font-size: calc(66 * var(--u));
+  cursor: pointer;
+  transition: color 1300ms linear;
+}
+.heat-services .heat-type[aria-pressed='true'] {
+  color: var(--heat-orange);
+  transition-duration: 140ms;
+}
+.heat-services > div {
+  display: contents;
+}
+.heat-service .heat-glass {
+  position: relative;
+  order: 1;
+  margin-top: calc(18 * var(--u));
+  aspect-ratio: 350 / 260;
+}
+.heat-service-words {
+  order: 3;
+  margin-top: calc(18 * var(--u));
+}
+.heat-service p {
+  margin-top: calc(6 * var(--u));
+  color: var(--heat-muted);
+  font-size: var(--body);
+  line-height: 1.45;
+}
+
+/* ---- Sleep on it ---- */
+.heat-sleep {
+  margin-top: calc(120 * var(--u));
+  padding: calc(40 * var(--u)) var(--edge) 0;
+}
+.heat-sleep .heat-glass {
+  height: calc(450 * var(--u));
+}
+.heat-sleep .heat-slot {
+  height: calc(490 * var(--u));
+}
+.heat-sleep > .heat-type {
+  letter-spacing: -0.014em;
+  font-size: calc(81.3 * var(--u));
+}
+.heat-sleep ol {
+  display: grid;
+  gap: calc(32 * var(--u));
+  margin-top: calc(360 * var(--u));
+}
+.heat-sleep li .heat-type {
+  color: var(--heat-blue);
+  font-size: calc(46 * var(--u));
+}
+.heat-sleep li:last-child .heat-type {
+  color: var(--heat-orange);
+}
+.heat-sleep li p {
+  margin-top: calc(14 * var(--u));
+  font-size: var(--body);
+  line-height: 1.45;
+}
+
+/* ---- Prices ---- */
+.heat-prices {
+  margin-top: calc(110 * var(--u));
+  padding: calc(72 * var(--u)) var(--edge) calc(72 * var(--u));
+  background: var(--heat-orange);
+  color: var(--heat-ground);
+}
+.heat-prices :focus-visible {
+  outline-color: var(--heat-ground);
+}
+.heat-prices > .heat-type {
+  font-size: calc(63 * var(--u));
+}
+.heat-prices ul {
+  display: grid;
+  gap: calc(44 * var(--u));
+  margin-top: calc(48 * var(--u));
+}
+.heat-prices li .heat-type {
+  font-size: calc(76 * var(--u));
+}
+.heat-prices .heat-lead {
+  margin-top: calc(14 * var(--u));
+  font-weight: 500;
+}
+.heat-price {
+  margin-top: calc(8 * var(--u));
+  font-size: clamp(20px, calc(23 * var(--u)), 40px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.heat-prices .heat-actions {
+  margin-top: calc(48 * var(--u));
+  font-size: var(--body);
+  font-weight: 500;
+}
+
+/* ---- The end ---- */
+.heat-contact {
+  height: calc(1040 * var(--u));
+  padding: calc(72 * var(--u)) var(--edge) 0;
+}
+.heat-contact .heat-slot {
+  inset: calc(590 * var(--u)) auto auto calc(-30 * var(--u));
+  width: calc(450 * var(--u));
+  height: calc(450 * var(--u));
+}
+.heat-contact > .heat-type {
+  display: grid;
+}
+.heat-contact > .heat-type > * {
+  grid-area: 1 / 1;
+  color: var(--heat-blue);
+  transition: opacity 260ms 240ms linear;
+}
+.heat-contact > .heat-type > :last-child {
+  color: var(--heat-orange);
+}
+.heat-contact > .heat-type:not([data-warm]) > :last-child,
+.heat-contact > .heat-type[data-warm] > :first-child {
+  opacity: 0;
+  transition-delay: 0ms;
+}
+.heat-contact .heat-type {
+  --k: 0.5833;
+}
+.heat-contact .heat-line {
+  letter-spacing: -0.022em;
+  font-size: calc(288.2 * var(--k) * var(--u));
+}
+.heat-contact .heat-line + .heat-line {
+  margin-top: calc(18 * var(--k) * var(--u));
+  font-size: calc(302.7 * var(--k) * var(--u));
+}
+.heat-contact .heat-type > :last-child .heat-line {
+  font-size: calc(331.9 * var(--k) * var(--u));
+}
+.heat-contact .heat-type > :last-child .heat-line + .heat-line {
+  font-size: calc(234.8 * var(--k) * var(--u));
+}
+.heat-contact > .heat-lead {
+  max-width: 17em;
+  margin: calc(22 * var(--u)) 0 calc(20 * var(--u));
+}
+
+/* ---- The foot ---- */
+.heat-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(28 * var(--u)) calc(20 * var(--u));
+  padding: calc(72 * var(--u)) var(--edge) calc(28 * var(--u));
+  font-size: var(--body);
+  line-height: 1.45;
+}
+.heat-foot h2 {
+  font-weight: 600;
+}
+.heat-foot div p {
+  color: var(--heat-muted);
+}
+.heat-foot > :nth-child(4) {
+  grid-column: 1 / -1;
+}
+.heat-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+.heat-foot > .heat-type {
+  grid-column: 1 / -1;
+  margin-top: calc(20 * var(--u));
+  font-size: calc(91 * var(--u));
+}
+
+/* ---- A wide page, as in Figma ---- */
+@media (min-width: 64rem) {
+  .heat-sheet {
+    --u: calc(100cqw / 1440);
+    --edge: calc(40 * var(--u));
+    --body: max(16px, calc(20 * var(--u)));
+  }
+  .heat-lead {
+    font-size: max(17px, calc(22 * var(--u)));
+  }
+  .heat-name {
+    font-size: max(18px, calc(24 * var(--u)));
+  }
+  .heat-button,
+  .heat-bar .heat-button {
+    min-height: max(46px, calc(62 * var(--u)));
+    padding: 0 calc(26 * var(--u));
+    font-size: max(16px, calc(18 * var(--u)));
+  }
+
+  .heat-bar {
+    inset: calc(20 * var(--u)) var(--edge) auto;
+    justify-content: flex-start;
+  }
+  .heat-bar .heat-button {
+    margin-left: auto;
+  }
+  .heat-logo {
+    width: calc(170 * var(--u));
+    font-size: calc(32 * var(--u));
+  }
+  .heat-nav {
+    display: flex;
+    gap: calc(30 * var(--u));
+    font-size: max(16px, calc(18 * var(--u)));
+    font-weight: 500;
+  }
+  .heat-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .heat-hero {
+    height: calc(900 * var(--u));
+    padding-top: calc(132 * var(--u));
+  }
+  .heat-hero .heat-slot {
+    inset: calc(-20 * var(--u)) auto auto calc(556 * var(--u));
+    width: calc(966.7 * var(--u));
+    height: calc(966.7 * var(--u));
+  }
+  .heat-hero h1 {
+    width: calc(640 * var(--u));
+    font-size: calc(354 * var(--u));
+  }
+  .heat-hero .heat-line + .heat-line {
+    margin-top: calc(1 * var(--u));
+  }
+  .heat-hero .heat-lead {
+    width: calc(500 * var(--u));
+    margin-top: calc(24 * var(--u));
+    line-height: 1.4;
+  }
+  .heat-hero > .heat-button {
+    position: absolute;
+    top: calc(819 * var(--u));
+    margin: 0;
+  }
+
+  .heat-studio {
+    display: grid;
+    grid-template-columns: 1fr calc(480 * var(--u));
+    height: calc(1290 * var(--u));
+    padding-top: calc(890 * var(--u));
+  }
+  .heat-studio .heat-glass {
+    height: calc(810 * var(--u));
+  }
+  .heat-studio > .heat-type {
+    font-size: calc(172 * var(--u));
+  }
+  .heat-studio .heat-line + .heat-line {
+    margin-top: calc(13 * var(--u));
+  }
+  .heat-studio .heat-lead {
+    align-content: start;
+    gap: calc(28 * var(--u));
+    margin-top: calc(-6 * var(--u));
+  }
+
+  .heat-work {
+    grid-template-columns: 1fr calc(400 * var(--u));
+    padding-top: calc(150 * var(--u));
+  }
+  .heat-work > .heat-type {
+    font-size: calc(210 * var(--u));
+  }
+  .heat-work > .heat-type .heat-line + .heat-line {
+    margin-top: calc(35 * var(--u));
+  }
+  .heat-work > .heat-lead {
+    margin-top: 0;
+  }
+  .heat-pieces,
+  .heat-archive {
+    grid-column: 1 / -1;
+  }
+  .heat-pieces {
+    grid-template-columns: repeat(34, 1fr);
+    gap: 0;
+    margin-top: calc(103 * var(--u));
+  }
+  [data-piece='red-hour'] {
+    grid-area: 1 / 1 / 2 / 21;
+  }
+  [data-piece='red-hour'] .heat-poster-words {
+    inset: 17.3cqw auto auto 20.6cqw;
+    width: 58.75cqw;
+  }
+  [data-piece='red-hour'] .heat-type .heat-line {
+    font-size: 38.5cqw;
+  }
+  [data-piece='red-hour'] .heat-type .heat-line + .heat-line {
+    font-size: 26.9cqw;
+  }
+  [data-piece='red-hour'] .heat-notes {
+    font-size: max(15px, 2.75cqw);
+  }
+  [data-piece='night-tiger'] {
+    grid-area: 1 / 22 / 2 / 35;
+    padding-top: calc(140 * var(--u));
+  }
+  [data-piece='first-call'] {
+    grid-area: 2 / 1 / 3 / 14;
+    padding-top: calc(256 * var(--u));
+  }
+  [data-piece='low-end'] {
+    grid-area: 2 / 15 / 3 / 35;
+    padding-top: calc(116 * var(--u));
+  }
+  [data-piece='last-lap'] {
+    grid-area: 3 / 1 / 4 / 35;
+    padding-top: calc(116 * var(--u));
+  }
+  [data-piece='last-lap'] .heat-poster {
+    aspect-ratio: 1360 / 760;
+  }
+  [data-piece='last-lap'] .heat-poster-words {
+    inset: 2.9cqw;
+  }
+  [data-piece='last-lap'] .heat-type {
+    font-size: 12.85cqw;
+  }
+  [data-piece='last-lap'] .heat-notes {
+    font-size: max(16px, 1.62cqw);
+  }
+  [data-piece='low-end'] .heat-notes {
+    font-size: max(16px, 2.75cqw);
+  }
+  [data-piece='dead-air'] {
+    grid-area: 4 / 22 / 5 / 35;
+    padding-top: calc(116 * var(--u));
+  }
+  .heat-caption {
+    margin-top: calc(24 * var(--u));
+  }
+  .heat-caption p:last-child {
+    font-size: max(16px, calc(18 * var(--u)));
+  }
+  /* Beside the last poster, and going on under it once it is open. */
+  .heat-archive {
+    margin-top: calc(-684 * var(--u));
+    min-height: calc(684 * var(--u));
+    pointer-events: none;
+  }
+  .heat-archive > .heat-button {
+    pointer-events: auto;
+  }
+  .heat-archive > .heat-type {
+    width: calc(760 * var(--u));
+    font-size: calc(167.6 * var(--u));
+  }
+  .heat-archive > .heat-type .heat-line + .heat-line {
+    margin-top: calc(18 * var(--u));
+    font-size: calc(112 * var(--u));
+  }
+  .heat-archive > .heat-lead {
+    margin: calc(34 * var(--u)) 0 calc(36 * var(--u));
+  }
+  .heat-years {
+    gap: calc(30 * var(--u));
+    margin-top: calc(400 * var(--u));
+  }
+  .heat-years > div {
+    display: grid;
+    grid-template-columns: calc(160 * var(--u)) 1fr;
+    align-items: baseline;
+  }
+  .heat-years dd {
+    gap: 0.3em 0.8em;
+    margin: 0;
+    font-size: calc(54 * var(--u));
+  }
+
+  .heat-services {
+    scroll-margin-top: calc(-130 * var(--u));
+    flex-direction: row;
+    justify-content: space-between;
+    padding-top: calc(170 * var(--u));
+  }
+  .heat-small-title {
+    font-size: max(20px, calc(28 * var(--u)));
+  }
+  .heat-services ul {
+    gap: calc(19 * var(--u));
+    margin-top: calc(30 * var(--u));
+  }
+  .heat-services .heat-type {
+    font-size: calc(160 * var(--u));
+  }
+  .heat-services > div {
+    display: block;
+  }
+  .heat-service {
+    width: calc(560 * var(--u));
+  }
+  .heat-service .heat-glass {
+    margin: 0;
+    aspect-ratio: 560 / 700;
+  }
+  .heat-service-words {
+    /* The longest of the five, so that nothing under it moves. */
+    min-height: calc(130 * var(--u));
+    margin-top: calc(26 * var(--u));
+  }
+
+  .heat-sleep {
+    margin-top: calc(90 * var(--u));
+    padding-top: calc(74 * var(--u));
+  }
+  .heat-sleep .heat-glass {
+    height: calc(1180 * var(--u));
+  }
+  .heat-sleep .heat-slot {
+    height: calc(1440 * var(--u));
+  }
+  .heat-sleep > .heat-type {
+    font-size: calc(316.1 * var(--u));
+  }
+  .heat-sleep ol {
+    grid-template-columns: repeat(3, calc(400 * var(--u)));
+    gap: calc(70 * var(--u));
+    margin-top: calc(876 * var(--u));
+  }
+  .heat-sleep li .heat-type {
+    font-size: calc(72 * var(--u));
+  }
+  .heat-sleep li p {
+    margin-top: calc(22 * var(--u));
+  }
+
+  .heat-prices {
+    margin-top: calc(118 * var(--u));
+    padding: calc(110 * var(--u)) var(--edge) calc(100 * var(--u));
+  }
+  .heat-prices > .heat-type {
+    font-size: calc(210 * var(--u));
+  }
+  .heat-prices ul {
+    gap: calc(60 * var(--u));
+    margin-top: calc(90 * var(--u));
+  }
+  .heat-prices li {
+    display: grid;
+    grid-template-columns: calc(440 * var(--u)) calc(440 * var(--u)) 1fr;
+    column-gap: calc(40 * var(--u));
+  }
+  .heat-prices li > :first-child {
+    width: calc(520 * var(--u));
+    font-size: calc(120 * var(--u));
+  }
+  .heat-prices li {
+    grid-template-columns: calc(480 * var(--u)) calc(440 * var(--u)) 1fr;
+  }
+  .heat-prices .heat-lead {
+    margin: 0;
+  }
+  .heat-price {
+    margin: 0;
+    font-size: max(20px, calc(30 * var(--u)));
+  }
+  .heat-prices .heat-actions {
+    gap: calc(32 * var(--u));
+    margin-top: calc(76 * var(--u));
+  }
+
+  .heat-contact {
+    height: calc(900 * var(--u));
+    padding-top: calc(150 * var(--u));
+  }
+  /* It fades out behind the foot. */
+  .heat-contact .heat-glass {
+    bottom: calc(-73 * var(--u));
+  }
+  .heat-contact .heat-slot {
+    inset: calc(-27 * var(--u)) auto auto calc(556 * var(--u));
+    width: calc(1000 * var(--u));
+    height: calc(1000 * var(--u));
+  }
+  .heat-contact .heat-type {
+    --k: 1;
+  }
+  .heat-contact > .heat-lead {
+    margin: calc(26 * var(--u)) 0 calc(24 * var(--u));
+    line-height: 1.4;
+  }
+  .heat-actions {
+    gap: calc(16 * var(--u));
+  }
+
+  .heat-foot {
+    grid-template-columns: calc(280 * var(--u)) calc(280 * var(--u)) 1fr calc(400 * var(--u));
+    padding: calc(90 * var(--u)) var(--edge) calc(40 * var(--u));
+  }
+  .heat-foot > :nth-child(4) {
+    grid-column: auto;
+  }
+  .heat-foot > .heat-type {
+    margin-top: calc(40 * var(--u));
+    font-size: calc(353.8 * var(--u));
+  }
+}
+
+/* ---- Motion ---- */
+/* The first screen: its letters are cold until the hand has reached them. */
+[data-motion] .heat-hero .heat-warmth {
+  clip-path: inset(0 0 0 100%);
+}
+[data-motion][data-ready] .heat-hero .heat-warmth {
+  animation: heat-reach 1500ms 500ms var(--ease-quint) both;
+}
+@keyframes heat-reach {
+  from {
+    clip-path: inset(0 0 0 100%);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(-6%);
+    opacity: 1;
+  }
+}
+
+/* Titles arrive hot and cool down to their own colour. */
+[data-motion] [data-enter='cool']:not([data-in]) .heat-line {
+  opacity: 0;
+}
+[data-motion] [data-enter='cool'][data-in] .heat-line {
+  animation: heat-cools 1700ms var(--ease-out) backwards;
+}
+[data-motion] [data-enter='cool'][data-in] .heat-line + .heat-line {
+  animation-delay: 140ms;
+}
+@keyframes heat-cools {
+  0% {
+    color: var(--heat-pale);
+    opacity: 0;
+    transform: translateY(0.14em);
+  }
+  22% {
+    color: var(--heat-pale);
+    opacity: 1;
+  }
+  52% {
+    color: var(--heat-orange);
+  }
+}
+[data-motion] [data-enter='rise'] {
+  transition:
+    opacity 700ms linear,
+    transform 900ms var(--ease-quint);
+}
+[data-motion] [data-enter='rise']:not([data-in]) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+[data-motion] .heat-service-words {
+  animation: heat-words 700ms 200ms linear backwards;
+}
+[data-motion] .heat-years > div {
+  animation: heat-words 600ms calc(var(--i) * 130ms) linear backwards;
+}
+@keyframes heat-words {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heat-page *,
+  .heat-page *::before,
+  html:has(.heat-page) {
+    scroll-behavior: auto;
+    transition: none !important;
+  }
+}
