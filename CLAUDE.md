@@ -200,8 +200,9 @@ it rests while held, while a shot has keyboard focus or is open, and never turns
 under reduced motion. Every shot is also a real `<button>` (`ShotGlobe.tsx`, for screen
 readers and the keyboard); focusing one turns the globe to it.
 
-A click flies the card into `ShotViewer.tsx` (native `<dialog>`, the same glass; previous,
-next, Close) and back into its place. The filters, View (Grid/List) and Category, are the
+A click flies the card into `ShotViewer.tsx` (native `<dialog>`, the same glass) and back into its place.
+Its only buttons are See the live design and Close, one above the other on a phone: no previous and next, by button or by
+arrow key (Brama, 2026-12-25). The filters, View (Grid/List) and Category, are the
 Works' (`FilterGroup.tsx` in `universe/`) and live in the address (`?view=list&category=web`).
 **Grid is Brama's name for the globe** (2026-12-18), and it is the first view.
 The List (`ShotList.tsx`) is the first view under reduced motion and the only one without

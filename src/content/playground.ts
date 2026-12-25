@@ -189,8 +189,6 @@ export const playground = {
   } as Bilingual,
   open: { en: 'Open', id: 'Buka' } as Bilingual,
   close: { en: 'Close', id: 'Tutup' } as Bilingual,
-  previous: { en: 'Previous shot', id: 'Shot sebelumnya' } as Bilingual,
-  next: { en: 'Next shot', id: 'Shot berikutnya' } as Bilingual,
   openPage: { en: 'See the live design', id: 'Lihat desainnya langsung' } as Bilingual,
   newTab: { en: '(opens in a new tab)', id: '(terbuka di tab baru)' } as Bilingual,
   readCase: { en: 'Read the case study', id: 'Baca studi kasusnya' } as Bilingual,

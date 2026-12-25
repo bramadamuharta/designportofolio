@@ -1687,16 +1687,11 @@ body {
     border-color: var(--glass-edge-lit);
     background: var(--glass-lit);
   }
-  .shot-controls .space-button:has(> .space-arrow:only-child) {
-    width: 3rem;
-    padding: 0;
-  }
+  /* On a phone one stands above the other, each as wide as the card (Brama, 2026-12-25). */
   @media (width < 40rem) {
     .shot-controls {
       width: 100%;
-    }
-    .shot-controls > :last-child {
-      flex: 1;
+      flex-direction: column;
     }
   }
   /* On a phone on its side the words stand beside the picture. */
@@ -1707,6 +1702,15 @@ body {
       width: auto;
       height: var(--tall);
       grid-template-columns: auto minmax(0, 13rem);
+    }
+    .shot-controls {
+      width: 100%;
+      flex-direction: column;
+    }
+    .shot-controls .space-button {
+      padding-inline: 0.5rem;
+      gap: 0.375rem;
+      white-space: nowrap;
     }
     .shot-viewer .shot-window {
       height: calc(var(--tall) - 2 * var(--inset));

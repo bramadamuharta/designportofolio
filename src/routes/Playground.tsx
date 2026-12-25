@@ -58,8 +58,7 @@ export function Playground() {
   }, [open]);
 
   const show = (shot: Shot, cell?: number) => {
-    if (!open) button.current = cell === undefined ? shot.id : null;
-    else if (button.current) button.current = shot.id;
+    button.current = cell === undefined ? shot.id : null;
     globe.current?.take(shots.indexOf(shot), cell);
     setOpen(shot);
   };
@@ -115,10 +114,8 @@ export function Playground() {
       </div>
       {open ? (
         <ShotViewer
-          shots={visible}
           shot={open}
           boxOf={boxOf}
-          onChange={show}
           onClosed={() => {
             globe.current?.putBack();
             setOpen(null);

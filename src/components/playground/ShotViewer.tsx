@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { useAnimate, useReducedMotion } from 'motion/react';
 import { Arrow } from '@/components/universe/Arrow';
@@ -10,21 +10,17 @@ import { dialogFlight as F, ease } from '@/lib/motion';
 /**
  * One shot at full size on a card of glass, in a native modal <dialog>. The
  * card flies out of its place on the globe or in the list, and back into it
- * (a FLIP between the two windows). Previous and next are real buttons; the
- * arrow keys do the same, and the globe turns along behind.
+ * (a FLIP between the two windows). It holds that one shot until it is closed:
+ * no way on to the next (Brama, 2026-12-25).
  */
 export function ShotViewer({
-  shots,
   shot,
   boxOf,
-  onChange,
   onClosed,
 }: {
-  shots: readonly Shot[];
   shot: Shot;
   /** Where the shot's own window is on the page, now. */
   boxOf: (shot: Shot) => Box | null;
-  onChange: (shot: Shot) => void;
   onClosed: () => void;
 }) {
   const { t, language } = useI18n();
@@ -108,7 +104,7 @@ export function ShotViewer({
       },
     );
     return () => window.clearTimeout(arrival);
-    // Only when it opens: stepping to another shot changes the picture in place.
+    // Only when it opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -152,20 +148,6 @@ export function ShotViewer({
     onClosed();
   };
 
-  const step = (by: number) => {
-    if (closing.current || shots.length < 2) return;
-    onChange(shots[(shots.indexOf(shot) + by + shots.length) % shots.length]!);
-  };
-
-  // The new picture comes in over the old one's colours.
-  const shown = useRef(shot);
-  useEffect(() => {
-    if (shown.current === shot) return;
-    shown.current = shot;
-    void animate('[data-words], [data-picture]', { opacity: [0, 1] }, { duration: speed(0.3) });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shot]);
-
   return (
     <dialog
       ref={dialog}
@@ -177,10 +159,6 @@ export function ShotViewer({
         void close();
       }}
       onClose={onClosed}
-      onKeyDown={(event) => {
-        if (event.key === 'ArrowRight') step(1);
-        if (event.key === 'ArrowLeft') step(-1);
-      }}
     >
       <div data-veil="" className="shot-veil" onClick={() => void close()} />
       <div
@@ -191,7 +169,6 @@ export function ShotViewer({
         <div data-glass="" className="shot-glass" aria-hidden="true" />
         <div ref={picture} className="shot-window">
           <img
-            key={shot.id}
             data-picture=""
             src={shot.src}
             srcSet={shot.srcSet}
@@ -202,7 +179,6 @@ export function ShotViewer({
           />
           {showsFilm ? (
             <video
-              key={`film-${shot.id}`}
               ref={film}
               src={shot.page!.film}
               width={shot.width}
@@ -247,26 +223,6 @@ export function ShotViewer({
                 {t(playground.readCase)}
                 <Arrow />
               </Link>
-            ) : null}
-            {shots.length > 1 ? (
-              <>
-                <button
-                  type="button"
-                  className="space-glass space-button"
-                  aria-label={t(playground.previous)}
-                  onClick={() => step(-1)}
-                >
-                  <Arrow to="left" />
-                </button>
-                <button
-                  type="button"
-                  className="space-glass space-button"
-                  aria-label={t(playground.next)}
-                  onClick={() => step(1)}
-                >
-                  <Arrow />
-                </button>
-              </>
             ) : null}
             <button
               type="button"
