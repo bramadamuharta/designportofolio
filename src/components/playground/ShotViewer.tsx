@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { useAnimate, useReducedMotion } from 'motion/react';
 import { Arrow } from '@/components/universe/Arrow';
@@ -33,6 +33,12 @@ export function ShotViewer({
   const picture = useRef<HTMLDivElement>(null);
   const closer = useRef<HTMLButtonElement>(null);
   const closing = useRef(false);
+  const film = useRef<HTMLVideoElement>(null);
+  // A design with a page of its own shows its film, but only once the card has landed:
+  // the flight is the still picture's, and nothing is fetched or decoded during it.
+  // It plays by itself with no Pause (Brama, 2026-12-25), and not under reduced motion.
+  const [landed, setLanded] = useState(false);
+  const showsFilm = shot.page !== undefined && landed && !reduced;
   const speed = (seconds: number) => (reduced ? 0 : seconds);
   /** The card's flight, s, at the pace it always had (Brama, 2026-12-18). */
   const FLY = F.sheetIn;
@@ -73,6 +79,7 @@ export function ShotViewer({
       (keyboard ? closer.current! : dialog.current).focus();
     }
     const from = home();
+    const arrival = window.setTimeout(() => setLanded(true), F.sheetIn * 1000 + 150);
     void animate('[data-veil]', { opacity: [0, 1] }, { duration: speed(F.veilIn) });
     if (from) {
       // Only the picture leaves the tile; the glass gathers round it on the way.
@@ -100,6 +107,7 @@ export function ShotViewer({
         delay: speed(from ? FLY * 0.6 : F.contentIn.delay),
       },
     );
+    return () => window.clearTimeout(arrival);
     // Only when it opens: stepping to another shot changes the picture in place.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -107,6 +115,9 @@ export function ShotViewer({
   const close = async () => {
     if (closing.current) return;
     closing.current = true;
+    // The still picture flies home; the film gives way to it at once.
+    film.current?.pause();
+    if (film.current) film.current.style.opacity = '0';
     const to = home();
     const fly = { duration: speed(F.sheetOut), ease: ease.quint };
     await Promise.all([
@@ -189,6 +200,26 @@ export function ShotViewer({
             height={shot.height}
             alt={shot.alt[language]}
           />
+          {showsFilm ? (
+            <video
+              key={shot.id}
+              ref={film}
+              src={shot.page!.film}
+              width={shot.width}
+              height={shot.height}
+              className="shot-film"
+              aria-hidden="true"
+              tabIndex={-1}
+              disablePictureInPicture
+              autoPlay
+              muted
+              loop
+              playsInline
+              onPlaying={(event) => {
+                if (!closing.current) event.currentTarget.style.opacity = '1';
+              }}
+            />
+          ) : null}
           <span data-glass="" className="shot-depth" aria-hidden="true" />
         </div>
         <div className="shot-bar">
@@ -199,6 +230,18 @@ export function ShotViewer({
             <p className="shot-kind">{t(categories[shot.category])}</p>
           </div>
           <div data-words="" className="shot-controls">
+            {shot.page ? (
+              <Link
+                to={shot.page.path}
+                target="_blank"
+                rel="noopener"
+                className="space-glass space-button"
+              >
+                {t(playground.openPage)}
+                <span className="sr-only"> {t(playground.newTab)}</span>
+                <Arrow to="out" />
+              </Link>
+            ) : null}
             {shot.caseSlug ? (
               <Link to={`/case/${shot.caseSlug}`} className="space-glass space-button">
                 {t(playground.readCase)}

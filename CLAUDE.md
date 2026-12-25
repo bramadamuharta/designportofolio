@@ -217,6 +217,31 @@ they are out).
 Shots are listed in `src/content/playground.ts` (validated at load) and their
 files live in `src/assets/shots/`.
 
+### Designs with a page of their own (`/exploration/<page>`)
+
+New Exploration designs are made in five steps (Brama, 2026-12-25): he gives an example, it becomes a full landing page in
+Figma, he reviews it, it is built here and moves, it joins Exploration. Clicking one opens the usual viewer, where a short
+film of the page plays by itself (**no Pause button**, Brama, 2026-12-25; under reduced motion only the still picture), and
+"See the live design" opens the page in a new tab, so Exploration itself never carries it. To add one: `page` on its entry in
+`content/playground.ts`, a lazy route in `App.tsx`, and `scripts/exploration-teaser.mjs`, which films the built page frame by
+frame and writes both the film (`assets/explorations/<page>/teaser.mp4`) and the tile's picture, its first frame.
+
+Such a page is a world of its own: its colours, faces and layout come from its own Figma frame and live in its own CSS file,
+and none of the site's tokens, bars or house style apply to it. The rules on content, pictures, reduced motion, real controls
+and the GPU do. It says that it is a design concept; its names, prices and figures are invented for the design.
+
+**SPEED** (`routes/exploration/Speed.tsx`, `components/exploration/speed/`; Figma "Web Design", node 19:41): a badminton
+brand. Everything is placed in units of the Figma frame (`--u`: 1440 across from 64rem, 390 below, where there is no Figma
+frame). **One ribbon is the whole page**: the shuttle's trail, wrapped round the player's ankle, hit where the chosen shot
+starts, and going on through every section until the shuttle lands on the name. `ribbon.ts` is its geometry and `layouts.ts`
+its two ways (both tested), `flight.ts` draws it: only the short path the tip is in changes, and at rest nothing is drawn at
+all (measured: 0 ms/s of GPU at rest, 29 ms/s and 60 frames a second while scrolling). A piece is behind the pictures or in
+front of them by the page's one stacking order in `speed.css`: never give a section a transform, an opacity or a z-index, or
+its pictures leave that order. Choosing a shot also decides the racket sold in the next section. The product is drawn the
+same in every picture (the white mesh shoe with the forked green panel, Brama's choice): a new picture has to match it.
+On its page the inspector's `first-action` (the button's fill is drawn by `::before`), `no-footage`, `off-centre` (the player's
+hand reaches the edge) and `untitled-section` (the racket's heading is far down its section) are accepted.
+
 Content that is still missing is listed at the top of `src/content/site.ts` (team photos).
 Never fill a gap with a placeholder colour block or invented work. The works list holds six items (Brama, 2026-12-03): five case studies and one "in progress" note (`status: 'in-progress'` in `site.ts`), an honest placeholder, not an invented project, for the next one to replace.
 

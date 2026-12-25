@@ -1,12 +1,12 @@
 /**
- * Exploration: design shots on a globe (the page is /playground).
+ * Exploration: design shots on a globe (the page is /exploration).
  *
  * Shots are listed here by file name; the pictures live in
  * `src/assets/shots/` and are picked up by an import glob, resized and
  * re-encoded at build time. Every entry is validated when the module loads, so
  * a typo in a category or a missing title fails the build with the shot named.
  *
- * The 13 shots come from the Framer Playground
+ * All but Speed come from the Framer Playground
  * (myhumblebee.framer.website/Playground). Their categories were read from the
  * pictures themselves (a phone app or a website); the Framer page had none.
  */
@@ -29,9 +29,25 @@ type ShotEntry = {
   alt: Bilingual;
   /** Case-study slug, when the shot belongs to a published case study. */
   caseSlug?: string;
+  /**
+   * The design is a page of its own at /exploration/<page>, opened in a new tab. Its
+   * short film is `src/assets/explorations/<page>/teaser.mp4` and the picture is that
+   * film's first frame; scripts/exploration-teaser.mjs makes both.
+   */
+  page?: string;
 };
 
 const entries: ShotEntry[] = [
+  {
+    file: 'speed.png',
+    title: 'Speed',
+    category: 'web',
+    page: 'speed',
+    alt: {
+      en: 'Speed badminton website hero, "Made for the jump smash": a player leaps across huge green letters, an orange ribbon trailing the shuttle round her.',
+      id: 'Hero situs bulu tangkis Speed, "Made for the jump smash": seorang pemain melompat di depan huruf hijau raksasa, pita oranye jejak kok melingkarinya.',
+    },
+  },
   {
     file: 'transjakarta-app.png',
     title: 'Transjakarta App',
@@ -170,6 +186,8 @@ export const playground = {
   close: { en: 'Close', id: 'Tutup' } as Bilingual,
   previous: { en: 'Previous shot', id: 'Shot sebelumnya' } as Bilingual,
   next: { en: 'Next shot', id: 'Shot berikutnya' } as Bilingual,
+  openPage: { en: 'See the live design', id: 'Lihat desainnya langsung' } as Bilingual,
+  newTab: { en: '(opens in a new tab)', id: '(terbuka di tab baru)' } as Bilingual,
   readCase: { en: 'Read the case study', id: 'Baca studi kasusnya' } as Bilingual,
 };
 
@@ -193,6 +211,12 @@ const metas = import.meta.glob<{ width: number; height: number }>(
     query: '?as=meta:width;height',
   },
 );
+/** Only their addresses: a film is fetched when its shot is opened. */
+const films = import.meta.glob<string>('/src/assets/explorations/*/teaser.mp4', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+});
 
 export type Shot = {
   id: string;
@@ -200,6 +224,7 @@ export type Shot = {
   category: CategoryKey;
   alt: Bilingual;
   caseSlug?: string;
+  page?: { path: string; film: string };
   src: string;
   srcSet: string;
   width: number;
@@ -223,6 +248,10 @@ function parse(list: ShotEntry[]): Shot[] {
     if (!entry.alt.en.trim() || !entry.alt.id.trim())
       fail(entry.file, 'alt text is required in both languages');
 
+    const film = films[`/src/assets/explorations/${entry.page}/teaser.mp4`];
+    if (entry.page !== undefined && !film)
+      fail(entry.file, `no film at src/assets/explorations/${entry.page}/teaser.mp4`);
+
     const key = `/src/assets/shots/${entry.file}`;
     const src = srcs[key];
     const srcSet = srcSets[key];
@@ -240,6 +269,7 @@ function parse(list: ShotEntry[]): Shot[] {
       category: entry.category,
       alt: entry.alt,
       caseSlug: entry.caseSlug,
+      page: film ? { path: `/exploration/${entry.page}`, film } : undefined,
       src,
       srcSet,
       width: meta.width,

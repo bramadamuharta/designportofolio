@@ -13,6 +13,8 @@ import { loadAbout, loadCaseStudy, loadWorks } from './lib/pages';
 const loadPlayground = () => import('./routes/Playground');
 registerPreload('/exploration', loadPlayground);
 const Playground = lazy(() => loadPlayground().then((m) => ({ default: m.Playground })));
+// The Exploration designs that are pages of their own, opened in a new tab.
+const Speed = lazy(() => import('./routes/exploration/Speed').then((m) => ({ default: m.Speed })));
 const Kit = lazy(() => import('./routes/Kit').then((m) => ({ default: m.Kit })));
 // Works and the case studies (with every case-file block) load on their own
 // too, so the home page does not carry them; the flights fetch them on take-off.
@@ -79,6 +81,14 @@ export function App() {
           element={
             <Suspense fallback={null}>
               <Playground />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/exploration/speed"
+          element={
+            <Suspense fallback={null}>
+              <Speed />
             </Suspense>
           }
         />

@@ -1,0 +1,950 @@
+/* SPEED (routes/exploration/Speed.tsx): a design concept with colours and faces of its
+   own, so they live here and load only with its page. Everything is measured in the units
+   of its Figma frame: --u is one of 1440 across on a wide page, one of 390 on a tall one.
+   Zalando Sans is under the SIL Open Font Licence 1.1 (files via @fontsource). */
+@font-face {
+  font-family: 'Zalando Sans';
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('../../../assets/fonts/zalando-sans-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Zalando Sans SemiExpanded';
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('../../../assets/fonts/zalando-sans-semiexpanded-latin-wght-italic.woff2')
+    format('woff2');
+}
+
+html:has(.speed-page) {
+  --speed-mist: #dceadf;
+  --speed-court: #06452d;
+  --speed-night: #04281c;
+  --speed-flame: #ff4b1f;
+  --speed-white: #ffffff;
+  background-color: var(--speed-mist);
+  scrollbar-color: var(--speed-court) var(--speed-mist);
+  scrollbar-gutter: auto;
+  scroll-behavior: smooth;
+}
+html:has(.speed-page) body {
+  background: none;
+}
+
+.speed-page {
+  container-type: inline-size;
+  overflow-x: clip;
+  background: var(--speed-mist);
+  color: var(--speed-night);
+  font-family: 'Zalando Sans', system-ui, sans-serif;
+  font-weight: 400;
+}
+.speed-page ::selection {
+  background: var(--speed-flame);
+  color: var(--speed-night);
+}
+.speed-page :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+}
+
+.speed-sheet {
+  --u: calc(100cqw / 390);
+  --edge: calc(24 * var(--u));
+  position: relative;
+}
+.speed-sheet section {
+  position: relative;
+}
+
+/* ---- Type ---- */
+.speed-title,
+.speed-name {
+  font-family: 'Zalando Sans SemiExpanded', 'Zalando Sans', system-ui, sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.speed-title {
+  font-size: calc(40 * var(--u));
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+.speed-name {
+  font-size: calc(31 * var(--u));
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+}
+.speed-line {
+  display: block;
+}
+.speed-lead {
+  font-size: clamp(15px, calc(17 * var(--u)), 27px);
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.005em;
+}
+.speed-text {
+  font-size: clamp(15px, calc(16 * var(--u)), 25px);
+  line-height: 1.5;
+}
+.speed-label {
+  font-size: clamp(14px, calc(15 * var(--u)), 22px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* ---- What lies over what: grounds, letters, ribbon, pictures, ribbon, words ---- */
+.speed-letters,
+.speed-hall,
+.speed-paths,
+.speed-floor,
+.speed-net {
+  position: absolute;
+  z-index: 1;
+}
+.speed-ribbon {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+.speed-ribbon[data-ribbon='behind'],
+.speed-shuttle {
+  z-index: 2;
+}
+.speed-player,
+.speed-lunge,
+.speed-shoe,
+.speed-jacket,
+.speed-bag,
+.speed-hands,
+.speed-bench {
+  position: absolute;
+  z-index: 3;
+  height: auto;
+}
+.speed-ribbon[data-ribbon='front'],
+.speed-shuttle[data-layer='front'],
+.speed-impact {
+  z-index: 4;
+}
+.speed-copy,
+.speed-bar,
+.speed-foot,
+.speed-choices,
+.speed-kit > .speed-title {
+  position: absolute;
+  z-index: 5;
+}
+
+.speed-ribbon svg {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  max-width: none;
+  overflow: hidden;
+  fill: var(--speed-flame);
+  pointer-events: none;
+}
+.speed-ribbon svg[data-color='white'] {
+  fill: var(--speed-white);
+}
+.speed-shuttle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(92 * var(--u));
+  max-width: none;
+  height: auto;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+.speed-shuttle[data-shuttle='page'] {
+  width: calc(136 * var(--u));
+}
+.speed-shuttle[hidden] {
+  display: none;
+}
+
+/* ---- Buttons: a slanted stroke, as on a sports shirt ---- */
+.speed-button {
+  --slant: 12px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  min-height: clamp(50px, calc(56 * var(--u)), 76px);
+  padding: 0 calc(16px + var(--slant)) 0 calc(18px + var(--slant));
+  color: var(--speed-night);
+  font-size: clamp(16px, calc(17 * var(--u)), 23px);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+.speed-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--speed-flame);
+  clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  transition: transform 300ms var(--ease-quint);
+}
+.speed-button[data-tone='night'] {
+  color: var(--speed-white);
+}
+.speed-button[data-tone='night']::before {
+  background: var(--speed-night);
+}
+.speed-arrow {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  transition: transform 300ms var(--ease-quint);
+}
+@media (hover: hover) {
+  .speed-button:hover::before {
+    transform: skewX(-8deg) scaleX(1.04);
+  }
+  .speed-button:hover .speed-arrow {
+    transform: translateX(6px);
+  }
+}
+.speed-button:active::before {
+  transform: scale(0.97);
+}
+
+/* ---- The bar and the foot ---- */
+.speed-bar {
+  inset: calc(18 * var(--u)) var(--edge) auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--speed-court);
+}
+.speed-logo {
+  position: relative;
+  display: block;
+  width: calc(92 * var(--u));
+  height: calc(21 * var(--u));
+}
+.speed-logo .speed-letters {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.speed-nav {
+  display: none;
+}
+.speed-nav a,
+.speed-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(15px, calc(15 * var(--u)), 22px);
+  font-weight: 600;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .speed-nav a:hover,
+  .speed-foot a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+}
+.speed-foot {
+  inset: auto var(--edge) calc(14 * var(--u));
+  color: var(--speed-court);
+}
+.speed-foot nav {
+  display: flex;
+  gap: calc(24 * var(--u));
+}
+
+.speed-letters {
+  fill: var(--speed-court);
+  overflow: visible;
+}
+.speed-wordmark {
+  left: calc(6 * var(--u));
+  width: calc(378 * var(--u));
+}
+.speed-copy {
+  left: var(--edge);
+}
+.speed-copy > * + * {
+  margin-top: calc(14 * var(--u));
+}
+
+/* ---- Hero ---- */
+.speed-hero {
+  height: calc(800 * var(--u));
+}
+.speed-hero .speed-wordmark {
+  top: calc(104 * var(--u));
+  height: calc(150 * var(--u));
+}
+.speed-player {
+  left: calc(15 * var(--u));
+  top: calc(88 * var(--u));
+  width: calc(360 * var(--u));
+}
+.speed-hero .speed-copy {
+  top: calc(472 * var(--u));
+  width: calc(326 * var(--u));
+  color: var(--speed-night);
+}
+.speed-hero .speed-title {
+  color: var(--speed-court);
+}
+.speed-hero .speed-button {
+  margin-top: calc(20 * var(--u));
+}
+
+/* ---- Pick your shot ---- */
+.speed-shots {
+  height: calc(790 * var(--u));
+  background: var(--speed-court);
+  color: var(--speed-white);
+}
+.speed-paths {
+  left: 0;
+  top: calc(-800 * var(--u));
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: var(--speed-white);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 8;
+  opacity: 0.75;
+  pointer-events: none;
+}
+.speed-floor {
+  left: 0;
+  top: calc(514 * var(--u));
+  width: 100%;
+  height: calc(4 * var(--u));
+  background: var(--speed-white);
+}
+.speed-net {
+  left: calc(214 * var(--u));
+  top: calc(456 * var(--u));
+  width: calc(19 * var(--u));
+  height: calc(58 * var(--u));
+  fill: var(--speed-white);
+}
+.speed-mesh {
+  fill: none;
+  stroke: var(--speed-white);
+  stroke-width: 1.4;
+  opacity: 0.8;
+}
+.speed-impact {
+  position: absolute;
+  left: calc(318 * var(--u));
+  top: calc(262 * var(--u));
+  width: calc(56 * var(--u));
+  height: calc(56 * var(--u));
+  overflow: visible;
+  fill: none;
+  stroke: var(--speed-white);
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0;
+}
+[data-hit] .speed-impact {
+  opacity: 1;
+}
+.speed-shots .speed-copy {
+  top: calc(44 * var(--u));
+  width: calc(318 * var(--u));
+}
+.speed-choices {
+  inset: calc(544 * var(--u)) var(--edge) auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(22 * var(--u)) calc(16 * var(--u));
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.speed-choice {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.speed-choice .speed-title {
+  display: block;
+  font-size: calc(36 * var(--u));
+  transition:
+    color 200ms var(--ease-standard),
+    transform 400ms var(--ease-quint);
+}
+.speed-choice .speed-label {
+  display: block;
+  margin-top: calc(6 * var(--u));
+}
+.speed-choice:has(:checked) .speed-title {
+  color: var(--speed-flame);
+}
+.speed-choice:has(:focus-visible) {
+  outline: 3px solid var(--speed-white);
+  outline-offset: 8px;
+}
+@media (hover: hover) {
+  .speed-choice:hover .speed-title {
+    transform: translateX(calc(8 * var(--u)));
+  }
+}
+
+/* ---- The racket ---- */
+.speed-racket {
+  height: calc(780 * var(--u));
+  background: var(--speed-flame);
+}
+.speed-numeral {
+  left: calc(-4 * var(--u));
+  top: calc(26 * var(--u));
+  width: calc(398 * var(--u));
+  height: calc(150 * var(--u));
+  fill: var(--speed-white);
+}
+.speed-lunge {
+  left: calc(2 * var(--u));
+  top: calc(32 * var(--u));
+  width: calc(375 * var(--u));
+}
+.speed-racket .speed-copy {
+  top: calc(462 * var(--u));
+  width: calc(328 * var(--u));
+}
+.speed-buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.speed-racket .speed-buy {
+  margin-top: calc(20 * var(--u));
+}
+
+/* ---- The kit ---- */
+.speed-kit {
+  height: calc(1650 * var(--u));
+}
+.speed-kit > .speed-title,
+.speed-kit .speed-name {
+  color: var(--speed-court);
+}
+.speed-kit > .speed-title {
+  left: var(--edge);
+  top: calc(52 * var(--u));
+  width: calc(300 * var(--u));
+}
+.speed-kit .speed-copy > * + *,
+.speed-courts article .speed-copy > * + * {
+  margin-top: calc(9 * var(--u));
+}
+.speed-shoe {
+  left: calc(4 * var(--u));
+  top: calc(140 * var(--u));
+  width: calc(380 * var(--u));
+}
+[data-item='shoe'] .speed-copy {
+  top: calc(410 * var(--u));
+  width: calc(310 * var(--u));
+}
+.speed-jacket {
+  left: calc(8 * var(--u));
+  top: calc(636 * var(--u));
+  width: calc(370 * var(--u));
+}
+[data-item='jacket'] .speed-copy {
+  top: calc(924 * var(--u));
+  width: calc(286 * var(--u));
+}
+.speed-bag {
+  left: calc(178 * var(--u));
+  top: calc(1100 * var(--u));
+  width: calc(200 * var(--u));
+}
+[data-item='bag'] .speed-copy {
+  top: calc(1290 * var(--u));
+  width: calc(150 * var(--u));
+}
+
+/* ---- The courts ---- */
+.speed-courts {
+  height: calc(1770 * var(--u));
+  background: var(--speed-night);
+  color: var(--speed-white);
+}
+.speed-hall {
+  inset: 0 0 auto;
+  width: 100%;
+  height: calc(360 * var(--u));
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+.speed-courts > .speed-copy {
+  top: calc(44 * var(--u));
+  width: calc(312 * var(--u));
+}
+.speed-courts > .speed-copy > .speed-lead {
+  margin-top: calc(262 * var(--u));
+}
+.speed-hands {
+  left: 0;
+  top: calc(512 * var(--u));
+  width: calc(330 * var(--u));
+}
+[data-item='wrap'] .speed-copy {
+  top: calc(862 * var(--u));
+  width: calc(320 * var(--u));
+}
+.speed-bench {
+  left: calc(44 * var(--u));
+  top: calc(1040 * var(--u));
+  width: calc(346 * var(--u));
+}
+[data-item='stay'] .speed-copy {
+  top: calc(1580 * var(--u));
+  left: calc(44 * var(--u));
+  width: calc(310 * var(--u));
+}
+
+/* ---- Your serve ---- */
+.speed-serve {
+  height: calc(650 * var(--u));
+}
+.speed-serve .speed-title {
+  color: var(--speed-court);
+}
+.speed-serve .speed-copy {
+  top: calc(52 * var(--u));
+  width: calc(312 * var(--u));
+}
+.speed-serve .speed-button {
+  margin-top: calc(20 * var(--u));
+}
+.speed-serve .speed-wordmark {
+  top: calc(356 * var(--u));
+  height: calc(150 * var(--u));
+}
+
+/* ==== The wide page: the Figma frame ==== */
+@media (min-width: 64rem) {
+  .speed-sheet {
+    --u: calc(100cqw / 1440);
+    --edge: calc(40 * var(--u));
+  }
+  .speed-title {
+    font-size: calc(64 * var(--u));
+  }
+  .speed-name {
+    font-size: calc(40 * var(--u));
+  }
+  .speed-lead {
+    font-size: clamp(17px, calc(22 * var(--u)), 32px);
+  }
+  .speed-text {
+    font-size: clamp(16px, calc(18 * var(--u)), 26px);
+    line-height: 1.52;
+  }
+  .speed-label {
+    font-size: clamp(15px, calc(18 * var(--u)), 26px);
+  }
+  .speed-button {
+    --slant: calc(13 * var(--u));
+    min-height: clamp(48px, calc(62 * var(--u)), 88px);
+    padding: 0 calc(30 * var(--u)) 0 calc(34 * var(--u));
+    font-size: clamp(16px, calc(18 * var(--u)), 26px);
+  }
+  .speed-bar {
+    inset: calc(21 * var(--u)) var(--edge) auto;
+    justify-content: flex-start;
+  }
+  .speed-bar .speed-button {
+    margin-left: auto;
+  }
+  .speed-logo {
+    width: calc(118 * var(--u));
+    height: calc(26 * var(--u));
+  }
+  .speed-nav {
+    display: flex;
+    gap: calc(40 * var(--u));
+    margin-left: calc(40 * var(--u));
+  }
+  .speed-nav a,
+  .speed-foot a {
+    font-size: clamp(15px, calc(18 * var(--u)), 26px);
+  }
+  .speed-foot {
+    inset: auto var(--edge) calc(38 * var(--u));
+    display: flex;
+    justify-content: space-between;
+  }
+  .speed-foot nav {
+    gap: calc(36 * var(--u));
+  }
+  .speed-shuttle {
+    width: calc(220 * var(--u));
+  }
+  .speed-shuttle[data-shuttle='page'] {
+    width: calc(330 * var(--u));
+  }
+  .speed-wordmark {
+    left: calc(14 * var(--u));
+    width: calc(1412 * var(--u));
+  }
+  .speed-copy > * + * {
+    margin-top: calc(20 * var(--u));
+  }
+
+  .speed-hero {
+    height: calc(870 * var(--u));
+  }
+  .speed-hero .speed-wordmark {
+    top: calc(118 * var(--u));
+    height: calc(330 * var(--u));
+  }
+  .speed-player {
+    left: calc(588 * var(--u));
+    top: calc(52 * var(--u));
+    width: calc(850 * var(--u));
+  }
+  .speed-hero .speed-copy {
+    top: calc(490 * var(--u));
+    width: calc(545 * var(--u));
+  }
+  .speed-hero .speed-lead {
+    margin-top: calc(18 * var(--u));
+  }
+
+  .speed-shots {
+    height: calc(960 * var(--u));
+  }
+  .speed-paths {
+    top: calc(-870 * var(--u));
+    stroke-width: 4;
+    stroke-dasharray: 0.1 16;
+  }
+  .speed-floor {
+    top: calc(720 * var(--u));
+    height: calc(8 * var(--u));
+  }
+  .speed-net {
+    left: calc(701 * var(--u));
+    top: calc(604 * var(--u));
+    width: calc(38 * var(--u));
+    height: calc(116 * var(--u));
+  }
+  .speed-impact {
+    left: calc(1246 * var(--u));
+    top: calc(284 * var(--u));
+    width: calc(120 * var(--u));
+    height: calc(120 * var(--u));
+    stroke-width: 5;
+  }
+  .speed-shots .speed-copy {
+    top: calc(104 * var(--u));
+    width: calc(620 * var(--u));
+  }
+  .speed-shots .speed-lead {
+    width: calc(436 * var(--u));
+    margin-top: calc(27 * var(--u));
+  }
+  .speed-choices {
+    inset: calc(782 * var(--u)) var(--edge) auto;
+    display: flex;
+    justify-content: space-between;
+    gap: calc(20 * var(--u));
+  }
+  .speed-choice .speed-title {
+    font-size: calc(64 * var(--u));
+  }
+  .speed-choice .speed-label {
+    margin-top: calc(10 * var(--u));
+  }
+
+  .speed-racket {
+    height: calc(900 * var(--u));
+  }
+  .speed-numeral {
+    left: calc(-10 * var(--u));
+    top: calc(70 * var(--u));
+    width: calc(1470 * var(--u));
+    height: calc(380 * var(--u));
+  }
+  .speed-lunge {
+    left: calc(20 * var(--u));
+    top: calc(-66 * var(--u));
+    width: calc(930 * var(--u));
+  }
+  .speed-racket .speed-copy {
+    left: calc(985 * var(--u));
+    top: calc(500 * var(--u));
+    width: calc(415 * var(--u));
+  }
+
+  .speed-kit {
+    height: calc(1640 * var(--u));
+  }
+  .speed-kit > .speed-title {
+    top: calc(110 * var(--u));
+    width: calc(760 * var(--u));
+  }
+  .speed-kit .speed-copy > * + *,
+  .speed-courts article .speed-copy > * + * {
+    margin-top: calc(12 * var(--u));
+  }
+  .speed-shoe {
+    left: calc(420 * var(--u));
+    top: calc(120 * var(--u));
+    width: calc(980 * var(--u));
+  }
+  [data-item='shoe'] .speed-copy {
+    top: calc(300 * var(--u));
+    width: calc(330 * var(--u));
+  }
+  .speed-jacket {
+    left: calc(40 * var(--u));
+    top: calc(900 * var(--u));
+    width: calc(720 * var(--u));
+  }
+  [data-item='jacket'] .speed-copy {
+    top: calc(1450 * var(--u));
+    width: calc(480 * var(--u));
+  }
+  [data-item='jacket'] .speed-text {
+    width: calc(400 * var(--u));
+  }
+  .speed-bag {
+    left: calc(1053 * var(--u));
+    top: calc(798 * var(--u));
+    width: calc(306 * var(--u));
+  }
+  [data-item='bag'] .speed-copy {
+    left: calc(800 * var(--u));
+    top: calc(1340 * var(--u));
+    width: calc(230 * var(--u));
+  }
+
+  .speed-courts {
+    height: calc(1700 * var(--u));
+  }
+  .speed-hall {
+    height: calc(810 * var(--u));
+    object-position: 50% 50%;
+  }
+  .speed-courts > .speed-copy {
+    top: calc(84 * var(--u));
+    width: calc(460 * var(--u));
+  }
+  .speed-courts > .speed-copy > .speed-lead {
+    margin-top: calc(24 * var(--u));
+  }
+  .speed-hands {
+    left: calc(40 * var(--u));
+    top: calc(900 * var(--u));
+    width: calc(560 * var(--u));
+  }
+  [data-item='wrap'] .speed-copy {
+    top: calc(1486 * var(--u));
+    width: calc(520 * var(--u));
+  }
+  .speed-courts article .speed-text {
+    max-width: calc(440 * var(--u));
+  }
+  .speed-bench {
+    left: calc(860 * var(--u));
+    top: calc(650 * var(--u));
+    width: calc(540 * var(--u));
+  }
+  [data-item='stay'] .speed-copy {
+    left: calc(860 * var(--u));
+    top: calc(1486 * var(--u));
+    width: calc(540 * var(--u));
+  }
+
+  .speed-serve {
+    height: calc(960 * var(--u));
+  }
+  .speed-serve .speed-copy {
+    top: calc(110 * var(--u));
+    width: calc(446 * var(--u));
+  }
+  .speed-serve .speed-wordmark {
+    top: calc(500 * var(--u));
+    height: calc(340 * var(--u));
+  }
+}
+
+/* ==== Motion. Only where it is wanted: [data-motion] is not there under reduced motion ==== */
+@keyframes speed-slam {
+  from {
+    opacity: 0;
+    transform: translateX(-24%) skewX(-22deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translateX(3%) skewX(7deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes speed-leap {
+  from {
+    opacity: 0;
+    transform: translate(16%, 20%) rotate(9deg) scale(0.86);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes speed-hop {
+  35% {
+    transform: translateY(5%) scaleY(0.93);
+  }
+  65% {
+    transform: translateY(-2.5%) scaleY(1.02);
+  }
+}
+@keyframes speed-lights {
+  from,
+  38% {
+    opacity: 0.12;
+  }
+  46% {
+    opacity: 0.7;
+  }
+  54%,
+  66% {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.speed-letters path {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+[data-motion] {
+  .speed-hero .speed-wordmark path,
+  .speed-player,
+  .speed-hero .speed-copy > * {
+    opacity: 0;
+  }
+  &[data-ready] {
+    .speed-hero .speed-wordmark path {
+      animation: speed-slam 620ms var(--ease-quint) calc(var(--i) * 70ms) both;
+    }
+    .speed-player {
+      animation: speed-leap 1050ms var(--ease-expo) 260ms both;
+    }
+    .speed-hero .speed-copy > * {
+      animation: speed-rise 700ms var(--ease-quint) 640ms both;
+    }
+    .speed-hero .speed-copy > :nth-child(2) {
+      animation-delay: 740ms;
+    }
+    .speed-hero .speed-copy > :nth-child(3) {
+      animation-delay: 840ms;
+    }
+  }
+
+  .speed-numeral path {
+    animation: speed-slam 560ms var(--ease-quint) calc(var(--i) * 60ms) both;
+  }
+
+  [data-enter] {
+    transition:
+      opacity 600ms var(--ease-standard),
+      transform 900ms var(--ease-expo);
+  }
+  [data-enter]:not([data-in]) {
+    opacity: 0;
+  }
+  [data-enter='rise']:not([data-in]) {
+    transform: translateY(calc(28 * var(--u)));
+  }
+  .speed-lead[data-enter='rise'] {
+    transition-delay: 90ms;
+  }
+  .speed-button[data-enter='rise'] {
+    transition-delay: 160ms;
+  }
+  [data-enter='lunge']:not([data-in]) {
+    transform: translate(-9%, 5%) scale(0.92);
+  }
+  /* The shoe brakes hard, the jacket is thrown in, the bag is put down. */
+  [data-enter='shoe']:not([data-in]) {
+    transform: translateX(34%) rotate(5deg);
+  }
+  [data-enter='jacket']:not([data-in]) {
+    transform: translate(-14%, -8%) rotate(-11deg);
+  }
+  [data-enter='bag'] {
+    transform-origin: 50% 100%;
+  }
+  [data-enter='bag']:not([data-in]) {
+    transform: translateY(-9%) rotate(7deg);
+  }
+  [data-enter='wipe'] {
+    clip-path: polygon(0 0, 130% 0, 100% 100%, 0 100%);
+    transition:
+      clip-path 900ms var(--ease-expo),
+      opacity 120ms linear;
+  }
+  [data-enter='wipe']:not([data-in]) {
+    /* Never quite closed: a picture cut to nothing counts as out of view for good. */
+    clip-path: polygon(0 0, 3% 0, 1% 100%, 0 100%);
+  }
+  [data-enter='hall'] {
+    transition: none;
+  }
+  [data-enter='hall'][data-in] {
+    animation: speed-lights 1100ms linear both;
+  }
+  [data-enter='letters'] {
+    transition: none;
+  }
+  [data-enter='letters'] path {
+    opacity: 0;
+  }
+  [data-enter='letters'][data-in] path {
+    animation: speed-slam 620ms var(--ease-quint) calc(var(--i) * 70ms) both;
+  }
+  /* The shuttle comes down on the name: the letters give, nearest first. */
+  &[data-landed] [data-enter='letters'][data-in] path {
+    opacity: 1;
+    animation: speed-hop 460ms var(--ease-quint) calc((4 - var(--i)) * 34ms);
+  }
+}
+@keyframes speed-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
