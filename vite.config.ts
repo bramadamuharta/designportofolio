@@ -54,7 +54,8 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: 'react', test: /node_modules\/(react|react-dom|scheduler)\//, priority: 30 },
-            { name: 'three', test: /node_modules\/three\//, priority: 25 },
+            { name: 'three', test: /node_modules\/three\/build\//, priority: 25 },
+            { name: 'three-tools', test: /node_modules\/three\/examples\//, priority: 25 },
             {
               name: 'router',
               test: /node_modules\/(react-router|react-router-dom)\//,

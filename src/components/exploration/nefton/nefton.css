@@ -1,0 +1,1515 @@
+/* Nefton (routes/exploration/Nefton.tsx): a design concept with colours and a face of its
+   own, so they live here and load only with its page. Everything is measured in the units
+   of its Figma frame: --u is one of 1440 across on a wide page, one of 390 on a tall one.
+   Poppins is under the SIL Open Font Licence 1.1 (files via @fontsource). */
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../assets/fonts/poppins-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../../../assets/fonts/poppins-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../../../assets/fonts/poppins-latin-600-normal.woff2') format('woff2');
+}
+
+html:has(.nef-page) {
+  --nef-ink: #161616;
+  --nef-ground: #1b1b1b;
+  --nef-raised: #292929;
+  --nef-quiet: #2f2f2f;
+  --nef-lit: #3b3b3b;
+  --nef-orange: #ff9f0a;
+  --nef-bright: #ffb53f;
+  --nef-peach: #f3c795;
+  --nef-burnt: #c24a0c;
+  --nef-mist: #e6e4e1;
+  --nef-soft: #b4b1ac;
+  --nef-white: #ffffff;
+  background-color: var(--nef-ground);
+  scrollbar-color: var(--nef-lit) var(--nef-ground);
+  scrollbar-gutter: auto;
+  scroll-behavior: smooth;
+  overflow-anchor: none;
+}
+html:has(.nef-page) body {
+  background: none;
+}
+
+.nef-page {
+  container-type: inline-size;
+  overflow-x: clip;
+  background: var(--nef-ground);
+  color: var(--nef-white);
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
+}
+.nef-page ::selection {
+  background: var(--nef-orange);
+  color: var(--nef-ink);
+}
+.nef-page :focus-visible {
+  outline: 3px solid var(--nef-orange);
+  outline-offset: 4px;
+}
+:where(.nef-page) :where(ul, ol, p) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:where(.nef-page) :where(b, strong, i) {
+  font: inherit;
+}
+:where(.nef-page) :where(img) {
+  max-width: none;
+}
+
+.nef-sheet {
+  --u: calc(100cqw / 390);
+  --edge: calc(20 * var(--u));
+  --small: clamp(14px, calc(15 * var(--u)), 22px);
+  --text: clamp(16px, calc(17 * var(--u)), 26px);
+  --s: calc(0.62 * var(--u));
+  position: relative;
+}
+.nef-sheet section {
+  position: relative;
+  overflow: clip;
+  padding: calc(72 * var(--u)) var(--edge);
+}
+
+/* ---- Type ---- */
+.nef-title {
+  font-size: calc(40 * var(--u));
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.nef-lead {
+  font-size: var(--text);
+  line-height: 1.5;
+}
+.nef-sheet h3 {
+  font-size: clamp(18px, calc(20 * var(--u)), 30px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.nef-note {
+  font-size: var(--text);
+  line-height: 1.5;
+}
+
+/* ---- Buttons ---- */
+.nef-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(48px, calc(54 * var(--u)), 76px);
+  padding: 0 clamp(20px, calc(26 * var(--u)), 44px);
+  border-radius: 999px;
+  background: var(--nef-orange);
+  color: var(--nef-ink);
+  font: inherit;
+  font-size: clamp(16px, calc(17 * var(--u)), 24px);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 260ms var(--ease-quint),
+    color 260ms var(--ease-quint),
+    transform 160ms var(--ease-quint);
+}
+.nef-button[data-tone='dark'] {
+  background: var(--nef-quiet);
+  color: var(--nef-white);
+}
+.nef-button[data-tone='ink'] {
+  background: var(--nef-ink);
+  color: var(--nef-white);
+}
+.nef-button:disabled {
+  background: var(--nef-lit);
+  color: var(--nef-white);
+  cursor: default;
+}
+.nef-button[data-tone='ink']:disabled {
+  background: var(--nef-ink);
+  color: var(--nef-orange);
+}
+.nef-button:not(:disabled):active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .nef-button:not(:disabled):hover {
+    background: var(--nef-bright);
+  }
+  .nef-button[data-tone='dark']:hover,
+  .nef-button[data-tone='ink']:not(:disabled):hover {
+    background: var(--nef-lit);
+  }
+}
+.nef-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(10 * var(--u));
+}
+.nef-link,
+.nef-foot p a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* ---- The name ---- */
+.nef-logo {
+  display: inline-flex;
+  align-items: baseline;
+  margin-left: -0.07em;
+  font-size: calc(26 * var(--u));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.nef-logo > span:first-child {
+  color: var(--nef-orange);
+}
+.nef-logo > i {
+  flex: none;
+  width: 0.6em;
+  height: 0.96em;
+  margin: 0 0.03em -0.015em 0.035em;
+  border: 0.145em solid;
+  border-radius: 1em;
+}
+
+/* ---- The letter O with someone in it ---- */
+.nef-o {
+  --round: calc((var(--w) / 2 - var(--st)) * var(--s));
+  position: relative;
+  display: block;
+  flex: none;
+  width: calc(var(--w) * var(--s));
+  height: calc(var(--h) * var(--s));
+}
+.nef-ring {
+  position: absolute;
+  inset: 0;
+  border: calc(var(--st) * var(--s)) solid;
+  border-radius: 999px;
+}
+[data-tone='orange'] > .nef-ring {
+  background: var(--nef-orange);
+}
+[data-tone='peach'] > .nef-ring {
+  background: var(--nef-peach);
+}
+[data-tone='burnt'] > .nef-ring {
+  background: var(--nef-burnt);
+}
+.nef-in,
+.nef-out {
+  position: absolute;
+  pointer-events: none;
+}
+.nef-in {
+  right: calc(var(--st) * var(--s));
+  bottom: calc(var(--st) * var(--s));
+  left: calc(var(--st) * var(--s));
+  height: calc((1 - var(--neck)) * 1.5 * var(--p) * var(--s));
+  overflow: clip;
+  border-radius: 0 0 var(--round) var(--round);
+}
+.nef-out {
+  bottom: calc((var(--st) + (1 - var(--neck)) * 1.5 * var(--p)) * var(--s) - 1.5px);
+  left: 50%;
+  width: calc(var(--p) * var(--s));
+  height: calc(var(--neck) * 1.5 * var(--p) * var(--s));
+  margin-left: calc(var(--p) / -2 * var(--s));
+  clip-path: inset(-12% -12% 0);
+}
+.nef-in img,
+.nef-out img {
+  position: absolute;
+  width: calc(var(--p) * var(--s));
+  height: auto;
+  transform-origin: 50% 100%;
+}
+/* A pixel lower than its foot, so that no line of the ring's colour shows under it. */
+.nef-in img {
+  bottom: -1px;
+  left: 50%;
+  margin-left: calc(var(--p) / -2 * var(--s));
+}
+.nef-out img {
+  top: 0;
+  left: 0;
+}
+
+/* ---- The bar ---- */
+.nef-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(16 * var(--u)) var(--edge);
+}
+.nef-bar > a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.nef-bar form,
+.nef-bar nav {
+  display: none;
+}
+.nef-bar .nef-button {
+  min-height: max(44px, calc(44 * var(--u)));
+  padding: 0 calc(18 * var(--u));
+  font-size: max(15px, calc(15 * var(--u)));
+}
+.nef-sheet nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--small);
+  text-decoration: none;
+  transition: color 200ms var(--ease-quint);
+}
+@media (hover: hover) {
+  .nef-sheet nav a:hover,
+  .nef-link:hover,
+  .nef-living a:hover,
+  .nef-foot p a:hover {
+    color: var(--nef-orange);
+  }
+}
+
+/* ---- Hero ---- */
+.nef-sheet .nef-hero {
+  padding-top: calc(118 * var(--u));
+  padding-bottom: calc(24 * var(--u));
+}
+/* On a tall page two lines, each as wide as the page: "One", and "of one". */
+.nef-one {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  row-gap: calc(36 * var(--u));
+  column-gap: calc(34 * var(--s));
+  font-weight: 500;
+}
+.nef-word {
+  --s: calc(0.4215 * var(--u));
+  display: flex;
+  align-items: flex-end;
+}
+.nef-one {
+  --s: calc(0.4215 * var(--u));
+}
+.nef-word:nth-of-type(2) {
+  --s: calc(0.72 * var(--u));
+}
+.nef-word b {
+  margin-bottom: calc(-24.6 * var(--s));
+  font-size: calc(188 * var(--s));
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.nef-living {
+  display: flex;
+  justify-content: space-between;
+  margin-top: calc(14 * var(--u));
+  font-size: var(--small);
+}
+.nef-living a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.35em;
+  color: var(--nef-orange);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nef-living strong {
+  color: var(--nef-white);
+  font-weight: 600;
+}
+.nef-hero .nef-lead {
+  margin-top: calc(8 * var(--u));
+}
+.nef-hero .nef-actions {
+  margin-top: calc(18 * var(--u));
+}
+@media (hover: hover) {
+  .nef-hero .nef-o img {
+    transform: translate(calc(var(--lean, 0) * 10 * var(--s)), calc(var(--nod, 0) * 7 * var(--s)))
+      rotate(calc(var(--lean, 0) * 3.4deg));
+    transition: transform 700ms var(--ease-quint);
+  }
+}
+
+/* ---- The shelf ---- */
+.nef-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: calc(6 * var(--u));
+  color: var(--nef-orange);
+  font-size: var(--text);
+  font-weight: 600;
+}
+.nef-trending ul {
+  display: flex;
+  gap: calc(12 * var(--u));
+  margin: calc(18 * var(--u)) calc(-1 * var(--edge)) 0;
+  padding: 0 var(--edge);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--edge);
+  scrollbar-width: none;
+}
+.nef-trending li {
+  position: relative;
+  flex: none;
+  width: calc(250 * var(--u));
+  scroll-snap-align: start;
+}
+.nef-capsule {
+  position: relative;
+  height: calc(400 * var(--u));
+  overflow: clip;
+  border-radius: calc(125 * var(--u));
+}
+.nef-capsule[data-tone='orange'] {
+  background: var(--nef-orange);
+}
+.nef-capsule[data-tone='peach'] {
+  background: var(--nef-peach);
+}
+.nef-capsule[data-tone='burnt'] {
+  background: var(--nef-burnt);
+}
+.nef-capsule[data-tone='mist'] {
+  background: var(--nef-mist);
+}
+.nef-capsule img {
+  position: absolute;
+  top: calc((var(--top) * 0.6 + 8) * var(--u));
+  left: 50%;
+  width: calc(268 * var(--u));
+  height: auto;
+  margin-left: calc(-134 * var(--u));
+}
+.nef-capsule button {
+  display: none;
+}
+.nef-trending h3 {
+  margin-top: calc(16 * var(--u));
+}
+.nef-trending h3,
+.nef-price {
+  text-align: center;
+}
+.nef-price {
+  color: var(--nef-orange);
+  font-size: var(--text);
+}
+.nef-offer {
+  display: flex;
+  justify-content: center;
+  margin-top: calc(12 * var(--u));
+}
+.nef-offer > span {
+  display: none;
+}
+
+/* ---- The reels ---- */
+.nef-make {
+  background: var(--nef-orange);
+  color: var(--nef-ink);
+  text-align: center;
+}
+.nef-make :focus-visible,
+.nef-end :focus-visible {
+  outline-color: var(--nef-ink);
+}
+.nef-stage {
+  --b: calc(0.6 * var(--u));
+  --p: 440;
+  position: relative;
+  height: calc(708 * var(--b));
+  margin: calc(28 * var(--u)) calc(-1 * var(--edge)) 0;
+}
+.nef-mould {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: calc(520 * var(--b));
+  margin-left: calc(-260 * var(--b));
+  border-radius: 999px;
+  background: var(--nef-ink);
+  outline: 0 solid var(--nef-white);
+  outline-offset: 0;
+  transition: outline-width 420ms var(--ease-overshoot);
+}
+[data-kept] .nef-mould {
+  outline-width: calc(14 * var(--b));
+}
+.nef-reel {
+  position: absolute;
+  inset-inline: 0;
+}
+.nef-reel[data-part='hair'] {
+  top: calc(26 * var(--b));
+  height: calc(219.1 * var(--b));
+}
+.nef-reel[data-part='eyes'] {
+  top: calc(251.1 * var(--b));
+  height: calc(146.1 * var(--b));
+}
+.nef-reel[data-part='mouth'] {
+  top: calc(403.2 * var(--b));
+  height: calc(287 * var(--b));
+}
+.nef-strip {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.nef-strip:active {
+  cursor: grabbing;
+}
+.nef-band {
+  position: relative;
+  display: block;
+  width: calc(var(--p) * var(--b));
+  overflow: clip;
+}
+.nef-band img {
+  position: absolute;
+  top: calc((var(--eyes) - var(--from)) * var(--p) * var(--b));
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.nef-band[data-part='hair'] {
+  --from: 0;
+  height: calc(0.498 * var(--p) * var(--b));
+}
+.nef-band[data-part='eyes'] {
+  --from: 0.498;
+  height: calc(0.332 * var(--p) * var(--b));
+}
+.nef-band[data-part='mouth'] {
+  --from: 0.83;
+  height: calc(0.6523 * var(--p) * var(--b));
+  border-radius: 0 0 999px 999px;
+}
+.nef-strip .nef-band {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin-left: calc(var(--p) / -2 * var(--b));
+  transform: translateX(calc(var(--off) * 500 * var(--b)));
+}
+.nef-arrow {
+  --size: max(44px, calc(44 * var(--u)));
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2);
+  border-radius: 50%;
+  background: var(--nef-ink);
+  color: var(--nef-white);
+  cursor: pointer;
+  transform: translateX(calc(var(--way) * 260 * var(--b)));
+  transition:
+    background-color 200ms var(--ease-quint),
+    color 200ms var(--ease-quint);
+}
+.nef-arrow[data-way='-1'] {
+  --way: -1;
+}
+.nef-arrow[data-way='1'] {
+  --way: 1;
+}
+.nef-reel[data-part='hair'] .nef-arrow {
+  top: 68.3%;
+}
+.nef-reel[data-part='mouth'] .nef-arrow {
+  top: 34.1%;
+}
+.nef-arrow svg {
+  display: block;
+  width: 43%;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (hover: hover) {
+  .nef-arrow:hover {
+    background: var(--nef-white);
+    color: var(--nef-ink);
+  }
+}
+.nef-make .nef-actions {
+  justify-content: center;
+  margin-top: calc(28 * var(--u));
+}
+.nef-make .nef-note {
+  margin-top: calc(16 * var(--u));
+}
+
+/* ---- The auction ---- */
+.nef-baron {
+  width: calc(560 * var(--s));
+  margin: calc(90 * var(--u)) auto 0;
+}
+.nef-baron .nef-ring {
+  border: 0;
+}
+.nef-baron[data-nods] img {
+  animation: nef-nod 900ms var(--ease-quint);
+}
+@keyframes nef-nod {
+  30% {
+    transform: translateY(5%);
+  }
+  60% {
+    transform: translateY(-0.4%);
+  }
+}
+.nef-room {
+  margin-top: calc(40 * var(--u));
+}
+.nef-clock {
+  margin-top: calc(10 * var(--u));
+  color: var(--nef-soft);
+  font-size: var(--text);
+  line-height: 1.5;
+}
+.nef-clock b {
+  display: flex;
+  margin-left: -0.05em;
+  color: var(--nef-orange);
+  font-size: calc(76 * var(--u));
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+}
+.nef-clock i {
+  width: 0.655em;
+  text-align: center;
+}
+.nef-clock i:nth-child(3n) {
+  width: 0.28em;
+}
+.nef-room ol {
+  --row: 60;
+  position: relative;
+  height: calc((var(--row) * 4 + 30) * var(--u));
+  margin-top: calc(28 * var(--u));
+}
+.nef-room li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% * var(--share));
+  height: calc(var(--row) * var(--u));
+  padding: 0 calc(24 * var(--u));
+  border-radius: 999px;
+  background: var(--nef-raised);
+  font-size: var(--text);
+  font-weight: 600;
+  transform: translateY(calc(var(--rank) * (var(--row) + 10) * var(--u)));
+  transition:
+    transform 700ms var(--ease-quint),
+    width 700ms var(--ease-quint),
+    background-color 400ms var(--ease-quint),
+    color 400ms var(--ease-quint),
+    opacity 400ms var(--ease-quint);
+}
+.nef-room li[data-first] {
+  z-index: 1;
+  background: var(--nef-orange);
+  color: var(--nef-ink);
+}
+.nef-room li[aria-hidden] {
+  opacity: 0;
+}
+.nef-room form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  margin-top: calc(28 * var(--u));
+}
+.nef-room label {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  height: clamp(56px, calc(60 * var(--u)), 86px);
+  padding: 0 calc(24 * var(--u));
+  border: 2px solid var(--nef-soft);
+  border-radius: 999px;
+  color: var(--nef-soft);
+  font-size: var(--text);
+}
+.nef-room label:focus-within {
+  border-color: var(--nef-orange);
+}
+.nef-room input {
+  width: 4.2ch;
+  color: var(--nef-white);
+  font: inherit;
+  font-size: 1.1em;
+  font-weight: 600;
+}
+.nef-room input:focus {
+  outline: none;
+}
+.nef-room form .nef-button {
+  flex: 1;
+}
+.nef-says {
+  min-height: 1.5em;
+  margin-top: calc(14 * var(--u));
+  font-size: var(--text);
+  line-height: 1.5;
+}
+
+/* ---- The chain ---- */
+.nef-record {
+  background: var(--nef-mist);
+  color: var(--nef-ink);
+}
+.nef-record .nef-title {
+  font-size: calc(36 * var(--u));
+}
+.nef-record .nef-lead {
+  margin-top: calc(16 * var(--u));
+}
+.nef-chain {
+  position: relative;
+  width: calc(150 * var(--u));
+  height: calc(776 * var(--u));
+  margin-top: calc(84 * var(--u));
+}
+.nef-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+}
+.nef-links.nef-lying {
+  display: none;
+}
+.nef-join {
+  stroke: var(--nef-ink);
+}
+.nef-join[data-link='0'],
+.nef-join[data-link='4'] {
+  stroke: var(--nef-orange);
+}
+.nef-join[data-link='2'] {
+  stroke: var(--nef-burnt);
+}
+.nef-frost {
+  --s: var(--u);
+  --p: 154;
+  --neck: 0.59;
+  --round: calc(55 * var(--u));
+}
+.nef-frost.nef-in {
+  right: calc(19 * var(--u));
+  bottom: calc(595 * var(--u));
+  left: calc(19 * var(--u));
+}
+.nef-frost.nef-out {
+  bottom: calc((595 + 0.41 * 1.5 * 154) * var(--u) - 1.5px);
+}
+.nef-chain li {
+  position: absolute;
+  top: calc((var(--i) * 144 + 100) * var(--u));
+  left: calc(172 * var(--u));
+  display: grid;
+  width: max-content;
+  transform: translateY(-50%);
+}
+.nef-chain strong {
+  grid-row: 1 / 3;
+  align-self: center;
+  width: calc(72 * var(--u));
+  font-size: calc(27 * var(--u));
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.nef-chain strong ~ * {
+  grid-column: 2;
+}
+.nef-chain p {
+  font-size: var(--small);
+}
+
+/* ---- The eyes ---- */
+.nef-near {
+  position: relative;
+  height: calc(250 * var(--u));
+  margin: calc(28 * var(--u)) calc(-1 * var(--edge)) 0;
+  overflow: clip;
+  background: var(--nef-burnt);
+}
+.nef-near > div {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(664 * var(--u));
+  aspect-ratio: 1892 / 712;
+  margin-left: calc(-332 * var(--u));
+}
+.nef-near img {
+  width: 100%;
+  height: 100%;
+}
+.nef-eye {
+  position: absolute;
+  top: 34.45%;
+  left: 27.37%;
+  width: 8.46%;
+  height: 27.5%;
+}
+.nef-eye + .nef-eye {
+  left: 64.27%;
+}
+.nef-pupil {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  /* prettier-ignore */
+  background: radial-gradient(closest-side, #1d1512, #0c0908 55%, #0c0908 93%, transparent); /* taste-skill-ignore: a pupil, soft at its rim as the painted one was */
+  transition: transform 320ms var(--ease-quint);
+}
+/* The window's light on the eye stays where it is while the pupil goes under it. */
+.nef-eye::before,
+.nef-eye::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  /* prettier-ignore */
+  background: radial-gradient(closest-side, #fbfaf9, #f3f1ef 82%, transparent); /* taste-skill-ignore: a window's light on an eye, soft at its rim as the painted one was */
+}
+.nef-eye::before {
+  top: -20%;
+  left: 62%;
+  width: 42%;
+  height: 34%;
+}
+.nef-eye::after {
+  top: 15%;
+  left: 57%;
+  width: 16%;
+  height: 13%;
+  opacity: 0.8;
+}
+.nef-eye + .nef-eye::before {
+  top: -22%;
+  left: 46%;
+}
+.nef-eye + .nef-eye::after {
+  left: 48%;
+}
+.nef-before ul {
+  display: grid;
+  gap: calc(28 * var(--u));
+  margin-top: calc(36 * var(--u));
+}
+.nef-before h3 {
+  font-size: calc(24 * var(--u));
+  font-weight: 500;
+  line-height: 1.3;
+}
+.nef-before li p {
+  margin-top: calc(6 * var(--u));
+  color: var(--nef-soft);
+  font-size: var(--text);
+  line-height: 1.5;
+}
+
+/* ---- The end ---- */
+.nef-sheet .nef-end {
+  height: calc(720 * var(--u));
+  background: var(--nef-peach);
+  color: var(--nef-ink);
+  text-align: center;
+}
+.nef-end .nef-title {
+  font-size: calc(41 * var(--u));
+  letter-spacing: -0.05em;
+}
+.nef-end .nef-lead {
+  margin-top: calc(12 * var(--u));
+}
+.nef-end .nef-actions {
+  position: relative;
+  z-index: 1;
+  justify-content: center;
+  margin-top: calc(18 * var(--u));
+}
+.nef-crowd {
+  --b: calc(0.62 * var(--u));
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+.nef-crowd > span:not(.nef-yours) {
+  position: absolute;
+  bottom: calc(-0.45 * var(--p) * var(--b));
+  left: calc(50% + (var(--x) - var(--p) / 2) * var(--b));
+  width: calc(var(--p) * var(--b));
+  transition: transform 500ms var(--ease-overshoot-soft, var(--ease-quint));
+}
+.nef-crowd img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (hover: hover) {
+  .nef-crowd > span:not(.nef-yours):hover {
+    transform: translateY(-3.5%);
+  }
+}
+.nef-yours {
+  --p: 390;
+  position: absolute;
+  bottom: calc(28 * var(--b));
+  left: calc(50% - 200 * var(--b));
+  width: calc(400 * var(--b));
+  height: calc(600 * var(--b));
+}
+.nef-yours .nef-ring {
+  border: calc(36 * var(--b)) solid var(--nef-white);
+  background: var(--nef-orange);
+}
+.nef-face {
+  position: absolute;
+  bottom: calc(36 * var(--b));
+  left: calc(5 * var(--b));
+}
+.nef-face [data-part='mouth'] {
+  border-radius: 0;
+  clip-path: inset(0 calc(31 * var(--b)) 0 round 0 0 calc(164 * var(--b)) calc(164 * var(--b)));
+}
+
+/* ---- The foot ---- */
+.nef-foot {
+  overflow: clip;
+  padding: calc(28 * var(--u)) var(--edge) calc(30 * var(--u));
+}
+.nef-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(22 * var(--u));
+}
+.nef-foot p {
+  margin-top: calc(10 * var(--u));
+  color: var(--nef-soft);
+  font-size: var(--small);
+  line-height: 1.5;
+}
+.nef-name {
+  margin-top: calc(40 * var(--u));
+}
+.nef-name .nef-logo {
+  font-size: calc(97 * var(--u));
+}
+
+/* ---- What moves as it is reached ---- */
+[data-motion] .nef-one b {
+  transition:
+    translate 800ms var(--ease-expo),
+    opacity 300ms linear;
+}
+[data-motion]:not([data-words]) .nef-one b {
+  opacity: 0;
+  translate: 0 45%;
+}
+[data-motion] .nef-one .nef-ring {
+  clip-path: inset(0 round 999px);
+  transition: clip-path 800ms var(--ease-expo);
+}
+[data-motion]:not([data-words]) .nef-one .nef-ring {
+  clip-path: inset(100% 0 0 round 999px);
+}
+[data-motion] .nef-o img,
+[data-motion] .nef-crowd img {
+  transition:
+    translate 1100ms var(--ease-expo) calc(var(--i, 0) * 110ms),
+    transform 700ms var(--ease-quint);
+}
+[data-motion] .nef-one .nef-word:nth-of-type(3) {
+  --i: 1.4;
+}
+[data-motion] .nef-one .nef-word:nth-of-type(4) {
+  --i: 2.8;
+}
+[data-motion]:not([data-ready]) .nef-one img,
+[data-motion] [data-enter='rise']:not([data-in]) img,
+[data-motion] [data-enter='crowd']:not([data-in]) > span > img {
+  translate: 0 101%;
+}
+[data-motion] .nef-living,
+[data-motion] .nef-hero > :is(.nef-lead, .nef-actions) {
+  transition: opacity 500ms linear 250ms;
+}
+[data-motion]:not([data-words]) .nef-hero > :is(.nef-living, .nef-lead, .nef-actions) {
+  opacity: 0;
+}
+[data-motion] [data-enter='title'] {
+  transition:
+    translate 900ms var(--ease-expo),
+    opacity 400ms linear;
+}
+[data-motion] [data-enter='title']:not([data-in]) {
+  opacity: 0;
+  translate: 0 0.5em;
+}
+[data-motion] [data-enter='bids'] li {
+  clip-path: inset(0 round 999px);
+  transition-property: transform, width, background-color, color, opacity, clip-path;
+  transition-duration: 700ms, 700ms, 400ms, 400ms, 400ms, 900ms;
+}
+[data-motion] [data-enter='bids']:not([data-in]) li {
+  clip-path: inset(0 100% 0 0 round 999px);
+}
+[data-motion] .nef-join {
+  transition:
+    translate 800ms var(--ease-expo) calc(var(--i) * 170ms),
+    opacity 200ms linear calc(var(--i) * 170ms);
+}
+[data-motion] [data-enter='chain']:not([data-in]) .nef-join {
+  opacity: 0;
+  translate: 0 90px;
+}
+[data-motion] [data-enter='chain']:not([data-in]) .nef-lying .nef-join {
+  translate: 190px 0;
+}
+[data-motion] .nef-chain li {
+  transition: opacity 400ms linear calc(var(--i) * 170ms + 250ms);
+}
+[data-motion] [data-enter='chain']:not([data-in]) li {
+  opacity: 0;
+}
+[data-motion] .nef-frost img {
+  transition: translate 1000ms var(--ease-expo) 200ms;
+}
+[data-motion] [data-enter='chain']:not([data-in]) .nef-frost img {
+  translate: 0 101%;
+}
+/* The band opens as an eye does. */
+[data-motion] [data-enter='eyes'] {
+  clip-path: inset(0 round 0);
+  transition: clip-path 1200ms var(--ease-flight);
+}
+[data-motion] [data-enter='eyes']:not([data-in]) {
+  clip-path: inset(49.5% 0 round 50%);
+}
+[data-motion] .nef-eye .nef-pupil {
+  transition:
+    transform 320ms var(--ease-quint),
+    scale 1100ms var(--ease-quint) 500ms;
+}
+[data-motion] [data-enter='eyes']:not([data-in]) .nef-pupil {
+  scale: 0.45;
+}
+[data-motion] .nef-face {
+  transition: translate 1100ms var(--ease-expo) 500ms;
+}
+[data-motion] [data-enter='crowd'] .nef-yours {
+  transition: translate 1000ms var(--ease-expo) 300ms;
+}
+[data-motion] [data-enter='crowd']:not([data-in]) .nef-yours {
+  translate: 0 110%;
+}
+[data-motion] .nef-name .nef-logo {
+  clip-path: inset(-0.2em -0.1em -0.05em);
+}
+[data-motion] .nef-name .nef-logo > * {
+  transition: translate 1000ms var(--ease-expo);
+}
+[data-motion] .nef-name .nef-logo > i {
+  transition-delay: 140ms;
+}
+[data-motion] .nef-name .nef-logo > :last-child {
+  transition-delay: 240ms;
+}
+[data-motion] .nef-name:not([data-in]) .nef-logo > * {
+  translate: 0 115%;
+}
+
+/* ---- A wide page: the Figma frame ---- */
+@media (min-width: 64rem) {
+  .nef-sheet {
+    --u: calc(100cqw / 1440);
+    --edge: calc(48 * var(--u));
+    --small: max(14px, calc(18 * var(--u)));
+    --text: max(15px, calc(20 * var(--u)));
+    --s: var(--u);
+  }
+  .nef-title {
+    font-size: calc(64 * var(--u));
+  }
+  .nef-sheet h3 {
+    font-size: max(16px, calc(20 * var(--u)));
+    line-height: 1.5;
+  }
+  .nef-button {
+    min-height: max(44px, calc(60 * var(--u)));
+    padding: 0 calc(32 * var(--u));
+    font-size: max(15px, calc(18 * var(--u)));
+  }
+  .nef-actions {
+    gap: calc(12 * var(--u));
+  }
+
+  .nef-bar {
+    justify-content: flex-start;
+    height: calc(104 * var(--u));
+    padding-block: 0;
+  }
+  .nef-bar .nef-button {
+    min-height: max(44px, calc(60 * var(--u)));
+    padding: 0 calc(32 * var(--u));
+    font-size: max(15px, calc(18 * var(--u)));
+  }
+  .nef-bar .nef-logo {
+    font-size: calc(32 * var(--u));
+  }
+  .nef-bar form {
+    display: block;
+    margin-left: calc(92 * var(--u));
+  }
+  .nef-bar input {
+    width: calc(320 * var(--u));
+    height: max(44px, calc(56 * var(--u)));
+    padding: 0 calc(22 * var(--u));
+    border-radius: 999px;
+    background: var(--nef-raised);
+    color: var(--nef-white);
+    font: inherit;
+    font-size: max(14px, calc(16 * var(--u)));
+  }
+  .nef-bar input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .nef-bar input::placeholder {
+    color: var(--nef-soft);
+    opacity: 1;
+  }
+  .nef-bar nav {
+    display: flex;
+    gap: calc(32 * var(--u));
+    margin: 0 calc(40 * var(--u)) 0 auto;
+  }
+  .nef-bar nav a {
+    font-size: max(14px, calc(17 * var(--u)));
+    white-space: nowrap;
+  }
+
+  /* On a low screen the words under the title come up, so that the first screen has them. */
+  .nef-sheet .nef-hero {
+    --foot: clamp(690 * var(--u), 100svh - 124 * var(--u), 752 * var(--u));
+    height: calc(920 * var(--u));
+    padding: 0;
+  }
+  .nef-one {
+    --s: var(--u);
+    position: absolute;
+    left: var(--edge);
+    top: 0;
+    flex-wrap: nowrap;
+    height: calc(604 * var(--u));
+  }
+  .nef-word,
+  .nef-word:nth-of-type(2) {
+    --s: var(--u);
+  }
+  .nef-living {
+    margin: 0;
+  }
+  .nef-living li {
+    position: absolute;
+    top: calc(613 * var(--u));
+    left: calc(176 * var(--u));
+    transform: translateX(-50%);
+  }
+  .nef-living li:nth-child(2) {
+    left: calc(685 * var(--u));
+  }
+  .nef-living li:nth-child(3) {
+    left: calc(1028 * var(--u));
+  }
+  .nef-hero .nef-lead {
+    position: absolute;
+    top: var(--foot);
+    left: var(--edge);
+    margin: 0;
+    font-size: calc(26 * var(--u));
+    line-height: 1.45;
+  }
+  .nef-hero .nef-actions {
+    position: absolute;
+    top: calc(var(--foot) + 8 * var(--u));
+    right: var(--edge);
+    margin: 0;
+  }
+
+  .nef-sheet .nef-trending {
+    height: calc(960 * var(--u));
+    padding-top: calc(80 * var(--u));
+  }
+  .nef-link {
+    position: absolute;
+    top: calc(98 * var(--u));
+    right: var(--edge);
+    margin: 0;
+    font-size: var(--small);
+  }
+  .nef-trending ul {
+    position: absolute;
+    top: calc(212 * var(--u));
+    left: var(--edge);
+    display: block;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  /* A capsule is as wide as it is when open, and shows its middle 165 while it is closed. */
+  .nef-trending li {
+    --shut: calc((1 - var(--wide)) * 137 * var(--u));
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(439 * var(--u));
+    transform: translateX(
+      calc((var(--i) * 181 + var(--after) * 274 - (1 - var(--wide)) * 137) * var(--u))
+    );
+    pointer-events: none;
+    transition: transform 700ms var(--ease-quint);
+  }
+  .nef-capsule {
+    height: calc(600 * var(--u));
+    border-radius: 0;
+    clip-path: inset(0 var(--shut) round calc((82.5 + var(--wide) * 20) * var(--u)));
+    pointer-events: auto;
+    transition: clip-path 700ms var(--ease-quint);
+  }
+  .nef-capsule img {
+    top: calc(var(--top) * var(--u));
+    width: calc(440 * var(--u));
+    margin-left: calc(-220 * var(--u));
+  }
+  .nef-capsule button {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    cursor: pointer;
+  }
+  .nef-capsule button:focus-visible {
+    outline: none;
+  }
+  .nef-capsule:has(button:focus-visible) + h3 {
+    outline: 3px solid var(--nef-orange);
+    outline-offset: 4px;
+  }
+  .nef-trending h3 {
+    width: fit-content;
+    margin: calc(22 * var(--u)) auto 0;
+  }
+  .nef-price {
+    font-size: var(--small);
+  }
+  .nef-offer {
+    position: absolute;
+    top: calc(498 * var(--u));
+    left: calc(30 * var(--u));
+    right: calc(30 * var(--u));
+    align-items: center;
+    justify-content: space-between;
+    height: calc(72 * var(--u));
+    margin: 0;
+    padding: 0 calc(6 * var(--u)) 0 calc(28 * var(--u));
+    border-radius: 999px;
+    background: var(--nef-ink);
+    font-size: var(--text);
+    pointer-events: auto;
+    transition:
+      opacity 300ms linear 250ms,
+      visibility 0s;
+  }
+  .nef-offer > span {
+    display: block;
+    color: var(--nef-soft);
+    white-space: nowrap;
+  }
+  .nef-offer strong {
+    color: var(--nef-white);
+    font-weight: 600;
+  }
+  .nef-offer .nef-button {
+    padding: 0 calc(28 * var(--u));
+  }
+  .nef-trending li:not([data-awake]) .nef-offer {
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 120ms linear,
+      visibility 0s 120ms;
+  }
+
+  .nef-sheet .nef-make {
+    height: calc(1180 * var(--u));
+    padding-top: calc(88 * var(--u));
+  }
+  .nef-make .nef-title,
+  .nef-before .nef-title {
+    font-size: calc(84 * var(--u));
+  }
+  .nef-stage {
+    --b: var(--u);
+    margin-top: calc(45 * var(--u));
+  }
+  .nef-arrow {
+    --size: max(44px, calc(56 * var(--u)));
+  }
+  .nef-make .nef-actions {
+    margin-top: calc(48 * var(--u));
+  }
+  .nef-make .nef-note {
+    margin-top: calc(22 * var(--u));
+  }
+
+  .nef-sheet .nef-auction {
+    height: calc(1080 * var(--u));
+    padding: 0;
+  }
+  .nef-baron {
+    position: absolute;
+    top: calc(250 * var(--u));
+    left: var(--edge);
+    margin: 0;
+  }
+  .nef-room {
+    position: absolute;
+    top: calc(110 * var(--u));
+    left: calc(696 * var(--u));
+    width: calc(696 * var(--u));
+    margin: 0;
+  }
+  .nef-clock {
+    margin-top: calc(8 * var(--u));
+  }
+  .nef-clock b {
+    font-size: calc(148 * var(--u));
+    line-height: 1.2;
+  }
+  .nef-room ol {
+    --row: 76;
+    height: calc(340 * var(--u));
+    margin-top: calc(54 * var(--u));
+  }
+  .nef-room li {
+    padding: 0 calc(32 * var(--u));
+    transform: translateY(calc(var(--rank) * 88 * var(--u)));
+  }
+  .nef-room li strong {
+    font-size: 1.1em;
+  }
+  .nef-room form {
+    flex-wrap: nowrap;
+    gap: calc(16 * var(--u));
+    margin-top: calc(44 * var(--u));
+  }
+  .nef-room label {
+    flex: 1;
+    height: calc(76 * var(--u));
+    padding: 0 calc(32 * var(--u));
+  }
+  .nef-room form .nef-button {
+    flex: none;
+  }
+
+  .nef-sheet .nef-record {
+    height: calc(980 * var(--u));
+    padding-top: calc(100 * var(--u));
+  }
+  .nef-record .nef-title {
+    font-size: calc(64 * var(--u));
+  }
+  .nef-record .nef-lead {
+    position: absolute;
+    top: calc(100 * var(--u));
+    left: calc(954 * var(--u));
+    width: calc(440 * var(--u));
+    margin: 0;
+  }
+  .nef-chain {
+    position: absolute;
+    top: calc(500 * var(--u));
+    left: var(--edge);
+    width: calc(1344 * var(--u));
+    height: calc(260 * var(--u));
+    margin: 0;
+  }
+  .nef-links.nef-lying {
+    display: block;
+  }
+  .nef-links.nef-standing {
+    display: none;
+  }
+  .nef-frost {
+    --p: 300;
+    --round: calc(98 * var(--u));
+  }
+  .nef-frost.nef-in {
+    right: auto;
+    bottom: calc(31 * var(--u));
+    left: calc(31 * var(--u));
+    width: calc(278 * var(--u));
+  }
+  .nef-frost.nef-in img {
+    margin-left: calc(-144 * var(--u));
+  }
+  .nef-frost.nef-out {
+    bottom: calc((31 + 0.41 * 1.5 * 300) * var(--u) - 1.5px);
+    left: calc(176 * var(--u));
+  }
+  .nef-chain li {
+    top: 0;
+    left: calc((var(--i) * 251 + 170) * var(--u));
+    display: block;
+    text-align: center;
+    transform: translateX(-50%);
+  }
+  .nef-chain li:last-child {
+    left: calc(1194 * var(--u));
+  }
+  .nef-chain strong {
+    position: absolute;
+    top: calc(102 * var(--u));
+    left: 50%;
+    width: auto;
+    font-size: calc(48 * var(--u));
+    line-height: 1.08;
+    transform: translateX(-50%);
+  }
+  .nef-chain h3 {
+    margin-top: calc(288 * var(--u));
+    font-size: calc(22 * var(--u));
+  }
+
+  .nef-sheet .nef-before {
+    height: calc(1100 * var(--u));
+    padding-top: calc(110 * var(--u));
+  }
+  .nef-near {
+    position: absolute;
+    top: calc(250 * var(--u));
+    left: 0;
+    width: 100%;
+    height: calc(540 * var(--u));
+    margin: 0;
+  }
+  .nef-near > div {
+    left: 0;
+    width: 100%;
+    margin: 0;
+  }
+  .nef-before ul {
+    position: absolute;
+    top: calc(858 * var(--u));
+    left: var(--edge);
+    grid-template-columns: repeat(3, calc(390 * var(--u)));
+    gap: calc(71 * var(--u));
+    margin: 0;
+  }
+  .nef-before h3 {
+    font-size: calc(30 * var(--u));
+  }
+  .nef-before li p {
+    margin-top: calc(14 * var(--u));
+  }
+
+  .nef-sheet .nef-end {
+    height: calc(1080 * var(--u));
+    padding-top: calc(96 * var(--u));
+  }
+  .nef-end .nef-title {
+    font-size: calc(120 * var(--u));
+  }
+  .nef-end .nef-lead {
+    margin-top: calc(20 * var(--u));
+    font-size: calc(22 * var(--u));
+  }
+  .nef-end .nef-actions {
+    margin-top: calc(28 * var(--u));
+  }
+  .nef-crowd {
+    --b: var(--u);
+  }
+
+  .nef-foot {
+    position: relative;
+    height: calc(620 * var(--u));
+    padding: 0;
+  }
+  .nef-foot nav {
+    position: absolute;
+    top: calc(55 * var(--u));
+    left: var(--edge);
+    column-gap: calc(32 * var(--u));
+  }
+  .nef-foot p {
+    position: absolute;
+    top: calc(64 * var(--u));
+    left: calc(954 * var(--u));
+    width: calc(438 * var(--u));
+    margin: 0;
+    font-size: max(13px, calc(16 * var(--u)));
+  }
+  .nef-name {
+    position: absolute;
+    top: calc(224 * var(--u));
+    left: var(--edge);
+    margin: 0;
+  }
+  .nef-name .nef-logo {
+    font-size: calc(372.5 * var(--u));
+  }
+}

@@ -23,7 +23,8 @@ const FILM = { width: 1200, height: 800 };
 
 /**
  * What is filmed: seconds, and where the page is scrolled to by then (its own px); `press`
- * is what is clicked on the way.
+ * is what is clicked on the way, `slide` a range input drawn from one value to another,
+ * `point` where the mouse goes.
  */
 const films = {
   speed: {
@@ -100,6 +101,60 @@ const films = {
       [6.7, '.clev-stages li:nth-child(3) button'],
     ],
     opening: 3.4,
+  },
+  lumen: {
+    wipe: '#ade6f6',
+    scroll: [
+      [0, 0],
+      [0.8, 0],
+      [1.9, 985],
+      [2.7, 985],
+      [3.8, 1985],
+      [7.2, 1985],
+      [8.8, 4950],
+      [9.6, 4950],
+      [11, 5075],
+      [11.5, 5075],
+      [12.7, 7500],
+      [15.4, 7500],
+    ],
+    press: [[13, '.lumen-switch']],
+    slide: [
+      [5, 5.9, '.lumen-range', 2644.1, 2640.7],
+      [6, 6.9, '.lumen-range', 2640.7, 2646.6],
+    ],
+    opening: 3.4,
+  },
+  nefton: {
+    wipe: '#ff9f0a',
+    scroll: [
+      [0, 0],
+      [0.7, 0],
+      [1.6, 920],
+      [3.6, 920],
+      [4.5, 1950],
+      [7.9, 1950],
+      [8.8, 3130],
+      [10.7, 3130],
+      [11.6, 4190],
+      [13.4, 4190],
+      [14.3, 5190],
+      [16.1, 5190],
+      [17.1, 6340],
+      [18.8, 6340],
+    ],
+    press: [
+      [1.9, '.nef-trending li:nth-child(5) button'],
+      [2.7, '.nef-trending li:nth-child(2) button'],
+      [7.1, '.nef-reel:nth-of-type(2) [data-way="1"]'],
+      [9.3, '.nef-room form button'],
+    ],
+    point: [
+      [14.6, 80, 800],
+      [15.1, 1380, 160],
+      [15.6, 720, 900],
+    ],
+    opening: 2.5,
   },
 };
 
@@ -246,8 +301,17 @@ async function record(part) {
   };
   const cover = (from, to) => run(`__film.wipe(${JSON.stringify(film.wipe)}, ${from}, ${to})`);
   const press = (selector) => run(`document.querySelector(${JSON.stringify(selector)}).click()`);
+  // As React hears a hand on it: the value set past its own watch, then the event.
+  const slide = (selector, value) =>
+    run(`{
+      const input = document.querySelector(${JSON.stringify(selector)});
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, ${value});
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }`);
+  const point = (x, y) =>
+    run(`window.dispatchEvent(new PointerEvent('pointermove', { clientX: ${x}, clientY: ${y} }))`);
   await open();
-  await part({ step, shoot, cover, press, send });
+  await part({ step, shoot, cover, press, slide, point, send });
   browser.kill('SIGKILL');
   return frames;
 }
@@ -258,7 +322,7 @@ const WIPE = 0.4;
 const smooth = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 let poster;
 
-const tour = async ({ step, shoot, cover, press, send }) => {
+const tour = async ({ step, shoot, cover, press, slide, point, send }) => {
   for (let i = 0; i < film.opening * FPS; i++) await step();
   await shoot();
   poster = await send('Page.captureScreenshot', { format: 'png' });
@@ -268,6 +332,13 @@ const tour = async ({ step, shoot, cover, press, send }) => {
     const next = film.scroll.findIndex(([at]) => at >= t);
     const pressed = film.press?.find(([at]) => at > t - 1 / FPS && at <= t);
     if (pressed) await press(pressed[1]);
+    const pointed = film.point?.find(([at]) => at > t - 1 / FPS && at <= t);
+    if (pointed) await point(pointed[1], pointed[2]);
+    const slid = film.slide?.find(([from, to]) => t > from && t <= to + 1 / FPS);
+    if (slid) {
+      const [from, to, selector, a, b] = slid;
+      await slide(selector, a + (b - a) * smooth(Math.min(1, (t - from) / (to - from))));
+    }
     const [[t0, y0], [t1, y1]] = [film.scroll[next - 1], film.scroll[next]];
     await step(y0 + (y1 - y0) * smooth((t - t0) / (t1 - t0)));
     if (t > end - WIPE) await cover(0, smooth((t - end + WIPE) / WIPE));

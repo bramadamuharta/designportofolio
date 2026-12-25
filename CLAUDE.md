@@ -290,6 +290,40 @@ On its page the inspector's `eyebrow` (what the student is doing, on the card ab
 `empty-middle` (the three cards are moved along with a finger there), `covered-text` (the cap flying past the price),
 `size-count` and `no-footage` are accepted.
 
+**Lumen** (`routes/exploration/Lumen.tsx`, `components/exploration/lumen/`; Figma "Web Design", node 52:1508): a trading
+app, redone from Brama's own older page and put in its place in Exploration. Black, formal and luxurious, never colourful:
+greys and **one colour, `--lumen-ice` #ade6f6, the button of the old design, which Brama said must not change**. Placed in
+units of the Figma frame like the others (`--u`). **Light goes through the whole page**: the price comes in as a line of light, the
+logo as a piece of real glass splits it into four markets, and the same glass is the knob of the switch at the end. The glass
+is three.js (`studio.ts`; `beams.ts` the first screen, `knob.ts` the switch), loaded only when its canvas comes near and only
+drawn while something moves (`loop.ts`); its shape is a file made by `scripts/lumen-crystal.mjs`, so that no code for making
+solids sits in the three.js chunk Home loads too. The stills under it (`light`, `switch-on`, `switch-off`) are photographs of
+that same scene at 2880 across: take them again when it changes, they are what reduced motion and a browser without WebGL get.
+In a shader never raise a value that can fall under 0 to a power: at some sizes one such point turned the whole picture black
+through the bloom. The words open as soon as the typeface is in and never wait for the glass. **The line under which a trade
+stops is dragged** (a range input), and the page and the phone both say what that is in money (`risk.ts`); the hours run from
+13.30 to 20.15 in Jakarta once (`clock.ts`), all tested. Attributes the site's own CSS uses (`data-open` on About) must not be
+used here: its rules reach these pages. Measured at 2x pixels: 0 ms/s of GPU at rest (Home: 136), about 150 and 60 frames a
+second while scrolling, 170 for the slow pulse every nine seconds (at 30 frames), about 200 while the mouse turns the glass.
+On its page the inspector's `eyebrow` (what a trade costs you, beside its price), `covered-text` (the phone and its words
+coming in), `size-count`, `measure` (two notes on one line) and `no-footage` are accepted.
+
+**Nefton** (`routes/exploration/Nefton.tsx`, `components/exploration/nefton/`; Figma "Web Design", node 52:1789): a
+marketplace of one-off characters, redone from Brama's own older page, its charcoal, orange and Poppins kept, and put in its
+place in Exploration. Placed in units of the Figma frame like the others (`--u`). **The capsule is the letter O, and someone
+lives in it**: a head stands out over its ring while the shoulders stay inside, so a picture is there twice, cut at the neck
+(`Ring` in `parts.tsx`, `NECK` in `pictures.ts`), and both must always move as one. **The reels are real** (`Mixer.tsx`,
+`faces.ts`): hair, eyes and mouth are dragged, thrown, stepped or spun, all six with their eyes on one line (`EYES`), and the
+face they make is the one that stands in the O at the end. The auction answers (`bids.ts`: Ivo goes on up to 4.10), the shelf
+opens under the mouse by `clip-path` and transforms only, and Wink's pupils follow the visitor (`Eyes.tsx`): they are drawn
+by the page over `eyes.webp`, his face with the pupils taken out by `scripts/nefton-eyes.mjs`. No dead controls: the search
+opens the capsule it finds, "Connect wallet" puts in an example wallet, nothing touches a real one. No three.js and no canvas.
+Measured at 2x pixels: 0 to 8 ms/s of GPU at rest (Home: 137), about 100 and 60 frames a second while scrolling, 100 while the
+reels spin, 30 while the eyes follow, about 210 while the mouse is swept along the shelf.
+On its page the inspector's `headline-lines` below 64rem (the chain's title), `small-title` (the h1 is the picture title, its
+words there for screen readers), `edge-text`, `side-scroll`, `off-centre` and `empty-middle` (the shelf is moved along with a
+finger there), `first-action` at 768 (the title fills the first screen), `size-count` and `no-footage` are accepted.
+
 Content that is still missing is listed at the top of `src/content/site.ts` (team photos).
 Never fill a gap with a placeholder colour block or invented work. The works list holds six items (Brama, 2026-12-03): five case studies and one "in progress" note (`status: 'in-progress'` in `site.ts`), an honest placeholder, not an invented project, for the next one to replace.
 

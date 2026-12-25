@@ -1,0 +1,1872 @@
+/* Lumen (routes/exploration/Lumen.tsx): a design concept with colours and faces of its
+   own, so they live here and load only with its page. Everything is measured in the units
+   of its Figma frame: --u is one of 1440 across on a wide page, one of 390 on a tall one.
+   Everything is black, white and grey but for one colour, --lumen-ice. Tenor Sans is under
+   the SIL Open Font Licence 1.1 (file via @fontsource). */
+@font-face {
+  font-family: 'Tenor Sans';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../../assets/fonts/tenor-sans-latin-400-normal.woff2') format('woff2');
+}
+
+html:has(.lumen-page) {
+  --lumen-black: #050506;
+  --lumen-dark: #0c0e10;
+  --lumen-desk: #101215;
+  --lumen-pane: #0f1113;
+  --lumen-raised: #16181b;
+  --lumen-quiet: #1e2125;
+  --lumen-chip: #383c41;
+  --lumen-white: #ffffff;
+  --lumen-soft: #c3cbd1;
+  --lumen-muted: #9aa3aa;
+  --lumen-ice: #ade6f6;
+  --lumen-ink: #060a0d;
+  background-color: var(--lumen-black);
+  scrollbar-color: var(--lumen-chip) var(--lumen-black);
+  scrollbar-gutter: auto;
+  scroll-behavior: smooth;
+  /* Titles come up as they are reached: the browser must not scroll along with them. */
+  overflow-anchor: none;
+}
+html:has(.lumen-page) body {
+  background: none;
+}
+
+.lumen-page {
+  container-type: inline-size;
+  overflow-x: clip;
+  background: var(--lumen-black);
+  color: var(--lumen-white);
+  font-family: 'Archivo', system-ui, sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
+}
+.lumen-page ::selection {
+  background: var(--lumen-ice);
+  color: var(--lumen-ink);
+}
+.lumen-page :focus-visible {
+  outline: 2px solid var(--lumen-ice);
+  outline-offset: 5px;
+}
+:where(.lumen-page) :where(ul, ol, dl, dd, p) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:where(.lumen-page) :where(img, canvas) {
+  max-width: none;
+}
+:where(.lumen-page) :where(b, strong, i, em, small) {
+  font: inherit;
+}
+
+.lumen-sheet {
+  --u: calc(100cqw / 390);
+  --edge: calc(20 * var(--u));
+  --small: clamp(14px, calc(15 * var(--u)), 22px);
+  --text: clamp(16px, calc(17 * var(--u)), 26px);
+  position: relative;
+  line-height: 1.09;
+}
+.lumen-sheet section {
+  position: relative;
+  overflow: clip;
+  padding: calc(76 * var(--u)) var(--edge);
+}
+
+/* ---- Type ---- */
+.lumen-display,
+.lumen-title,
+.lumen-value b,
+.lumen-money dd,
+.lumen-costs strong,
+.lumen-windows time,
+.lumen-learn .lumen-lead strong,
+.lumen-pane h3 {
+  font-family: 'Tenor Sans', 'Archivo', sans-serif;
+  letter-spacing: -0.03em;
+  word-spacing: -0.13em;
+  line-height: 1.17;
+}
+.lumen-display {
+  font-size: calc(68 * var(--u));
+  line-height: 1.08;
+}
+.lumen-title {
+  position: relative;
+  z-index: 1;
+  font-size: calc(43 * var(--u));
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.lumen-line {
+  display: block;
+  overflow: clip;
+  /* Room for what hangs under a line and stands out at its sides. */
+  margin: 0 -0.1em -0.16em;
+  padding: 0 0.1em 0.16em;
+}
+.lumen-line > span {
+  display: block;
+}
+.lumen-lead {
+  color: var(--lumen-soft);
+  font-size: var(--text);
+  line-height: 1.55;
+}
+.lumen-note {
+  color: var(--lumen-muted);
+  font-size: var(--text);
+  line-height: 1.45;
+}
+
+/* ---- Buttons ---- */
+.lumen-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(48px, calc(54 * var(--u)), 76px);
+  padding: 0 clamp(20px, calc(24 * var(--u)), 40px);
+  background: var(--lumen-ice);
+  color: var(--lumen-ink);
+  font-size: clamp(16px, calc(17 * var(--u)), 24px);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 260ms var(--ease-quint),
+    color 260ms var(--ease-quint),
+    transform 160ms var(--ease-quint);
+}
+.lumen-button[data-tone='quiet'] {
+  background: var(--lumen-quiet);
+  color: var(--lumen-white);
+}
+.lumen-button:active {
+  transform: scale(0.98);
+}
+@media (hover: hover) {
+  .lumen-button:hover {
+    background: var(--lumen-white);
+  }
+  .lumen-button[data-tone='quiet']:hover {
+    background: var(--lumen-chip);
+  }
+}
+.lumen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(10 * var(--u));
+}
+
+/* ---- The bar and the foot ---- */
+.lumen-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(16 * var(--u)) var(--edge);
+}
+.lumen-bar > a:first-child {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.lumen-logo {
+  display: block;
+  width: calc(116 * var(--u));
+  fill: var(--lumen-white);
+}
+.lumen-bar nav {
+  display: none;
+}
+.lumen-bar .lumen-button {
+  min-height: max(44px, calc(44 * var(--u)));
+  padding: 0 calc(18 * var(--u));
+  font-size: max(15px, calc(16 * var(--u)));
+}
+.lumen-sheet nav a,
+.lumen-foot p a {
+  color: var(--lumen-soft);
+  font-size: var(--small);
+  text-decoration: none;
+}
+.lumen-sheet nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  transition: color 200ms var(--ease-quint);
+}
+.lumen-foot p a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+@media (hover: hover) {
+  .lumen-sheet nav a:hover,
+  .lumen-foot p a:hover {
+    color: var(--lumen-ice);
+  }
+}
+.lumen-foot {
+  padding: calc(10 * var(--u)) var(--edge) calc(32 * var(--u));
+}
+.lumen-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(22 * var(--u));
+  margin: calc(16 * var(--u)) 0 calc(10 * var(--u));
+}
+.lumen-foot p {
+  color: var(--lumen-muted);
+  font-size: var(--small);
+  line-height: 1.5;
+}
+
+/* ---- Hero ---- */
+.lumen-sheet .lumen-hero {
+  display: flex;
+  flex-direction: column;
+  padding: calc(104 * var(--u)) var(--edge) calc(10 * var(--u));
+}
+.lumen-light {
+  position: relative;
+  order: 1;
+  width: calc(390 * var(--u));
+  height: calc(390 * var(--u));
+  margin: calc(6 * var(--u)) calc(-1 * var(--edge)) 0;
+  overflow: clip;
+}
+/* The light goes out before the section does. */
+.lumen-light::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(110 * var(--u));
+  /* prettier-ignore */
+  background: linear-gradient(transparent, var(--lumen-black)); /* taste-skill-ignore: the picture's own fall-off into the dark ground */
+}
+/* A tall page shows a part of the wide picture: 900 of its 1440, from (480, 50). */
+.lumen-light img {
+  position: absolute;
+  left: calc(-208 * var(--u));
+  top: calc(-21.7 * var(--u));
+  width: calc(624 * var(--u));
+  height: auto;
+}
+.lumen-light canvas,
+.lumen-switch canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.lumen-switch canvas {
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  pointer-events: none;
+}
+[data-crystal='live'] canvas {
+  opacity: 1;
+}
+[data-motion]:not([data-ready]) .lumen-light img,
+.lumen-hero[data-crystal='live'] .lumen-light img {
+  visibility: hidden;
+}
+.lumen-light li {
+  position: absolute;
+  font-size: calc(14 * var(--u));
+  white-space: pre;
+  transform-origin: 0 0;
+}
+.lumen-light li span {
+  display: none;
+}
+.lumen-light li:nth-child(1) {
+  left: calc(300 * var(--u));
+  top: calc(142 * var(--u));
+  rotate: -21.6deg;
+}
+.lumen-light li:nth-child(2) {
+  left: calc(300 * var(--u));
+  top: calc(180 * var(--u));
+  rotate: -7.4deg;
+}
+.lumen-light li:nth-child(3) {
+  left: calc(300 * var(--u));
+  top: calc(217 * var(--u));
+  rotate: 7.8deg;
+}
+.lumen-light li:nth-child(4) {
+  left: calc(300 * var(--u));
+  top: calc(254 * var(--u));
+  rotate: 21.9deg;
+}
+.lumen-hero .lumen-lead {
+  margin-top: calc(16 * var(--u));
+}
+.lumen-hero .lumen-actions {
+  margin-top: calc(24 * var(--u));
+}
+.lumen-actions .lumen-button {
+  padding-inline: calc(16 * var(--u));
+}
+
+/* ---- Markets ---- */
+.lumen-markets ul {
+  display: grid;
+  gap: calc(8 * var(--u));
+  margin-top: calc(32 * var(--u));
+}
+.lumen-pane {
+  position: relative;
+  height: calc(136 * var(--u));
+  overflow: clip;
+  background: var(--lumen-pane);
+}
+.lumen-pane > :not(.lumen-glow) {
+  position: absolute;
+  z-index: 1;
+}
+.lumen-pane > .lumen-thing {
+  left: calc(8 * var(--u));
+  top: calc(18 * var(--u));
+  width: calc(100 * var(--u));
+  height: auto;
+}
+.lumen-pane h3 {
+  left: calc(120 * var(--u));
+  top: calc(38 * var(--u));
+  font-size: calc(26 * var(--u));
+}
+.lumen-pane p {
+  left: calc(120 * var(--u));
+  top: calc(76 * var(--u));
+  width: calc(110 * var(--u));
+  color: var(--lumen-muted);
+  font-size: calc(14 * var(--u));
+  line-height: 1.25;
+}
+.lumen-pane .lumen-value {
+  left: auto;
+  right: calc(16 * var(--u));
+  top: calc(40 * var(--u));
+  text-align: right;
+}
+.lumen-value b {
+  display: block;
+  color: var(--lumen-white);
+  font-size: calc(23 * var(--u));
+}
+.lumen-value span {
+  display: block;
+  margin-top: calc(9 * var(--u));
+}
+.lumen-pane[data-market='gold'] {
+  height: calc(400 * var(--u));
+}
+.lumen-gold {
+  left: calc(36 * var(--u));
+  top: 0;
+  width: calc(310 * var(--u));
+  height: auto;
+}
+.lumen-pane[data-market='gold'] h3 {
+  left: calc(18 * var(--u));
+  top: calc(306 * var(--u));
+  font-size: calc(36 * var(--u));
+}
+.lumen-pane[data-market='gold'] > p {
+  left: calc(20 * var(--u));
+  top: calc(358 * var(--u));
+}
+.lumen-pane[data-market='gold'] > p:not(.lumen-value) {
+  width: max-content;
+}
+.lumen-pane[data-market='gold'] .lumen-value {
+  left: auto;
+  top: calc(309 * var(--u));
+  width: calc(150 * var(--u));
+}
+.lumen-pane[data-market='gold'] .lumen-value b {
+  color: var(--lumen-ice);
+  font-size: calc(32 * var(--u));
+}
+.lumen-pane[data-market='gold'] .lumen-value span {
+  margin-top: calc(4 * var(--u));
+}
+/* The soft light under the mouse: one picture, moved. */
+.lumen-glow {
+  position: absolute;
+  left: calc(-260 * var(--u));
+  top: calc(-260 * var(--u));
+  width: calc(520 * var(--u));
+  height: calc(520 * var(--u));
+  background: url('../../../assets/explorations/lumen/glow.webp') center / 100% 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 500ms var(--ease-quint);
+}
+.lumen-markets ul:hover .lumen-glow {
+  opacity: 0.55;
+}
+
+/* ---- The loss line ---- */
+.lumen-loss {
+  background: var(--lumen-dark);
+}
+/* The picture is 1440 by 980 with the price of now at (1230, 480); a tall page shows it
+   from (900, 290) on. */
+.lumen-stage {
+  --left: -900;
+  --top: -290;
+  position: relative;
+  height: calc(346 * var(--u));
+  margin: calc(18 * var(--u)) calc(-1 * var(--edge)) 0;
+  overflow: clip;
+}
+.lumen-chart {
+  position: absolute;
+  left: calc(var(--left) * var(--u));
+  top: calc(var(--top) * var(--u));
+  width: calc(1440 * var(--u));
+  height: calc(980 * var(--u));
+}
+.lumen-chart circle,
+.lumen-order-chart circle {
+  fill: var(--lumen-white);
+}
+.lumen-dash,
+.lumen-price,
+.lumen-handle,
+.lumen-order-title svg {
+  fill: none;
+}
+.lumen-dash {
+  stroke: var(--lumen-muted);
+  stroke-width: 1.2;
+  stroke-dasharray: 8 7;
+  opacity: 0.7;
+}
+.lumen-price {
+  stroke: var(--lumen-ice);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+}
+.lumen-price[data-halo] {
+  stroke-width: 15;
+  opacity: 0.13;
+}
+.lumen-label {
+  position: absolute;
+  left: calc(20 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  height: calc(40 * var(--u));
+  padding: 0 calc(14 * var(--u));
+  background: #23282d;
+  font-size: calc(16 * var(--u));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.lumen-stage > .lumen-label {
+  top: calc((340 + var(--top) - 20) * var(--u));
+}
+.lumen-drag {
+  position: absolute;
+  left: 0;
+  top: calc((480 + var(--top)) * var(--u));
+  width: 100%;
+  transform: translateY(calc(var(--depth) * var(--u)));
+}
+.lumen-drag > svg:first-child {
+  position: absolute;
+  left: 0;
+  top: calc(-1 * var(--u));
+  width: calc(1440 * var(--u));
+}
+.lumen-drag .lumen-label {
+  top: calc(-20 * var(--u));
+  background: var(--lumen-ice);
+  color: var(--lumen-ink);
+}
+.lumen-handle {
+  position: absolute;
+  left: calc(194 * var(--u));
+  top: calc(-20 * var(--u));
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  background: var(--lumen-ice);
+  stroke: var(--lumen-ink);
+  stroke-width: 2.5;
+}
+/* The real control lies over the line it moves: its thumb is as high as the label, and
+   its way is the line's own, from 10 to 130 units under the price of now. */
+.lumen-range {
+  --thumb: calc(40 * var(--u));
+  position: absolute;
+  left: calc(20 * var(--u));
+  top: calc((490 + var(--top)) * var(--u) - var(--thumb) / 2);
+  width: calc(214 * var(--u));
+  height: calc(120 * var(--u) + var(--thumb));
+  margin: 0;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  appearance: none;
+  background: none;
+  opacity: 0;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.lumen-range::-webkit-slider-thumb {
+  width: calc(214 * var(--u));
+  height: var(--thumb);
+  appearance: none;
+}
+.lumen-range::-moz-range-thumb {
+  width: calc(214 * var(--u));
+  height: var(--thumb);
+  border: 0;
+  border-radius: 0;
+}
+.lumen-stage:has(.lumen-range:focus-visible) .lumen-drag :is(.lumen-label, .lumen-handle) {
+  outline: 2px solid var(--lumen-white);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .lumen-stage:has(.lumen-range:hover) .lumen-drag :is(.lumen-label, .lumen-handle) {
+    background: var(--lumen-white);
+  }
+}
+.lumen-how {
+  margin-top: calc(10 * var(--u));
+  color: var(--lumen-muted);
+  font-size: var(--text);
+  line-height: 1.45;
+}
+.lumen-money {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: calc(26 * var(--u));
+}
+.lumen-money > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.lumen-money dd {
+  font-size: calc(38 * var(--u));
+}
+.lumen-money dt {
+  margin-top: calc(6 * var(--u));
+  color: var(--lumen-muted);
+  font-size: calc(14.5 * var(--u));
+}
+.lumen-money > div:last-child dd {
+  color: var(--lumen-ice);
+}
+.lumen-order {
+  --p: calc(0.78 * var(--u));
+  height: calc(560 * var(--u));
+  margin: calc(44 * var(--u)) 0 calc(-76 * var(--u));
+}
+.lumen-order .lumen-phone {
+  margin-inline: auto;
+}
+
+/* ---- The app's phone, in points of its own (--p), 393 by 852 ---- */
+.lumen-phone {
+  position: relative;
+  width: calc(393 * var(--p));
+  height: calc(852 * var(--p));
+  border: calc(11 * var(--p)) solid #000000;
+  border-radius: calc(69 * var(--p));
+  box-sizing: content-box;
+  outline: calc(2 * var(--p)) solid #4a5057;
+  background: #0b0c0e;
+  font-size: calc(16 * var(--p));
+}
+.lumen-phone > div {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  border-radius: calc(58 * var(--p));
+}
+.lumen-phone > div > * {
+  position: absolute;
+  white-space: nowrap;
+}
+.lumen-phone b,
+.lumen-phone strong {
+  font-weight: 600;
+}
+.lumen-phone-light {
+  inset: 0 0 auto;
+  height: calc(460 * var(--p));
+  background: url('../../../assets/explorations/lumen/phone-light.webp') center / 100% 100%;
+}
+.lumen-phone-time {
+  left: calc(44 * var(--p));
+  top: calc(20 * var(--p));
+  font-size: calc(17 * var(--p));
+  font-weight: 600;
+}
+.lumen-island {
+  left: calc(134 * var(--p));
+  top: calc(12 * var(--p));
+  width: calc(125 * var(--p));
+  height: calc(36 * var(--p));
+  border-radius: calc(18 * var(--p));
+  background: #000000;
+}
+.lumen-bars {
+  left: calc(300 * var(--p));
+  top: calc(25 * var(--p));
+  width: calc(54 * var(--p));
+  fill: var(--lumen-white);
+}
+.lumen-home-bar {
+  left: calc(126 * var(--p));
+  bottom: calc(11 * var(--p));
+  width: calc(141 * var(--p));
+  height: calc(5 * var(--p));
+  border-radius: calc(3 * var(--p));
+  background: var(--lumen-white);
+}
+.lumen-account {
+  left: calc(22 * var(--p));
+  top: calc(74 * var(--p));
+  display: grid;
+  grid-template-columns: calc(46 * var(--p)) auto;
+  column-gap: calc(12 * var(--p));
+}
+.lumen-account svg {
+  grid-row: 1 / 3;
+  border-radius: calc(12 * var(--p));
+  background: var(--lumen-ice);
+  fill: var(--lumen-ink);
+}
+.lumen-account b {
+  font-size: calc(18 * var(--p));
+}
+.lumen-account span {
+  margin-top: calc(4 * var(--p));
+  color: var(--lumen-muted);
+  font-size: calc(15 * var(--p));
+}
+.lumen-sum {
+  inset: calc(168 * var(--p)) 0 auto;
+  text-align: center;
+}
+.lumen-sum > * {
+  display: block;
+}
+.lumen-sum span {
+  color: var(--lumen-muted);
+}
+.lumen-sum strong {
+  margin: calc(7 * var(--p)) 0 calc(12 * var(--p));
+  font-size: calc(46 * var(--p));
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.lumen-sum :is(i, em) {
+  color: var(--lumen-ice);
+}
+.lumen-sum small {
+  color: var(--lumen-muted);
+  font-size: calc(23 * var(--p));
+  letter-spacing: 0;
+}
+.lumen-sum em {
+  font-size: calc(17 * var(--p));
+  font-weight: 500;
+}
+.lumen-pills {
+  left: calc(22 * var(--p));
+  top: calc(298 * var(--p));
+  display: grid;
+  grid-template-columns: 112fr 120fr 101fr;
+  gap: calc(8 * var(--p));
+  width: calc(349 * var(--p));
+}
+.lumen-pills span {
+  height: calc(44 * var(--p));
+  border-radius: calc(22 * var(--p));
+  background: #212428;
+  font-weight: 600;
+  line-height: calc(43 * var(--p));
+  text-align: center;
+}
+.lumen-pills span:first-child {
+  background: var(--lumen-ice);
+  color: var(--lumen-ink);
+}
+.lumen-session {
+  left: calc(22 * var(--p));
+  top: calc(368 * var(--p));
+  width: calc(349 * var(--p));
+  height: calc(72 * var(--p));
+  padding: calc(14 * var(--p)) calc(18 * var(--p));
+  border-radius: calc(16 * var(--p));
+  background: var(--lumen-ice);
+  color: var(--lumen-ink);
+  font-size: calc(17 * var(--p));
+}
+.lumen-session span {
+  display: block;
+  margin-top: calc(6 * var(--p));
+  color: #24404d;
+  font-size: calc(15 * var(--p));
+}
+.lumen-trades {
+  left: calc(22 * var(--p));
+  top: calc(470 * var(--p));
+  font-size: calc(22 * var(--p));
+  font-weight: 600;
+}
+.lumen-tabs {
+  left: calc(22 * var(--p));
+  top: calc(508 * var(--p));
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  width: calc(349 * var(--p));
+  height: calc(42 * var(--p));
+  padding: calc(4 * var(--p));
+  border-radius: calc(21 * var(--p));
+  background: var(--lumen-raised);
+  color: var(--lumen-muted);
+  font-size: calc(15 * var(--p));
+  line-height: calc(33 * var(--p));
+  text-align: center;
+}
+.lumen-tabs span:first-child {
+  border-radius: calc(17 * var(--p));
+  background: var(--lumen-chip);
+  color: var(--lumen-white);
+  font-weight: 500;
+}
+.lumen-list {
+  left: calc(22 * var(--p));
+  top: calc(562 * var(--p));
+  display: grid;
+  gap: calc(8 * var(--p));
+  width: calc(349 * var(--p));
+}
+.lumen-list li {
+  position: relative;
+  height: calc(72 * var(--p));
+  border-radius: calc(16 * var(--p));
+  background: var(--lumen-raised);
+}
+.lumen-list li > * {
+  position: absolute;
+}
+.lumen-list b {
+  left: calc(78 * var(--p));
+  top: calc(14 * var(--p));
+  font-size: calc(17 * var(--p));
+}
+.lumen-size {
+  left: calc(78 * var(--p));
+  top: calc(39 * var(--p));
+  color: var(--lumen-muted);
+  font-size: calc(14 * var(--p));
+}
+.lumen-size i[data-way='Buy'],
+.lumen-list strong {
+  color: var(--lumen-ice);
+}
+.lumen-size i {
+  margin-right: 0.2em;
+  color: var(--lumen-white);
+}
+.lumen-list strong {
+  right: calc(16 * var(--p));
+  top: calc(24 * var(--p));
+  font-size: calc(19 * var(--p));
+}
+.lumen-list strong[data-lost] {
+  color: var(--lumen-muted);
+}
+.lumen-signs i {
+  position: absolute;
+  width: calc(30 * var(--p));
+  height: calc(30 * var(--p));
+  border-radius: 50%;
+  font-size: calc(14 * var(--p));
+  font-weight: 600;
+  line-height: calc(30 * var(--p));
+  text-align: center;
+}
+.lumen-signs i:first-child {
+  left: calc(34 * var(--p));
+  top: calc(12 * var(--p));
+  background: var(--lumen-chip);
+}
+.lumen-signs i:nth-child(2) {
+  left: calc(16 * var(--p));
+  top: calc(28 * var(--p));
+  background: #8b949b;
+  color: var(--lumen-ink);
+}
+.lumen-signs i:only-child {
+  left: calc(18 * var(--p));
+  top: calc(16 * var(--p));
+  width: calc(40 * var(--p));
+  height: calc(40 * var(--p));
+  background: var(--lumen-ice);
+  color: var(--lumen-ink);
+  font-size: calc(17 * var(--p));
+  line-height: calc(40 * var(--p));
+}
+
+/* The order: its loss line stands at --depth under the price of now. */
+.lumen-order-title {
+  inset: calc(78 * var(--p)) 0 auto;
+  font-size: calc(20 * var(--p));
+  font-weight: 600;
+  text-align: center;
+}
+.lumen-order-title svg {
+  position: absolute;
+  left: calc(28 * var(--p));
+  top: calc(4 * var(--p));
+  width: calc(9 * var(--p));
+  overflow: visible;
+  stroke: var(--lumen-white);
+  stroke-width: 2.5;
+}
+.lumen-order-price {
+  inset: calc(122 * var(--p)) 0 auto;
+  text-align: center;
+}
+.lumen-order-price > * {
+  display: block;
+}
+.lumen-phone .lumen-order-price b {
+  font-size: calc(52 * var(--p));
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.lumen-order-price span {
+  margin-top: calc(5 * var(--p));
+  color: var(--lumen-muted);
+  font-size: calc(15 * var(--p));
+}
+.lumen-zone {
+  left: 0;
+  width: 100%;
+}
+.lumen-zone[data-zone='goal'] {
+  top: calc(270 * var(--p));
+  height: calc(140 * var(--p));
+  background: var(--lumen-ice);
+  opacity: 0.16;
+}
+.lumen-zone[data-zone='loss'] {
+  top: calc(410 * var(--p));
+  height: calc(100 * var(--p));
+  background: var(--lumen-white);
+  opacity: 0.06;
+  transform: scaleY(calc(var(--depth) / 100));
+  transform-origin: top;
+}
+.lumen-order-chart {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lumen-order-chart .lumen-dash {
+  stroke: var(--lumen-ice);
+  stroke-width: 2;
+  opacity: 1;
+}
+.lumen-order-chart .lumen-price:not([data-halo]) {
+  stroke: var(--lumen-white);
+  stroke-width: 4;
+}
+.lumen-order-chart .lumen-price[data-halo] {
+  stroke-width: 18;
+  opacity: 0.22;
+}
+.lumen-tag {
+  position: absolute;
+  right: calc(16 * var(--p));
+  height: calc(32 * var(--p));
+  padding: 0 calc(12 * var(--p));
+  border-radius: calc(16 * var(--p));
+  background: var(--lumen-white);
+  color: var(--lumen-ink);
+  font-size: calc(15 * var(--p));
+  font-weight: 600;
+  line-height: calc(31 * var(--p));
+}
+.lumen-tag[data-tag='goal'] {
+  top: calc(254 * var(--p));
+  background: var(--lumen-ice);
+}
+.lumen-stop {
+  left: 0;
+  top: calc(410 * var(--p));
+  width: 100%;
+  transform: translateY(calc(var(--depth) * var(--p)));
+}
+.lumen-stop svg {
+  position: absolute;
+  top: calc(-1 * var(--p));
+  width: 100%;
+}
+.lumen-stop .lumen-dash {
+  stroke: var(--lumen-white);
+  stroke-width: 2;
+  opacity: 1;
+}
+.lumen-stop .lumen-tag {
+  top: calc(-16 * var(--p));
+}
+.lumen-order-list {
+  inset: calc(539 * var(--p)) calc(24 * var(--p)) auto;
+}
+.lumen-order-list > div {
+  display: flex;
+  justify-content: space-between;
+  height: calc(46 * var(--p));
+}
+.lumen-order-list dt {
+  color: var(--lumen-muted);
+  font-size: calc(17 * var(--p));
+}
+.lumen-order-list dd {
+  font-size: calc(18 * var(--p));
+  font-weight: 600;
+}
+.lumen-order-buy {
+  left: calc(24 * var(--p));
+  top: calc(716 * var(--p));
+  width: calc(345 * var(--p));
+  height: calc(62 * var(--p));
+  border-radius: calc(31 * var(--p));
+  background: var(--lumen-ice);
+  color: var(--lumen-ink);
+  font-size: calc(19 * var(--p));
+  font-weight: 600;
+  line-height: calc(61 * var(--p));
+  text-align: center;
+}
+
+/* ---- Costs ---- */
+.lumen-costs ul {
+  margin-top: calc(34 * var(--u));
+}
+.lumen-costs li {
+  position: relative;
+  padding-bottom: calc(44 * var(--u));
+}
+.lumen-costs h3 {
+  font-size: calc(20 * var(--u));
+}
+.lumen-costs p:not(.lumen-note) {
+  max-width: calc(236 * var(--u));
+  margin-top: calc(8 * var(--u));
+  color: var(--lumen-muted);
+  font-size: var(--small);
+  line-height: 1.35;
+}
+.lumen-costs strong {
+  position: absolute;
+  right: 0;
+  top: calc(-8 * var(--u));
+  font-size: calc(38 * var(--u));
+}
+.lumen-beam {
+  display: block;
+  width: calc(var(--long) * 100%);
+  height: calc(4 * var(--u));
+  margin-top: calc(16 * var(--u));
+  background: var(--lumen-ice);
+  box-shadow: 0 0 calc(18 * var(--u)) color-mix(in srgb, var(--lumen-ice) 85%, transparent); /* taste-skill-ignore: a beam of light, the page's own subject */
+}
+
+/* ---- Devices ---- */
+.lumen-devices {
+  background: var(--lumen-desk);
+}
+.lumen-devices .lumen-lead {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(14 * var(--u));
+}
+.lumen-desk {
+  --p: calc(0.62 * var(--u));
+  position: relative;
+  height: calc(560 * var(--u));
+  margin-bottom: calc(-76 * var(--u));
+}
+.lumen-laptop {
+  position: absolute;
+  left: calc(-88 * var(--u));
+  top: calc(-90 * var(--u));
+  width: calc(470 * var(--u));
+  height: auto;
+}
+.lumen-desk .lumen-phone {
+  position: absolute;
+  left: calc(72 * var(--u));
+  top: calc(190 * var(--u));
+}
+
+/* ---- Hours ---- */
+.lumen-windows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(28 * var(--u)) calc(8 * var(--u));
+  margin-top: calc(32 * var(--u));
+}
+.lumen-windows li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: calc(9 * var(--u));
+}
+.lumen-windows img {
+  grid-column: 1 / 3;
+  width: 100%;
+  height: auto;
+}
+.lumen-windows time {
+  grid-column: 1 / 3;
+  margin-top: calc(10 * var(--u));
+  font-size: calc(42 * var(--u));
+  font-variant-numeric: tabular-nums;
+}
+.lumen-windows :is(h3, .lumen-state) {
+  margin-top: calc(4 * var(--u));
+  font-size: calc(16 * var(--u));
+}
+.lumen-state {
+  color: var(--lumen-muted);
+}
+.lumen-windows [data-awake] :is(time, .lumen-state) {
+  color: var(--lumen-ice);
+}
+.lumen-day {
+  position: relative;
+  height: calc(212 * var(--u));
+  margin: calc(74 * var(--u)) 0 calc(20 * var(--u));
+  font-size: calc(14 * var(--u));
+}
+.lumen-stretch {
+  position: absolute;
+  left: calc(var(--from) * 100%);
+  top: calc(var(--row) * 42 * var(--u));
+  width: calc((var(--to) - var(--from)) * 100%);
+  height: calc(34 * var(--u));
+  padding-left: calc(8 * var(--u));
+  background: var(--lumen-quiet);
+  color: var(--lumen-soft);
+  font-weight: 500;
+  line-height: calc(33 * var(--u));
+  white-space: nowrap;
+}
+.lumen-stretch[data-lit] {
+  background: var(--lumen-ice);
+  color: var(--lumen-ink);
+}
+/* New York's day goes past midnight: its name stands on one of the two pieces. */
+.lumen-stretch[data-stretch='newyork-20'] {
+  font-size: 0;
+}
+.lumen-hour {
+  position: absolute;
+  left: calc(var(--from) * 100%);
+  top: calc(180 * var(--u));
+  color: var(--lumen-muted);
+}
+.lumen-hour:is([data-hour='4'], [data-hour='12']) {
+  display: none;
+}
+.lumen-hour[data-hour='24'] {
+  translate: -100% 0;
+}
+.lumen-now {
+  position: absolute;
+  inset: calc(-16 * var(--u)) 0 auto;
+  height: calc(188 * var(--u));
+  transform: translateX(calc(var(--at) * 100%));
+}
+.lumen-now::before {
+  content: '';
+  position: absolute;
+  left: calc(-1.5 * var(--u));
+  width: calc(3 * var(--u));
+  height: 100%;
+  background: var(--lumen-white);
+  box-shadow: 0 0 calc(24 * var(--u)) var(--lumen-ice); /* taste-skill-ignore: a line of light, the page's own subject */
+}
+.lumen-now > span {
+  position: absolute;
+  right: 100%;
+  top: calc(-22 * var(--u));
+  margin-right: calc(-24 * var(--u));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---- Learn ---- */
+.lumen-learn .lumen-lead {
+  margin-top: calc(26 * var(--u));
+}
+.lumen-learn .lumen-lead strong {
+  display: block;
+  margin-bottom: calc(4 * var(--u));
+  color: var(--lumen-ice);
+  font-size: calc(56 * var(--u));
+}
+.lumen-learn ol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(22 * var(--u)) calc(10 * var(--u));
+  margin: calc(32 * var(--u)) 0 calc(28 * var(--u));
+}
+.lumen-learn h3 {
+  font-size: calc(18 * var(--u));
+}
+.lumen-learn li p {
+  margin-top: calc(6 * var(--u));
+  color: var(--lumen-muted);
+  font-size: var(--small);
+}
+.lumen-room {
+  position: relative;
+  height: calc(330 * var(--u));
+  margin: 0 calc(-1 * var(--edge)) calc(-76 * var(--u));
+}
+.lumen-study {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+/* Each lesson takes away some of the dark: four strips of it over the picture. */
+.lumen-room > span {
+  position: absolute;
+  inset: 0 auto 0 calc(var(--i) * 25%);
+  width: 25.05%;
+  background: var(--lumen-black);
+  opacity: var(--dark);
+  transition: opacity 700ms var(--ease-quint);
+}
+.lumen-room > span:nth-of-type(1) {
+  --dark: 0.84;
+}
+.lumen-room > span:nth-of-type(2) {
+  --dark: 0.56;
+}
+.lumen-room > span:nth-of-type(3) {
+  --dark: 0.26;
+}
+.lumen-room > span:nth-of-type(4) {
+  --dark: 0;
+}
+
+/* ---- The switch ---- */
+.lumen-sheet .lumen-end {
+  padding-bottom: calc(56 * var(--u));
+}
+/* Over the canvas, which reaches out past the switch. */
+.lumen-end .lumen-display {
+  position: relative;
+  z-index: 1;
+  color: var(--lumen-muted);
+  text-align: center;
+  font-size: calc(64 * var(--u));
+  transition: color 900ms var(--ease-quint);
+}
+.lumen-end[data-on] .lumen-display {
+  color: var(--lumen-white);
+}
+.lumen-switch {
+  position: relative;
+  display: block;
+  width: calc(390 * var(--u));
+  height: calc(182 * var(--u));
+  margin: calc(14 * var(--u)) calc(-1 * var(--edge)) calc(22 * var(--u));
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.lumen-switch img {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  transition: opacity 600ms var(--ease-quint);
+}
+.lumen-switch[aria-checked='false'] .lumen-on,
+.lumen-switch[data-crystal='live'] img {
+  opacity: 0;
+}
+.lumen-switch[data-crystal='live'] img {
+  transition: none;
+}
+.lumen-end .lumen-actions {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  margin-top: calc(24 * var(--u));
+}
+
+/* ==== The wide page: as placed in the Figma frame, 1440 across ==== */
+@media (min-width: 64rem) {
+  .lumen-sheet {
+    --u: calc(100cqw / 1440);
+    --edge: calc(48 * var(--u));
+    --small: calc(16 * var(--u));
+    --text: calc(18 * var(--u));
+  }
+  .lumen-sheet section {
+    padding: 0;
+  }
+  .lumen-title {
+    position: absolute;
+    left: calc(44 * var(--u));
+    top: calc(92 * var(--u));
+    font-size: calc(96 * var(--u));
+    text-wrap: nowrap;
+  }
+  .lumen-lead {
+    font-size: calc(19 * var(--u));
+  }
+  .lumen-actions .lumen-button,
+  .lumen-bar .lumen-button {
+    min-height: max(44px, calc(56 * var(--u)));
+    padding: 0 calc(28 * var(--u));
+    font-size: calc(17 * var(--u));
+  }
+  .lumen-actions {
+    gap: calc(12 * var(--u));
+  }
+
+  .lumen-bar {
+    padding: calc(24 * var(--u)) var(--edge);
+  }
+  .lumen-logo {
+    width: calc(148 * var(--u));
+  }
+  .lumen-bar nav {
+    display: flex;
+    gap: calc(40 * var(--u));
+    margin-left: auto;
+    margin-right: calc(48 * var(--u));
+  }
+
+  /* Hero */
+  .lumen-sheet .lumen-hero {
+    display: block;
+    height: calc(900 * var(--u));
+    padding: 0;
+  }
+  .lumen-hero > :not(.lumen-light) {
+    position: absolute;
+    left: calc(48 * var(--u));
+  }
+  .lumen-light {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+  .lumen-light img {
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+  .lumen-light li {
+    font-size: calc(21 * var(--u));
+  }
+  .lumen-light li span {
+    display: inline;
+    margin-left: 0.12em;
+  }
+  .lumen-light li:nth-child(1) {
+    left: calc(1236.7 * var(--u));
+    top: calc(351.5 * var(--u));
+  }
+  .lumen-light li:nth-child(2) {
+    left: calc(1230.1 * var(--u));
+    top: calc(456.4 * var(--u));
+  }
+  .lumen-light li:nth-child(3) {
+    left: calc(1234.2 * var(--u));
+    top: calc(558.5 * var(--u));
+  }
+  .lumen-light li:nth-child(4) {
+    left: calc(1244 * var(--u));
+    top: calc(664.3 * var(--u));
+  }
+  .lumen-hero > .lumen-display {
+    left: calc(44 * var(--u));
+    top: calc(140 * var(--u));
+    font-size: calc(138 * var(--u));
+  }
+  .lumen-hero > .lumen-lead {
+    top: calc(456 * var(--u));
+    width: calc(490 * var(--u));
+    margin: 0;
+  }
+  .lumen-hero > .lumen-actions {
+    top: calc(548 * var(--u));
+    margin: 0;
+  }
+
+  /* Markets */
+  .lumen-markets {
+    height: calc(1080 * var(--u));
+  }
+  .lumen-markets .lumen-title {
+    top: calc(120 * var(--u));
+    font-size: calc(84 * var(--u));
+  }
+  .lumen-markets ul {
+    position: absolute;
+    left: calc(48 * var(--u));
+    top: calc(290 * var(--u));
+    grid-template-columns: 760fr 572fr;
+    grid-template-rows: repeat(3, calc(226 * var(--u)));
+    gap: calc(11 * var(--u)) calc(12 * var(--u));
+    width: calc(1344 * var(--u));
+    margin: 0;
+  }
+  .lumen-pane,
+  .lumen-pane[data-market='gold'] {
+    height: auto;
+  }
+  .lumen-pane > .lumen-thing {
+    left: calc(16 * var(--u));
+    top: calc(17 * var(--u));
+    width: calc(192 * var(--u));
+  }
+  .lumen-pane h3 {
+    left: calc(226 * var(--u));
+    top: calc(70 * var(--u));
+    font-size: calc(38 * var(--u));
+  }
+  .lumen-pane p {
+    left: calc(227 * var(--u));
+    top: calc(126 * var(--u));
+    width: max-content;
+    font-size: calc(17 * var(--u));
+    line-height: 1.09;
+  }
+  .lumen-pane .lumen-value {
+    right: calc(32 * var(--u));
+    top: calc(74 * var(--u));
+  }
+  .lumen-value b {
+    font-size: calc(34 * var(--u));
+  }
+  .lumen-value span {
+    margin-top: calc(12 * var(--u));
+  }
+  .lumen-pane[data-market='gold'] {
+    grid-row: 1 / 4;
+  }
+  .lumen-gold {
+    left: calc(120 * var(--u));
+    width: calc(600 * var(--u));
+  }
+  .lumen-pane[data-market='gold'] h3 {
+    left: calc(36 * var(--u));
+    top: calc(520 * var(--u));
+    font-size: calc(64 * var(--u));
+  }
+  .lumen-pane[data-market='gold'] > p {
+    left: calc(38 * var(--u));
+    top: calc(612 * var(--u));
+    font-size: calc(18 * var(--u));
+  }
+  .lumen-pane[data-market='gold'] .lumen-value {
+    left: auto;
+    right: calc(36 * var(--u));
+    top: calc(524 * var(--u));
+    width: auto;
+  }
+  .lumen-pane[data-market='gold'] .lumen-value b {
+    font-size: calc(56 * var(--u));
+  }
+  .lumen-pane[data-market='gold'] .lumen-value span {
+    margin-top: calc(22 * var(--u));
+  }
+
+  /* The loss line */
+  .lumen-loss {
+    height: calc(980 * var(--u));
+  }
+  .lumen-stage {
+    --left: 0;
+    --top: 0;
+    position: absolute;
+    inset: 0;
+    height: auto;
+    margin: 0;
+  }
+  .lumen-label {
+    left: calc(48 * var(--u));
+    height: calc(44 * var(--u));
+    padding: 0 calc(18 * var(--u));
+    font-size: calc(17 * var(--u));
+  }
+  .lumen-stage > .lumen-label {
+    top: calc(318 * var(--u));
+  }
+  .lumen-drag .lumen-label {
+    left: calc(400 * var(--u));
+    top: calc(-22 * var(--u));
+  }
+  .lumen-handle {
+    left: calc(581 * var(--u));
+    top: calc(-22 * var(--u));
+    width: calc(44 * var(--u));
+    height: calc(44 * var(--u));
+  }
+  .lumen-range {
+    --thumb: calc(44 * var(--u));
+    left: calc(400 * var(--u));
+    width: calc(225 * var(--u));
+  }
+  .lumen-range::-webkit-slider-thumb {
+    width: calc(225 * var(--u));
+  }
+  .lumen-range::-moz-range-thumb {
+    width: calc(225 * var(--u));
+  }
+  .lumen-how {
+    position: absolute;
+    left: calc(48 * var(--u));
+    top: calc(641 * var(--u));
+    margin: 0;
+  }
+  .lumen-money {
+    position: absolute;
+    left: calc(44 * var(--u));
+    top: calc(700 * var(--u));
+    grid-template-columns: repeat(2, calc(456 * var(--u)));
+    margin: 0;
+  }
+  .lumen-money dd {
+    font-size: calc(100 * var(--u));
+  }
+  .lumen-money dt {
+    margin: calc(15 * var(--u)) 0 0 calc(6 * var(--u));
+    font-size: calc(18 * var(--u));
+  }
+  .lumen-order {
+    --p: var(--u);
+    position: absolute;
+    left: calc(949 * var(--u));
+    top: calc(59 * var(--u));
+    height: auto;
+    margin: 0;
+  }
+
+  /* Costs */
+  .lumen-costs {
+    height: calc(900 * var(--u));
+  }
+  .lumen-costs .lumen-title,
+  .lumen-hours .lumen-title {
+    top: calc(120 * var(--u));
+  }
+  .lumen-costs ul {
+    position: absolute;
+    left: calc(48 * var(--u));
+    top: calc(292 * var(--u));
+    width: calc(1344 * var(--u));
+    margin: 0;
+  }
+  .lumen-costs li {
+    height: calc(120 * var(--u));
+    padding: 0;
+  }
+  .lumen-costs h3 {
+    font-size: calc(24 * var(--u));
+  }
+  .lumen-costs p:not(.lumen-note) {
+    max-width: none;
+    margin-top: calc(10 * var(--u));
+    line-height: 1.09;
+  }
+  .lumen-costs strong {
+    font-size: calc(64 * var(--u));
+  }
+  .lumen-beam {
+    position: absolute;
+    left: calc(452 * var(--u));
+    top: calc(26 * var(--u));
+    width: calc(var(--long) * 690 * var(--u));
+    height: calc(6 * var(--u));
+    margin: 0;
+  }
+  .lumen-costs .lumen-note {
+    position: absolute;
+    left: calc(500 * var(--u));
+    top: calc(783 * var(--u));
+  }
+
+  /* Devices */
+  .lumen-devices {
+    height: calc(1000 * var(--u));
+  }
+  .lumen-devices .lumen-lead {
+    position: absolute;
+    left: calc(972 * var(--u));
+    top: calc(120 * var(--u));
+    width: calc(420 * var(--u));
+    margin: 0;
+  }
+  .lumen-desk {
+    --p: var(--u);
+    position: absolute;
+    inset: 0;
+    height: auto;
+    margin: 0;
+  }
+  .lumen-laptop {
+    left: calc(140 * var(--u));
+    top: calc(96 * var(--u));
+    width: calc(1300 * var(--u));
+  }
+  .lumen-desk .lumen-phone {
+    left: calc(99 * var(--u));
+    top: calc(339 * var(--u));
+  }
+
+  /* Hours */
+  .lumen-hours {
+    height: calc(1310 * var(--u));
+  }
+  .lumen-windows {
+    position: absolute;
+    left: calc(48 * var(--u));
+    top: calc(284 * var(--u));
+    grid-template-columns: repeat(4, 1fr);
+    gap: calc(12 * var(--u));
+    width: calc(1344 * var(--u));
+    margin: 0;
+  }
+  .lumen-windows time {
+    margin: calc(20 * var(--u)) 0 0 calc(-2 * var(--u));
+    font-size: calc(64 * var(--u));
+  }
+  .lumen-windows :is(h3, .lumen-state) {
+    margin-top: calc(9 * var(--u));
+    font-size: calc(19 * var(--u));
+  }
+  .lumen-day {
+    position: absolute;
+    left: calc(48 * var(--u));
+    top: calc(964 * var(--u));
+    width: calc(1344 * var(--u));
+    margin: 0;
+    font-size: calc(16 * var(--u));
+  }
+  .lumen-stretch {
+    padding-left: calc(14 * var(--u));
+  }
+  .lumen-stretch[data-stretch='newyork-20'] {
+    padding-left: calc(34 * var(--u));
+    font-size: inherit;
+  }
+  .lumen-stretch[data-stretch='newyork-0'] {
+    font-size: 0;
+  }
+  .lumen-hour {
+    top: calc(186 * var(--u));
+  }
+  .lumen-hour:is([data-hour='4'], [data-hour='12']) {
+    display: block;
+  }
+  .lumen-now {
+    inset: calc(-18 * var(--u)) 0 auto;
+    height: calc(196 * var(--u));
+  }
+  .lumen-now > span {
+    /* Going by, it covers the hour it passes. */
+    padding-right: calc(10 * var(--u));
+    background: var(--lumen-black);
+    right: auto;
+    left: calc(12 * var(--u));
+    top: calc(204 * var(--u));
+    margin: 0;
+  }
+  .lumen-hours .lumen-note {
+    position: absolute;
+    left: calc(48 * var(--u));
+    top: calc(1203 * var(--u));
+  }
+
+  /* Learn */
+  .lumen-learn {
+    height: calc(1290 * var(--u));
+  }
+  .lumen-learn .lumen-lead {
+    position: absolute;
+    left: calc(972 * var(--u));
+    top: calc(92 * var(--u));
+    width: calc(400 * var(--u));
+    margin: 0;
+    font-size: calc(18 * var(--u));
+  }
+  .lumen-learn .lumen-lead strong {
+    margin: 0 0 calc(11 * var(--u)) calc(-4 * var(--u));
+    font-size: calc(88 * var(--u));
+  }
+  .lumen-learn ol {
+    position: absolute;
+    top: calc(382 * var(--u));
+    left: 0;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    width: 100%;
+    margin: 0;
+  }
+  .lumen-learn li:first-child {
+    padding-left: calc(48 * var(--u));
+  }
+  .lumen-learn h3 {
+    font-size: calc(26 * var(--u));
+  }
+  .lumen-learn li p {
+    margin-top: calc(10 * var(--u));
+    font-size: calc(17 * var(--u));
+  }
+  .lumen-room {
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(810 * var(--u));
+    margin: 0;
+  }
+
+  /* The switch */
+  .lumen-sheet .lumen-end {
+    height: calc(1040 * var(--u));
+    padding: 0;
+  }
+  .lumen-end .lumen-display {
+    position: absolute;
+    inset: calc(96 * var(--u)) 0 auto;
+    font-size: calc(184 * var(--u));
+  }
+  .lumen-switch {
+    position: absolute;
+    left: calc(120 * var(--u));
+    top: calc(312 * var(--u));
+    width: calc(1200 * var(--u));
+    height: calc(560 * var(--u));
+    margin: 0;
+  }
+  .lumen-end .lumen-lead {
+    position: absolute;
+    left: calc(48 * var(--u));
+    top: calc(920 * var(--u));
+    width: calc(440 * var(--u));
+  }
+  .lumen-end .lumen-actions {
+    position: absolute;
+    right: calc(48 * var(--u));
+    top: calc(922 * var(--u));
+    flex-direction: row;
+    margin: 0;
+  }
+  .lumen-foot {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    height: calc(190 * var(--u));
+    padding: calc(26 * var(--u)) var(--edge) calc(34 * var(--u));
+  }
+  .lumen-foot nav {
+    gap: calc(40 * var(--u));
+    margin: 0;
+  }
+  .lumen-foot p {
+    grid-column: 1 / 3;
+  }
+}
+
+/* ==== Motion ==== */
+@media (hover: hover) {
+  .lumen-learn:has(li:nth-child(1):hover) .lumen-room > span:nth-of-type(1),
+  .lumen-learn:has(li:nth-child(2):hover) .lumen-room > span:nth-of-type(2),
+  .lumen-learn:has(li:nth-child(3):hover) .lumen-room > span:nth-of-type(3) {
+    opacity: 0;
+  }
+  [data-motion] :is(.lumen-gold, .lumen-thing) {
+    transition: transform 900ms var(--ease-quint);
+  }
+  [data-motion] .lumen-gold {
+    transform-origin: 50% 100%;
+  }
+  [data-motion] .lumen-pane:hover :is(.lumen-gold, .lumen-thing) {
+    transform: translateY(calc(-6 * var(--u))) scale(1.03);
+  }
+}
+
+@keyframes lumen-up {
+  from {
+    transform: translateY(112%);
+  }
+}
+@keyframes lumen-rise {
+  from {
+    opacity: 0;
+    transform: translateY(calc(26 * var(--u)));
+  }
+}
+@keyframes lumen-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes lumen-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes lumen-shine {
+  from {
+    clip-path: inset(-60px 100% -60px -60px);
+  }
+  to {
+    clip-path: inset(-60px -60px -60px -60px);
+  }
+}
+
+/* The opening: the words while the glass turns out of the dark, the four names at the end. */
+[data-motion]:not([data-words]) .lumen-hero > :not(.lumen-light),
+[data-motion]:not([data-ready]) .lumen-light li {
+  opacity: 0;
+}
+[data-motion][data-words] .lumen-hero .lumen-line > span {
+  animation: lumen-up 1300ms var(--ease-expo) calc(150ms + var(--i) * 130ms) backwards;
+}
+[data-motion][data-words] .lumen-hero > :is(.lumen-lead, .lumen-actions) {
+  animation: lumen-rise 1100ms var(--ease-quint) 650ms backwards;
+}
+[data-motion][data-words] .lumen-hero > .lumen-actions {
+  animation-delay: 800ms;
+}
+[data-motion][data-ready] .lumen-light li {
+  animation: lumen-appear 900ms var(--ease-soft) 2150ms backwards;
+}
+[data-motion][data-ready] .lumen-light li:nth-child(2) {
+  animation-delay: 2270ms;
+}
+[data-motion][data-ready] .lumen-light li:nth-child(3) {
+  animation-delay: 2390ms;
+}
+[data-motion][data-ready] .lumen-light li:nth-child(4) {
+  animation-delay: 2510ms;
+}
+
+[data-motion] [data-enter]:is([data-enter='title'], [data-enter='rise']):not([data-in]),
+[data-motion] [data-enter='panes']:not([data-in]) > li,
+[data-motion] [data-enter='desk']:not([data-in]) > *,
+[data-motion] [data-enter='beam']:not([data-in]) {
+  opacity: 0;
+}
+[data-motion] [data-enter='title'][data-in] {
+  animation: lumen-rise 1100ms var(--ease-quint) backwards;
+}
+[data-motion] [data-enter='title'][data-in]:has(.lumen-line) {
+  animation: none;
+}
+[data-motion] [data-enter='title'][data-in] .lumen-line > span {
+  animation: lumen-up 1200ms var(--ease-expo) calc(var(--i) * 110ms) backwards;
+}
+[data-motion] [data-enter='rise'][data-in] {
+  animation: lumen-rise 1200ms var(--ease-quint) 150ms backwards;
+}
+[data-motion] [data-enter='panes'][data-in] > li {
+  animation: lumen-rise 1100ms var(--ease-quint) backwards;
+}
+[data-motion] [data-enter='panes'][data-in] > li:nth-child(2) {
+  animation-delay: 120ms;
+}
+[data-motion] [data-enter='panes'][data-in] > li:nth-child(3) {
+  animation-delay: 220ms;
+}
+[data-motion] [data-enter='panes'][data-in] > li:nth-child(4) {
+  animation-delay: 320ms;
+}
+
+/* The price draws itself across the page, and on into the phone. */
+[data-motion] [data-enter='stage']:not([data-in]) .lumen-price,
+[data-motion] [data-enter='rise']:not([data-in]) .lumen-price {
+  stroke-dashoffset: 1;
+}
+[data-motion] [data-enter='stage'][data-in] .lumen-price {
+  animation: lumen-draw 1900ms var(--ease-in-out) 200ms backwards;
+}
+[data-motion] [data-enter='stage']:not([data-in]) circle {
+  opacity: 0;
+}
+[data-motion] [data-enter='stage'][data-in] circle {
+  animation: lumen-appear 500ms var(--ease-quint) 2000ms backwards;
+}
+[data-motion] [data-enter='rise'][data-in] .lumen-price {
+  animation: lumen-draw 800ms var(--ease-soft) 1500ms backwards;
+}
+[data-motion] [data-enter='rise'][data-in] .lumen-order-chart circle {
+  animation: lumen-appear 500ms var(--ease-quint) 2200ms backwards;
+}
+
+[data-motion] [data-enter='beam'][data-in] {
+  animation: lumen-appear 700ms var(--ease-quint) calc(var(--i) * 60ms) backwards;
+}
+[data-motion] [data-enter='beam'][data-in] .lumen-beam {
+  animation: lumen-shine 1400ms var(--ease-expo) calc(180ms + var(--i) * 90ms) backwards;
+}
+
+[data-motion] [data-enter='desk'][data-in] > * {
+  animation: lumen-rise 1300ms var(--ease-quint) backwards;
+}
+[data-motion] [data-enter='desk'][data-in] > .lumen-phone {
+  animation-delay: 220ms;
+}
+
+/* A market that is shut is a window with its light down. */
+[data-motion] .lumen-windows img {
+  opacity: 0.38;
+  transition: opacity 900ms var(--ease-quint);
+}
+[data-motion] .lumen-windows :is([data-awake], [data-city='sydney'], [data-city='tokyo']) img {
+  opacity: 1;
+}
+
+[data-motion] [data-enter='room']:not([data-in]) > span {
+  opacity: 0.97;
+}
+[data-motion] [data-enter='room'][data-in] > span {
+  transition-duration: 1200ms;
+  transition-delay: calc(200ms + var(--i) * 260ms);
+}
+[data-motion] .lumen-learn:has(li:hover) [data-in] > span {
+  transition-duration: 500ms;
+  transition-delay: 0s;
+}

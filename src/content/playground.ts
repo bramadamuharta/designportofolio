@@ -6,8 +6,8 @@
  * re-encoded at build time. Every entry is validated when the module loads, so
  * a typo in a category or a missing title fails the build with the shot named.
  *
- * All but Clevero, Afterheat, Kedai Minggu and Speed come from the Framer Playground
- * (myhumblebee.framer.website/Playground). Their categories were read from the
+ * All but Nefton, Lumen, Clevero, Afterheat, Kedai Minggu and Speed come from the Framer
+ * Playground (myhumblebee.framer.website/Playground). Their categories were read from the
  * pictures themselves (a phone app or a website); the Framer page had none.
  */
 import type { Bilingual } from './site';
@@ -38,6 +38,26 @@ type ShotEntry = {
 };
 
 const entries: ShotEntry[] = [
+  {
+    file: 'nefton.png',
+    title: 'Nefton',
+    category: 'web',
+    page: 'nefton',
+    alt: {
+      en: 'The landing page of a marketplace for one-off characters, on charcoal: "One of one", its three Os lived in by an orangutan in a jumper, a mandrill in a suit and a tarsier in an orange raincoat.',
+      id: 'Landing page marketplace karakter yang cuma ada satu, berlatar abu gelap: tulisan "One of one", tiga huruf O-nya dihuni orangutan bersweter, mandril berjas, dan tarsius berjas hujan oranye.',
+    },
+  },
+  {
+    file: 'lumen.png',
+    title: 'Lumen',
+    category: 'web',
+    page: 'lumen',
+    alt: {
+      en: 'The landing page of a trading app on black: "Trade in full light" beside a glass crystal that splits a glowing price line into four beams, forex, gold, stocks and indices.',
+      id: 'Landing page aplikasi trading berlatar hitam: tulisan "Trade in full light" di samping kristal kaca yang memecah garis harga menyala jadi empat berkas cahaya: forex, emas, saham, dan indeks.',
+    },
+  },
   {
     file: 'clevero.png',
     title: 'Clevero',
@@ -88,30 +108,12 @@ const entries: ShotEntry[] = [
     },
   },
   {
-    file: 'lumen-web.png',
-    title: 'Lumen Web',
-    category: 'web',
-    alt: {
-      en: 'Lumen trading website hero, "Trade with Confidence, Grow with Certainty", beside a phone with the account balance.',
-      id: 'Hero situs trading Lumen, "Trade with Confidence, Grow with Certainty", di samping ponsel berisi saldo akun.',
-    },
-  },
-  {
     file: 'lumen-app.png',
     title: 'Lumen App',
     category: 'mobile',
     alt: {
       en: 'Two phones showing the Lumen trading app: account balance with open positions, and an onboarding screen.',
       id: 'Dua ponsel menampilkan aplikasi trading Lumen: saldo akun dengan posisi terbuka, dan layar onboarding.',
-    },
-  },
-  {
-    file: 'nefton.png',
-    title: 'Nefton',
-    category: 'web',
-    alt: {
-      en: 'Nefton NFT marketplace landing page in black and orange, "Create and Sell Amazing NFTs", with trending collections.',
-      id: 'Landing page marketplace NFT Nefton bernuansa hitam-oranye, "Create and Sell Amazing NFTs", dengan koleksi populer.',
     },
   },
   {
