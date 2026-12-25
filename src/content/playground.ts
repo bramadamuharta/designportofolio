@@ -160,15 +160,6 @@ const entries: ShotEntry[] = [
     },
   },
   {
-    file: 'clevero-education.png',
-    title: 'Clevero Education',
-    category: 'web',
-    alt: {
-      en: 'Clevero education website hero, "Grow Up Your Skills, Level Up Your Career", with three smiling students.',
-      id: 'Hero situs edukasi Clevero, "Grow Up Your Skills, Level Up Your Career", dengan tiga pelajar tersenyum.',
-    },
-  },
-  {
     file: 'musiculo.png',
     title: 'Musiculo',
     category: 'mobile',
