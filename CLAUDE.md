@@ -343,6 +343,26 @@ On its page the inspector's `first-action` (the arrows and the gears are the act
 h1 is the car's name, which also stands behind it in letters as pictures), `all-centred` on a tall screen and `no-footage` are
 accepted.
 
+**Iris** (`routes/exploration/Iris.tsx`, `components/exploration/iris/`; Figma "Web Design", node 67:2735): a streaming
+service with five shows and nine films that do not exist. Placed in units of the Figma frame like the others (`--u`; the first
+screen by its shape, the sections under it by their width). **Everything on it that opens or turns is a part of a camera.** The
+first screen changes shows with a match cut: a round thing stands behind every cast (moon, record, star, bowl, clock), it turns
+over like a coin and the next world opens out of the hole (`turn.ts`; the road and the swipe are Redline's). Under it: the ring of
+a lens with the time you have on it, and the hour the lights go out by the visitor's own clock (`Ring.tsx`, `dial.ts`); a dark
+wall of posters with a loupe that follows the mouse, a finger or the focus, where a click puts a film on My list
+(`Wall.tsx`, `lens.ts`); six episodes under six moons, the next night opening out of the moon that is pressed (`Moons.tsx`,
+`moon.ts`); the plans as the eight blades of an aperture (`Sofa.tsx`, `aperture.ts`); and the round close of an old film on the
+way to the credits (`End.tsx`). A round window is always `porthole.ts`: two transforms, never a changing `clip-path` or mask.
+Stops, moons and plans are native radios. Every title has its own lettering; the nine films bring only the letters of their
+titles (`fonts/iris-<film>.woff2`, 1 to 2 kB), so **a changed title needs its font file made again**, and the posters have
+theirs baked in. No groups of people in a generated picture: they came out as cartoons, so the sofa is socks. A file may not
+differ from another only by a capital (`Ring.tsx` and `ring.ts` are one file on a Mac). Measured at 2x pixels: 3 to 19 ms/s of
+GPU at rest (Home: 150), 7 to 30 beside the living first screen, about 150 and 59 frames a second while scrolling, 80 under the
+loupe, 110 to 137 while something opens or turns.
+On its page the inspector's `late-title` and `no-title` (the h1 is for screen readers, the picture title is a show's name and
+comes in with the opening), `gradient` (the scrims over its photographs), `eyebrow` (the time on the ring), `covered-text`,
+`off-centre` at 768, `size-count` and `no-footage` are accepted.
+
 Content that is still missing is listed at the top of `src/content/site.ts` (team photos).
 Never fill a gap with a placeholder colour block or invented work. The works list holds six items (Brama, 2026-12-03): five case studies and one "in progress" note (`status: 'in-progress'` in `site.ts`), an honest placeholder, not an invented project, for the next one to replace.
 

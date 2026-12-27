@@ -139,6 +139,37 @@ const films = {
     ],
     opening: 3.4,
   },
+  iris: {
+    wipe: '#ffd23c',
+    scroll: [
+      [0, 0],
+      [2.4, 0],
+      [3.3, 960],
+      [6.1, 960],
+      [7, 2160],
+      [9.6, 2160],
+      [10.5, 3260],
+      [13.1, 3260],
+      [14, 4300],
+      [17.6, 4300],
+      [18.5, 5380],
+      [19, 5380],
+      [20.6, 5890],
+    ],
+    press: [
+      [0.4, '.iris-picks button:nth-child(2)'],
+      [4.7, '.iris-stop:nth-of-type(4)'],
+      [11.4, '.iris-moon:nth-of-type(6)'],
+      [15.1, '.iris-plans label:nth-child(1)'],
+      [16.4, '.iris-plans label:nth-child(3)'],
+    ],
+    point: [
+      [7.8, 1120, 300],
+      [8.5, 330, 560],
+      [9, 1010, 700],
+    ],
+    opening: 2.6,
+  },
   nefton: {
     wipe: '#ff9f0a',
     scroll: [
@@ -279,6 +310,10 @@ async function record(part) {
         await settle();
       },
       async loaded() {
+        // What the script presses is not outlined, as what a mouse presses is not.
+        const plain = document.createElement('style');
+        plain.textContent = ':focus-visible, :has(> :focus-visible) { outline: none !important }';
+        document.head.append(plain);
         for (const img of document.images) img.loading = 'eager';
         await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
         await document.fonts.ready;

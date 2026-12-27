@@ -28,6 +28,7 @@ const Nefton = lazy(() =>
   import('./routes/exploration/Nefton').then((m) => ({ default: m.Nefton })),
 );
 const Lumen = lazy(() => import('./routes/exploration/Lumen').then((m) => ({ default: m.Lumen })));
+const Iris = lazy(() => import('./routes/exploration/Iris').then((m) => ({ default: m.Iris })));
 const Redline = lazy(() =>
   import('./routes/exploration/Redline').then((m) => ({ default: m.Redline })),
 );
@@ -153,6 +154,14 @@ export function App() {
           element={
             <Suspense fallback={null}>
               <Redline />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/exploration/iris"
+          element={
+            <Suspense fallback={null}>
+              <Iris />
             </Suspense>
           }
         />

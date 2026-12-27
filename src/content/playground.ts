@@ -39,6 +39,16 @@ type ShotEntry = {
 
 const entries: ShotEntry[] = [
   {
+    file: 'iris.png',
+    title: 'Iris',
+    category: 'web',
+    page: 'iris',
+    alt: {
+      en: 'The first screen of a streaming service: a woman in a wet raincoat with a brass lantern and a man in a dark sweater before a full moon, beside the title "Last Tide".',
+      id: 'Layar pertama layanan streaming: seorang perempuan berjas hujan basah membawa lentera kuningan dan seorang pria bersweter gelap di depan bulan purnama, di samping judul "Last Tide".',
+    },
+  },
+  {
     file: 'redline.png',
     title: 'Redline',
     category: 'web',
